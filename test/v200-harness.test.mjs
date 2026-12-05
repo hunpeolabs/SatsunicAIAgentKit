@@ -139,13 +139,23 @@ test("main publication consumes the tested artifact without repeating validation
   const packageJob = workflow.split("\n  package:\n")[1].split("\n  publish:\n")[0];
   const publishJob = workflow.split("\n  publish:\n")[1];
   assert.doesNotMatch(workflow, /\n    tags:/);
-  assert.match(packageJob, /needs: \[validate, cross-platform-smoke, release-references\]/);
+  assert.match(packageJob, /needs: \[validate, cross-platform-smoke, release-references, native-svn\]/);
+  assert.match(workflow, /native-svn:\n    name: Native SVN qualification\n    uses: \.\/\.github\/workflows\/svn.yml/);
+  const requiredSuite = workflow.split("\n  required-suite:\n")[1].split("\n  publish:\n")[0];
+  assert.match(requiredSuite, /needs: \[[^\n]*native-svn[^\n]*\]/);
+  const svnWorkflow = fs.readFileSync(path.join(source, ".github/workflows/svn.yml"), "utf8").replaceAll("\r\n", "\n");
+  assert.match(svnWorkflow, /\n  workflow_call:/);
+  assert.doesNotMatch(svnWorkflow, /\n  (?:pull_request|push):|continue-on-error/);
+  assert.match(svnWorkflow, /node scripts\/reference\/svn.mjs/);
   assert.match(packageJob, /node scripts\/freeze-release-candidate\.mjs/);
   assert.match(packageJob, /assertFrozenArchive/);
   assert.match(packageJob, /node scripts\/publish-package\.mjs --smoke/);
   assert.match(packageJob, /name: npm-release-candidate/);
   assert.match(publishJob, /needs: \[required-suite, package\]/);
-  assert.equal(fs.readdirSync(path.join(source, ".github/workflows")).filter(file => /\.ya?ml$/.test(file)).length, 1);
+  const workflowDirectory = path.join(source, ".github/workflows");
+  const publishers = fs.readdirSync(workflowDirectory).filter(file => /\.ya?ml$/.test(file)
+    && /scripts\/publish-package\.mjs --publish|\bnpm publish\b/.test(fs.readFileSync(path.join(workflowDirectory, file), "utf8")));
+  assert.deepEqual(publishers, ["npm-publish.yml"], "Additional test workflows must not create another package publisher");
   assert.match(workflow, /JOB_RESULTS: \$\{\{ toJSON\(needs\) \}\}/);
   assert.match(workflow, /job.result!=="success"/);
   assert.match(publishJob, /github.ref == 'refs\/heads\/main'/);
@@ -200,7 +210,8 @@ test("frozen archive rejects drift and substituted bytes even with a recomputed 
 test("real green handoff and release checks cannot replace missing matrix evidence or signed review", t => {
   const root = fixture(t);
   const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json")));
-  pkg.scripts = Object.fromEntries(["test", "check:release", "harness:inventory", "eval:developer", "quality:node", "quality:react", "quality:spring", "quality:security"].map(name => [name, "node check.mjs"]));
+  const referenceScripts = loadHarnessMatrix().rows.flatMap(row => row.script ? [row.script] : []);
+  pkg.scripts = Object.fromEntries(["test", "check:release", "harness:inventory", "eval:developer", ...referenceScripts].map(name => [name, "node check.mjs"]));
   pkg.scripts.check = "npm test && npm run harness:inventory && npm run eval:developer && npm run quality:node";
   fs.writeFileSync(path.join(root, "package.json"), JSON.stringify(pkg));
   fs.writeFileSync(path.join(root, "check.mjs"), "import assert from 'node:assert/strict'; assert.equal(2+3,5);\n");
@@ -209,6 +220,12 @@ test("real green handoff and release checks cannot replace missing matrix eviden
   // substitute coverage/evidence for the real release candidate.
   for (const file of loadHarnessMatrix().rows.flatMap(row => row.files ?? [])) fs.writeFileSync(path.join(root, file), "// Gate fixture inventory\n");
   writePolicy(root, detectNpmPipeline(root));
+  fs.writeFileSync(path.join(root, "README.md"), "Release gate fixture.\n");
+  // A green handoff needs a known candidate baseline. An unborn repository is
+  // unknown impact under resource gates and correctly cannot claim a green run.
+  execFileSync("git", ["add", "."], { cwd: root });
+  execFileSync("git", ["-c", "user.name=Gate fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture baseline"], { cwd: root });
+  fs.appendFileSync(path.join(root, "README.md"), "Documentation-only candidate for release-boundary assertions.\n");
   createTask({ target: root, id: "CI-VERIFICATION", goal: "Exercise release boundary", acceptanceCriteria: ["Release cannot use handoff or unsigned claims"], orchestrate: false });
   installVerificationPolicy({ target: root });
   assert.equal(runVerification({ target: root, id: "CI-VERIFICATION", tier: "handoff" }).status, "PASSED");

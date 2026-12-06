@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { inside, hash, projectFiles, revision } from "../mendix/project.mjs";
 import { acquireLock } from "../mendix/tools.mjs";
 import { analyzeGraph } from "./analysis.mjs";
+import { planSemantics, validateSemanticBaseline } from "./semantics.mjs";
 
 export const DIRECTORY = ".ai-agent-kit/mendix-migrate";
 const STATE = `${DIRECTORY}/task.json`;
@@ -39,9 +40,11 @@ export function assertSeparate(source, target) {
   }
 }
 export function writeJson(root, rel, value) {
+  const bytes = JSON.stringify(value, null, 2) + "\n";
+  if (Buffer.byteLength(bytes) > 8 * 1024 * 1024) throw new Error(`Migration JSON exceeds the readable 8 MiB limit; existing file was preserved: ${rel}`);
   const file = inside(root, rel); fs.mkdirSync(path.dirname(file), { recursive: true });
   const stage = inside(root, `${rel}.${crypto.randomUUID()}.tmp`);
-  try { fs.writeFileSync(stage, JSON.stringify(value, null, 2) + "\n", { flag: "wx", mode: 0o600 }); fs.renameSync(stage, file); }
+  try { fs.writeFileSync(stage, bytes, { flag: "wx", mode: 0o600 }); fs.renameSync(stage, file); }
   finally { fs.rmSync(stage, { force: true }); }
 }
 export function readJson(root, rel) {
@@ -76,6 +79,19 @@ export function migrationStatus(target) {
     const featureIds = new Set(state.features.map(feature => feature.id));
     if (analysis.decisions.some(node => node.disposition === "KEEP" && node.obligations.some(obligation => obligation.features.some(id => !featureIds.has(id))))) blockers.push("OBLIGATIONS_UNMAPPED");
   }
+  let semantics = null;
+  if (state.semanticRequired || state.semanticPlan) {
+    if (!state.semanticPlan) blockers.push("SEMANTIC_PROFILE_REQUIRED");
+    else {
+      const plan = planSemantics(state.semanticPlan.profile);
+      if (plan.sourceRevision !== state.source.revision || plan.digest !== state.semanticPlan.digest) blockers.push("SEMANTIC_PROFILE_STALE");
+      if (plan.status !== "READY") blockers.push("SEMANTIC_COVERAGE_OPEN");
+      if (!state.semanticBaseline) blockers.push("SEMANTIC_BASELINE_REQUIRED");
+      else validateSemanticBaseline(state.semanticPlan, state.semanticBaseline);
+      if (state.semanticFrozen && (state.semanticFrozen.planDigest !== plan.digest || state.semanticFrozen.baselineDigest !== state.semanticBaseline?.digest)) blockers.push("SEMANTIC_FROZEN_CONTRACT_CHANGED");
+      semantics = { required: state.semanticRequired === true, planDigest: plan.digest, baselineDigest: state.semanticBaseline?.digest ?? null, status: plan.status, requiredCases: plan.cases.length, omittedCases: plan.omittedCases?.length ?? 0, frozen: !!state.semanticFrozen, blockers: plan.blockers, verification: state.verification?.semantics ?? null };
+    }
+  }
   if (source !== state.source.revision) blockers.push("SOURCE_CHANGED");
   if (!state.specification) blockers.push("SPECIFICATION_REQUIRED");
   if (state.specification?.gaps?.some(gap => gap.status === "OPEN")) blockers.push("COVERAGE_GAPS_OPEN");
@@ -85,13 +101,15 @@ export function migrationStatus(target) {
   if (state.features.some(feature => feature.status === "IMPLEMENTED" && (!Array.isArray(feature.files) || !feature.files.length || feature.files.some(rel => !files.has(rel))))) blockers.push("IMPLEMENTATION_FILES_MISSING");
   if (!state.verification || state.verification.status !== "PASSED") blockers.push("VERIFICATION_REQUIRED");
   else if (state.verification.candidate !== candidate || state.verification.source !== source || state.verification.contract !== migrationContract(root, state)) blockers.push("VERIFICATION_STALE");
-  return { schema: 1, status: blockers.length ? "NOT_READY" : "PASSED", source: state.source, currentSourceRevision: source, target: root, stack: state.stack, features: state.features, blockers, analysis: analysis ? { digest: analysis.digest, status: analysis.status, counts: analysis.counts, openUnknowns: analysis.openUnknowns } : null, verification: state.verification ?? null, next: state.next ?? "Inspect the source and record its business specification.", permissions: "UNCHANGED", evidenceClass: "LOCAL_EXECUTION" };
+  return { schema: 1, status: blockers.length ? "NOT_READY" : "PASSED", source: state.source, currentSourceRevision: source, target: root, stack: state.stack, features: state.features, blockers, analysis: analysis ? { digest: analysis.digest, status: analysis.status, counts: analysis.counts, openUnknowns: analysis.openUnknowns } : null, semantics, verification: state.verification ?? null, next: state.next ?? "Inspect the source and record its business specification.", permissions: "UNCHANGED", evidenceClass: "LOCAL_EXECUTION" };
 }
 export function migrationContract(root, state) {
   const graph = state.analysis;
   if (graph && graph.sourceRevision !== state.source.revision) throw new Error("Migration analysis is stale.");
   const analysisRefs = graph ? [...Object.values(graph.coverage), ...graph.nodes, ...graph.edges, ...graph.unknowns].flatMap(row => row.sources) : [];
-  const reads = [...new Set([...(state.specification?.features ?? []).flatMap(feature => feature.sources), ...analysisRefs])].sort().map(ref => {
+  const profile = state.semanticPlan?.profile;
+  const semanticRefs = profile ? [...Object.values(profile.coverage), ...profile.facts, ...profile.facts.flatMap(fact => Object.values(fact.omittedProbes ?? {})), ...(state.semanticBaseline?.observations ?? [])].flatMap(row => row.sources) : [];
+  const reads = [...new Set([...(state.specification?.features ?? []).flatMap(feature => feature.sources), ...analysisRefs, ...semanticRefs])].sort().map(ref => {
     const match = ref.match(/^\.ai-agent-kit\/mendix-migrate\/reads\/([a-f0-9]{64})\.json$/);
     if (!match) throw new Error("Invalid source evidence reference.");
     const value = readJson(root, ref);
@@ -102,7 +120,14 @@ export function migrationContract(root, state) {
     }
     return { ref, digest: hash(JSON.stringify(value)) };
   });
-  return hash(JSON.stringify({ source: state.source, stack: state.stack, request: state.request, analysis: state.analysis, analysisRequired: state.analysisRequired, specification: state.specification, design: state.design, features: state.features, reads }));
+  let semanticSnapshot;
+  if (state.semanticPlan && state.semanticSnapshot) {
+    if (state.semanticSnapshot !== `${DIRECTORY}/baselines/${state.semanticBaseline?.digest}.json`) throw new Error("Invalid semantic baseline snapshot binding.");
+    const snapshot = readJson(root, state.semanticSnapshot);
+    if (snapshot.schema !== 1 || snapshot.plan?.digest !== state.semanticPlan.digest || validateSemanticBaseline(snapshot.plan, snapshot.baseline).digest !== state.semanticBaseline.digest) throw new Error("Retained semantic baseline snapshot changed.");
+    semanticSnapshot = { ref: state.semanticSnapshot, digest: hash(JSON.stringify(snapshot)) };
+  }
+  return hash(JSON.stringify({ source: state.source, stack: state.stack, request: state.request, analysis: state.analysis, analysisRequired: state.analysisRequired, specification: state.specification, design: state.design, features: state.features, ...(state.semanticRequired || state.semanticPlan ? { semanticRequired: state.semanticRequired, semanticPlan: state.semanticPlan, semanticBaseline: state.semanticBaseline, semanticSnapshot } : {}), reads }));
 }
 function bindingFor(root, id) {
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(id ?? "")) throw new Error("Invalid source task identifier.");

@@ -31,6 +31,13 @@ cases must be covered by successful behavior checks whose feature scope includes
 the obligation. Missing cases block completion despite positive assertion totals. Adapt a real runner report; a hardcoded success
 file or an echo command is not evidence. Keep the output directory ignored.
 
+New migrations also require [semantic outcome comparison](semantics.md). Emit
+actual JSON values under `semantics` with the current plan and baseline digests.
+The helper compares them itself, marks differing checks failed, and retains
+counterexamples. A positive assertion count or PASS label cannot substitute for
+these observations. Missing cases remain NOT_RUN in the frozen denominator.
+Old task records remain readable; their legacy PASS is not semantic qualification.
+
 Required categories are `build`, `behavior`, `authorization`, `browser`,
 `database`, and `independence`. Every feature requires a behavior check. Include
 transaction failure, retry/concurrency, validation, integrations, jobs and files

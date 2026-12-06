@@ -11,7 +11,7 @@ export async function runMigrationCli(argv, io = console, deps = {}) {
     if (options[key.slice(2)]) throw new Error(`Duplicate migrate option: ${key}`);
     options[key.slice(2)] = args[++index];
   }
-  if (!["start", "link", "status", "resume", "gate", "inspect", "analyze", "view", "specification", "design", "checkpoint", "refresh", "verify"].includes(action)) throw new Error("Use migrate start|link|status|resume|gate|inspect|analyze|view|specification|design|checkpoint|refresh|verify.");
+  if (!["start", "link", "status", "resume", "gate", "inspect", "analyze", "view", "specification", "semantics", "baseline", "design", "checkpoint", "refresh", "verify"].includes(action)) throw new Error("Use migrate start|link|status|resume|gate|inspect|analyze|view|specification|semantics|baseline|design|checkpoint|refresh|verify.");
   const target = canonical(options.target ?? process.cwd());
   let input;
   if (!["status", "resume", "gate"].includes(action)) {

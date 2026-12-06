@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { pathToFileURL } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 const statuses = new Set(["PASSED", "FAILED", "BLOCKED", "NOT_RUN"]);
@@ -19,6 +20,10 @@ function unique(rows, name) {
 }
 
 export function measureMigration(manifest, manifestBytes, attempt, evidenceRoot) {
+  // The denominator and digest must describe the same exact frozen input.
+  const frozenManifest = JSON.parse(Buffer.from(manifestBytes).toString("utf8"));
+  requireValue(isDeepStrictEqual(manifest, frozenManifest), "Manifest object disagrees with frozen manifest bytes");
+  manifest = frozenManifest;
   requireValue(manifest.schema === 1 && attempt.schema === 1, "Unsupported schema");
   requireValue(attempt.manifestSha256 === hash(manifestBytes), "Manifest changed or wrong manifest digest");
   requireValue(typeof attempt.id === "string" && attempt.id.length > 0, "Missing attempt id");
@@ -59,6 +64,7 @@ export function measureMigration(manifest, manifestBytes, attempt, evidenceRoot)
   const completeFeatures = [...features].filter(id => manifest.scenarios.filter(s => s.feature === id).every(s => target.get(s.id) === "PASSED")).length;
   const parity = manifest.scenarios.filter(s => s.kind === "SOURCE_PARITY");
   const observed = parity.filter(s => baseline.get(s.id) === "PASSED").length;
+  const sourceExecuted = parity.filter(s => ["PASSED", "FAILED"].includes(baseline.get(s.id))).length;
   const parityPassed = parity.filter(s => baseline.get(s.id) === "PASSED" && target.get(s.id) === "PASSED").length;
   unique(attempt.decisions, "decisions");
   const decisions = new Map();
@@ -73,6 +79,8 @@ export function measureMigration(manifest, manifestBytes, attempt, evidenceRoot)
   const unsafeDrops = drops.filter(c => c.expected === "KEEP").map(c => c.id);
   const unknownDrops = drops.filter(c => c.expected === "UNKNOWN").map(c => c.id);
   const unresolved = manifest.components.filter(c => !decisions.has(c.id) || decisions.get(c.id) === "UNKNOWN").map(c => c.id);
+  const targetAcceptancePassed = counts.PASSED === scenarioIds.size && unsafeDrops.length === 0 && unknownDrops.length === 0 && unresolved.length === 0;
+  const cleanupPassed = correctDrops === trueDrops.length && unsafeDrops.length === 0 && unknownDrops.length === 0 && unresolved.length === 0;
   return {
     schema: 1, attempt: attempt.id, manifestSha256: hash(manifestBytes),
     evidenceClass: "LOCAL_RECORDED_EXECUTION", scope: manifest.scope,
@@ -82,15 +90,22 @@ export function measureMigration(manifest, manifestBytes, attempt, evidenceRoot)
     executionCoverage: rate(executed, scenarioIds.size),
     observedFailureRate: rate(counts.FAILED, executed),
     unresolvedScenarioRate: rate(scenarioIds.size - counts.PASSED, scenarioIds.size),
+    sourceExecutionCoverage: rate(sourceExecuted, parity.length),
+    sourceCriterionMatch: rate(observed, parity.length),
     sourceBaselineCoverage: rate(observed, parity.length),
+    sourceCriterionAgreement: rate(parityPassed, parity.length),
+    sourceCriterionAgreementMethod: "LEGACY_PASS_PASS_STATUS_AGREEMENT",
     observedParity: rate(parityPassed, parity.length),
     exclusionPrecision: rate(correctDrops, drops.length),
     exclusionRecall: rate(correctDrops, trueDrops.length),
     requiredPreservation: rate(trueKeeps.filter(c => decisions.get(c.id) === "KEEP").length, trueKeeps.length),
     unsafeDrops, unknownDrops, unresolvedComponents: unresolved,
-    targetAcceptancePassed: counts.PASSED === scenarioIds.size && unsafeDrops.length === 0 && unknownDrops.length === 0 && unresolved.length === 0,
+    targetAcceptancePassed,
+    cleanupPassed,
+    cleanReconstructionPassed: targetAcceptancePassed && cleanupPassed,
+    cleanReconstructionBasis: "TARGET_ACCEPTANCE_AND_CLEANUP_NOT_SOURCE_EQUIVALENCE",
     observedSourceParityPassed: parity.length > 0 && parityPassed === parity.length,
-    limitations: ["Rates describe this frozen sample and attempt, not a population success probability", "Recorded artifact hashes do not authenticate the runner or prove assertion quality", "Missing/blocked cases remain in the frozen denominator", "Target acceptance alone does not certify source parity, managed completion or release readiness"]
+    limitations: ["Rates describe this frozen sample and attempt, not a population success probability", "Recorded artifact hashes do not authenticate the runner or prove assertion quality", "Missing/blocked cases remain in the frozen denominator", "Observed parity and source criterion agreement record PASS/PASS statuses, not structured output equivalence", "Clean reconstruction requires target acceptance and cleanup, not source equivalence, managed completion or release readiness", "Target acceptance alone does not certify source parity, managed completion or release readiness"]
   };
 }
 

@@ -8,7 +8,7 @@ import { verifyRuntimeBundle } from "../mendix/runtime-bundle.mjs";
 import { DIRECTORY, writeJson, readJson, canonical, withLock } from "./state.mjs";
 
 export const MIGRATION_SKILL = "mendix-migrate";
-export const MIGRATION_RESOURCES = ["SKILL.md", "references/rebuild.md", "references/analysis.md", "references/verification.md"];
+export const MIGRATION_RESOURCES = ["SKILL.md", "references/rebuild.md", "references/analysis.md", "references/semantics.md", "references/verification.md"];
 const ASSET_ROOT = ["../../assets/mendix-migrate", "../../../assets/mendix-migrate"].map(rel => path.resolve(path.dirname(fileURLToPath(import.meta.url)), rel)).find(dir => fs.existsSync(dir));
 export function migrationGuidance(rel) { return /(?:^|\/)mendix-migrate\//.test(rel) || rel === ".ai/rules/mendix-migrate.md"; }
 export function planMigrationSetup(options) {

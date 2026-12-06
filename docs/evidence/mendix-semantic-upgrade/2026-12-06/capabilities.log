@@ -1,0 +1,15 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 validate:capabilities
+> python3 assets/enterprise-ai-agent-os/.ai/scripts/validate_capability_coverage.py --root assets/enterprise-ai-agent-os/.ai
+
+{
+  "artifact_count": 58,
+  "capability_count": 1,
+  "capability_skill_count": 17,
+  "route_count": 35,
+  "schema_version": 1,
+  "skill_count": 58,
+  "source_count": 2,
+  "status": "VALID",
+  "target_version": "2.0.0"
+}

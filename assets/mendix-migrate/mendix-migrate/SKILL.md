@@ -15,6 +15,10 @@ Read `.ai/rules/mendix-migrate.md`, then
 [rebuild](references/rebuild.md) for discovery, design and durable checkpoints.
 Use [analysis](references/analysis.md) to extract a cited graph, trace entrypoints,
 classify exclusions conservatively and map retained semantics to acceptance cases.
+Read [semantics](references/semantics.md) before target design: extract applicable
+source settings, inspect generated probes and freeze expected outcomes before
+implementation checkpoints. During repair, use its counterexamples and source
+owner traces to choose the next change.
 Before completion read [verification](references/verification.md).
 
 Confirm the selected app, version and revision. Bind an explicitly selected empty

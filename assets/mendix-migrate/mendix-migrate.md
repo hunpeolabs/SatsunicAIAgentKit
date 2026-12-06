@@ -12,5 +12,9 @@ business behavior, data integrity and authorization in the new implementation.
 
 Record and verify complete user journeys. Missing implementations, mock-only
 backends, unrun checks and stale evidence cannot be reported as a finished app.
+Freeze cited source semantic expectations before marking implementation complete;
+compare actual target values and repair retained counterexamples. Unknown source
+settings remain gaps. A locally declared source-runtime origin is not independent
+execution attestation.
 Use existing host permissions, target verification and review policy. No automatic
 publish, production cutover, hidden worker or cross-repository authority grant.

@@ -51,6 +51,8 @@ node .ai-agent-kit/mendix-migrate/cli.mjs inspect --target /new-target --file /i
 node .ai-agent-kit/mendix-migrate/cli.mjs analyze --target /new-target --file /inputs/graph.json
 node .ai-agent-kit/mendix-migrate/cli.mjs view --target /new-target --file /inputs/view.json
 node .ai-agent-kit/mendix-migrate/cli.mjs specification --target /new-target --file /inputs/spec.json
+node .ai-agent-kit/mendix-migrate/cli.mjs semantics --target /new-target --file /inputs/semantics.json
+node .ai-agent-kit/mendix-migrate/cli.mjs baseline --target /new-target --file /inputs/expected.json
 node .ai-agent-kit/mendix-migrate/cli.mjs design --target /new-target --file /inputs/design.json
 node .ai-agent-kit/mendix-migrate/cli.mjs checkpoint --target /new-target --file /inputs/feature.json
 node .ai-agent-kit/mendix-migrate/cli.mjs verify --target /new-target --file /inputs/checks.json
@@ -69,8 +71,10 @@ invalidates the old specification/design/evidence while retaining target code.
 | link | `sourceTask`: explicit current source host task ID; requires migration routing, preserves existing bindings |
 | inspect | `tool`, `arguments`; read tools only, returns a retained `evidenceRef` |
 | analyze | Cited semantic graph, coverage, entrypoints, keep/drop decisions, obligations and residual unknowns; see [reconstruction guide](mendix-migrate-reconstruction.md) |
-| view | `kind: summary`, `nodes` with bounded `offset`/`limit`, or `trace` with `node` |
+| view | `kind: summary`, `nodes`, `trace` with `node`, or `semantics` with `section: cases or omissions`; bounded `offset`/`limit` |
 | specification | `features: [{id, summary, acceptance: [string], sources: [evidenceRef]}]`, explicit `gaps: [{description, status: OPEN or RESOLVED}]`, `excluded: [{name, reason}]` |
+| semantics | Current `sourceRevision`, cited coverage for all eleven domains, facts with retained `owner`, known `features`, source `settings` and `sources`; unknown coverage blocks design |
+| baseline | Current `planDigest`, expected observations for every case with `origin`, `expected`, `comparison`, `sources`, `reason`; freezes on first implemented checkpoint |
 | design | `architecture`, `api`, `data`, `authorization`, `operations` strings; `decisions` list |
 | checkpoint | `feature`, `status: PENDING or IMPLEMENTED`, existing `files`, `next` |
 | verify | `checks: [{id, category, command: [executable, ...args], features: [featureId], resultFile, timeoutMs?}]` |
@@ -111,6 +115,25 @@ cannot pass. Source/target/contract drift makes receipts stale. Interrupted runs
 remain incomplete and may resume with fresh report paths. Local records are
 supplementary execution evidence; an agent-controlled JSON file is not an
 independent signature or proof that its test coverage is sufficient.
+
+New tasks generate stable semantic probes for model/widget decimals, dates,
+defaults, integers, literal search, transactions/hooks, authorization,
+associations, integrations and jobs. Facts require retained source owners and
+citations. Probe omissions need source-backed reasons; unknown applicability
+blocks readiness. Freeze expected outcomes before the first implemented
+checkpoint, then emit actual JSON values under each check's `semantics` object,
+with current plan/baseline digests. The helper compares exact JSON, exact decimal
+strings or explicit-offset instants, retains bounded counterexamples and fails
+differing checks. Missing cases remain NOT_RUN. See the installed
+[semantic contract](../assets/mendix-migrate/mendix-migrate/references/semantics.md).
+
+Full expected profiles are retained in content-addressed local snapshots.
+Rebaseline requires explicit `refresh` reason and keeps previous snapshots and
+attempt logs; changing source expectations to match an incorrect target is not a
+repair. Source-runtime parity excludes model-derived and intentional changes.
+Origins/citations are locally declared and cannot authenticate execution.
+Legacy tasks remain readable without acquiring this new qualification. Passing
+finite source-derived tests does not establish complete source equivalence.
 
 Data migration is application-specific: request a source snapshot/export and
 file inventory, map identifiers/relationships/types, reconcile counts and business

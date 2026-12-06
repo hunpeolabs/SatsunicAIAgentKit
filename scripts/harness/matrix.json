@@ -66,7 +66,9 @@
         "test/mendix-workflow.test.mjs",
         "test/mendix-migrate.test.mjs",
         "test/mendix-migration-analysis.test.mjs",
-        "test/mendix-migration-metrics.test.mjs"
+        "test/mendix-migration-metrics.test.mjs",
+        "test/mendix-migration-worker.test.mjs",
+        "test/mendix-migration-semantics.test.mjs"
       ],
       "expectation": "Normal paths remain unchanged; discovery, typed reads, conflicts, tool integrity, cancellation and synthetic transaction recovery pass. Mocked writes do not qualify a real Mendix version."
     },

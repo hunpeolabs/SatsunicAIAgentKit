@@ -1,7 +1,7 @@
 # Discovery, design and continuation
 
 The helper accepts `start`, `link`, `status`, `resume`, `gate`, `inspect`, `specification`,
-`analyze`, `view`, `design`, `checkpoint`, `refresh` and `verify`. Pass `--target /absolute/new-app`
+`analyze`, `view`, `semantics`, `baseline`, `design`, `checkpoint`, `refresh` and `verify`. Pass `--target /absolute/new-app`
 and, except for status/resume/gate, `--file /absolute/input.json`. `start` additionally
 accepts `--source /absolute/mendix-app`. Run it from the installed source helper.
 After start, call `link` with `{"sourceTask":"the explicit task ID in the current
@@ -74,6 +74,14 @@ microservice. Preserve the user's backend and database. Define API requests,
 responses, errors, pagination and necessary idempotency. Model data constraints,
 precision, dates, associations, file storage and background work explicitly.
 Non-persistable source objects can become DTOs or UI state rather than tables.
+
+Before design, record the complete cited `semantics` profile described in
+[semantic probes](semantics.md); unknown applicability blocks readiness. Before
+an implementation checkpoint, record `baseline` expected values for every planned
+case. They freeze at the first implemented checkpoint. Explicit source refresh
+also supports a reviewed expectation correction at the same revision; retain
+the reason, old content-addressed snapshot and separate before/after results.
+Do not rewrite expectations merely to accept the target's output.
 
 Implement real vertical slices. Record `checkpoint` with `feature`, `status`
 (`PENDING` or `IMPLEMENTED`), existing target-relative `files`, and `next`.

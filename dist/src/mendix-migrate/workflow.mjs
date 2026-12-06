@@ -7,6 +7,7 @@ import { acquireLock, runTool } from "../mendix/tools.mjs";
 import { redactSensitive } from "../action-gateway.mjs";
 import { DIRECTORY, canonical, assertSeparate, writeJson, readJson, loadTask, saveTask, sourceRevision, targetRevision, targetFiles, withLock, migrationStatus, migrationContract } from "./state.mjs";
 import { analyzeGraph, analysisView, obligationRequirements, collectObligationProof } from "./analysis.mjs";
+import { planSemantics, validateSemanticBaseline, compareSemanticObservations } from "./semantics.mjs";
 
 export const REQUIRED_CHECKS = ["build", "behavior", "authorization", "browser", "database", "independence"];
 const text = (value, name, max = 8000) => { if (typeof value !== "string" || !value.trim() || value.length > max || value.includes("\0")) throw new Error(`Invalid ${name}.`); return value; };
@@ -28,7 +29,7 @@ export function startMigration({ source, target, stack, request }) {
   if (content.length) throw new Error("Start requires a new empty target directory. Existing application files were preserved.");
   const reader = readState(source); if (!reader?.readReady) throw new Error("Mendix source reader is not ready.");
   const state = { schema: 1, id: crypto.randomUUID(), source: { root: source, project: reader.project, version: reader.identity.version, revision: revision(projectFiles(source, reader.project)) }, target,
-    stack, request, analysisRequired: true, features: [], created: new Date().toISOString(), next: "Read source modules, code, permissions and entrypoints; record evidence and gaps before designing the target.", history: [] };
+    stack, request, analysisRequired: true, semanticRequired: true, features: [], created: new Date().toISOString(), next: "Read source modules, code, permissions and entrypoints; record evidence and gaps before designing the target.", history: [] };
   fs.mkdirSync(path.dirname(existing), { recursive: true });
   const release = acquireLock(inside(target, `${DIRECTORY}/task.lock`));
   try {
@@ -75,14 +76,17 @@ export async function recordMigration(target, kind, input) {
     const { state } = loadTask(root);
     if (sourceRevision(state) !== state.source.revision) throw new Error("SOURCE_CHANGED: refresh source binding and review affected work first.");
     if (kind === "analyze") {
+      if (state.semanticFrozen) throw new Error("SEMANTIC_PLAN_FROZEN: retain the current plan; refresh the source binding with an explicit review reason before replanning.");
       analyzeGraph(input);
       if (input.sourceRevision !== state.source.revision) throw new Error("Migration analysis is stale.");
       state.analysis = input; state.analysisRequired = true;
+      delete state.semanticPlan; delete state.semanticBaseline; delete state.semanticSnapshot;
       migrationContract(root, state);
       delete state.design;
       state.features = state.features.map(feature => ({ ...feature, status: "PENDING" }));
       state.next = "Resolve analysis blockers, map retained obligations to features, then renew target design and checks.";
     } else if (kind === "specification") {
+      if (state.semanticFrozen) throw new Error("SEMANTIC_PLAN_FROZEN: retain the current scope or explicitly review a source refresh before replanning.");
       list(input.features, "features"); const ids = new Set();
       for (const feature of input.features) {
         text(feature.id, "feature id", 80); if (ids.has(feature.id)) throw new Error("Duplicate feature id."); ids.add(feature.id);
@@ -98,19 +102,48 @@ export async function recordMigration(target, kind, input) {
       if (!Array.isArray(input.excluded)) throw new Error("Specification requires excluded source concerns with rationale.");
       for (const item of input.excluded) { text(item.name, "excluded concern"); text(item.reason, "exclusion rationale"); }
       state.specification = input; state.features = input.features.map(feature => ({ id: feature.id, status: "PENDING", files: [] })); delete state.design;
+      delete state.semanticPlan; delete state.semanticBaseline; delete state.semanticSnapshot;
       migrationContract(root, state);
+    } else if (kind === "semantics") {
+      if (!state.specification || !state.analysis) throw new Error("Record the cited analysis and source specification before semantic planning.");
+      if (state.semanticFrozen) throw new Error("SEMANTIC_PLAN_FROZEN: source expectations cannot change after implementation checkpoints.");
+      const plan = planSemantics(input);
+      if (plan.sourceRevision !== state.source.revision) throw new Error("Semantic profile is stale.");
+      for (const fact of plan.profile.facts) {
+        if (!state.analysis.nodes.some(node => node.id === fact.owner && node.disposition === "KEEP")) throw new Error("Semantic owner must be a retained source graph node.");
+        if (fact.features.some(id => !state.features.some(feature => feature.id === id))) throw new Error("Semantic fact references unknown features.");
+      }
+      state.semanticRequired = true; state.semanticPlan = plan; delete state.semanticBaseline; delete state.semanticSnapshot; delete state.design;
+      state.features = state.features.map(feature => ({ ...feature, status: "PENDING" }));
+      migrationContract(root, state);
+      state.next = "Inspect planned semantic cases, resolve unknown applicability and freeze source-derived expected outcomes before implementation checkpoints.";
+    } else if (kind === "baseline") {
+      if (!state.semanticPlan || state.semanticPlan.status !== "READY") throw new Error("Resolve semantic coverage before freezing expected outcomes.");
+      if (state.semanticFrozen) throw new Error("SEMANTIC_BASELINE_FROZEN: expected values and comparison rules cannot change after implementation checkpoints.");
+      state.semanticBaseline = validateSemanticBaseline(state.semanticPlan, input);
+      delete state.semanticSnapshot;
+      migrationContract(root, state);
+      const snapshot = { schema: 1, plan: state.semanticPlan, baseline: state.semanticBaseline };
+      state.semanticSnapshot = `${DIRECTORY}/baselines/${state.semanticBaseline.digest}.json`;
+      if (fs.existsSync(inside(root, state.semanticSnapshot))) {
+        if (JSON.stringify(readJson(root, state.semanticSnapshot)) !== JSON.stringify(snapshot)) throw new Error("Retained semantic baseline snapshot changed.");
+      } else writeJson(root, state.semanticSnapshot, snapshot);
+      state.next = "Implement the selected stack; emit actual semantic outcomes from scoped checks rather than PASS labels.";
     } else if (kind === "design") {
       if (!state.specification) throw new Error("Record the source specification first.");
+      if (state.semanticRequired && state.semanticPlan?.status !== "READY") throw new Error("Record a complete source semantic profile before target design.");
       for (const key of ["architecture", "api", "data", "authorization", "operations"]) text(input[key], `design.${key}`, 32000);
       list(input.decisions, "design decisions"); state.design = input;
     } else if (kind === "checkpoint") {
       if (!state.design) throw new Error("Record the target design first.");
+      if (state.semanticRequired && !state.semanticBaseline) throw new Error("Freeze source semantic expectations before implementation checkpoints.");
       const feature = state.features.find(item => item.id === input.feature);
       if (!feature || !["PENDING", "IMPLEMENTED"].includes(input.status)) throw new Error("Unknown feature or checkpoint status.");
       list(input.files, "implementation files");
       const tracked = targetFiles(root);
       for (const rel of input.files) { if (typeof rel !== "string" || !tracked.has(rel)) throw new Error("Implementation files must be retained application source, not ignored runtime/build/test output."); const file = inside(root, rel); if (!fs.statSync(file).isFile()) throw new Error("Implementation file is missing."); }
       feature.status = input.status; feature.files = input.files; state.next = text(input.next, "next action");
+      if (input.status === "IMPLEMENTED" && state.semanticRequired && !state.semanticFrozen) state.semanticFrozen = { planDigest: state.semanticPlan.digest, baselineDigest: state.semanticBaseline.digest, at: new Date().toISOString(), candidate: targetRevision(root) };
     } else throw new Error("Unsupported migration record kind.");
     delete state.verification;
     state.history.push({ kind, at: new Date().toISOString(), inputHash: hash(JSON.stringify(input)) });
@@ -123,6 +156,14 @@ export function inspectAnalysis(target, input = {}) {
   if (sourceRevision(state) !== state.source.revision) throw new Error("SOURCE_CHANGED: refresh analysis before viewing current facts.");
   if (!state.analysis) throw new Error("Record migration analysis first.");
   migrationContract(root, state);
+  if (input.kind === "semantics") {
+    const { offset = 0, limit = 25, section = "cases" } = input;
+    if (!Number.isSafeInteger(offset) || offset < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100) throw new Error("Semantic view requires offset >= 0 and limit 1-100.");
+    if (!["cases", "omissions"].includes(section)) throw new Error("Semantic view section must be cases or omissions.");
+    if (!state.semanticPlan) throw new Error("Record a semantic profile first.");
+    const rows = section === "cases" ? state.semanticPlan.cases : state.semanticPlan.omittedCases ?? [];
+    return { ...migrationStatus(root).semantics, section, rows: rows.slice(offset, offset + limit), total: rows.length, nextOffset: offset + limit < rows.length ? offset + limit : null };
+  }
   return analysisView(analyzeGraph(state.analysis), input);
 }
 export async function refreshMigration(target, { expectedRevision, reason }) {
@@ -132,7 +173,8 @@ export async function refreshMigration(target, { expectedRevision, reason }) {
     if (current !== expectedRevision) throw new Error("Source changed again; reread before refreshing.");
     text(reason, "source change review");
     state.history.push({ kind: "source-refresh", previous: state.source.revision, current, reason, at: new Date().toISOString() });
-    state.source.revision = current; delete state.analysis; delete state.specification; delete state.design; delete state.verification;
+    if (state.semanticPlan) state.history.push({ kind: "semantic-rebaseline", planDigest: state.semanticPlan.digest, baselineDigest: state.semanticBaseline?.digest ?? null, snapshot: state.semanticSnapshot ?? null, reason, at: new Date().toISOString() });
+    state.source.revision = current; delete state.analysis; delete state.specification; delete state.design; delete state.verification; delete state.semanticPlan; delete state.semanticBaseline; delete state.semanticSnapshot; delete state.semanticFrozen;
     state.features = state.features.map(feature => ({ ...feature, status: "PENDING" }));
     state.next = "Review changed source; renew specification and design. Existing target files are preserved.";
     saveTask(root, state); return migrationStatus(root);
@@ -161,6 +203,8 @@ export async function verifyMigration(target, input, deps = {}) {
     for (const feature of state.features) if (!input.checks.some(check => check.category === "behavior" && check.features.includes(feature.id))) throw new Error(`Behavior check missing for ${feature.id}.`);
     const source = sourceRevision(state), candidate = targetRevision(root), contract = migrationContract(root, state), checks = [];
     const requirements = obligationRequirements(state.analysis), proved = new Set();
+    const semanticPlan = state.semanticPlan, semanticRows = [], semanticSeen = new Set();
+    const semanticCases = new Map((semanticPlan?.cases ?? []).map(item => [item.id, item]));
     const attempt = crypto.randomUUID();
     // Fail closed if the process is interrupted, even when a previous attempt passed.
     state.verification = { status: "RUNNING", source, candidate, contract, attempt, checks: [] }; saveTask(root, state);
@@ -184,14 +228,31 @@ export async function verifyMigration(target, input, deps = {}) {
         try { for (const key of collectObligationProof(assertions, check, requirements)) proved.add(key); }
         catch (error) { passed = false; obligationError = error.message; }
       }
-      checks.push({ id: check.id, category: check.category, features: check.features, status: passed ? "PASSED" : "FAILED", assertions, ...(obligationError ? { obligationError } : {}), evidence: `${DIRECTORY}/attempts/${attempt}/${check.id.replace(/[^a-zA-Z0-9_-]/g, "_")}.json` });
+      let semanticError;
+      if (passed && semanticPlan && assertions.semantics !== undefined) {
+        try {
+          const proof = assertions.semantics;
+          if (proof?.planDigest !== semanticPlan.digest || proof.baselineDigest !== state.semanticBaseline.digest || !Array.isArray(proof.observations) || proof.observations.length > assertions.assertions) throw new Error("Semantic report requires current plan/baseline digests and bounded executed observations.");
+          const staged = [];
+          for (const observation of proof.observations) {
+            const planned = semanticCases.get(observation?.id);
+            if (!planned || semanticSeen.has(observation.id) || staged.some(row => row.id === observation.id) || planned.category !== check.category || planned.features.some(id => !check.features.includes(id))) throw new Error("Semantic observation is duplicate, unknown or outside the check category/feature scope.");
+            staged.push(observation);
+          }
+          const comparison = compareSemanticObservations(semanticPlan, state.semanticBaseline, staged);
+          for (const observation of staged) { semanticSeen.add(observation.id); semanticRows.push(observation); }
+          if (comparison.counts.FAILED) { passed = false; semanticError = `${comparison.counts.FAILED} executed semantic outcome(s) differ from the frozen baseline.`; }
+        } catch (error) { passed = false; semanticError = error.message; }
+      }
+      checks.push({ id: check.id, category: check.category, features: check.features, status: passed ? "PASSED" : "FAILED", assertions: redactSensitive(assertions), ...(obligationError ? { obligationError } : {}), ...(semanticError ? { semanticError } : {}), evidence: `${DIRECTORY}/attempts/${attempt}/${check.id.replace(/[^a-zA-Z0-9_-]/g, "_")}.json` });
     }
     const after = targetRevision(root), sourceAfter = sourceRevision(state);
     const latest = loadTask(root).state;
     if (latest.verification?.attempt !== attempt || migrationContract(root, latest) !== contract) throw new Error("Migration contract changed during verification; retained task was preserved. Review and rerun.");
     // Check outputs belong under an ignored directory so they cannot change the candidate.
     const missingObligations = requirements.filter(row => !proved.has(JSON.stringify([row.id, row.case]))).map(({ id, case: testCase }) => ({ id, case: testCase }));
-    state.verification = { status: !missingObligations.length && checks.every(check => check.status === "PASSED") && after === candidate && source === sourceAfter && contract === migrationContract(root, state) ? "PASSED" : "FAILED", source, candidate, contract, attempt, checks, missingObligations,
+    const semantics = semanticPlan ? compareSemanticObservations(semanticPlan, state.semanticBaseline, semanticRows) : null;
+    state.verification = { status: !missingObligations.length && (!state.semanticRequired || ["PASSED", "NOT_APPLICABLE"].includes(semantics?.status)) && checks.every(check => check.status === "PASSED") && after === candidate && source === sourceAfter && contract === migrationContract(root, state) ? "PASSED" : "FAILED", source, candidate, contract, attempt, checks, missingObligations, ...(semantics ? { semantics } : {}),
       sourceStable: source === sourceAfter, targetStable: after === candidate, checkedAt: new Date().toISOString(), claim: "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility." };
     saveTask(root, state); return migrationStatus(root);
   });

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "video-next-fastapi-sqlite-pilot-v1",
+  "executionClass": "OPT_IN_CODEX_SOURCE_ONLY_RECONSTRUCTION",
+  "status": "TIMED_OUT",
+  "migrationOutcome": "NOT_GRADED",
+  "startedAt": "2026-12-06T14:55:21.943Z",
+  "finishedAt": "2026-12-06T15:07:24.923Z",
+  "elapsedMs": 720065,
+  "budgetMs": 720000,
+  "spawned": true,
+  "agentCompleted": false,
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": true,
+  "outputLimit": false,
+  "spawnError": null,
+  "snapshotError": null,
+  "sourceStable": true,
+  "kitStable": true,
+  "sourceSha256": "9cda460994f916e4c2618b5579325202c61deff9c2bd946e000b73c425517e39",
+  "targetSha256": "71ce6275b16633e17655cbd371fea43adb00c94009f7ce7ebc3c6853d027a30f",
+  "requestedIdentity": {
+    "model": "gpt-6-astra",
+    "provider": "openai",
+    "reasoningEffort": "high",
+    "serviceTier": null
+  },
+  "completedTurns": 0,
+  "failedTurns": 0,
+  "reportedUsage": [],
+  "completedTurnUsage": null,
+  "parseErrors": [],
+  "resolvedIdentity": {
+    "status": "NOT_REPORTED",
+    "model": null,
+    "observations": []
+  },
+  "usage": null,
+  "totalTokens": null,
+  "costUsd": null,
+  "artifactDigests": {
+    "eventsSha256": "5cca152f2f71f42fd5281b92e05166771dcf6735884561abe03a0d49164e5ffb",
+    "stderrSha256": "6ae4a3892057d34a56868ca6760b1bd203605dcb0a38ddde6754e1811477e9d5"
+  },
+  "artifacts": {
+    "events": "events.jsonl",
+    "stderr": "stderr.log",
+    "invocation": "invocation.json",
+    "prompt": "prompt.txt",
+    "sourceBefore": "source-before.json",
+    "sourceAfter": "source-after.json",
+    "targetFreeze": "target-freeze.json"
+  },
+  "limitations": [
+    "Execution completion does not imply migration correctness; hidden grading remains external",
+    "Requested model is not a resolved model identity unless reported by Codex events",
+    "Usage is provider-reported completed-turn telemetry; missing/incomplete usage and monetary cost remain unknown",
+    "Source/kit access boundaries are instructions plus drift detection; no filesystem read-only mount is claimed",
+    "Elapsed time measures the worker invocation, not active reasoning or a general speed advantage",
+    "Cached dependency directories are excluded from the target file freeze and listed in that artifact",
+    "Process-group descendant cleanup is available on POSIX; Windows terminates the writer process only"
+  ]
+}

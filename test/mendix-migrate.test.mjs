@@ -15,6 +15,7 @@ import { createTask } from "../src/governed-runtime.mjs";
 import { installVerificationPolicy, verificationDecision } from "../src/verification.mjs";
 import { deliveryInput } from "../src/delivery-evidence.mjs";
 import { graph } from "./fixtures/mendix-migrate/analysis.mjs";
+import { SEMANTIC_DOMAINS } from "../src/mendix-migrate/semantics.mjs";
 
 const stack = { frontend: "Next.js", backend: "Go", database: "PostgreSQL" };
 function fixture(t) {
@@ -27,11 +28,20 @@ function fixture(t) {
   return { source, target };
 }
 function start(f) { return startMigration({ ...f, stack, request: "Rebuild this Mendix application with the chosen stack" }); }
-async function prepared(t) {
+async function planned(t) {
   const f = fixture(t); start(f);
   const read = await inspectMigration(f.target, {}, { call: async () => ({ revision: sourceRevision(loadTask(f.target).state), mdl: "Module.Orders" }) });
   await recordMigration(f.target, "analyze", graph(sourceRevision(loadTask(f.target).state), read.evidenceRef));
   await recordMigration(f.target, "specification", { features: [{ id: "orders", summary: "Create orders", acceptance: ["Reject invalid quantities"], sources: [read.evidenceRef] }], gaps: [], excluded: [] });
+  return { ...f, read };
+}
+function profile(f, facts = []) {
+  return { schema: 1, sourceRevision: sourceRevision(loadTask(f.target).state), coverage: Object.fromEntries(Object.keys(SEMANTIC_DOMAINS).map(domain => [domain, { status: facts.some(fact => fact.domain === domain) ? "COMPLETE" : "NOT_APPLICABLE", reason: "Synthetic arithmetic fixture isolates workflow guards, not Mendix semantic coverage", sources: [f.read.evidenceRef] }])), facts };
+}
+async function prepared(t) {
+  const f = await planned(t);
+  await recordMigration(f.target, "semantics", profile(f));
+  await recordMigration(f.target, "baseline", { schema: 1, planDigest: loadTask(f.target).state.semanticPlan.digest, observations: [] });
   await recordMigration(f.target, "design", { architecture: "Orders module", api: "POST /orders", data: "PostgreSQL constraints", authorization: "Owner access", operations: "Retry transaction", decisions: ["Keep explicit SQL"] });
   fs.writeFileSync(path.join(f.target, "app.mjs"), "export const total = (q,p) => q*p;\n");
   fs.writeFileSync(path.join(f.target, "check.mjs"), `import fs from 'node:fs';import assert from 'node:assert/strict';import {total} from './app.mjs';assert.equal(total(3,10),30);assert.equal(total(0,10),0);assert.equal(total(2,10),20);assert.equal(total(1,10),10);fs.mkdirSync('coverage/mendix-migrate',{recursive:true});fs.writeFileSync(process.argv[2],JSON.stringify({schema:1,assertions:4,failures:0,skipped:0,obligations:[{id:'create-order',case:'positive',status:'PASSED'},{id:'create-order',case:'negative',status:'PASSED'},{id:'save-order',case:'success',status:'PASSED'},{id:'save-order',case:'rollback',status:'PASSED'}]}));\n`);
@@ -257,10 +267,12 @@ test("new migrations require analysis and reject invented, stale and tampered gr
   writeJson(f.target, read.evidenceRef, retained);
   assert.throws(() => inspectAnalysis(f.target), /changed or is stale/);
 });
-test("renewing analysis invalidates design, implementation and checks, while source refresh clears it", async t => {
+test("frozen analysis requires explicit review before replanning and invalidates prior checks", async t => {
   const f = await prepared(t); await verifyMigration(f.target, checks());
   const input = loadTask(f.target).state.analysis;
   input.coverage.dynamic.status = "PARTIAL";
+  await assert.rejects(recordMigration(f.target, "analyze", input), /SEMANTIC_PLAN_FROZEN/);
+  await refreshMigration(f.target, { expectedRevision: sourceRevision(loadTask(f.target).state), reason: "Explicitly review revised coverage before replanning" });
   const result = await recordMigration(f.target, "analyze", input);
   assert(result.blockers.includes("ANALYSIS_INCOMPLETE"));
   assert(result.blockers.includes("DESIGN_REQUIRED"));
@@ -316,4 +328,127 @@ test("migration rejects assertion counts outside the exact integer range", async
   const result = await verifyMigration(f.target, checks("unsafe-count"));
   assert.notEqual(result.status, "PASSED");
   assert.ok(result.verification.checks.every(check => check.status === "FAILED"));
+});
+
+async function semanticCandidate(t, origin = "MODEL_DERIVED") {
+  const f = await planned(t);
+  const fact = { id: "order-default", domain: "defaults", owner: "Orders.Save", features: ["orders"], sources: [f.read.evidenceRef], settings: { optional: true, distinguishesUnset: true } };
+  await recordMigration(f.target, "semantics", profile(f, [fact]));
+  const plan = loadTask(f.target).state.semanticPlan;
+  await recordMigration(f.target, "baseline", { schema: 1, planDigest: plan.digest, observations: plan.cases.map(item => ({ id: item.id, origin, expected: null, comparison: "EXACT", sources: [f.read.evidenceRef], reason: "Synthetic reference expectation for a workflow regression; not real Mendix execution" })) });
+  await recordMigration(f.target, "design", { architecture: "Orders", api: "Read unset value", data: "Optional value", authorization: "Fixture", operations: "Fixture", decisions: ["Preserve null"] });
+  fs.writeFileSync(path.join(f.target, "app.mjs"), "export const unset = () => 0;\n");
+  const baseline = loadTask(f.target).state.semanticBaseline;
+  fs.writeFileSync(path.join(f.target, "check.mjs"), `import fs from 'node:fs';import assert from 'node:assert/strict';import {unset} from './app.mjs';assert.equal(typeof unset,'function');const cases=${JSON.stringify(plan.cases.map(({id,category})=>({id,category})))};const category=process.argv[3];const observations=cases.filter(row=>row.category===category).map(row=>({id:row.id,actual:unset()}));fs.mkdirSync('coverage/mendix-migrate',{recursive:true});fs.writeFileSync(process.argv[2],JSON.stringify({schema:1,assertions:4,failures:0,skipped:0,obligations:[{id:'create-order',case:'positive',status:'PASSED'},{id:'create-order',case:'negative',status:'PASSED'},{id:'save-order',case:'success',status:'PASSED'},{id:'save-order',case:'rollback',status:'PASSED'}],semantics:{planDigest:${JSON.stringify(plan.digest)},baselineDigest:${JSON.stringify(baseline.digest)},observations}}));\n`);
+  await recordMigration(f.target, "checkpoint", { feature: "orders", status: "IMPLEMENTED", files: ["app.mjs"], next: "Compare outcomes" });
+  return f;
+}
+function semanticChecks(suffix) { const input = checks(suffix); for (const check of input.checks) check.command.push(check.category); return input; }
+
+test("semantic scope, baseline and bounded views are required before implementation", async t => {
+  const f = await planned(t), design = { architecture: "a", api: "a", data: "a", authorization: "a", operations: "a", decisions: ["a"] };
+  await assert.rejects(recordMigration(f.target, "design", design), /semantic profile/);
+  const unknown = profile(f); unknown.coverage.authorization.status = "UNKNOWN";
+  await recordMigration(f.target, "semantics", unknown);
+  assert(migrationStatus(f.target).blockers.includes("SEMANTIC_COVERAGE_OPEN"));
+  await assert.rejects(recordMigration(f.target, "baseline", {}), /coverage/);
+  await recordMigration(f.target, "semantics", profile(f));
+  await recordMigration(f.target, "design", design);
+  fs.writeFileSync(path.join(f.target, "app.mjs"), "export const value=1;\n");
+  await assert.rejects(recordMigration(f.target, "checkpoint", { feature: "orders", status: "IMPLEMENTED", files: ["app.mjs"], next: "verify" }), /Freeze/);
+  assert.throws(() => inspectAnalysis(f.target, { kind: "semantics", limit: 101 }), /1-100/);
+  assert.throws(() => inspectAnalysis(f.target, { kind: "semantics", section: "all" }), /section/);
+  const view = inspectAnalysis(f.target, { kind: "semantics", section: "omissions", limit: 1 });
+  assert.equal(view.rows.length, 0); assert.equal(view.total, 0);
+});
+
+test("semantic facts cannot cite invented reads, dropped owners or unknown features", async t => {
+  const f = await planned(t);
+  const fact = { id: "d", domain: "defaults", owner: "Orders.Save", features: ["orders"], sources: [f.read.evidenceRef], settings: { optional: true } };
+  for (const patch of [{ owner: "Orders.Legacy" }, { features: ["invented"] }, { sources: ["missing.json"] }]) {
+    await assert.rejects(recordMigration(f.target, "semantics", profile(f, [{ ...fact, ...patch }])));
+  }
+  assert.equal(loadTask(f.target).state.semanticPlan, undefined);
+});
+
+test("executed outcomes expose wrong defaults even when all local check assertions pass, then repairs pass", async t => {
+  const f = await semanticCandidate(t);
+  const failed = await verifyMigration(f.target, semanticChecks("wrong-default"));
+  assert.equal(failed.status, "NOT_READY");
+  assert(failed.verification.checks.every(check => check.assertions.failures === 0));
+  assert.deepEqual(failed.verification.checks.filter(check => check.status === "FAILED").map(check => check.category), ["behavior", "database"]);
+  assert.deepEqual(failed.verification.semantics.counts, { PASSED: 0, FAILED: 2, NOT_RUN: 0 });
+  assert.equal(failed.verification.semantics.counterexamples[0].expected.preview, "null");
+  assert.equal(failed.verification.semantics.counterexamples[0].actual.preview, "0");
+  fs.writeFileSync(path.join(f.target, "app.mjs"), "export const unset = () => null;\n");
+  const fixed = await verifyMigration(f.target, semanticChecks("fixed-default"));
+  assert.equal(fixed.status, "PASSED");
+  assert.equal(fixed.verification.semantics.sourceRuntimeParity.status, "UNVERIFIED");
+});
+
+test("all category PASS labels without actual outcomes leave frozen semantic cases NOT_RUN", async t => {
+  const f = await semanticCandidate(t);
+  const runner = path.join(f.target, "check.mjs");
+  fs.writeFileSync(runner, fs.readFileSync(runner, "utf8").replace("semantics:{planDigest:", "unusedSemantics:{planDigest:"));
+  const result = await verifyMigration(f.target, semanticChecks("labels-only"));
+  assert(result.verification.checks.every(check => check.status === "PASSED"));
+  assert.deepEqual(result.verification.semantics.counts, { PASSED: 0, FAILED: 0, NOT_RUN: 2 });
+  assert.equal(result.status, "NOT_READY");
+});
+
+test("source expectations freeze after implementation; explicit rebaseline preserves code and audit digests", async t => {
+  const f = await semanticCandidate(t), before = loadTask(f.target).state;
+  await assert.rejects(recordMigration(f.target, "baseline", before.semanticBaseline), /FROZEN/);
+  await assert.rejects(recordMigration(f.target, "semantics", before.semanticPlan.profile), /FROZEN/);
+  await assert.rejects(recordMigration(f.target, "specification", before.specification), /FROZEN/);
+  await refreshMigration(f.target, { expectedRevision: before.source.revision, reason: "Review independently observed source expectation correction" });
+  const after = loadTask(f.target).state;
+  assert.equal(after.semanticPlan, undefined);
+  assert.equal(after.history.at(-1).planDigest, before.semanticPlan.digest);
+  assert.equal(after.history.at(-1).snapshot, before.semanticSnapshot);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(f.target, before.semanticSnapshot), "utf8")).baseline.digest, before.semanticBaseline.digest);
+  assert(fs.existsSync(path.join(f.target, "app.mjs")));
+});
+
+test("stale, duplicate and wrong-category semantic observations cannot qualify", async t => {
+  for (const mutation of ["stale", "duplicate", "category"]) {
+    const f = await semanticCandidate(t), runner = path.join(f.target, "check.mjs");
+    let script = fs.readFileSync(runner, "utf8");
+    if (mutation === "stale") script = script.replace(loadTask(f.target).state.semanticBaseline.digest, "f".repeat(64));
+    if (mutation === "duplicate") script = script.replace("const category=", "cases.push(cases[0]);const category=");
+    if (mutation === "category") script = script.replace("row.category===category", "category==='build'");
+    fs.writeFileSync(runner, script);
+    const result = await verifyMigration(f.target, semanticChecks(mutation));
+    assert.equal(result.status, "NOT_READY");
+    assert(result.verification.checks.some(check => check.semanticError));
+  }
+});
+
+test("semantic reports redact sensitive fields in status and legacy tasks remain readable", async t => {
+  const f = await semanticCandidate(t), runner = path.join(f.target, "check.mjs");
+  fs.writeFileSync(runner, fs.readFileSync(runner, "utf8").replace("actual:unset()", "actual:{password:'private-fixture-value'}"));
+  const result = await verifyMigration(f.target, semanticChecks("private"));
+  assert(!JSON.stringify(result).includes("private-fixture-value"));
+  const { state } = loadTask(f.target); delete state.semanticRequired; delete state.semanticPlan; delete state.semanticBaseline; delete state.semanticFrozen; delete state.verification;
+  writeJson(f.target, ".ai-agent-kit/mendix-migrate/task.json", state);
+  assert.equal(migrationStatus(f.target).semantics, null);
+  assert(!migrationStatus(f.target).blockers.some(item => item.startsWith("SEMANTIC_")));
+});
+
+test("oversized durable records fail before replacement and retain a resumable task", async t => {
+  const f = await prepared(t), before = fs.readFileSync(path.join(f.target, ".ai-agent-kit/mendix-migrate/task.json"));
+  assert.throws(() => writeJson(f.target, ".ai-agent-kit/mendix-migrate/task.json", { padding: "x".repeat(8 * 1024 * 1024) }), /8 MiB/);
+  assert.deepEqual(fs.readFileSync(path.join(f.target, ".ai-agent-kit/mendix-migrate/task.json")), before);
+  assert.equal(migrationStatus(f.target).semantics.frozen, true);
+});
+
+test("missing or altered frozen snapshot invalidates previously passed checks", async t => {
+  const f = await prepared(t); await verifyMigration(f.target, checks("snapshot"));
+  const { state } = loadTask(f.target), file = path.join(f.target, state.semanticSnapshot);
+  const retained = fs.readFileSync(file);
+  const snapshot = JSON.parse(retained); snapshot.baseline.digest = "f".repeat(64);
+  fs.writeFileSync(file, JSON.stringify(snapshot));
+  assert.throws(() => migrationStatus(f.target), /digest changed|snapshot changed/);
+  fs.writeFileSync(file, retained); assert.equal(migrationStatus(f.target).status, "PASSED");
+  fs.unlinkSync(file); assert.throws(() => migrationStatus(f.target), /ENOENT/);
 });

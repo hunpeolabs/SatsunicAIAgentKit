@@ -32,6 +32,43 @@ test("missing cases stay in denominators; partial features and unobserved source
   assert.equal(r.targetAcceptancePassed, false);
   assert.equal(r.observedSourceParityPassed, false);
 });
+test("the reported digest cannot bind an altered in-memory denominator or cleanup ground truth", t => {
+  const f = fixture(t);
+  f.manifest.features = [f.manifest.features[0]];
+  f.manifest.scenarios = f.manifest.scenarios.slice(0, 2);
+  f.bytes = Buffer.from(JSON.stringify(f.manifest));
+  f.attempt.manifestSha256 = crypto.createHash("sha256").update(f.bytes).digest("hex");
+  f.attempt.target = [f.attempt.target[0]];
+  f.attempt.decisions[2].actual = "KEEP";
+  assert.equal(f.measure().scenarioPass.percent, 50);
+  const frozen = JSON.parse(f.bytes);
+  f.manifest.scenarios.pop();
+  assert.throws(() => f.measure(), /disagrees with frozen manifest bytes/);
+  f.manifest = structuredClone(frozen);
+  f.manifest.components[0].expected = "DROP";
+  assert.throws(() => f.measure(), /disagrees with frozen manifest bytes/);
+  f.manifest = { components: frozen.components, scenarios: frozen.scenarios, features: frozen.features, scope: frozen.scope, schema: frozen.schema };
+  const restored = f.measure();
+  assert.equal(restored.scenarioPass.denominator, 2);
+  assert.equal(restored.targetAcceptancePassed, false);
+  assert.equal(restored.manifestSha256, f.attempt.manifestSha256);
+});
+test("a source criterion failure is executed evidence but is not criterion agreement", t => {
+  const f = fixture(t);
+  f.attempt.baseline.push({ id: "bad-input", status: "FAILED", evidence: f.ref });
+  const r = f.measure();
+  assert.equal(r.sourceExecutionCoverage.percent, 100);
+  assert.equal(r.sourceCriterionMatch.percent, 50);
+  assert.deepEqual(r.sourceBaselineCoverage, r.sourceCriterionMatch);
+  assert.deepEqual(r.observedParity, r.sourceCriterionAgreement);
+  assert.equal(r.sourceCriterionAgreement.percent, 50);
+  assert.equal(r.sourceCriterionAgreementMethod, "LEGACY_PASS_PASS_STATUS_AGREEMENT");
+  assert.equal(r.observedSourceParityPassed, false);
+  f.attempt.baseline[1].status = "BLOCKED";
+  assert.equal(f.measure().sourceExecutionCoverage.percent, 50);
+  f.attempt.baseline[1].status = "NOT_RUN";
+  assert.equal(f.measure().sourceExecutionCoverage.percent, 50);
+});
 test("blocked cases do not lower observed failure rate or disappear from coverage", t => {
   const f = fixture(t); f.attempt.target[1].status = "BLOCKED";
   const r = f.measure(); assert.equal(r.executionCoverage.numerator, 1);
@@ -48,6 +85,29 @@ test("unsafe removal and uncertain removal prevent acceptance despite passing te
   assert.equal(r.exclusionPrecision.denominator, 3); assert.equal(r.exclusionPrecision.numerator, 1);
   assert.deepEqual(r.unsafeDrops, ["event-only"]); assert.deepEqual(r.unknownDrops, ["plugin"]);
   assert.equal(r.requiredPreservation.percent, 0); assert.equal(r.targetAcceptancePassed, false);
+  assert.equal(r.cleanupPassed, false); assert.equal(r.cleanReconstructionPassed, false);
+});
+test("retaining known junk preserves legacy target acceptance but does not pass cleanup", t => {
+  const f = fixture(t);
+  f.attempt.target = f.manifest.scenarios.map(s => ({ id: s.id, status: "PASSED", evidence: f.ref }));
+  f.attempt.decisions[1].actual = "KEEP";
+  f.attempt.decisions[2].actual = "KEEP";
+  let r = f.measure();
+  assert.equal(r.targetAcceptancePassed, true);
+  assert.equal(r.exclusionRecall.percent, 0);
+  assert.equal(r.cleanupPassed, false);
+  assert.equal(r.cleanReconstructionPassed, false);
+  f.attempt.decisions[1].actual = "DROP";
+  r = f.measure();
+  assert.equal(r.cleanupPassed, true);
+  assert.equal(r.cleanReconstructionPassed, true);
+  assert.equal(r.observedSourceParityPassed, false);
+  assert.equal(r.cleanReconstructionBasis, "TARGET_ACCEPTANCE_AND_CLEANUP_NOT_SOURCE_EQUIVALENCE");
+  f.attempt.target[0].status = "FAILED";
+  r = f.measure();
+  assert.equal(r.cleanupPassed, true);
+  assert.equal(r.targetAcceptancePassed, false);
+  assert.equal(r.cleanReconstructionPassed, false);
 });
 test("duplicate, unknown, changed, or escaped evidence cannot produce rates", t => {
   const f = fixture(t);

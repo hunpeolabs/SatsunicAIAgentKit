@@ -142,6 +142,8 @@ test("main publication consumes the tested artifact without repeating validation
 test("actual local security finding remains failed when advisory lookup is unavailable", t => {
   const root = fixture(t);
   fs.writeFileSync(path.join(root, "unsafe.mjs"), "export function unsafe(source) { return eval(source); }\n");
+  fs.writeFileSync(path.join(root, "page.js"), "export default function Page() { return <main>Safe</main>; }\n");
+  fs.writeFileSync(path.join(root, "unsafe.jsx"), "export default function Page({ source }) { return <main>{eval(source)}</main>; }\n");
   const output = path.join(root, ".ai-agent-kit/security");
   const result = spawnSync(process.execPath, [path.join(source, "scripts/reference/security.mjs"), "--target", root], { cwd: root, encoding: "utf8", env: { ...process.env, AAK_REFERENCE_OUTPUT: output }, timeout: 30000 });
   assert.equal(result.status, 1);
@@ -154,6 +156,9 @@ test("actual local security finding remains failed when advisory lookup is unava
   assert.equal(report.advisory_status, "UNAVAILABLE");
   assert.equal(report.status, "FAILED");
   assert.ok(report.findings.some(finding => finding.rule === "security/detect-eval-with-expression"));
+  assert.ok(report.findings.some(finding => finding.path === "unsafe.jsx" && finding.rule === "security/detect-eval-with-expression"));
+  assert.ok(!report.findings.some(finding => finding.rule === "parse"), JSON.stringify(report.findings));
+  assert.ok(!report.findings.some(finding => finding.path === "page.js"));
 });
 
 test("frozen archive rejects drift and substituted bytes even with a recomputed manifest hash", t => {

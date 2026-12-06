@@ -74,6 +74,12 @@ phone-draft gap and literal SQL-pattern search were reviewed and repaired
 separately, outside the unchanged 74-scenario score.
 Both agents receive concrete source-derived failure feedback for repairs.
 
+The kit's initial failures were a calendar-date offset in the movie API and
+movie/rental forms, an unhandled malformed provider payload, and Fee form decimal
+rounding. One source-independence check was not run. These are observed gaps in
+the first candidate and its verification; this experiment cannot identify whether
+the kit, model variability or other run conditions caused the difference.
+
 ## Limits and interpretation
 
 The runs occurred sequentially, used different dependency versions, and received

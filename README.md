@@ -111,6 +111,8 @@ APIs, then test and fix the result end to end.”
 Two independent coding agents built running apps from the same public Mendix
 project. Both reached **74/74 scoped scenarios** after repairs. This one-app
 comparison establishes no general quality, speed or cost advantage.
+Before repairs, the kit passed 68/74 scenarios and the no-kit agent passed 72/74;
+the kit did not outperform the control in this run.
 [Agent runs, failures and evidence →](docs/mendix-migration-comparison.md)
 
 Requires Node.js 20+, npm, your configured coding host, and a Git or SVN working copy. The governed runtime requires Git. The kit uses your

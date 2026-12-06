@@ -100,7 +100,7 @@ test('a direct component target binds task state and language support to its ins
   await main(['work', '--target', component, '--id', 'direct-component', '--goal', 'Fix worker output', '--format', 'json'], { log: line => lines.push(line) });
   const output = JSON.parse(lines.join('\n'));
   assert.equal(output.routing.language_support.status, 'REFRESH_REQUIRED');
-  assert.equal(fs.realpathSync(output.routing.workspace_root), fs.realpathSync(root));
+  assert.equal(fs.realpathSync.native(output.routing.workspace_root), fs.realpathSync.native(root));
   assert.equal(fs.existsSync(path.join(root, '.ai-agent-kit/runtime/tasks/direct-component.json')), true);
   assert.equal(fs.existsSync(path.join(component, '.ai-agent-kit/runtime/tasks/direct-component.json')), false);
 });

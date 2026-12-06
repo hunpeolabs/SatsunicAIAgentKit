@@ -61,9 +61,10 @@ test("Python environment conflicts and missing tests return actionable setup fai
 });
 test("local virtualenv is selected without pinning its symlink as authored source", t => {
   const root = fixture(t, python);
-  fs.mkdirSync(path.join(root, ".venv/bin"), { recursive: true }); fs.symlinkSync(process.execPath, path.join(root, ".venv/bin/python"));
+  const interpreter = process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python";
+  fs.mkdirSync(path.dirname(path.join(root, interpreter)), { recursive: true }); fs.symlinkSync(process.execPath, path.join(root, interpreter));
   const policy = detectProjectPipeline(root);
-  assert.ok(policy.checks.every(check => check.command === "./.venv/bin/python"));
+  assert.ok(policy.checks.every(check => check.command === `./${interpreter}`));
   execFileSync("git", ["init", "-q"], { cwd: root });
   put(root, ".ai/verification.json", JSON.stringify(policy));
   assert.equal(installVerificationPolicy({ target: root }).status, "PINNED");

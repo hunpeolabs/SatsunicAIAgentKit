@@ -42,12 +42,10 @@ verifier. Passing checks does not authorize a commit, push, or release.
 
 ## Less repeated work, measured
 
-[![Six Stop events with a code change at event four: the direct verifier runs six checks; the session-aware handler runs two. Both host adapter fixtures match.](docs/assets/benchmarks/chat-efficiency-v210.png)](docs/assets/benchmarks/chat-efficiency-v210.svg)
+[![Measured check executions: direct verifier 6, evidence reuse 2.](docs/assets/benchmarks/check-reuse-2026-12-06.png)](docs/assets/benchmarks/check-reuse-2026-12-06.svg)
 
-**Four duplicate check runs avoided; changed code still reverified.** This local
-fixture compares two entry paths to the same current verifier. It measures check
-executions, not model time, token savings, or a previous-version speedup.
-[Protocol, data and broader evidence →](docs/efficiency-evidence.md)
+**Changed code still rechecked.** Measured local checks; no model calls.
+[Method and raw data →](docs/efficiency-evidence.md)
 
 ## Start in your agent
 
@@ -96,7 +94,7 @@ npx --yes @hunpeolabs/ai-agent-kit@latest update --latest --apply --mendix
 
 Reload your agent, then ask: “Explain this microflow and find its callers.”
 
-**Mendix migration — verified on a real app**
+**Mendix migration**
 
 For the next release, `--mendix-migrate` lets the agent reconstruct the frontend,
 backend and database in your chosen stack, with retained progress and checks for
@@ -106,14 +104,7 @@ Ask: “Rebuild this Mendix app in a separate folder using Next.js, FastAPI and
 PostgreSQL. Preserve required behavior, remove proven unused code, design the
 APIs, then test and fix the result end to end.”
 
-![Real-agent migration: verified feature groups grew from 6 to 10 with mendix-migrate and 8 to 10 without kit; both finished 74 of 74 scenarios](docs/assets/benchmarks/mendix-migration-comparison-2026-12-06.svg)
-
-Two independent coding agents built running apps from the same public Mendix
-project. Both reached **74/74 scoped scenarios** after repairs. This one-app
-comparison establishes no general quality, speed or cost advantage.
-Before repairs, the kit passed 68/74 scenarios and the no-kit agent passed 72/74;
-the kit did not outperform the control in this run.
-[Agent runs, failures and evidence →](docs/mendix-migration-comparison.md)
+[Migration guide and qualification →](docs/mendix-migrate.md)
 
 Requires Node.js 20+, npm, your configured coding host, and a Git or SVN working copy. The governed runtime requires Git. The kit uses your
 existing model access. Preserve existing configuration and approve host trust

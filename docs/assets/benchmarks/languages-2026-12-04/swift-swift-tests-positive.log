@@ -1,0 +1,29 @@
+Test Suite 'All tests' started at 2026-12-04 16:15:28.254.
+Test Suite 'QualificationPackageTests.xctest' started at 2026-12-04 16:15:28.255.
+Test Suite 'AddTests' started at 2026-12-04 16:15:28.256.
+Test Case '-[QualificationTests.AddTests testAddition]' started.
+Test Case '-[QualificationTests.AddTests testAddition]' passed (0.002 seconds).
+Test Suite 'AddTests' passed at 2026-12-04 16:15:28.258.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'QualificationPackageTests.xctest' passed at 2026-12-04 16:15:28.258.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'All tests' passed at 2026-12-04 16:15:28.258.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+◇ Test run started.
+↳ Testing Library Version: 1743
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+[0/1] Planning build
+Building for debugging...
+[0/6] /private/var/folders/6g/9r8lrj_90sn7yy_57xl51skc0000gn/T/aak-language-projects-ToeyHq/swift/.build/arm64-apple-macosx/debug/QualificationPackageTests.derived/runner.swift
+[1/6] Write sources
+[3/6] Write swift-version--58304C5D6DBC2206.txt
+[5/8] Emitting module QualificationTests
+[6/8] Compiling QualificationTests AddTests.swift
+[7/10] Emitting module QualificationPackageTests
+[8/10] Compiling QualificationPackageTests runner.swift
+[8/10] Write Objects.LinkFileList
+[9/10] Linking QualificationPackageTests
+Build complete! (21.76s)
+

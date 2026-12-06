@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_VALIDATION_PASSED",
+  "date": "2026-12-04",
+  "base_commit": "ddc1229164f1ebe7c67ff7a1d95335bb892c6cb8",
+  "source_checkout": "/private/tmp/ai-agent-kit-npm-update-20261204",
+  "published": false,
+  "source_sha256": {
+    "assets/enterprise-ai-agent-os/.ai/core/code-quality-intelligence.md": "22fdf7c5fcd1be48d6e7260c1010e348cfb8876a6638a37d3df8b76a6b53a42b",
+    "assets/enterprise-ai-agent-os/.ai/guides/language-verification.md": "05d9f7fc54ca8a4565803e70516b64de372154eaef70092f22fda6eb344aa185",
+    "assets/enterprise-ai-agent-os/.ai/manifest.yaml": "3f6a105c1fa8da16b255dc5cd246476c378abfeaf615a2d17a42d6d74a34831c",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/c-cpp.yaml": "03eb9c54d4e7604ded5424a8c1e114e9ae2e6f9b405cb4b093ae7d3d575d507e",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/dart.yaml": "a42f1e17e73a37b2df02e2c123d963cae93cd2b21314d41522dd468e1b576edc",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/mendix.yaml": "f22acd4beedcdbacaa4017e3040b84082b6afab3f32b338e5b197654948d41c7",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/rust.yaml": "82610139a95a4db06330d727861e908ac77d93eada8ce008ad6231b6f41daf89",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/swift.yaml": "0d40484bb56c3aba60efbe29262108bbb55a5cf10d5b493c57803c47db29d9dc",
+    "assets/enterprise-ai-agent-os/.ai/scripts/check_mendix_model.mjs": "5f83418689eab1e91087466712fbf2a4bf9928fd2e1796b677e17b413433668b",
+    "assets/enterprise-ai-agent-os/.ai/scripts/validate_agent_config.py": "aa227c3edba9820ea602e8008824abcae05d2b43c66eb19f74fb63d9b91c54f4",
+    "dist/src/assets.mjs": "14f2c52a80955f21939cf6ad13d856c6138aadc19dbd5fb1c7a9d2266ba5e368",
+    "dist/src/bootstrap.mjs": "bda4a59fb2bc63cc012ecbdaac04e6b8de8661bf102d525c02531e059d9fd8d1",
+    "dist/src/cli.mjs": "a436876ea170bd05f8c1ad6c15d61664f0a81e97d8480690546a76913e26cccb",
+    "dist/src/detect.mjs": "3dbed7db31836a0e80f34537ba74bd363ce4e0948526df2f98f7ef3e9030ec50",
+    "dist/src/file-ops.mjs": "e83d5013b0ec762f6ca5df0b31a3ffffb7195763ca1d0ef507419f8bf1609702",
+    "dist/src/language-picker.mjs": "52fb8b7259515189c403208afe48a1319f8ffecfae683946cb26310d78e83d88",
+    "dist/src/language-pipelines.mjs": "0b21b368700be984eec1a9bbfcc3af419260c044d307ba1e881d557a83e0e2ea",
+    "dist/src/language-support.mjs": "45f79b224ebbf7535ab4ecb3393e80ff900fe1c1d39a31dd5276dd6ac979fd66",
+    "dist/src/pipeline-policy.mjs": "1e20ac9d6a71388dde83ed357c7e02d211349af5c2060148df9ddd35c875409e",
+    "dist/src/postinstall.mjs": "d0c38289f453016eb84725def6949c4535c26845737a8e89b837220025f802d9",
+    "dist/src/resource-gates.mjs": "9e14dc8da217e6eeee5b5a69f8ad11444f5405ef10638222be05516c6bc46f5b",
+    "dist/src/setup-report.mjs": "dfe55cc36ee69743e705a6a8c4cf4735ffaed9862dff0b107bb65c1b4ba8d197",
+    "dist/src/update.mjs": "214830de4b822c901e5b1785d7e4dd8b42e4d3baeeac97d3533bc0512e3843e1",
+    "dist/src/verification.mjs": "51f3e65c7b204ff613538f3b5243199ebf2cb7188493cc571ad85a622eda9c87",
+    "dist/src/workflow-routing.mjs": "d2023890233e1f8e5eaee1ae2367c2b3cc4df7e8e5992f47ed1fceec98f6f7e7",
+    "scripts/reference/language-picker.py": "2422deb9f9ae4ff6c8fb73d00e2c0eeb1cbe94fd47556e57c3ca39a4ec3f02bf",
+    "scripts/smoke-packed.mjs": "6fa4a6d3bc7974ec19a7b2410fac7c92f59e546f3b0f461227ed30cf6eb0c49e",
+    "src/assets.mjs": "14f2c52a80955f21939cf6ad13d856c6138aadc19dbd5fb1c7a9d2266ba5e368",
+    "src/bootstrap.mjs": "bda4a59fb2bc63cc012ecbdaac04e6b8de8661bf102d525c02531e059d9fd8d1",
+    "src/cli.mjs": "a436876ea170bd05f8c1ad6c15d61664f0a81e97d8480690546a76913e26cccb",
+    "src/detect.mjs": "3dbed7db31836a0e80f34537ba74bd363ce4e0948526df2f98f7ef3e9030ec50",
+    "src/file-ops.mjs": "e83d5013b0ec762f6ca5df0b31a3ffffb7195763ca1d0ef507419f8bf1609702",
+    "src/language-picker.mjs": "52fb8b7259515189c403208afe48a1319f8ffecfae683946cb26310d78e83d88",
+    "src/language-pipelines.mjs": "0b21b368700be984eec1a9bbfcc3af419260c044d307ba1e881d557a83e0e2ea",
+    "src/language-support.mjs": "45f79b224ebbf7535ab4ecb3393e80ff900fe1c1d39a31dd5276dd6ac979fd66",
+    "src/pipeline-policy.mjs": "1e20ac9d6a71388dde83ed357c7e02d211349af5c2060148df9ddd35c875409e",
+    "src/postinstall.mjs": "d0c38289f453016eb84725def6949c4535c26845737a8e89b837220025f802d9",
+    "src/resource-gates.mjs": "9e14dc8da217e6eeee5b5a69f8ad11444f5405ef10638222be05516c6bc46f5b",
+    "src/setup-report.mjs": "dfe55cc36ee69743e705a6a8c4cf4735ffaed9862dff0b107bb65c1b4ba8d197",
+    "src/update.mjs": "214830de4b822c901e5b1785d7e4dd8b42e4d3baeeac97d3533bc0512e3843e1",
+    "src/verification.mjs": "51f3e65c7b204ff613538f3b5243199ebf2cb7188493cc571ad85a622eda9c87",
+    "src/workflow-routing.mjs": "d2023890233e1f8e5eaee1ae2367c2b3cc4df7e8e5992f47ed1fceec98f6f7e7",
+    "test/language-picker.test.mjs": "6a8e550e088f5cb8d9206869fac7ab2c214ad4a1e8673d18a9c70e98fc1d50fa",
+    "test/selective-language-support.test.mjs": "76f41fc21e180ad35f382ec047f6196cfb5a43d1899e2845df340df78612f38a"
+  },
+  "full_suite": {
+    "passed": 672,
+    "failed": 0,
+    "skipped": 24,
+    "skip_reason": "Native SVN clients unavailable",
+    "scope": "Run began before final stdin-flow cleanup; final affected behavior was rerun below",
+    "log": "selective-language-installation-2026-12-04/full-tests.log"
+  },
+  "focused_final": {
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "log": "selective-language-installation-2026-12-04/focused-tests.log"
+  },
+  "bootstrap_and_language_regression": {
+    "passed": 93,
+    "failed": 0,
+    "log": "selective-language-installation-2026-12-04/bootstrap-language-tests.log"
+  },
+  "packed_smoke": {
+    "status": "PASSED",
+    "scope": "Install, local language expansion, hooks, customization and seven synthetic npm upgrade cases; final stdin cleanup validated by the final archive terminal matrix",
+    "log": "selective-language-installation-2026-12-04/packed-smoke.log"
+  },
+  "terminal_matrix": {
+    "status": "PASSED",
+    "archive_sha256": "84ee9e325437b05f93160ec8a6008e4517a0be48bfd054361835e2ceccf27461",
+    "node": "v24.23.0",
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "scenarios": [
+      {
+        "scenario": "npm-new-multiple",
+        "exit_code": 0,
+        "elapsed_seconds": 17.18,
+        "log": "npm-new-multiple.log",
+        "terminal": "POSIX PTY",
+        "stdin_closed_to_finish": false,
+        "status": "PASSED"
+      },
+      {
+        "scenario": "cancel-no-writes",
+        "exit_code": 1,
+        "elapsed_seconds": 0.16,
+        "log": "cancel-no-writes.log",
+        "terminal": "POSIX PTY",
+        "stdin_closed_to_finish": false,
+        "status": "PASSED"
+      },
+      {
+        "scenario": "existing-auto-no-picker",
+        "exit_code": 0,
+        "elapsed_seconds": 1.66,
+        "log": "existing-auto-no-picker.log",
+        "terminal": "POSIX PTY",
+        "stdin_closed_to_finish": false,
+        "status": "PASSED"
+      },
+      {
+        "scenario": "unattended-new-without-choice",
+        "status": "PASSED",
+        "exit_code": 1,
+        "kit_files_written": false
+      },
+      {
+        "scenario": "npm-background-without-choice",
+        "status": "PASSED",
+        "exit_code": 1,
+        "kit_files_written": false,
+        "log": "npm-background-no-choice.log"
+      },
+      {
+        "scenario": "npm-background-explicit-choice-recovery",
+        "status": "PASSED",
+        "exit_code": 0,
+        "profiles": [
+          "rust"
+        ],
+        "log": "npm-background-recovery.log"
+      }
+    ]
+  },
+  "terminal_archive_runtime_identity": {
+    "status": "PASSED",
+    "files_compared": 1167,
+    "scope": "Every packaged dist/ and assets/ file byte-equal to final runtime and asset sources; subsequent report/documentation additions are separate"
+  },
+  "footprint": {
+    "schema_version": 1,
+    "scope": "LOCAL_LANGUAGE_ASSET_FOOTPRINT; excludes shared core, SDKs and npm cache",
+    "catalog_gzip_bytes": 27493,
+    "rows": [
+      {
+        "project": "empty",
+        "language_files_before": 11,
+        "language_files_after": 0,
+        "language_bytes_before": 97288,
+        "language_bytes_after": 0,
+        "removed_paths": [
+          ".ai/quality-profiles/python.yaml",
+          ".ai/quality-profiles/java.yaml",
+          ".ai/quality-profiles/typescript-javascript.yaml",
+          ".ai/quality-profiles/go.yaml",
+          ".ai/quality-profiles/rust.yaml",
+          ".ai/quality-profiles/c-cpp.yaml",
+          ".ai/quality-profiles/dart.yaml",
+          ".ai/quality-profiles/swift.yaml",
+          ".ai/quality-profiles/mendix.yaml",
+          ".ai/quality-profiles/frontend-html-css.yaml",
+          ".ai/scripts/check_mendix_model.mjs"
+        ]
+      },
+      {
+        "project": "python",
+        "language_files_before": 11,
+        "language_files_after": 1,
+        "language_bytes_before": 97288,
+        "language_bytes_after": 1896,
+        "removed_paths": [
+          ".ai/quality-profiles/java.yaml",
+          ".ai/quality-profiles/typescript-javascript.yaml",
+          ".ai/quality-profiles/go.yaml",
+          ".ai/quality-profiles/rust.yaml",
+          ".ai/quality-profiles/c-cpp.yaml",
+          ".ai/quality-profiles/dart.yaml",
+          ".ai/quality-profiles/swift.yaml",
+          ".ai/quality-profiles/mendix.yaml",
+          ".ai/quality-profiles/frontend-html-css.yaml",
+          ".ai/scripts/check_mendix_model.mjs"
+        ]
+      },
+      {
+        "project": "typescript",
+        "language_files_before": 11,
+        "language_files_after": 1,
+        "language_bytes_before": 97288,
+        "language_bytes_after": 23059,
+        "removed_paths": [
+          ".ai/quality-profiles/python.yaml",
+          ".ai/quality-profiles/java.yaml",
+          ".ai/quality-profiles/go.yaml",
+          ".ai/quality-profiles/rust.yaml",
+          ".ai/quality-profiles/c-cpp.yaml",
+          ".ai/quality-profiles/dart.yaml",
+          ".ai/quality-profiles/swift.yaml",
+          ".ai/quality-profiles/mendix.yaml",
+          ".ai/quality-profiles/frontend-html-css.yaml",
+          ".ai/scripts/check_mendix_model.mjs"
+        ]
+      },
+      {
+        "project": "python-typescript",
+        "language_files_before": 11,
+        "language_files_after": 2,
+        "language_bytes_before": 97288,
+        "language_bytes_after": 24955,
+        "removed_paths": [
+          ".ai/quality-profiles/java.yaml",
+          ".ai/quality-profiles/go.yaml",
+          ".ai/quality-profiles/rust.yaml",
+          ".ai/quality-profiles/c-cpp.yaml",
+          ".ai/quality-profiles/dart.yaml",
+          ".ai/quality-profiles/swift.yaml",
+          ".ai/quality-profiles/mendix.yaml",
+          ".ai/quality-profiles/frontend-html-css.yaml",
+          ".ai/scripts/check_mendix_model.mjs"
+        ]
+      },
+      {
+        "project": "rust",
+        "language_files_before": 11,
+        "language_files_after": 1,
+        "language_bytes_before": 97288,
+        "language_bytes_after": 758,
+        "removed_paths": [
+          ".ai/quality-profiles/python.yaml",
+          ".ai/quality-profiles/java.yaml",
+          ".ai/quality-profiles/typescript-javascript.yaml",
+          ".ai/quality-profiles/go.yaml",
+          ".ai/quality-profiles/c-cpp.yaml",
+          ".ai/quality-profiles/dart.yaml",
+          ".ai/quality-profiles/swift.yaml",
+          ".ai/quality-profiles/mendix.yaml",
+          ".ai/quality-profiles/frontend-html-css.yaml",
+          ".ai/scripts/check_mendix_model.mjs"
+        ]
+      },
+      {
+        "project": "mendix",
+        "language_files_before": 11,
+        "language_files_after": 2,
+        "language_bytes_before": 97288,
+        "language_bytes_after": 1360,
+        "removed_paths": [
+          ".ai/quality-profiles/python.yaml",
+          ".ai/quality-profiles/java.yaml",
+          ".ai/quality-profiles/typescript-javascript.yaml",
+          ".ai/quality-profiles/go.yaml",
+          ".ai/quality-profiles/rust.yaml",
+          ".ai/quality-profiles/c-cpp.yaml",
+          ".ai/quality-profiles/dart.yaml",
+          ".ai/quality-profiles/swift.yaml",
+          ".ai/quality-profiles/frontend-html-css.yaml"
+        ]
+      }
+    ],
+    "detection_probe": {
+      "iterations": 50,
+      "fixture": "One Python manifest plus the full generated .ai tree",
+      "p50_ms": 0.11487499999998363,
+      "p95_ms": 0.20545799999999304,
+      "elapsed_ms": 12.781457999999986,
+      "limits": "Warm local microbenchmark; not real-project install speed, token savings or cost savings"
+    }
+  },
+  "static_checks": {
+    "lint": "PASSED: 239 files",
+    "syntax": "PASSED: 223 files",
+    "capabilities": "VALID",
+    "adapter_conformance": "PASSED",
+    "harness_inventory": "55 rows, 50 mapped test files"
+  },
+  "boundaries": [
+    "macOS arm64 POSIX terminal qualified; Windows console not run",
+    "No live Codex/Claude host session qualification in this task",
+    "No SDK installation or whole-kit size/token/time/cost savings claimed",
+    "Existing policies preserved; new stack checks still require reviewed configuration",
+    "Git or SVN working copy required; ordinary npm background scripts cannot show a picker",
+    "No-language public installs require a choice; low-level bootstrap fixtures and dry runs can remain core-only"
+  ],
+  "bugs_reproduced_and_fixed": [
+    "Generated kit files polluted language detection",
+    "npm kit-only dependency incorrectly implied Node application checks",
+    "Every language profile copied into every project",
+    "Picker left initially idle stdin flowing and npm waiting after DONE"
+  ],
+  "reproduction": "python3 scripts/reference/language-picker.py --archive <local.tgz> --node <node-path>",
+  "runtime_tree_sha256": "929e545c23f20fe0e3e1a5ae58fc2b3f722ff7665a72fbd70968ad6e5a3bf785",
+  "runtime_tree_scope": "Sorted compact JSON of SHA-256 for all src/, dist/, assets/ files and the four recorded harness files at validation time."
+}

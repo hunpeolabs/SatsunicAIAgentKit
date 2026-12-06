@@ -98,3 +98,26 @@ export function isProtectedApplicationPath(relPath, detectedProtectedPaths = [])
   const normalized = normalizeRelPath(relPath);
   return [...PROTECTED_PATH_HINTS, ...detectedProtectedPaths].some((prefix) => normalized.startsWith(prefix));
 }
+
+// Native binding, worker dispatch and completion share one repository boundary.
+export function assertTaskWorkspaceTarget(root, route) {
+  if (!route?.target) return;
+  root = fs.realpathSync(path.resolve(root));
+  const routed = path.resolve(route.target);
+  const reject = () => { throw new Error("Workflow target differs from the verified task repository; bind it to its own repository before execution."); };
+  if (route.workspace_root && !sameFilesystemPath(route.workspace_root, root)) reject();
+  // Find the root's lexical alias before resolving components. This preserves
+  // macOS /var aliases and not-yet-created modules without hiding symlinks.
+  let owner = routed;
+  while (!sameFilesystemPath(owner, root)) {
+    const parent = path.dirname(owner);
+    if (parent === owner) reject();
+    owner = parent;
+  }
+  if (fs.lstatSync(owner).isSymbolicLink()) reject();
+  const relative = path.relative(owner, routed);
+  if (relative && hasSymlinkComponent(owner, relative)) reject();
+  for (let directory = path.resolve(root, relative); directory !== root; directory = path.dirname(directory)) {
+    if (fs.existsSync(path.join(directory, ".git")) || fs.existsSync(path.join(directory, ".ai-agent-kit/installation.json"))) reject();
+  }
+}

@@ -1,0 +1,14 @@
+Test project /private/var/folders/6g/9r8lrj_90sn7yy_57xl51skc0000gn/T/aak-language-projects-ToeyHq/cpp/.ai-agent-kit/build/cmake
+    Start 1: arithmetic
+1/1 Test #1: arithmetic .......................***Failed    1.90 sec
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   1.90 sec
+
+The following tests FAILED:
+	  1 - arithmetic (Failed)
+
+Errors while running CTest
+

@@ -1,0 +1,23 @@
+version: 1
+id: dart
+name: Dart Quality Profile
+detect:
+  files:
+    - "pubspec.yaml"
+    - "analysis_options.yaml"
+    - "pubspec.lock"
+preferred_commands:
+  verification:
+    - "dart analyze"
+    - "dart test"
+    - "flutter analyze --no-pub"
+    - "flutter test --no-pub"
+required_review:
+  - "distinguish Dart from Flutter and reuse project SDK constraints"
+  - "null safety, Future errors, cancellation and isolate boundaries"
+  - "dispose controllers, subscriptions, focus nodes and timers"
+  - "widget lifecycle and mounted checks after async operations"
+  - "separate unit/widget tests from device integration and platform builds"
+reject_if:
+  - "Required checks are missing, failed, stale, or report no executed tests"
+  - "The report claims runtime behavior from compilation or model validation alone"

@@ -101,7 +101,14 @@ test("combined validation requires every unit head and current integrated verifi
 
 test("observed setup timing is measured while manual outcomes cannot hide unsuccessful tasks", async () => {
   const { recordOutcome, summarizeOutcomes, compareOutcomes } = await import("../src/outcome-analytics.mjs");
-  const root = fixture(); fs.writeFileSync(path.join(root, ".ai-agent-kit/installation.json"), JSON.stringify({ setup_observation: { source: "OBSERVED_LOCAL_SETUP", started_at: new Date(Date.now() - 10000).toISOString(), finished_at: new Date().toISOString(), elapsed_ms: 10000, command_count: 1 } }));
+  const root = fixture();
+  const { bootstrap } = await import("../src/bootstrap.mjs");
+  await bootstrap({ target: root, agents: "codex" }, { io: { log() {} }, runner: { run(command, args, options) {
+    if (command !== "git") return { code: 127, stdout: "", stderr: "optional fixture tool absent" };
+    return { code: 0, stdout: execFileSync(command, args, { cwd: options.cwd, encoding: "utf8" }), stderr: "" };
+  } } });
+  const installationFile = path.join(root, ".ai-agent-kit/installation.json");
+  fs.writeFileSync(installationFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(installationFile, "utf8")), setup_observation: { source: "OBSERVED_LOCAL_SETUP", started_at: new Date(Date.now() - 10000).toISOString(), finished_at: new Date().toISOString(), elapsed_ms: 10000, command_count: 1 } }));
   runVerification({ target: root, id: "TASK" }); completeVerifiedTask({ target: root, id: "TASK" });
   const report = summarizeRuntimeMetrics({ target: root }); assert.equal(report.metrics.installation_steps.value, 1); assert.ok(report.metrics.time_to_first_verified_task_ms.value >= 10000);
   recordOutcome({ target: root, taskId: "good", event: { completed: true, verified: true } }); recordOutcome({ target: root, taskId: "blocked", event: { completed: false } });

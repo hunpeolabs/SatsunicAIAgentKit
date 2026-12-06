@@ -1,4 +1,6 @@
 import { validateQualityPolicy, inspectQualityEvidence, evaluateConfigurationResult, configurationCoverage } from "./quality-gates.mjs";
+import { inspectLanguageSupport } from "./language-support.mjs";
+import { assertTaskWorkspaceTarget } from "./paths.mjs";
 import { validateResourcePolicy, evaluateResourceResult } from "./resource-gates.mjs";
 import { redactSensitive } from "./action-gateway.mjs";
 import crypto from "node:crypto";
@@ -59,7 +61,7 @@ export function validateVerificationPolicy(policy) {
 function protectedSources(root, policy) {
   const inputs = new Set(["package.json", "package-lock.json", "test", "tests", "scripts", ...(policy.protected_paths ?? [])]);
   for (const check of [...policy.checks, ...(policy.runner ? [policy.runner] : [])]) for (const arg of [check.command, ...check.args]) {
-    if (typeof arg === "string" && !arg.startsWith("-") && !/^\.?\/?(?:\.venv|venv)\//.test(arg) && fs.existsSync(path.resolve(root, arg))) {
+    if (typeof arg === "string" && !arg.startsWith("-") && !/^\.?\/?(?:\.venv|venv|\.ai-agent-kit\/build)\//.test(arg) && fs.existsSync(path.resolve(root, arg))) {
       const relative = path.relative(root, path.resolve(root, arg)).split(path.sep).join("/");
       if (relative && !relative.startsWith("../") && !path.isAbsolute(relative)) inputs.add(relative);
     }
@@ -204,12 +206,15 @@ export function runVerification(options) {
 
 export function verificationDecision(options, deps = {}) {
   const root = path.resolve(options.target ?? process.cwd()); const id = deliveryId(options.id);
-  const blockers = []; let policy; let inputHash; let candidate; let checks = []; let approvals = []; let review = { status: "NOT_RUN" }; let selection = null; let resourceGates = null; let qualityGates = null;
+  const blockers = []; let policy; let inputHash; let candidate; let checks = []; let approvals = []; let review = { status: "NOT_RUN" }; let selection = null; let resourceGates = null; let qualityGates = null; let languageSupport = null;
   try {
     policy = loadVerificationPolicy(root); inputHash = deliveryInput(root, id); candidate = deliveryCandidate(root);
     const route = readDeliveryJson(root, `.ai-agent-kit/runtime/tasks/${id}.json`).workflow_routing;
     if (route && (route.status !== "READY" || route.workflow === "clarify")) blockers.push("Workflow routing is unresolved; resolve the saved target/scope decision before completion.");
-    if (route?.target && path.resolve(route.target) !== root) blockers.push("Workflow target differs from the verified task root; create or bind the task in its resolved target before execution.");
+    try { assertTaskWorkspaceTarget(root, route); }
+    catch (error) { blockers.push(error.message); }
+    languageSupport = inspectLanguageSupport(route?.target ?? root, { installationRoot: root });
+    if (["REFRESH_REQUIRED", "INSPECTION_FAILED"].includes(languageSupport.status)) blockers.push(`Language support: ${languageSupport.status}. ${languageSupport.next_action}`);
     if (!options.checksOnly) {
       const runner = controlEvents(root, "runner.state").filter((event) => event.task_id === id).at(-1);
       if (runner && !["READY", "PASSED"].includes(runner.status)) blockers.push(`Managed runner: ${runner.status}`);
@@ -287,7 +292,7 @@ export function verificationDecision(options, deps = {}) {
       if (!resolution || !request.packet.options.includes(resolution.choice) || request.scope_hash !== scopeHash || Date.parse(request.expires_at) <= Date.now()) blockers.push(`Decision ${request.request_id}: waiting, rejected, stale or expired.`);
     }
   } catch (error) { blockers.push(error.message); }
-  return { schema_version: 1, task_id: id, status: blockers.length ? "BLOCKED" : selection?.partial ? "PARTIAL" : "PASSED", tier: selection?.tier ?? null, selection, resource_gates: resourceGates, quality_gates: qualityGates, candidate, input_hash: inputHash, policy_hash: policy ? deliveryDigest(policy) : null, checks, review, approvals, blockers, local_success: checks.some((c) => c.kind !== "ci") && checks.filter((c) => c.required && c.kind !== "ci" && !["DEFERRED", "NOT_APPLICABLE"].includes(c.status)).every((c) => c.status === "PASSED"), ci_success: checks.some((c) => c.kind === "ci") ? checks.filter((c) => c.kind === "ci").every((c) => c.status === "PASSED") : null, limitations: ["Host must protect trusted installation and Git control store from candidate writes.", "Local completion is not merge, publication, deployment, or proof of absence of defects."] };
+  return { schema_version: 1, task_id: id, status: blockers.length ? "BLOCKED" : selection?.partial ? "PARTIAL" : "PASSED", tier: selection?.tier ?? null, selection, resource_gates: resourceGates, quality_gates: qualityGates, language_support: languageSupport, candidate, input_hash: inputHash, policy_hash: policy ? deliveryDigest(policy) : null, checks, review, approvals, blockers, local_success: checks.some((c) => c.kind !== "ci") && checks.filter((c) => c.required && c.kind !== "ci" && !["DEFERRED", "NOT_APPLICABLE"].includes(c.status)).every((c) => c.status === "PASSED"), ci_success: checks.some((c) => c.kind === "ci") ? checks.filter((c) => c.kind === "ci").every((c) => c.status === "PASSED") : null, limitations: ["Host must protect trusted installation and Git control store from candidate writes.", "Local completion is not merge, publication, deployment, or proof of absence of defects."] };
 }
 export function assertVerifiedCompletion(options, deps) {
   const report = verificationDecision({ target: options.target, id: options.id, tier: options.tier }, deps);

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.2.1 - 2026-12-05
+
+- Include installation and recovery changes omitted from the 2.2.0 package: selective language guidance, keyboard selection for new projects, and actionable background npm recovery.
+- Enforce language readiness before worker dispatch and verified completion; accept valid component targets while rejecting nested repositories and unsafe workspace paths.
+- Add opt-in bounded output references with sanitized UTF-8 readback/search and current task resume; preserve errors, original output on storage failure, and existing authorization boundaries.
+- Complete native host scenario checks and retain 2.2.0 configuration/reuse gates, pytest result validation, CI and publication safeguards.
+- See [release notes](docs/releases/v2.2.1-complete-installation-and-recovery.md) for installation and evidence boundaries.
+
 ## 2.2.0 - 2026-12-05
 
 - Add opt-in Mendix setup for Codex and Claude Code: project/version detection, mxcli/MCP configuration, model inspection, search and impact analysis. Production model writes remain disabled pending qualification.

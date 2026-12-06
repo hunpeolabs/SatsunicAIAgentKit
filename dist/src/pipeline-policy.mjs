@@ -1,3 +1,4 @@
+import { isKitOnlyPackage } from "./detect.mjs";
 import { detectLanguagePipelines, manifestText } from "./language-pipelines.mjs";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -21,7 +22,7 @@ export function detectNpmPipeline(root, { allowUnpinnedDetection = false } = {})
   if (locks.length > 1 || declared && locks.length && locks[0][0] !== declared) throw new Error("Conflicting JavaScript package manager and lockfiles; select the authoritative project environment.");
   const manager = declared ?? locks[0]?.[0] ?? "npm", hasLock = locks.length > 0;
   if (!hasLock && !allowUnpinnedDetection) throw new Error("Automatic pipeline setup requires a matching package lockfile; configure the project environment before pinning.");
-  for (const [, file] of locks) manifestText(root, file);
+  for (const [, file] of locks) manifestText(root, file, 16 * 1024 * 1024);
 
   const scripts = manifest.scripts ?? {};
   let names;
@@ -44,7 +45,7 @@ export function detectNpmPipeline(root, { allowUnpinnedDetection = false } = {})
 
 function detectExistingPipeline(root, options = {}) {
   root = path.resolve(root);
-  const nodePolicy = fs.existsSync(path.join(root, "package.json")) ? detectNpmPipeline(root, options) : null;
+  const nodePolicy = fs.existsSync(path.join(root, "package.json")) && !isKitOnlyPackage(readDeliveryJson(root, "package.json")) ? detectNpmPipeline(root, options) : null;
   if (fs.existsSync(path.join(root, "pom.xml"))) {
     const testRoot = path.join(root, "src/test"); let count = 0; let inspected = 0;
     const visit = directory => {

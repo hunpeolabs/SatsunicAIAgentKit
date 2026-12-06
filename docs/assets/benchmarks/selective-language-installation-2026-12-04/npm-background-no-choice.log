@@ -1,0 +1,13 @@
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+npm error code 1
+npm error path /private/tmp/aak-picker-reference-complete/new-background-npm-project/node_modules/@hunpeolabs/ai-agent-kit
+npm error command failed
+npm error command sh -c node dist/bin/postinstall.mjs
+npm error AI Agent Kit: installing kit into /private/tmp/aak-picker-reference-complete/new-background-npm-project
+npm error [1/7] Checking Node and the target working copy...
+npm error AI Agent Kit postinstall failed: Language selection required — no project language was detected. No kit files were written.
+npm error Available: Python, TypeScript, JavaScript, Rust, Java, C, C++, Dart / Flutter, Swift, Mendix, Go, HTML / CSS.
+npm error In a terminal, use npm install --foreground-scripts @hunpeolabs/ai-agent-kit for the arrow-key picker, or rerun your npx bootstrap command.
+npm error In agent chat, tell your agent which languages to use; it can pass --languages python,typescript to bootstrap. Unattended npm installs can set AI_AGENT_KIT_LANGUAGES=python,typescript.
+npm error Choose one or more languages; SDKs are not installed by this selection.
+npm error A complete log of this run can be found in: /private/tmp/aak-languages-npm-cache/_logs/2026-12-04T22_55_08_345Z-debug-0.log

@@ -1,3 +1,5 @@
+import { inspectLanguageSupport } from "./language-support.mjs";
+import { assertTaskWorkspaceTarget } from "./paths.mjs";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -127,10 +129,10 @@ export async function runManagedTask(options) {
   const route = task.workflow_routing;
   if (route?.status === "BLOCKED") return { status: "BLOCKED", blockers: [route.blocker ?? "Resolve the saved target/scope ambiguity before execution."] };
   if (route && ["status", "product_discovery"].includes(route.workflow)) return { status: "BLOCKED", blockers: ["This route does not authorize a coding worker. Use status or explicit discovery."] };
-  if (route?.target) {
-    const relative = path.relative(root, route.target);
-    if (relative.startsWith("..") || path.isAbsolute(relative)) return { status: "BLOCKED", blockers: ["The routed target is outside this task repository. Create the task in that repository so its policy and candidate govern execution."] };
-  }
+  try { assertTaskWorkspaceTarget(root, route); }
+  catch (error) { return { status: "BLOCKED", blockers: [error.message] }; }
+  const languageSupport = inspectLanguageSupport(route?.target ?? root, { installationRoot: root });
+  if (["REFRESH_REQUIRED", "INSPECTION_FAILED"].includes(languageSupport.status)) return { status: "BLOCKED", language_support: languageSupport, blockers: [`Language support: ${languageSupport.status}. ${languageSupport.next_action}`] };
   const readOnly = route && ["investigate", "review"].includes(route.task_intent);
   let effectiveRunner = runner;
   if (readOnly) {

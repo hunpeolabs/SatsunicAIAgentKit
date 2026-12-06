@@ -1,0 +1,58 @@
+{
+  "status": "PASSED",
+  "archive_sha256": "84ee9e325437b05f93160ec8a6008e4517a0be48bfd054361835e2ceccf27461",
+  "node": "v24.23.0",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "scenarios": [
+    {
+      "scenario": "npm-new-multiple",
+      "exit_code": 0,
+      "elapsed_seconds": 17.18,
+      "log": "npm-new-multiple.log",
+      "terminal": "POSIX PTY",
+      "stdin_closed_to_finish": false,
+      "status": "PASSED"
+    },
+    {
+      "scenario": "cancel-no-writes",
+      "exit_code": 1,
+      "elapsed_seconds": 0.16,
+      "log": "cancel-no-writes.log",
+      "terminal": "POSIX PTY",
+      "stdin_closed_to_finish": false,
+      "status": "PASSED"
+    },
+    {
+      "scenario": "existing-auto-no-picker",
+      "exit_code": 0,
+      "elapsed_seconds": 1.66,
+      "log": "existing-auto-no-picker.log",
+      "terminal": "POSIX PTY",
+      "stdin_closed_to_finish": false,
+      "status": "PASSED"
+    },
+    {
+      "scenario": "unattended-new-without-choice",
+      "status": "PASSED",
+      "exit_code": 1,
+      "kit_files_written": false
+    },
+    {
+      "scenario": "npm-background-without-choice",
+      "status": "PASSED",
+      "exit_code": 1,
+      "kit_files_written": false,
+      "log": "npm-background-no-choice.log"
+    },
+    {
+      "scenario": "npm-background-explicit-choice-recovery",
+      "status": "PASSED",
+      "exit_code": 0,
+      "profiles": [
+        "rust"
+      ],
+      "log": "npm-background-recovery.log"
+    }
+  ]
+}

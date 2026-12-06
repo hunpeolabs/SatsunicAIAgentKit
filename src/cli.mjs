@@ -37,6 +37,7 @@ import { getPackageVersion } from "./version.mjs";
 import { updateLatest } from "./update-latest.mjs";
 import { applyUpdate, planUpdate, renderUpdatePlan } from "./update.mjs";
 import { compileContext, inspectContextPack } from "./context-compiler.mjs";
+import { OUTPUT_ACTIONS, parseOutputArgs, runOutputCommand } from "./context-commands.mjs";
 import { listProductFlows, startProductFlow, recordProductDocument, bindProductContract, approveProductPlan, checkProduct, inspectProductFlow, renderProductFlow, productAgentHandoff, recordProductRelease, recordProductSanity, writeProductView } from "./product-flow.mjs";
 import { readDeliveryJson, deliveryFile } from "./delivery-evidence.mjs";
 import {
@@ -236,6 +237,9 @@ Usage:
   ai-agent-kit diff [--target <path>]
   ai-agent-kit update (--dry-run | --apply) [--latest | --resolutions <file>] [--target <path>]
   ai-agent-kit context compile|inspect --id <task-id> [--budget <tokens>] [--target <path>]
+  ai-agent-kit context store --id <task-id> --stdin [--source <label>] [--exit-code <code>]
+  ai-agent-kit context read|search --id <task-id> --ref <ref> [--offset <bytes>] [--query <text>]
+  ai-agent-kit context resume|stats|purge --id <task-id> [--apply]
   ai-agent-kit uninstall (--dry-run|--apply) [--target <path>]
   ai-agent-kit uninstall --recover <transaction-id> [--target <path>]
   ai-agent-kit tools plan [--target <path>]
@@ -373,6 +377,7 @@ Options:
   --target <path>          Repository to bootstrap. Defaults to the current directory.
   --preset <name>          Installation contract: governed or full. Defaults to governed.
   --profile <name|auto>    Force a profile or use auto detection. Defaults to auto.
+  --languages <list>      Choose languages for a new project; otherwise detect automatically.
   --dry-run                Show planned files without writing, installing, or indexing.
   --install-tools          Disabled. Use tools install --apply after reviewing tools plan.
   --no-install-tools       Keep bootstrap policy-only and skip tool installation.
@@ -604,7 +609,7 @@ export function parseRuntimeArgs(argv) {
     "--kind", "--statement", "--source", "--confidence", "--trigger", "--step", "--title",
     "--content", "--category", "--scope", "--source-commit", "--memory-id", "--approver",
     "--review-date", "--query", "--decision-token", "--execution-receipt-hash", "--status",
-    "--server", "--parameters", "--timeout-ms", "--registry", "--criterion", "--weight",
+    "--server", "--parameters", "--timeout-ms", "--registry", "--criterion", "--weight", "--output-mode",
     "--gate", "--summary", "--required", "--exit-code", "--format", "--required-gate",
     "--production-target", "--provider", "--model", "--usage-source", "--aggregation-mode",
     "--session-id", "--event-id", "--observed-at", "--service-tier", "--inference-geo",
@@ -1121,6 +1126,7 @@ export function parseBootstrapArgs(argv) {
     preset: "governed",
     profile: "auto",
     nonInteractive: false,
+    requireLanguageSelection: true,
     yes: false,
     installTools: false,
     refreshIndexes: false,
@@ -1140,6 +1146,10 @@ export function parseBootstrapArgs(argv) {
       case "--target":
         options.target = argv[++index];
         if (!options.target) throw new Error("--target requires a path");
+        break;
+      case "--languages":
+        options.languages = argv[++index];
+        if (!options.languages || options.languages.startsWith("--")) throw new Error("--languages requires a comma-separated list");
         break;
       case "--profile":
         options.profile = argv[++index];
@@ -1250,14 +1260,15 @@ async function runWork(argv, io, deps) {
   }
   const routing = routeTask({ ...options, stateTarget: root, hint: options.hint ?? options.goal });
   if (session) bindChatTask({ target: root, id: options.id, session });
-  let result = { verification_boundary: inspectVerificationBoundary(root), status: routing.status, task_id: options.id, routing, execution: "ACTIVE_HOST_HANDOFF", next_action: "Continue the scoped task in the active host. No additional coding worker is required." };
+  let result = { verification_boundary: inspectVerificationBoundary(root), status: routing.status, task_id: options.id, routing, execution: "ACTIVE_HOST_HANDOFF", next_action: routing.language_support.next_action ?? "Continue the scoped task in the active host. No additional coding worker is required." };
   if (routing.status === "READY" && options.run) {
-    if (routing.constraints?.read_only) result = { ...result, status: "BLOCKED", next_action: "This task is read-only. Review in the active host; a writable worker requires an explicit scope change." };
+    if (["REFRESH_REQUIRED", "INSPECTION_FAILED"].includes(routing.language_support.status)) result = { ...result, status: "BLOCKED", next_action: routing.language_support.next_action };
+    else if (routing.constraints?.read_only) result = { ...result, status: "BLOCKED", next_action: "This task is read-only. Review in the active host; a writable worker requires an explicit scope change." };
     else if (routing.request_action === "status" || ["product_discovery", "status"].includes(routing.workflow)) result.next_action = routing.workflow === "product_discovery" ? "Use discover to start the explicitly requested product workflow." : "Use status --id TASK for current evidence.";
     else result = { ...result, ...(await runManagedTask({ target: root, id: options.id, onProgress: event => process.stderr.write(`[verification] ${JSON.stringify(event)}\n`), ...deps.managedRunner })), execution: "FOREGROUND_WORKER" };
   }
   if (options.format === "json") io.log(JSON.stringify(result, null, 2));
-  else io.log(`${options.id}: ${result.status}\nRoute: ${routing.workflow} (${routing.project_state}, ${routing.task_intent})\nTarget: ${routing.target ?? "unresolved"}\n${routing.confirmation.question ?? result.blockers?.join("; ") ?? result.next_action}\nVerification setup: ${result.verification_boundary.status}. ${result.verification_boundary.next_action}`);
+  else io.log(`${options.id}: ${result.status}\nRoute: ${routing.workflow} (${routing.project_state}, ${routing.task_intent})\nTarget: ${routing.target ?? "unresolved"}\n${routing.confirmation.question ?? result.blockers?.join("; ") ?? result.next_action}\nLanguage support: ${routing.language_support.status}${routing.language_support.profiles?.length ? ` (${routing.language_support.profiles.join(", ")})` : ""}.\nVerification setup: ${result.verification_boundary.status}. ${result.verification_boundary.next_action}`);
   return ["READY", "PASSED"].includes(result.status) ? 0 : 1;
 }
 
@@ -1793,6 +1804,12 @@ export async function main(argv = process.argv.slice(2), io = console, deps = {}
     return result.status === "NEEDS_REVIEW" ? 1 : 0;
   }
   if (command === "context") {
+    if (OUTPUT_ACTIONS.includes(argv[1])) {
+      const { action, options } = parseOutputArgs(argv.slice(1));
+      const result = await runOutputCommand(action, options, deps);
+      io.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
     const { action, options } = parseContextArgs(argv.slice(1));
     const result = action === "compile" ? compileContext(options, deps) : inspectContextPack(options);
     io.log(JSON.stringify(result, null, 2));

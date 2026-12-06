@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 
 // This bridge handles task intake only. It cannot run a worker, pin policy,
 // approve edits, sign reviews, or grant a native tool permission.
-const fields = new Set(["--id", "--goal", "--hint", "--acceptance", "--intent", "--correction", "--answer", "--format"]);
+const fields = new Set(["--id", "--goal", "--hint", "--acceptance", "--intent", "--correction", "--answer", "--format", "--subsystem"]);
 export function parseHostWorkCommand(command) {
   if (typeof command !== "string" || command.length > 16384 || /[$`\\\r\n%!^]/.test(command)) return null;
   const tokens = []; let remaining = command.trim();
@@ -22,6 +22,9 @@ export function parseHostWorkCommand(command) {
 function validArgs(argv) {
   if (!Array.isArray(argv) || argv[0] !== "work" || argv.length % 2 !== 1 || argv.length > 65) return false;
   for (let i = 1; i < argv.length; i += 2) if (!fields.has(argv[i]) || typeof argv[i + 1] !== "string" || !argv[i + 1] || argv[i + 1].length > 4096) return false;
+  for (let i = 1; i < argv.length; i += 2) {
+    if (argv[i] === "--subsystem" && (path.isAbsolute(argv[i + 1]) || /^[A-Za-z]:/.test(argv[i + 1]) || argv[i + 1].split(/[\\/]/).includes(".."))) return false;
+  }
   const id = argv.indexOf("--id");
   return id >= 0 && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(argv[id + 1]);
 }

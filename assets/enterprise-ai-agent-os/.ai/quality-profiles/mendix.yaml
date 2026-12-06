@@ -1,0 +1,20 @@
+version: 1
+id: mendix
+name: Mendix Quality Profile
+detect:
+  files:
+    - "*.mpr"
+    - "mprcontents"
+preferred_commands:
+  verification:
+    - "mendix_validate via the configured kit MCP integration"
+    - "project-specific Unit Testing, API or browser regression command"
+required_review:
+  - "matching model version, validator and current revision"
+  - "microflow/nanoflow inputs, branches, transactions and error handling"
+  - "entity access, roles, page bindings and data permissions"
+  - "validate Java actions and JavaScript widgets with their own project tools"
+  - "model consistency is not runtime behavior; record both separately"
+reject_if:
+  - "Required checks are missing, failed, stale, or report no executed tests"
+  - "The report claims runtime behavior from compilation or model validation alone"

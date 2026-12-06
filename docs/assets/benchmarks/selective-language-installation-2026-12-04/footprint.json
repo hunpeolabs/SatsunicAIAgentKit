@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "scope": "LOCAL_LANGUAGE_ASSET_FOOTPRINT; excludes shared core, SDKs and npm cache",
+  "catalog_gzip_bytes": 27493,
+  "rows": [
+    {
+      "project": "empty",
+      "language_files_before": 11,
+      "language_files_after": 0,
+      "language_bytes_before": 97288,
+      "language_bytes_after": 0,
+      "removed_paths": [
+        ".ai/quality-profiles/python.yaml",
+        ".ai/quality-profiles/java.yaml",
+        ".ai/quality-profiles/typescript-javascript.yaml",
+        ".ai/quality-profiles/go.yaml",
+        ".ai/quality-profiles/rust.yaml",
+        ".ai/quality-profiles/c-cpp.yaml",
+        ".ai/quality-profiles/dart.yaml",
+        ".ai/quality-profiles/swift.yaml",
+        ".ai/quality-profiles/mendix.yaml",
+        ".ai/quality-profiles/frontend-html-css.yaml",
+        ".ai/scripts/check_mendix_model.mjs"
+      ]
+    },
+    {
+      "project": "python",
+      "language_files_before": 11,
+      "language_files_after": 1,
+      "language_bytes_before": 97288,
+      "language_bytes_after": 1896,
+      "removed_paths": [
+        ".ai/quality-profiles/java.yaml",
+        ".ai/quality-profiles/typescript-javascript.yaml",
+        ".ai/quality-profiles/go.yaml",
+        ".ai/quality-profiles/rust.yaml",
+        ".ai/quality-profiles/c-cpp.yaml",
+        ".ai/quality-profiles/dart.yaml",
+        ".ai/quality-profiles/swift.yaml",
+        ".ai/quality-profiles/mendix.yaml",
+        ".ai/quality-profiles/frontend-html-css.yaml",
+        ".ai/scripts/check_mendix_model.mjs"
+      ]
+    },
+    {
+      "project": "typescript",
+      "language_files_before": 11,
+      "language_files_after": 1,
+      "language_bytes_before": 97288,
+      "language_bytes_after": 23059,
+      "removed_paths": [
+        ".ai/quality-profiles/python.yaml",
+        ".ai/quality-profiles/java.yaml",
+        ".ai/quality-profiles/go.yaml",
+        ".ai/quality-profiles/rust.yaml",
+        ".ai/quality-profiles/c-cpp.yaml",
+        ".ai/quality-profiles/dart.yaml",
+        ".ai/quality-profiles/swift.yaml",
+        ".ai/quality-profiles/mendix.yaml",
+        ".ai/quality-profiles/frontend-html-css.yaml",
+        ".ai/scripts/check_mendix_model.mjs"
+      ]
+    },
+    {
+      "project": "python-typescript",
+      "language_files_before": 11,
+      "language_files_after": 2,
+      "language_bytes_before": 97288,
+      "language_bytes_after": 24955,
+      "removed_paths": [
+        ".ai/quality-profiles/java.yaml",
+        ".ai/quality-profiles/go.yaml",
+        ".ai/quality-profiles/rust.yaml",
+        ".ai/quality-profiles/c-cpp.yaml",
+        ".ai/quality-profiles/dart.yaml",
+        ".ai/quality-profiles/swift.yaml",
+        ".ai/quality-profiles/mendix.yaml",
+        ".ai/quality-profiles/frontend-html-css.yaml",
+        ".ai/scripts/check_mendix_model.mjs"
+      ]
+    },
+    {
+      "project": "rust",
+      "language_files_before": 11,
+      "language_files_after": 1,
+      "language_bytes_before": 97288,
+      "language_bytes_after": 758,
+      "removed_paths": [
+        ".ai/quality-profiles/python.yaml",
+        ".ai/quality-profiles/java.yaml",
+        ".ai/quality-profiles/typescript-javascript.yaml",
+        ".ai/quality-profiles/go.yaml",
+        ".ai/quality-profiles/c-cpp.yaml",
+        ".ai/quality-profiles/dart.yaml",
+        ".ai/quality-profiles/swift.yaml",
+        ".ai/quality-profiles/mendix.yaml",
+        ".ai/quality-profiles/frontend-html-css.yaml",
+        ".ai/scripts/check_mendix_model.mjs"
+      ]
+    },
+    {
+      "project": "mendix",
+      "language_files_before": 11,
+      "language_files_after": 2,
+      "language_bytes_before": 97288,
+      "language_bytes_after": 1360,
+      "removed_paths": [
+        ".ai/quality-profiles/python.yaml",
+        ".ai/quality-profiles/java.yaml",
+        ".ai/quality-profiles/typescript-javascript.yaml",
+        ".ai/quality-profiles/go.yaml",
+        ".ai/quality-profiles/rust.yaml",
+        ".ai/quality-profiles/c-cpp.yaml",
+        ".ai/quality-profiles/dart.yaml",
+        ".ai/quality-profiles/swift.yaml",
+        ".ai/quality-profiles/frontend-html-css.yaml"
+      ]
+    }
+  ],
+  "detection_probe": {
+    "iterations": 50,
+    "fixture": "One Python manifest plus the full generated .ai tree",
+    "p50_ms": 0.11487499999998363,
+    "p95_ms": 0.20545799999999304,
+    "elapsed_ms": 12.781457999999986,
+    "limits": "Warm local microbenchmark; not real-project install speed, token savings or cost savings"
+  }
+}

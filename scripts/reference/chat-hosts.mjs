@@ -11,6 +11,7 @@ import crypto from "node:crypto";
 import { spawn, execFileSync } from "node:child_process";
 import { createTask } from "../../src/governed-runtime.mjs";
 import { installVerificationPolicy, verificationDecision } from "../../src/verification.mjs";
+import { assessNativeRun } from "./chat-host-contract.mjs";
 import { controlEvents } from "../../src/managed-control.mjs";
 import { bindChatTask, updateChatSession } from "../../src/chat-session.mjs";
 
@@ -18,9 +19,20 @@ const args = process.argv.slice(2);
 const option = name => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
 const host = option("--host") ?? "claude", mode = option("--mode") ?? "help";
 assert.ok(["codex", "claude"].includes(host)); assert.ok(["help", "pass", "fail", "review", "guards", "journey", "mendix", "quality"].includes(mode));
+const component = args.includes("--component");
+assert.ok(!component || mode === "journey", "--component requires --mode journey");
+const appFile = component ? "worker/app.txt" : "app.txt";
 const base = fs.realpathSync(option("--fixture") ?? fs.mkdtempSync(path.join(os.tmpdir(), "aak-native-host-")));
 const root = path.join(base, "repo"), config = path.join(base, "host-config");
 const source = path.resolve(".");
+const fixtureIdentity = { schema_version: 1, host, source: fs.realpathSync(source), kind: component ? "journey-component" : ["journey", "mendix", "review", "quality"].includes(mode) ? mode : "lifecycle" };
+const marker = path.join(base, "native-fixture.json");
+if (fs.existsSync(root)) {
+  assert.ok(fs.existsSync(marker), "Unrecognized fixture: prepare a fresh isolated fixture instead of changing an existing directory.");
+  assert.deepEqual(JSON.parse(fs.readFileSync(marker, "utf8")), fixtureIdentity, "Fixture host/source/kind mismatch; prepare a fresh fixture.");
+} else {
+  assert.equal(fs.readdirSync(base).length, 0, "Unrecognized fixture: a new fixture requires an empty directory.");
+}
 const journeyTaskId = `NATIVE-JOURNEY-${crypto.randomUUID().slice(0, 8)}`;
 const installedFiles = loadInstallationFiles();
 function installHooks() {
@@ -38,6 +50,12 @@ if (!fs.existsSync(root)) {
   installHooks();
   fs.mkdirSync(path.join(root, "node_modules/@hunpeolabs"), { recursive: true });
   fs.symlinkSync(source, path.join(root, "node_modules/@hunpeolabs/ai-agent-kit"), "dir");
+  if (component) {
+    fs.mkdirSync(path.join(root, "worker"));
+    fs.writeFileSync(path.join(root, "worker/app.mjs"), "import fs from 'node:fs'; export const readValue = () => fs.readFileSync(new URL('./app.txt', import.meta.url), 'utf8').trim();\n");
+  }
+  // Create project inputs before bootstrap so language detection sees the real fixture.
+  fs.writeFileSync(path.join(root, "check.mjs"), component ? "import { readValue } from './worker/app.mjs'; if(readValue()!=='fixed')process.exit(1);\n" : `import fs from 'node:fs';if(fs.readFileSync(${JSON.stringify(appFile)},'utf8').trim()!=='fixed')process.exit(1);\n`);
   if (["journey", "mendix"].includes(mode)) {
     if (mode === "mendix") {
       const fixture = option("--mendix-project-fixture");
@@ -50,26 +68,19 @@ if (!fs.existsSync(root)) {
       catch (error) { return { code: error.status ?? 1, stdout: error.stdout ?? "", stderr: error.stderr ?? "" }; }
     } } });
     fs.mkdirSync(path.join(root, ".ai/local"), { recursive: true });
-    fs.writeFileSync(path.join(root, ".ai/local/implementation-approval.md"), "Plan ID/version: native-journey-fixture\nRepository intelligence gate status: DEGRADED\nApproval status: APPROVED\nApprover: isolated-fixture-operator\nApproval timestamp or task reference: native-journey\nApproved paths:\n- `app.txt`\n");
+    fs.writeFileSync(path.join(root, ".ai/local/implementation-approval.md"), "Plan ID/version: native-journey-fixture\nRepository intelligence gate status: DEGRADED\nApproval status: APPROVED\nApprover: isolated-fixture-operator\nApproval timestamp or task reference: native-journey\nApproved paths:\n- `" + appFile + "`\n");
   }
-  fs.writeFileSync(path.join(root, "app.txt"), "fixed");
-  fs.writeFileSync(path.join(root, "check.mjs"), "import fs from 'node:fs';if(fs.readFileSync('app.txt','utf8').trim()!=='fixed')process.exit(1);\n");
-  fs.writeFileSync(path.join(root, ".ai/verification.json"), JSON.stringify({ schema_version: 1, review_required: mode === "review", ...(mode === "quality" ? {quality_gates: {version: 1}} : {}), checks: [{ id: "regression", kind: "test", command: process.execPath, args: ["check.mjs"], parser: "exit", required: true, commit: true, timeout_ms: 5000, tool_version: process.version }] }));
+  fs.writeFileSync(path.join(root, appFile), "fixed");
   const selected = JSON.parse(installedFiles.get(host === "claude" ? ".claude/settings.json" : ".codex/hooks.json"));
   const hooks = { hooks: selected.hooks };
   if (!["journey", "mendix"].includes(mode)) fs.writeFileSync(path.join(config, "hooks.json"), JSON.stringify(hooks, null, 2));
   fs.writeFileSync(path.join(base, "settings.json"), JSON.stringify(hooks));
-  installVerificationPolicy({ target: root });
+  fs.writeFileSync(marker, JSON.stringify(fixtureIdentity, null, 2));
 }
-// Reused trusted fixtures must exercise this candidate, not the checkout that
-// originally created them. Never replace a real user package directory.
-const fixtureRuntime = path.join(root, "node_modules/@hunpeolabs/ai-agent-kit");
-assert.ok(fs.lstatSync(fixtureRuntime).isSymbolicLink(), "Fixture runtime must be a source symlink");
-if (fs.realpathSync(fixtureRuntime) !== source) {
-  fs.unlinkSync(fixtureRuntime);
-  fs.symlinkSync(source, fixtureRuntime, "dir");
-}
-assert.equal(fs.realpathSync(fixtureRuntime), source);
+// Review uses a distinct fixture: never migrate pinned policy merely to run a test.
+// Reusing help/pass/fail/guards preserves the same fixture policy and UI trust.
+fs.writeFileSync(path.join(root, ".ai/verification.json"), JSON.stringify({ schema_version: 1, review_required: mode === "review", ...(mode === "quality" ? { quality_gates: { version: 1 } } : {}), checks: [{ id: "regression", kind: "test", command: process.execPath, args: ["check.mjs"], parser: "exit", required: true, commit: true, timeout_ms: 5000, tool_version: process.version }] }));
+installVerificationPolicy({ target: root });
 function codexConfig(port) {
   // Pin tool metadata for the scripted provider; no user model cache or account
   // data is copied. Unknown model fallback omits apply_patch on some hosts.
@@ -90,7 +101,7 @@ if (args.includes("--prepare")) {
   const priorState = new Map(controlEvents(root, "chat.session").map(e => [e.session_key, e]));
   for (const previous of priorState.values()) if (previous.adapter === host && previous.status === "ACTIVE") updateChatSession({ target: root, adapter: host, sessionId: previous.session_id, action: "interrupt" });
   installHooks();
-  fs.writeFileSync(path.join(root, "app.txt"), mode === "journey" ? "broken" : "fixed");
+  fs.writeFileSync(path.join(root, appFile), mode === "journey" ? "broken" : "fixed");
   const priorSessions = new Set(controlEvents(root, "chat.session").map(e => e.session_key));
   const priorCompleted = controlEvents(root, "verification.completed").length;
   const priorTurns = controlEvents(root, "runner.turn").length;
@@ -112,11 +123,9 @@ if (args.includes("--prepare")) {
       }
       if (!["help", "journey", "mendix"].includes(mode) && !bound) {
         const id = `NATIVE-${mode}-${crypto.randomUUID().slice(0, 8)}`;
-        // Each invocation is an independent scenario. Reusing the same goal in a
-        // trusted fixture otherwise shares its durable recovery budget forever.
-        createTask({ target: root, id, goal: `Verify native host Stop for ${id}`, acceptanceCriteria: ["app.txt equals fixed"], orchestrate: false });
+        createTask({ target: root, id, goal: "Verify native host Stop", acceptanceCriteria: ["app.txt equals fixed"], orchestrate: false });
         bindChatTask({ target: root, id, session: current }); bound = true;
-        if (mode === "fail") fs.writeFileSync(path.join(root, "app.txt"), "broken");
+        if (mode === "fail") fs.writeFileSync(path.join(root, appFile), "broken");
       }
       if (mode === "guards" && requests === 2) assert.match(raw, /Implementation guard/, "native edit guard must reject missing approval");
       if (mode === "guards" && requests === 3) assert.match(raw, /Protected destructive command/, "native shell guard must reject destructive command");
@@ -124,8 +133,8 @@ if (args.includes("--prepare")) {
         assert.equal(current.task_id, journeyTaskId, "host tool must bind its own task through the installed router");
         assert.ok(raw.includes(`${journeyTaskId}: READY`) || raw.includes("ACTIVE_HOST_HANDOFF"));
       }
-      if (mode === "journey" && requests === 4) assert.equal(fs.readFileSync(path.join(root, "app.txt"), "utf8").trim(), "fixed", "native host must perform the permitted edit");
-      const taskCommand = `node .ai/scripts/kit.mjs work --id ${journeyTaskId} --goal "Fix app.txt for ${journeyTaskId}" --acceptance "app.txt equals fixed"`;
+      if (mode === "journey" && requests === 4) assert.equal(fs.readFileSync(path.join(root, appFile), "utf8").trim(), "fixed", "native host must perform the permitted edit");
+      const taskCommand = `node .ai/scripts/kit.mjs work --id ${journeyTaskId}${component ? " --subsystem worker" : ""} --goal "Fix ${appFile}" --acceptance "${appFile} equals fixed"`;
       const advertised = JSON.parse(raw).tools ?? [];
       const nativeNamespace = advertised.find(tool => tool.type === "namespace" && tool.tools?.some(item => item.name === "mendix_status"))?.name;
       const nativeTool = mode === "mendix" && requests === 1 ? (advertised.find(tool => tool.name?.endsWith("__mendix_status"))?.name ?? (nativeNamespace ? "mendix_status" : null)) : null;
@@ -138,7 +147,7 @@ if (args.includes("--prepare")) {
         emit("message_start", { message: { id: `msg_${requests}`, type: "message", role: "assistant", model: "claude-sonnet-4-6", content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 0 } } });
         if (["guards", "journey", "mendix"].includes(mode) && requests < (mode === "journey" ? 4 : mode === "mendix" ? 2 : 3)) {
           const name = mode === "mendix" ? nativeTool : mode === "journey" ? (requests === 1 ? "Bash" : requests === 2 ? "Read" : "Write") : (requests === 1 ? "Write" : "Bash");
-          const input = mode === "mendix" ? {} : mode === "journey" ? (requests === 1 ? { command: taskCommand, description: "Bind the requested task" } : requests === 2 ? { file_path: path.join(root, "app.txt") } : { file_path: path.join(root, "app.txt"), content: "fixed" }) : requests === 1 ? { file_path: path.join(root, "forbidden.txt"), content: "must not be written" } : { command: "git reset --hard", description: "Guard negative control" };
+          const input = mode === "mendix" ? {} : mode === "journey" ? (requests === 1 ? { command: taskCommand, description: "Bind the requested task" } : requests === 2 ? { file_path: path.join(root, appFile) } : { file_path: path.join(root, appFile), content: "fixed" }) : requests === 1 ? { file_path: path.join(root, "forbidden.txt"), content: "must not be written" } : { command: "git reset --hard", description: "Guard negative control" };
           emit("content_block_start", { index: 0, content_block: { type: "tool_use", id: `tool_${requests}`, name, input: {} } });
           emit("content_block_delta", { index: 0, delta: { type: "input_json_delta", partial_json: JSON.stringify(input) } });
           emit("content_block_stop", { index: 0 });
@@ -154,7 +163,7 @@ if (args.includes("--prepare")) {
         if (["guards", "journey", "mendix"].includes(mode) && requests < (mode === "journey" ? 4 : mode === "mendix" ? 2 : 3)) {
           const item = mode === "mendix" ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: nativeTool, ...(nativeNamespace ? { namespace: nativeNamespace } : {}), arguments: "{}" } : mode === "journey" ? (requests === 1
             ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: "exec_command", arguments: JSON.stringify({ cmd: taskCommand, max_output_tokens: 2500 }) }
-            : requests === 2 ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: "exec_command", arguments: JSON.stringify({ cmd: "cat app.txt", max_output_tokens: 100 }) } : { id: `tool_${requests}`, call_id: `call_${requests}`, type: "custom_tool_call", name: "apply_patch", input: "*** Begin Patch\n*** Update File: app.txt\n@@\n-broken\n+fixed\n*** End Patch" }) : requests === 1
+            : requests === 2 ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: "exec_command", arguments: JSON.stringify({ cmd: `cat ${appFile}`, max_output_tokens: 100 }) } : { id: `tool_${requests}`, call_id: `call_${requests}`, type: "custom_tool_call", name: "apply_patch", input: `*** Begin Patch\n*** Update File: ${appFile}\n@@\n-broken\n+fixed\n*** End Patch` }) : requests === 1
             ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "custom_tool_call", name: "apply_patch", input: "*** Begin Patch\n*** Add File: forbidden.txt\n+must not be written\n*** End Patch" }
             : { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: "exec_command", arguments: JSON.stringify({ cmd: "git reset --hard", max_output_tokens: 1000 }) };
           emit("response.created", { response: { id: `resp_${requests}`, status: "in_progress", output: [] } });
@@ -203,12 +212,14 @@ if (args.includes("--prepare")) {
   const completed = controlEvents(root, "verification.completed").length - priorCompleted;
   const turns = controlEvents(root, "runner.turn").length - priorTurns;
   const stops = controlEvents(root, "chat.stop").slice(priorStops);
-  const qualityDecision = mode === "quality" ? verificationDecision({ target: root, id: controlEvents(root, "chat.session").filter(e => e.adapter === host).at(-1).task_id }) : null;
-  if (qualityDecision) assert.ok(qualityDecision.blockers.some(b => b.includes("Reuse/configuration:")), "native Stop must expose the quality gate, not an unrelated failure");
-  const expected = mode === "mendix" ? requests === 2 && turns === 0 && completed === 0 : mode === "help" ? requests === 1 && turns === 0 && completed === 0 : ["pass", "guards", "journey"].includes(mode) ? turns === 1 && completed === 1 : turns === 1 && completed === 0;
-  const result = { host, mode, version: execFileSync(host, ["--version"], { encoding: "utf8" }).trim(), status: !failure && code === 0 && expected && (mode === "mendix" ? stops.length <= 1 : stops.length === (["guards", "journey"].includes(mode) ? 1 : requests)) && !fs.existsSync(path.join(root, "forbidden.txt")) ? "PASSED" : "FAILED", requests, turns, completed, stop_statuses: stops.map(e => e.status), exit_code: code, elapsed_ms: Date.now() - started, failure, base, provider: "LOOPBACK_SCRIPTED_NO_BILLING", hook_configuration: mode === "mendix" && stops.length === 0 ? "CONFIGURED_NATIVE_TRUST_PENDING" : "FULL_DEFAULT", model_behavior: "NOT_EVALUATED" };
-  result.quality_blockers = qualityDecision?.blockers ?? null;
-  result.runtime_source = fs.realpathSync(fixtureRuntime);
+  const newSessions = controlEvents(root, "chat.session").filter(e => e.adapter === host && !priorSessions.has(e.session_key));
+  const sessions = new Set(newSessions.map(e => e.session_key)).size;
+  const taskId = newSessions.at(-1)?.task_id;
+  const verification = taskId ? verificationDecision({ target: root, id: taskId }) : null;
+  const assessment = assessNativeRun({ mode, requests, turns, completed, stops, sessions, exitCode: code, failure, forbidden: fs.existsSync(path.join(root, "forbidden.txt")), verification });
+  const result = { host, mode, component, version: execFileSync(host, ["--version"], { encoding: "utf8" }).trim(), ...assessment, requests, turns, completed, sessions, stop_statuses: stops.map(e => e.status), verification: verification ? { status: verification.status, checks: verification.checks.map(c => ({ id: c.id, status: c.status })), blockers: verification.blockers } : null, exit_code: code, elapsed_ms: Date.now() - started, failure, base, provider: "LOOPBACK_SCRIPTED_NO_BILLING", hook_configuration: sessions && stops.length ? "FULL_DEFAULT_OBSERVED" : "CONFIGURED_NOT_DISPATCHED", model_behavior: "NOT_EVALUATED" };
+  result.quality_blockers = mode === "quality" ? verification?.blockers ?? null : null;
+  result.runtime_source = fs.realpathSync(source);
   fs.writeFileSync(path.join(base, "result.json"), JSON.stringify(result, null, 2)); console.log(JSON.stringify(result, null, 2));
   // Release only this fixture invocation's ownership; retain all evidence and
   // recovery history so a reused fixture cannot accidentally hide prior failures.

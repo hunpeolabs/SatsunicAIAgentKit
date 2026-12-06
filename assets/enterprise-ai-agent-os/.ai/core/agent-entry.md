@@ -6,7 +6,7 @@ task continuity and verification underneath it. Users describe goals in natural
 language. Do not require kit commands, task IDs, skill names or a workflow menu.
 For intake, help, corrections and resume, follow `.ai/core/chat-workflow.md`.
 Use English unless the user explicitly requests another language. Keep progress
-and results in the same conversation. Before sending user-facing text, apply
+and results in the same conversation. Before sending user-facing text,
 choose the message profile in `.ai/core/output-contract.md`, then apply
 `.ai/skills-src/humanize-writing/SKILL.md` in agent-output mode.
 

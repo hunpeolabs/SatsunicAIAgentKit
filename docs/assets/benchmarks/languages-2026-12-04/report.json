@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v24.23.0",
+  "scope": "DISPOSABLE_NATIVE_PROJECTS",
+  "work": "/var/folders/6g/9r8lrj_90sn7yy_57xl51skc0000gn/T/aak-language-projects-ToeyHq",
+  "scenarios": [
+    {
+      "name": "python-unittest",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "python-tests",
+          "command": "python3",
+          "args": [
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "*test*.py"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "python-playwright",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "python-tests",
+          "command": "./.venv/bin/python",
+          "args": [
+            "-m",
+            "pytest",
+            "-q",
+            "--tracing",
+            "retain-on-failure"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "javascript",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "test",
+          "command": "npm",
+          "args": [
+            "run",
+            "test"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "typescript",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "typecheck",
+          "command": "npm",
+          "args": [
+            "run",
+            "typecheck"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "test",
+          "command": "npm",
+          "args": [
+            "run",
+            "test"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "rust",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "rust-format",
+          "command": "cargo",
+          "args": [
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "rust-check",
+          "command": "cargo",
+          "args": [
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--locked"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "rust-tests",
+          "command": "cargo",
+          "args": [
+            "test",
+            "--workspace",
+            "--locked"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "c",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "native-configure",
+          "command": "cmake",
+          "args": [
+            "-S",
+            ".",
+            "-B",
+            ".ai-agent-kit/build/cmake",
+            "-DBUILD_TESTING=ON"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "native-build",
+          "command": "cmake",
+          "args": [
+            "--build",
+            ".ai-agent-kit/build/cmake",
+            "--config",
+            "Debug"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "native-tests",
+          "command": "ctest",
+          "args": [
+            "--test-dir",
+            ".ai-agent-kit/build/cmake",
+            "-C",
+            "Debug",
+            "--output-on-failure",
+            "--no-tests=error"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "cpp",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "native-configure",
+          "command": "cmake",
+          "args": [
+            "-S",
+            ".",
+            "-B",
+            ".ai-agent-kit/build/cmake",
+            "-DBUILD_TESTING=ON"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "native-build",
+          "command": "cmake",
+          "args": [
+            "--build",
+            ".ai-agent-kit/build/cmake",
+            "--config",
+            "Debug"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "native-tests",
+          "command": "ctest",
+          "args": [
+            "--test-dir",
+            ".ai-agent-kit/build/cmake",
+            "-C",
+            "Debug",
+            "--output-on-failure",
+            "--no-tests=error"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "dart",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "dart-format",
+          "command": "dart",
+          "args": [
+            "format",
+            "--output=none",
+            "--set-exit-if-changed",
+            "."
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "dart-analyze",
+          "command": "dart",
+          "args": [
+            "analyze"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "dart-tests",
+          "command": "dart",
+          "args": [
+            "test"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "swift",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "swift-build",
+          "command": "swift",
+          "args": [
+            "build"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "swift-tests",
+          "command": "swift",
+          "args": [
+            "test"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    },
+    {
+      "name": "java",
+      "status": "PASSED",
+      "checks": [
+        {
+          "id": "maven-tests",
+          "command": "mvn",
+          "args": [
+            "-B",
+            "-ntp",
+            "test"
+          ],
+          "status": "PASSED"
+        },
+        {
+          "id": "maven-package",
+          "command": "mvn",
+          "args": [
+            "-B",
+            "-ntp",
+            "package",
+            "-DskipTests"
+          ],
+          "status": "PASSED"
+        }
+      ],
+      "policy": "PINNED",
+      "policyAfterBuild": "UNCHANGED",
+      "positive": "PASSED",
+      "negative": "PASSED"
+    }
+  ],
+  "status": "PASSED"
+}

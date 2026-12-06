@@ -1,0 +1,23 @@
+version: 1
+id: swift
+name: Swift Quality Profile
+detect:
+  files:
+    - "Package.swift"
+    - "Package.resolved"
+    - "*.xcodeproj"
+    - "*.xcworkspace"
+preferred_commands:
+  verification:
+    - "swift build"
+    - "swift test"
+    - "xcodebuild test -scheme <reviewed-scheme> -destination <reviewed-destination>"
+required_review:
+  - "Swift language mode, deployment target and SDK compatibility"
+  - "actor isolation, Sendable, data races and cancellation"
+  - "ARC retain cycles, weak captures and observer cleanup"
+  - "main actor UI work, task lifetime and error propagation"
+  - "Xcode scheme, signing, simulator/device and entitlements; never guess production signing"
+reject_if:
+  - "Required checks are missing, failed, stale, or report no executed tests"
+  - "The report claims runtime behavior from compilation or model validation alone"

@@ -91,7 +91,7 @@ export function verificationDiffBase(root, policy) {
 export function resourceSource(file) {
   return !/(^|\/)(?:docs?|tests?|__tests__|fixtures|node_modules|dist|build|coverage|\.ai|\.ai-agent-kit|\.git|\.agents|\.claude|\.codex|\.cursor|\.github|\.windsurf|\.cline)(\/|$)/i.test(file)
     && !/(?:\.test|\.spec)\.[^.]+$/i.test(file)
-    && /\.(?:[cm]?[jt]sx?|java|kt|py|go|rs|cs|cpp|c|h|rb|php|swift|dart|scala|exs?|vue|svelte|wasm|sql|prisma|graphql|ya?ml|json|toml|xml)$/i.test(file);
+    && /\.(?:[cm]?[jt]sx?|java|kt|py|go|rs|cs|cpp|cc|cxx|c|h|hpp|hxx|rb|php|swift|dart|scala|exs?|vue|svelte|wasm|sql|prisma|graphql|ya?ml|json|toml|xml)$/i.test(file);
 }
 
 export function assessResourceRequirements(root, policy, impact, intent = "") {

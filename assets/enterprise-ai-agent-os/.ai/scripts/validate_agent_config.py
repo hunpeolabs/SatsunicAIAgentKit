@@ -337,8 +337,42 @@ def parse_frontmatter(path: Path, errors: list[str]) -> dict[str, str]:
     return data
 
 
+def unselected_language_profile(root: Path, rel: str) -> bool:
+    optional = {"go", "java", "python", "typescript-javascript", "frontend-html-css", "rust", "c-cpp", "dart", "swift", "mendix"}
+    if not rel.startswith(".ai/quality-profiles/") or Path(rel).stem not in optional:
+        return False
+    metadata = root / ".ai-agent-kit" / "installation.json"
+    try:
+        selection = json.loads(metadata.read_text(encoding="utf-8")).get("languageSelection", {})
+        return selection.get("mode") == "project" and isinstance(selection.get("paths"), list) and rel not in selection["paths"]
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def unselected_adapter_path(root: Path, rel: str) -> bool:
+    """Source catalogs validate every adapter; installations validate their selection."""
+    metadata = root / ".ai-agent-kit" / "installation.json"
+    if not metadata.exists():
+        return False
+    try:
+        installed = json.loads(read(metadata))
+        selected = installed["adapters"]
+        registry = json.loads(read(root / ".ai/adapters/registry.json"))["adapters"]
+        if not isinstance(selected, dict) or not any(value is True for value in selected.values()):
+            return False
+        owners = [adapter["id"] for adapter in registry if
+                  rel in adapter["exact_paths"] or
+                  any(rel.startswith(prefix) for prefix in adapter["path_prefixes"]) or
+                  any(rel.startswith(prefix + "/") for prefix in adapter["skill_roots"])]
+        return bool(owners) and not any(selected.get(owner) is True for owner in owners)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def validate_required_files(root: Path, errors: list[str]) -> None:
     for rel in required_paths():
+        if unselected_language_profile(root, rel) or unselected_adapter_path(root, rel):
+            continue
         if not (root / rel).exists():
             fail(errors, f"required path missing: {rel}")
 
@@ -367,6 +401,8 @@ def validate_root_links(root: Path, errors: list[str]) -> None:
         ".ai/skills-src/",
     ]
     for root_file in ["AGENTS.md", "CLAUDE.md"]:
+        if unselected_adapter_path(root, root_file):
+            continue
         text = read(root / root_file)
         for link in expected_links:
             if link not in text:
@@ -410,6 +446,8 @@ def validate_skills(root: Path, errors: list[str]) -> None:
                 root / ".github" / "skills",
             ]:
                 dest = dest_root / name / resource_rel
+                if unselected_adapter_path(root, dest.relative_to(root).as_posix()):
+                    continue
                 if not dest.exists():
                     fail(errors, f"missing generated skill resource: {dest.relative_to(root)}")
                 elif read(dest) != expected:
@@ -426,6 +464,8 @@ def validate_json_toml(root: Path, errors: list[str]) -> None:
         root / ".ai" / "templates" / "seo-geo-contract.example.json",
         root / ".ai" / "evals" / "e2e" / "seo-geo-contract-invalid.json",
     ]:
+        if unselected_adapter_path(root, json_file.relative_to(root).as_posix()):
+            continue
         try:
             json.loads(read(json_file))
         except Exception as exc:  # noqa: BLE001
@@ -436,6 +476,8 @@ def validate_json_toml(root: Path, errors: list[str]) -> None:
         fail(errors, "Python 3.11+ tomllib is required to validate TOML files")
         return
     for toml_file in toml_files:
+        if unselected_adapter_path(root, toml_file.relative_to(root).as_posix()):
+            continue
         try:
             tomllib.loads(read(toml_file))
         except Exception as exc:  # noqa: BLE001
@@ -452,39 +494,57 @@ def validate_manifest_paths(root: Path, errors: list[str]) -> None:
 
 
 def validate_hooks(root: Path, errors: list[str]) -> None:
-    hooks_file = root / ".codex" / "hooks.json"
-    try:
-        hooks = json.loads(read(hooks_file))
-    except Exception:
-        return
-    commands: list[str] = []
-    for groups in hooks.get("hooks", {}).values():
-        for group in groups:
-            for hook in group.get("hooks", []):
-                command = hook.get("command", "")
-                command_windows = hook.get("commandWindows", "")
-                if command:
-                    commands.append(command)
-                if command_windows:
-                    commands.append(command_windows)
-    for command in commands:
-        lowered = command.lower()
-        if any(term in lowered for term in ["curl ", "wget ", "invoke-webrequest", "http://", "https://", "iex "]):
-            fail(errors, f"hook command appears to use network or download execution: {command}")
-        match = re.search(r"(\.ai[\\/ ]scripts[\\/][A-Za-z0-9_.-]+\.(?:py|mjs))", command)
-        if match:
-            rel = match.group(1).replace(" ", "/").replace("\\", "/")
-            if not (root / rel).exists():
-                fail(errors, f"hook references missing script: {rel}")
-    joined = "\n".join(commands)
-    if "bootstrap-repository-intelligence" not in joined and "check-repository-intelligence" not in joined and not re.search(r"host_hook\.mjs (?:claude|codex) session", joined):
-        fail(errors, "session hooks do not invoke the Repository Intelligence Gate")
-    if "validate_implementation_approval.py --hook" not in joined and not re.search(r"host_hook\.mjs (?:claude|codex) approval", joined):
-        fail(errors, "pre-tool hooks do not enforce tracked implementation approval")
-    if "enforce_command_policy.py --hook" not in joined and not re.search(r"host_hook\.mjs (?:claude|codex) command", joined):
-        fail(errors, "pre-tool hooks do not enforce command policy")
-    if "governed_action_gateway.mjs" not in joined and not re.search(r"host_hook\.mjs (?:claude|codex) gateway", joined):
-        fail(errors, "pre-tool hooks do not invoke the universal action gateway")
+    for adapter, rel in [("codex", ".codex/hooks.json"), ("claude", ".claude/settings.json")]:
+        if unselected_adapter_path(root, rel):
+            continue
+        try:
+            document = json.loads(read(root / rel))
+            hooks = document.get("hooks") if isinstance(document, dict) else None
+            if not isinstance(hooks, dict):
+                raise ValueError("hooks must be an event object")
+        except Exception as exc:
+            fail(errors, f"{rel}: invalid hooks: {exc}")
+            continue
+        commands_by_event: dict[str, list[str]] = {}
+        for event, groups in hooks.items():
+            commands: list[str] = []
+            commands_by_event[event] = commands
+            if not isinstance(groups, list):
+                fail(errors, f"{rel}: {event} hook groups must be an array")
+                continue
+            for group in groups:
+                if not isinstance(group, dict) or not isinstance(group.get("hooks"), list):
+                    fail(errors, f"{rel}: {event} hook group must contain a hooks array")
+                    continue
+                for hook in group["hooks"]:
+                    if not isinstance(hook, dict):
+                        fail(errors, f"{rel}: {event} hook must be an object")
+                        continue
+                    for key in ["command", "commandWindows"]:
+                        command = hook.get(key)
+                        if command is None:
+                            continue
+                        if not isinstance(command, str):
+                            fail(errors, f"{rel}: {event} hook {key} must be a string")
+                            continue
+                        if hook.get("type") == "command":
+                            commands.append(command)
+                        lowered = command.lower()
+                        if any(term in lowered for term in ["curl ", "wget ", "invoke-webrequest", "http://", "https://", "iex "]):
+                            fail(errors, f"{rel}: hook command appears to use network or download execution: {command}")
+                        match = re.search(r"(\.ai[\\/ ]scripts[\\/][A-Za-z0-9_.-]+\.(?:py|mjs))", command)
+                        if match:
+                            script = match.group(1).replace(" ", "/").replace("\\", "/")
+                            if not (root / script).is_file():
+                                fail(errors, f"{rel}: hook references missing script: {script}")
+        required = {"SessionStart": ["session"], "PreToolUse": ["approval", "command", "gateway"], "Stop": ["stop"], "SessionEnd": ["session"]}
+        if adapter == "codex":
+            required["Interrupt"] = ["session"]
+        for event, actions in required.items():
+            for action in actions:
+                pattern = rf"(?:^|[\s/])host_hook\.mjs\s+{adapter}\s+{action}(?:\s|$)"
+                if not any(re.search(pattern, command) for command in commands_by_event.get(event, [])):
+                    fail(errors, f"{rel}: {event} hooks must invoke host_hook.mjs {adapter} {action}")
 
 
 def validate_delivery_templates(root: Path, errors: list[str]) -> None:
@@ -884,6 +944,8 @@ def validate_code_quality_profiles(root: Path, errors: list[str]) -> None:
     }
     profile_root = root / ".ai" / "quality-profiles"
     for filename, fragments in profiles.items():
+        if unselected_language_profile(root, f".ai/quality-profiles/{filename}"):
+            continue
         path = profile_root / filename
         if not path.exists():
             fail(errors, f"quality profile missing: {path.relative_to(root)}")
@@ -1020,27 +1082,29 @@ def validate_native_adapters(root: Path, errors: list[str]) -> None:
         ".continue/rules/ai-agent-kit.md",
     ]
     for rel in adapter_files:
+        if unselected_adapter_path(root, rel):
+            continue
         text = read(root / rel)
         for fragment in [".ai/", "approval", "quality"]:
             if fragment.lower() not in text.lower():
                 fail(errors, f"{rel} missing adapter contract fragment: {fragment}")
 
-    cursor = parse_frontmatter(root / ".cursor" / "rules" / "ai-agent-kit.mdc", errors)
-    if cursor.get("alwaysApply") != "true":
-        fail(errors, "Cursor adapter must always apply the shared contract")
+    for rel, label in [(".cursor/rules/ai-agent-kit.mdc", "Cursor"), (".continue/rules/ai-agent-kit.md", "Continue")]:
+        if not unselected_adapter_path(root, rel):
+            data = parse_frontmatter(root / rel, errors)
+            if data.get("alwaysApply") != "true":
+                fail(errors, f"{label} adapter must always apply the shared contract")
 
-    continuation = parse_frontmatter(root / ".continue" / "rules" / "ai-agent-kit.md", errors)
-    if continuation.get("alwaysApply") != "true":
-        fail(errors, "Continue adapter must always apply the shared contract")
+    if not unselected_adapter_path(root, ".aider.conf.yml"):
+        aider = read(root / ".aider.conf.yml")
+        for fragment in ["read:", "CONVENTIONS.md"]:
+            if fragment not in aider:
+                fail(errors, f"Aider adapter missing: {fragment}")
 
-    aider = read(root / ".aider.conf.yml")
-    for fragment in ["read:", "CONVENTIONS.md"]:
-        if fragment not in aider:
-            fail(errors, f"Aider adapter missing: {fragment}")
-
-    gemini = read(root / "GEMINI.md")
-    if "@./.ai/core/required-workflow.md" not in gemini:
-        fail(errors, "Gemini adapter must import the required workflow")
+    if not unselected_adapter_path(root, "GEMINI.md"):
+        gemini = read(root / "GEMINI.md")
+        if "@./.ai/core/required-workflow.md" not in gemini:
+            fail(errors, "Gemini adapter must import the required workflow")
 
 
 def validate_repository_intelligence(root: Path, errors: list[str], quick: bool) -> None:
@@ -1065,6 +1129,8 @@ def validate_repository_intelligence(root: Path, errors: list[str], quick: bool)
             fail(errors, f"repository intelligence gate missing: {fragment}")
 
     for root_file in ["AGENTS.md", "CLAUDE.md", "AI_AGENT_TEAM_GUIDE.md"]:
+        if unselected_adapter_path(root, root_file):
+            continue
         text = read(root / root_file)
         for fragment in ["Repository Intelligence Gate", "CodeGraph", "CocoIndex", "DEGRADED"]:
             if fragment not in text:
@@ -1122,7 +1188,7 @@ def validate_repository_intelligence(root: Path, errors: list[str], quick: bool)
             fail(errors, f"required workflow missing repository intelligence fragment: {fragment}")
 
     mcp_text = read(root / ".mcp.json")
-    if "codegraph" not in mcp_text or "cocoindex-code" not in mcp_text:
+    if not (root / ".ai-agent-kit/installation.json").exists() and ("codegraph" not in mcp_text or "cocoindex-code" not in mcp_text):
         fail(errors, ".mcp.json must configure codegraph and cocoindex-code")
 
     if quick:
@@ -1257,12 +1323,16 @@ def validate_instruction_budgets(root: Path, errors: list[str]) -> None:
         "CONVENTIONS.md": 8 * 1024,
     }
     for rel, limit in budgets.items():
+        if unselected_adapter_path(root, rel):
+            continue
         size = (root / rel).stat().st_size
         if size > limit:
             fail(errors, f"{rel} exceeds {limit} byte budget: {size}")
 
 
 def validate_codex_rules_available(root: Path, errors: list[str], quick: bool) -> None:
+    if unselected_adapter_path(root, ".codex/rules/default.rules"):
+        return
     rules = root / ".codex" / "rules" / "default.rules"
     text = read(rules)
     for required in ["prefix_rule(", "match = [", "not_match = [", "decision = \"forbidden\"", "decision = \"prompt\""]:
@@ -1341,6 +1411,10 @@ def validate(quick: bool = False) -> int:
     root = repo_root()
     errors: list[str] = []
     validate_required_files(root, errors)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
     validate_yaml_files(root, errors)
     validate_root_links(root, errors)
     validate_skills(root, errors)

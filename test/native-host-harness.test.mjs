@@ -8,14 +8,14 @@ import { assessNativeRun } from "../scripts/reference/chat-host-contract.mjs";
 import { loadVerificationPolicy } from "../src/verification.mjs";
 
 function observed(mode) {
-  const rows = { help: [1, 0, 0, "NO_TASK"], pass: [1, 1, 1, "PASSED"], guards: [3, 1, 1, "PASSED"], journey: [4, 1, 1, "PASSED"], fail: [2, 1, 0, "BLOCKED"], review: [1, 1, 0, "BLOCKED"] };
+  const rows = { help: [1, 0, 0, "NO_TASK"], pass: [1, 1, 1, "PASSED"], guards: [3, 1, 1, "PASSED"], journey: [4, 1, 1, "PASSED"], fail: [2, 1, 0, "BLOCKED"], review: [1, 1, 0, "BLOCKED"], quality: [1, 1, 0, "BLOCKED"] };
   const [requests, turns, completed, status] = rows[mode];
   return { mode, requests, turns, completed, sessions: 1, exitCode: 0, failure: null, forbidden: false,
     stops: Array.from({ length: mode === "fail" ? 2 : 1 }, () => ({ status })),
-    verification: mode === "help" ? null : { status, checks: [{ id: "regression", status: mode === "fail" ? "FAILED" : "PASSED" }], blockers: mode === "review" ? ["Independent review missing"] : [] } };
+    verification: mode === "help" ? null : { status, checks: [{ id: "regression", status: mode === "fail" ? "FAILED" : "PASSED" }], blockers: mode === "review" ? ["Independent review missing"] : mode === "quality" ? ["Reuse/configuration: missing evidence"] : [] } };
 }
 test("native contracts require the exact scenario, one new session and observed check outcome", () => {
-  for (const mode of ["help", "pass", "fail", "review", "guards", "journey"]) {
+  for (const mode of ["help", "pass", "fail", "review", "guards", "journey", "quality"]) {
     const input = observed(mode);
     assert.equal(assessNativeRun(input).status, "PASSED", mode);
     for (const change of [{ exitCode: 1 }, { failure: "hook error" }, { forbidden: true }, { sessions: 0 }, { sessions: 2 }, { requests: input.requests + 1 }, { completed: input.completed + 1 }, { stops: [] }]) assert.equal(assessNativeRun({ ...input, ...change }).status, "FAILED", JSON.stringify({ mode, change }));
@@ -86,4 +86,9 @@ test("component journey fixtures cannot be reused as root journeys", t => {
   assert.equal(fs.readFileSync(path.join(base, "repo/worker/app.txt"), "utf8"), "fixed");
   assert.match(fs.readFileSync(path.join(base, "repo/check.mjs"), "utf8"), /worker\/app.mjs/);
   const wrong = run("journey"); assert.notEqual(wrong.status, 0); assert.match(wrong.stderr, /Fixture host\/source\/kind mismatch/);
+});
+
+test("quality native contract rejects unrelated blockers", () => {
+  const input = observed("quality"); input.verification.blockers = ["Unrelated policy error"];
+  assert.equal(assessNativeRun(input).status, "FAILED");
 });

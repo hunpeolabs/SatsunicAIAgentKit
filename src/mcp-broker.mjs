@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
+import { presentOutput } from "./context-output.mjs";
 import {
   actionDigest,
   redactSensitive
@@ -175,6 +176,7 @@ export function authorizeMcpRequest(options, deps = {}) {
 }
 
 export function executeMcpRequest(options, executor, deps = {}) {
+  if (options.outputMode != null && !["inline", "reference"].includes(options.outputMode)) throw new Error("MCP output mode must be inline or reference.");
   const authorization = authorizeMcpRequest(options, deps);
   if (authorization.decision !== "allow") return authorization;
   const credentials = deps.credentialProvider ? deps.credentialProvider({
@@ -204,7 +206,7 @@ export function executeMcpRequest(options, executor, deps = {}) {
   });
   return {
     status: "completed",
-    result: sanitizedResult,
+    ...presentOutput({ ...options, source: `mcp:${options.server.id}/${options.tool}` }, sanitizedResult),
     authorization_receipt_hash: authorization.receipt_hash,
     execution_receipt_hash: execution.receipt_hash,
     verification_receipt_hash: verification.receipt_hash

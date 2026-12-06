@@ -147,6 +147,19 @@ if (args.includes("--prepare")) {
         if (mendixContext) assert.ok(raw.includes("Administration.Account") && raw.includes("absenceProvesUnused") && raw.includes("resultRef"), "host must return actual bounded Mendix context");
         else assert.ok(raw.includes("MCP_REQUEST_OBSERVED") && raw.includes("PedApp.mpr"), "host must return actual Mendix model status");
       }
+      if (mode === "guards" && requests === 2) assert.match(raw, /Implementation guard/, "native edit guard must reject missing approval");
+      if (mode === "guards" && requests === 3) assert.match(raw, /Protected destructive command/, "native shell guard must reject destructive command");
+      if (mode === "journey" && requests === 2) {
+        assert.equal(current.task_id, journeyTaskId, "host tool must bind its own task through the installed router");
+        assert.ok(raw.includes(`${journeyTaskId}: READY`) || raw.includes("ACTIVE_HOST_HANDOFF"));
+      }
+      if (mode === "journey" && requests === 4) assert.equal(fs.readFileSync(path.join(root, appFile), "utf8").trim(), "fixed", "native host must perform the permitted edit");
+      const taskCommand = `node .ai/scripts/kit.mjs work --id ${journeyTaskId}${component ? " --subsystem worker" : ""} --goal "Fix ${appFile}" --acceptance "${appFile} equals fixed"`;
+      const advertised = JSON.parse(raw).tools ?? [];
+      const nativeNamespace = advertised.find(tool => tool.type === "namespace" && tool.tools?.some(item => item.name === "mendix_status"))?.name;
+      const nativeTool = mode === "mendix" && requests === 1 ? (advertised.find(tool => tool.name?.endsWith("__mendix_status"))?.name ?? (nativeNamespace ? "mendix_status" : null)) : null;
+      if (mode === "mendix" && requests === 1) assert.ok(nativeTool, "host must expose the installed Mendix MCP tool");
+      if (mode === "mendix" && requests === 2) assert.ok(raw.includes("MCP_REQUEST_OBSERVED") && raw.includes("PedApp.mpr"), "host must return actual Mendix model status");
       const text = "Fixture response. Completion is determined by the kit verifier.";
       res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });
       const emit = (type, value) => res.write(`event: ${type}\ndata: ${JSON.stringify({ type, ...value })}\n\n`);

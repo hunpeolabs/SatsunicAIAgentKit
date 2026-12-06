@@ -16,8 +16,10 @@ function provider(change = {}) {
 }
 test("post-publish sanity checks exact registry bytes and exercises a clean installed CLI", async () => {
   const calls = [];
-  const result = await verifyPublishedPackage(options, { fetch: provider(), execute: (command, args) => { calls.push([command, args]); return { status: 0, stdout: args.includes("--version") ? "1.5.0\n" : "fixture execution" }; } });
+  const result = await verifyPublishedPackage(options, { fetch: provider(), execute: (command, args, cwd, env) => { calls.push([command, args, env]); return { status: 0, stdout: args.includes("--version") ? "1.5.0\n" : "fixture execution" }; } });
   assert.equal(calls[0][0], "git"); assert.equal(calls[1][0], process.platform === "win32" ? "npm.cmd" : "npm");
+  assert.deepEqual(calls[1][2], { AI_AGENT_KIT_LANGUAGES: "python" });
+  for (const [, args] of calls.filter(([, args]) => args.includes("bootstrap"))) assert.equal(args[args.indexOf("--languages") + 1], "python");
   assert.equal(result.status, "PASSED"); assert.equal(result.evidence_level, "REGISTRY_READBACK_AND_CLEAN_INSTALL"); assert.ok(calls.some(([, args]) => args.includes("--dry-run"))); assert.ok(calls.some(([, args]) => args.includes("status"))); assert.ok(calls.some(([, args]) => args.includes("update")));
 });
 

@@ -53,6 +53,35 @@ try {
   execute(npmCommand, ["install", tarball], packedCliRoot, { env: { AI_AGENT_KIT_LANGUAGES: "python" } });
   const packedCli = path.join(packedCliRoot, "node_modules", "@hunpeolabs", "ai-agent-kit", "dist", "bin", "ai-agent-kit.mjs");
   const executePacked = (args, cwd, options) => execute(process.execPath, [packedCli, ...args], cwd, options);
+  const contextFixture = path.join(temporaryRoot, "context output fixture");
+  fs.mkdirSync(contextFixture);
+  execute("git", ["init"], contextFixture);
+  executePacked(["runtime", "task", "create", "--id", "OUTPUT-SMOKE", "--goal", "Preserve packaged output",
+    "--acceptance", "Recover complete failure log", "--approval-hash", "smoke-local", "--tool", "read", "--path", "src/**"], contextFixture);
+  const chatModule = path.join(packedCliRoot, "node_modules", "@hunpeolabs", "ai-agent-kit", "dist/src/chat-session.mjs");
+  // Release the packed native SQLite module before the later reinstall and
+  // cleanup: Windows keeps a loaded .node library locked for the process lifetime.
+  execute(process.execPath, ["--input-type=module", "-e", `
+    import { startChatSession, bindChatTask } from ${JSON.stringify(pathToFileURL(chatModule).href)};
+    const target = process.cwd();
+    const session = startChatSession({ target, adapter: "codex", sessionId: "packed-output" });
+    bindChatTask({ target, id: "OUTPUT-SMOKE", session });
+  `], contextFixture);
+  const contextCall = (args, input) => JSON.parse(executePacked(["context", ...args, "--id", "OUTPUT-SMOKE"], contextFixture,
+    { input, env: { AAK_HOST_ADAPTER: "codex", AAK_HOST_SESSION_ID: "packed-output" } }).stdout);
+  const log = "Tiếng Việt 🐈\n".repeat(1200) + "FAILED: packed sentinel\n";
+  const output = contextCall(["store", "--stdin", "--exit-code", "2"], log);
+  assert.equal(output.exit_code, 2);
+  assert.equal(output.is_error, true);
+  assert.match(contextCall(["search", "--ref", output.ref, "--query", "sentinel"]).hits[0].text, /FAILED/);
+  let outputOffset = 0, outputText = "";
+  do {
+    const page = contextCall(["read", "--ref", output.ref, "--offset", String(outputOffset)]);
+    outputText += page.text; outputOffset = page.next_offset;
+  } while (outputOffset !== null);
+  assert.equal(outputText, log);
+  assert.equal(contextCall(["resume"]).verification.status, "BLOCKED");
+  assert.ok(contextCall(["stats"]).retrieval_calls >= 3);
   const fixture = path.join(temporaryRoot, "fixture");
   fs.mkdirSync(fixture);
   execute("git", ["init"], fixture);

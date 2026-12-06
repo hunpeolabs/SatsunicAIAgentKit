@@ -37,6 +37,7 @@ import { getPackageVersion } from "./version.mjs";
 import { updateLatest } from "./update-latest.mjs";
 import { applyUpdate, planUpdate, renderUpdatePlan } from "./update.mjs";
 import { compileContext, inspectContextPack } from "./context-compiler.mjs";
+import { OUTPUT_ACTIONS, parseOutputArgs, runOutputCommand } from "./context-commands.mjs";
 import { listProductFlows, startProductFlow, recordProductDocument, bindProductContract, approveProductPlan, checkProduct, inspectProductFlow, renderProductFlow, productAgentHandoff, recordProductRelease, recordProductSanity, writeProductView } from "./product-flow.mjs";
 import { readDeliveryJson, deliveryFile } from "./delivery-evidence.mjs";
 import {
@@ -236,6 +237,9 @@ Usage:
   ai-agent-kit diff [--target <path>]
   ai-agent-kit update (--dry-run | --apply) [--latest | --resolutions <file>] [--target <path>]
   ai-agent-kit context compile|inspect --id <task-id> [--budget <tokens>] [--target <path>]
+  ai-agent-kit context store --id <task-id> --stdin [--source <label>] [--exit-code <code>]
+  ai-agent-kit context read|search --id <task-id> --ref <ref> [--offset <bytes>] [--query <text>]
+  ai-agent-kit context resume|stats|purge --id <task-id> [--apply]
   ai-agent-kit uninstall (--dry-run|--apply) [--target <path>]
   ai-agent-kit uninstall --recover <transaction-id> [--target <path>]
   ai-agent-kit tools plan [--target <path>]
@@ -606,7 +610,7 @@ export function parseRuntimeArgs(argv) {
     "--kind", "--statement", "--source", "--confidence", "--trigger", "--step", "--title",
     "--content", "--category", "--scope", "--source-commit", "--memory-id", "--approver",
     "--review-date", "--query", "--decision-token", "--execution-receipt-hash", "--status",
-    "--server", "--parameters", "--timeout-ms", "--registry", "--criterion", "--weight",
+    "--server", "--parameters", "--timeout-ms", "--registry", "--criterion", "--weight", "--output-mode",
     "--gate", "--summary", "--required", "--exit-code", "--format", "--required-gate",
     "--production-target", "--provider", "--model", "--usage-source", "--aggregation-mode",
     "--session-id", "--event-id", "--observed-at", "--service-tier", "--inference-geo",
@@ -1813,6 +1817,12 @@ export async function main(argv = process.argv.slice(2), io = console, deps = {}
     return result.status === "NEEDS_REVIEW" ? 1 : 0;
   }
   if (command === "context") {
+    if (OUTPUT_ACTIONS.includes(argv[1])) {
+      const { action, options } = parseOutputArgs(argv.slice(1));
+      const result = await runOutputCommand(action, options, deps);
+      io.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
     const { action, options } = parseContextArgs(argv.slice(1));
     const result = action === "compile" ? compileContext(options, deps) : inspectContextPack(options);
     io.log(JSON.stringify(result, null, 2));

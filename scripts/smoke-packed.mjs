@@ -4,7 +4,6 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { runSmokeCommand, NPM_UPDATE_SUITE_TIMEOUT_MS } from "./harness/smoke-command.mjs";
-import { spawnSync } from "node:child_process";
 
 const workspace = process.cwd();
 const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), "ai-agent-kit-packed-"));
@@ -55,9 +54,14 @@ try {
   executePacked(["runtime", "task", "create", "--id", "OUTPUT-SMOKE", "--goal", "Preserve packaged output",
     "--acceptance", "Recover complete failure log", "--approval-hash", "smoke-local", "--tool", "read", "--path", "src/**"], contextFixture);
   const chatModule = path.join(packedCliRoot, "node_modules", "@hunpeolabs", "ai-agent-kit", "dist/src/chat-session.mjs");
-  const { startChatSession, bindChatTask } = await import(pathToFileURL(chatModule).href);
-  const outputSession = startChatSession({ target: contextFixture, adapter: "codex", sessionId: "packed-output" });
-  bindChatTask({ target: contextFixture, id: "OUTPUT-SMOKE", session: outputSession });
+  // Release the packed native SQLite module before the later reinstall and
+  // cleanup: Windows keeps a loaded .node library locked for the process lifetime.
+  execute(process.execPath, ["--input-type=module", "-e", `
+    import { startChatSession, bindChatTask } from ${JSON.stringify(pathToFileURL(chatModule).href)};
+    const target = process.cwd();
+    const session = startChatSession({ target, adapter: "codex", sessionId: "packed-output" });
+    bindChatTask({ target, id: "OUTPUT-SMOKE", session });
+  `], contextFixture);
   const contextCall = (args, input) => JSON.parse(executePacked(["context", ...args, "--id", "OUTPUT-SMOKE"], contextFixture,
     { input, env: { AAK_HOST_ADAPTER: "codex", AAK_HOST_SESSION_ID: "packed-output" } }).stdout);
   const log = "Tiếng Việt 🐈\n".repeat(1200) + "FAILED: packed sentinel\n";

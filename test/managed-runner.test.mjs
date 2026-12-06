@@ -135,10 +135,6 @@ test("CI executes pinned checks but cannot substitute for missing quality eviden
   } }));
   fs.writeFileSync(path.join(root, "package-lock.json"), "{}");
   fs.writeFileSync(path.join(root, "check.mjs"), "import fs from 'node:fs';fs.writeFileSync('.ai-agent-kit/ci-ran','actual execution');");
-  // This tests CI stage retention, not unqualified production resource changes.
-  execFileSync("git", ["add", "."], { cwd: root });
-  execFileSync("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture baseline"], { cwd: root });
-  fs.writeFileSync(path.join(root, "README.md"), "Documentation-only candidate\n");
   installDetectedPipeline({ target: root });
   const script = path.resolve("scripts/ci-verification.mjs");
   const result = spawnSync(process.execPath, [script], { cwd: root, encoding: "utf8", timeout: 30000 });

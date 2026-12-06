@@ -12,7 +12,7 @@ import { VERIFICATION_POLICY, installVerificationPolicy, validateVerificationPol
 function resourceDefaults(root) {
   const head = spawnSync("git", ["rev-parse", "--verify", "HEAD"], { cwd: root, encoding: "utf8", timeout: 10000 });
   const commit = head.status === 0 ? head.stdout.trim() : "";
-  return { resource_gates: { version: 1 }, ...(/^[a-f0-9]{40,64}$/.test(commit) ? { impact_base: commit } : {}) };
+  return { quality_gates: { version: 1 }, resource_gates: { version: 1 }, ...(/^[a-f0-9]{40,64}$/.test(commit) ? { impact_base: commit } : {}) };
 }
 
 // Detect executable npm entry points, never infer that their assertions are sufficient.

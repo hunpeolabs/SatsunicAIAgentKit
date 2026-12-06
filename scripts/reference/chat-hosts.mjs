@@ -18,7 +18,7 @@ import { bindChatTask, updateChatSession } from "../../src/chat-session.mjs";
 const args = process.argv.slice(2);
 const option = name => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
 const host = option("--host") ?? "claude", mode = option("--mode") ?? "help";
-assert.ok(["codex", "claude"].includes(host)); assert.ok(["help", "pass", "fail", "review", "guards", "journey", "mendix"].includes(mode));
+assert.ok(["codex", "claude"].includes(host)); assert.ok(["help", "pass", "fail", "review", "guards", "journey", "mendix", "quality"].includes(mode));
 const mendixContext = args.includes("--mendix-context");
 assert.ok(!mendixContext || mode === "mendix", "--mendix-context requires --mode mendix");
 const mendixTool = mendixContext ? "mendix_context" : "mendix_status";
@@ -83,7 +83,7 @@ if (!fs.existsSync(root)) {
 }
 // Review uses a distinct fixture: never migrate pinned policy merely to run a test.
 // Reusing help/pass/fail/guards preserves the same fixture policy and UI trust.
-fs.writeFileSync(path.join(root, ".ai/verification.json"), JSON.stringify({ schema_version: 1, review_required: mode === "review", checks: [{ id: "regression", kind: "test", command: process.execPath, args: ["check.mjs"], parser: "exit", required: true, commit: true, timeout_ms: 5000, tool_version: process.version }] }));
+fs.writeFileSync(path.join(root, ".ai/verification.json"), JSON.stringify({ schema_version: 1, review_required: mode === "review", ...(mode === "quality" ? {quality_gates: {version: 1}} : {}), checks: [{ id: "regression", kind: "test", command: process.execPath, args: ["check.mjs"], parser: "exit", required: true, commit: true, timeout_ms: 5000, tool_version: process.version }] }));
 installVerificationPolicy({ target: root });
 function codexConfig(port) {
   // Pin tool metadata for the scripted provider; no user model cache or account
@@ -219,12 +219,16 @@ if (args.includes("--prepare")) {
   const completed = controlEvents(root, "verification.completed").length - priorCompleted;
   const turns = controlEvents(root, "runner.turn").length - priorTurns;
   const stops = controlEvents(root, "chat.stop").slice(priorStops);
+  const qualityDecision = mode === "quality" ? verificationDecision({ target: root, id: controlEvents(root, "chat.session").filter(e => e.adapter === host).at(-1).task_id }) : null;
+  if (qualityDecision) assert.ok(qualityDecision.blockers.some(b => b.includes("Reuse/configuration:")), "native Stop must expose the quality gate, not an unrelated failure");
   const newSessions = controlEvents(root, "chat.session").filter(e => e.adapter === host && !priorSessions.has(e.session_key));
   const sessions = new Set(newSessions.map(e => e.session_key)).size;
   const taskId = newSessions.at(-1)?.task_id;
   const verification = taskId ? verificationDecision({ target: root, id: taskId }) : null;
   const assessment = assessNativeRun({ mode, requests, turns, completed, stops, sessions, exitCode: code, failure, forbidden: fs.existsSync(path.join(root, "forbidden.txt")), verification });
   const result = { host, mode, component, ...(mode === "mendix" ? { mendixTool } : {}), version: execFileSync(host, ["--version"], { encoding: "utf8" }).trim(), ...assessment, requests, turns, completed, sessions, stop_statuses: stops.map(e => e.status), verification: verification ? { status: verification.status, checks: verification.checks.map(c => ({ id: c.id, status: c.status })), blockers: verification.blockers } : null, exit_code: code, elapsed_ms: Date.now() - started, failure, base, provider: "LOOPBACK_SCRIPTED_NO_BILLING", hook_configuration: sessions && stops.length ? "FULL_DEFAULT_OBSERVED" : "CONFIGURED_NOT_DISPATCHED", model_behavior: "NOT_EVALUATED" };
+  result.quality_blockers = qualityDecision?.blockers ?? null;
+  result.runtime_source = fs.realpathSync(fixtureRuntime);
   fs.writeFileSync(path.join(base, "result.json"), JSON.stringify(result, null, 2)); console.log(JSON.stringify(result, null, 2));
   // Release only this fixture invocation's ownership; retain all evidence and
   // recovery history so a reused fixture cannot accidentally hide prior failures.

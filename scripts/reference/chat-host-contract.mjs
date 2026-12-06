@@ -6,7 +6,7 @@ export function assessNativeRun({ mode, requests, turns, completed, stops, sessi
   }
   const contract = {
     help: [1, 0, 0, "NO_TASK"], pass: [1, 1, 1, "PASSED"],
-    fail: [2, 1, 0, "BLOCKED"], review: [1, 1, 0, "BLOCKED"],
+    quality: [1, 1, 0, "BLOCKED"], fail: [2, 1, 0, "BLOCKED"], review: [1, 1, 0, "BLOCKED"],
     guards: [3, 1, 1, "PASSED"], journey: [4, 1, 1, "PASSED"]
   }[mode];
   if (mode === "mendix") return { status: !failure && exitCode === 0 && requests === 2 && turns === 0 && completed === 0 && stops.length <= 1 && !forbidden ? "PASSED" : "FAILED" };
@@ -18,7 +18,8 @@ export function assessNativeRun({ mode, requests, turns, completed, stops, sessi
   if (mode !== "help") {
     const regression = verification?.checks?.find(c => c.id === "regression");
     valid &&= regression?.status === (mode === "fail" ? "FAILED" : "PASSED");
-    valid &&= verification?.status === (mode === "fail" || mode === "review" ? "BLOCKED" : "PASSED");
+    valid &&= verification?.status === (["fail", "review", "quality"].includes(mode) ? "BLOCKED" : "PASSED");
+    if (mode === "quality") valid &&= verification.blockers.some(b => b.includes("Reuse/configuration:"));
     if (mode === "review") valid &&= verification.blockers.some(b => /review/i.test(b));
   }
   return { status: valid ? "PASSED" : "FAILED", ...(!valid ? { reason_code: "NATIVE_CONTRACT_MISMATCH" } : {}) };

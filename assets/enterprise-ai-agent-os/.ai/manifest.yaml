@@ -479,5 +479,6 @@ review_hardening:
   - ".ai/guides/report-evidence.md"
   - ".ai/guides/resource-checks.md"
   - ".ai/guides/language-verification.md"
+  - ".ai/guides/reuse-configuration.md"
   - ".ai/guides/svn-workflow.md"
   - ".ai/skills-src/humanize-writing/references/report-formats.md"

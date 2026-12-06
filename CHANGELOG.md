@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## 2.2.0 (release candidate)
+## Unreleased
 
 - Add optional `--mendix-migrate` for agent-led rebuilds into independently chosen frontend, backend and database stacks.
 - Retain source evidence, scoped requirements, architecture decisions and feature checkpoints across interruptions.
@@ -11,6 +11,19 @@ All notable changes to this project will be documented in this file.
 - Add a public multi-feature Mendix8 benchmark with a labeled dirty variant, frozen scenario/cleanup rates, actual source-runtime comparison and retained bug/fix loops.
 - Add real Orders qualification and an independent source-only agent forward test; disclose source UI/security and production-data limits.
 - Add optional Mendix engineering skills, model quality verification and selective language pipelines. See the linked feature documentation for supported boundaries.
+
+## 2.2.0 - 2026-12-05
+
+- Add opt-in Mendix setup for Codex and Claude Code: project/version detection, mxcli/MCP configuration, model inspection, search and impact analysis. Production model writes remain disabled pending qualification.
+- Load detailed procedures on demand, preserve mandatory skills and task facts within context budgets, and update routing safely when the user changes scope.
+- Upgrade in place with preserved custom settings, reviewed conflict recovery, npm range/dependency handling, visible setup progress and activation checks.
+- Add SVN working-copy installation, native change inspection, reviewed text-conflict resolution, scoped file/property checkpoints and interrupted-restore recovery.
+- Detect project checks for Python, Rust, Gradle, CMake, Dart/Flutter, Swift packages and Mendix alongside npm/Maven.
+- Require applicable performance/resource, code reuse and configuration evidence under new policies; preserve reviewed migration for existing pinned policies.
+- Improve plans, progress and final reports with task-specific formats, writing guidance and visible evidence limits.
+- Fix native permission handling, read-only routing, path/symlink guards, repeated verification, sandboxed task intake, runtime resolution and host configuration merges.
+- Fix first-install detection, staged/renamed-source verification gaps, Python result parsing and sensitive configuration diagnostics.
+- See [release notes](docs/releases/v2.2.0-smoother-upgrades.md) for the complete product changes, installation commands and support boundaries.
 
 ## 2.1.0
 

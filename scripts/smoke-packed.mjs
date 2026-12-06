@@ -4,6 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { MENDIX_SKILLS, MENDIX_RULES } from "../src/mendix/guidance.mjs";
+import { pathToFileURL } from "node:url";
+import { runSmokeCommand, NPM_UPDATE_SUITE_TIMEOUT_MS } from "./harness/smoke-command.mjs";
 
 const workspace = process.cwd();
 const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), "ai-agent-kit-packed-"));
@@ -11,14 +13,8 @@ const packageData = JSON.parse(fs.readFileSync(path.join(workspace, "package.jso
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 
 function execute(command, args, cwd, options = {}) {
-  const spawnArgs = process.platform === "win32"
-    ? args.map((argument) => `"${argument.replaceAll('"', '\\"')}"`)
-    : args;
-  const result = spawnSync(command, spawnArgs, {
-    cwd,
-    encoding: "utf8",
-    input: options.input,
-    shell: process.platform === "win32",
+  return runSmokeCommand(command, args, cwd, {
+    ...options,
     env: {
       ...process.env,
       npm_config_cache: path.join(temporaryRoot, "npm-cache"),
@@ -26,12 +22,6 @@ function execute(command, args, cwd, options = {}) {
       ...(options.env ?? {})
     }
   });
-  if (result.status !== (options.expectedStatus ?? 0)) {
-    throw new Error(
-      `${command} ${args.join(" ")} failed:\n${result.stderr || result.stdout || result.error?.message || "unknown error"}`
-    );
-  }
-  return { stdout: result.stdout ?? "", stderr: result.stderr ?? "" };
 }
 
 try {
@@ -51,6 +41,7 @@ try {
   assert.deepEqual(forbiddenPackageState, [], `package contains local or generated state: ${forbiddenPackageState.join(", ")}`);
   for (const file of ["dist/src/mendix/read-context.mjs", "dist/src/mendix/intent.mjs", "dist/src/mendix/diagnostics.mjs", "dist/src/mendix/setup.mjs", "dist/src/mendix/bridge.mjs", "dist/src/mendix/binding-template.mjs", "dist/src/mendix/toolchain.json", "assets/mendix/mendix-development/SKILL.md"]) assert.ok(packedPaths.includes(file), `Missing opt-in asset: ${file}`);
   for (const file of ["dist/src/language-pipelines.mjs", "dist/src/language-support.mjs", "dist/src/language-picker.mjs", "docs/language-support.md", "assets/enterprise-ai-agent-os/.ai/guides/language-verification.md", "assets/enterprise-ai-agent-os/.ai/scripts/check_mendix_model.mjs", ...["rust", "c-cpp", "dart", "swift", "mendix"].map(name => `assets/enterprise-ai-agent-os/.ai/quality-profiles/${name}.yaml`)]) assert.ok(packedPaths.includes(file), `Missing language support asset: ${file}`);
+  for (const file of ["dist/src/quality-gates.mjs", "dist/src/quality-source.mjs", "dist/src/quality-python.py", "assets/enterprise-ai-agent-os/.ai/guides/reuse-configuration.md"]) assert.ok(packedPaths.includes(file), `Missing quality asset: ${file}`);
   const tarball = path.join(temporaryRoot, packResult[0].filename);
   for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const rel of resources) assert.ok(packedPaths.includes(`assets/mendix/${skill}/${rel}`), `Missing Mendix guidance: ${skill}/${rel}`);
   for (const name of MENDIX_RULES) assert.ok(packedPaths.includes(`assets/mendix/${name}`), `Missing Mendix rule: ${name}`);
@@ -115,6 +106,17 @@ try {
   executePacked(["bootstrap", "--agents", "codex,claude", "--languages", "python"], externalFixture);
   assert.equal(fs.existsSync(path.join(externalFixture, "package.json")), false);
   assert.equal(fs.existsSync(path.join(externalFixture, "node_modules")), false);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(externalFixture, ".ai/verification.json"))).quality_gates.version, 1);
+  assert.ok(fs.existsSync(path.join(externalFixture, ".ai/guides/reuse-configuration.md")));
+  const qualityModule = path.join(packedCliRoot, "node_modules/@hunpeolabs/ai-agent-kit/dist/src/quality-gates.mjs");
+  fs.writeFileSync(path.join(externalFixture, "app.py"), 'SERVICE_URL = "https://production.example.invalid"\ndef total(a, b): return a+b\n');
+  const qualityResult = execute(process.execPath, ["--input-type=module", "-e", `import {assessQualityRequirements} from ${JSON.stringify(pathToFileURL(qualityModule).href)}; console.log(JSON.stringify(assessQualityRequirements(process.cwd(), {quality_gates:{version:1}}, {changed_paths:["app.py"], affected_paths:["app.py"], unknown:false})))`], externalFixture);
+  const packedQuality = JSON.parse(qualityResult.stdout);
+  assert.equal(packedQuality.scan.status, "COMPLETE");
+  assert.ok(packedQuality.required_profiles.includes("configuration"));
+  assert.ok(packedQuality.scan.findings.some(f => f.type === "configuration-literal"));
+  fs.rmSync(path.join(externalFixture, "app.py"));
+
   for (const adapter of ["codex", "claude"]) {
     const invoke = (script, event) => JSON.parse(execute(process.execPath,
       [path.join(externalFixture, `.ai/scripts/${script}.mjs`)], externalFixture, {
@@ -501,7 +503,7 @@ try {
   assert.match(execute(process.execPath, [path.join(upgradeRoot, ".ai/scripts/kit.mjs"), "--version"], upgradeRoot).stdout, new RegExp(packageData.version.replaceAll(".", "\\.")));
   console.log("packed npm upgrade passed: version, customization, settings, application and bound runtime");
   // Extend the existing packed stage without changing pinned npm check commands.
-  const manualUpdate = execute(process.execPath, [path.join(workspace, "scripts/smoke-npm-update.mjs")], workspace);
+  const manualUpdate = execute(process.execPath, [path.join(workspace, "scripts/smoke-npm-update.mjs")], workspace, { timeout: NPM_UPDATE_SUITE_TIMEOUT_MS });
   if (manualUpdate.stdout.trim()) console.log(manualUpdate.stdout.trim());
   console.log("packed install smoke test passed");
 } finally {

@@ -48,7 +48,7 @@ export function detectLanguagePipelines(root, options = {}) {
     else if (exists(root, local)) command = `./${local}`;
     const check = (id, module, args, kind = "test") => nativeCheck(id, command, [...prefix, "-m", module, ...args], kind);
     const unittest = !/pytest/i.test(config) && files.filter(file => /test.*\.py$/.test(file)).some(file => /(?:import unittest|from unittest)/.test(manifestText(root, file)));
-    const checks = [unittest ? { ...check("python-tests", "unittest", ["discover", "-s", exists(root, "tests") ? "tests" : ".", "-p", "*test*.py"]), parser: "unittest" } : check("python-tests", "pytest", ["-q", ...(/pytest-playwright(?:-asyncio)?\b/.test(config) ? ["--tracing", "retain-on-failure"] : [])])];
+    const checks = [unittest ? { ...check("python-tests", "unittest", ["discover", "-s", exists(root, "tests") ? "tests" : ".", "-p", "*test*.py"]), parser: "unittest" } : { ...check("python-tests", "pytest", ["-q", ...(/pytest-playwright(?:-asyncio)?\b/.test(config) ? ["--tracing", "retain-on-failure"] : [])]), parser: "pytest" }];
     if (/\bruff\b/.test(config) || exists(root, "ruff.toml") || exists(root, ".ruff.toml")) checks.unshift(check("python-lint", "ruff", ["check", "."], "static"));
     if (/\bmypy\b/.test(config) || exists(root, "mypy.ini")) checks.push(check("python-types", "mypy", ["."], "typecheck"));
     groups.push(group(checks, [...configFiles, "uv.lock", "poetry.lock", "Pipfile.lock", "ruff.toml", ".ruff.toml", "mypy.ini", "conftest.py", "tests", "test"]));

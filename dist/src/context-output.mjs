@@ -35,10 +35,11 @@ function safeFiles(root) {
   const file = deliveryFile(root, DB_PATH);
   for (const suffix of ["", "-wal", "-shm", "-journal"]) {
     const candidate = deliveryFile(root, DB_PATH + suffix);
-    if (fs.existsSync(candidate)) {
-      const stat = fs.lstatSync(candidate);
-      if (!stat.isFile() || stat.nlink !== 1 || stat.size > 256 * 1024 * 1024) throw new Error("Unsafe context output store.");
-    }
+    let stat = fs.lstatSync(candidate, { throwIfNoEntry: false });
+    // SQLite can unlink a journal during stat. Recheck that transient inode,
+    // but never accept a linked, non-regular or oversized replacement.
+    for (let retry = 0; suffix && stat?.nlink === 0 && retry < 3; retry++) stat = fs.lstatSync(candidate, { throwIfNoEntry: false });
+    if (stat && (!stat.isFile() || stat.nlink !== 1 || stat.size > 256 * 1024 * 1024)) throw new Error("Unsafe context output store.");
   }
   return file;
 }

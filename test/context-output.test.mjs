@@ -277,6 +277,29 @@ test("concurrent writers atomically reuse one reference without corrupting outpu
   assert.equal(outputStats(o).produced_bytes, 40);
 });
 
+test("concurrent journal removal is rechecked without accepting unsafe replacements", t => {
+  const o = fixture(t), saved = storeOutput(o, "preserved");
+  const original = fs.lstatSync, snapshot = original(dbPath(o));
+  const sidecar = fs.realpathSync(dbPath(o)) + "-journal";
+  let observations = [], probes = 0;
+  t.mock.method(fs, "lstatSync", (file, options) => {
+    if (String(file) === sidecar && options?.throwIfNoEntry === false && observations.length) {
+      probes++;
+      const links = observations.shift();
+      return links === null ? undefined : Object.assign(Object.create(Object.getPrototypeOf(snapshot)), snapshot, { nlink: links });
+    }
+    return original(file, options);
+  });
+  observations = [0, null];
+  assert.equal(whole(o, saved.ref).text, "preserved");
+  assert.equal(probes, 2);
+  observations = [0, 2];
+  assert.throws(() => readOutput({ ...o, ref: saved.ref }), /Unsafe/);
+  observations = [0, 0, 0, 0];
+  assert.throws(() => readOutput({ ...o, ref: saved.ref }), /Unsafe/);
+  assert.equal(observations.length, 0, "Transient rechecks are bounded");
+});
+
 test("resume rechecks evidence freshness without executing checks or consuming recovery", t => {
   const o = fixture(t);
   fs.mkdirSync(path.join(o.target, ".ai"), { recursive: true });

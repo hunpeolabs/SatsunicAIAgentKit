@@ -308,3 +308,12 @@ test("ignored outputs cannot satisfy implementation checkpoints and missing sour
   assert(migrationStatus(f.target).blockers.includes('IMPLEMENTATION_FILES_MISSING'));
   await assert.rejects(verifyMigration(f.target,checks('removed-implementation')),/IMPLEMENTATION_FILES_MISSING/);
 });
+
+test("migration rejects assertion counts outside the exact integer range", async t => {
+  const f = await prepared(t);
+  const runner = path.join(f.target, "check.mjs");
+  fs.writeFileSync(runner, fs.readFileSync(runner, "utf8").replace("assertions:4", "assertions:9007199254740992"));
+  const result = await verifyMigration(f.target, checks("unsafe-count"));
+  assert.notEqual(result.status, "PASSED");
+  assert.ok(result.verification.checks.every(check => check.status === "FAILED"));
+});

@@ -178,7 +178,7 @@ export async function verifyMigration(target, input, deps = {}) {
       writeJson(root, `${DIRECTORY}/attempts/${attempt}/${check.id.replace(/[^a-zA-Z0-9_-]/g, "_")}.json`, evidence);
       let assertions;
       try { assertions = readJson(root, check.resultFile); } catch { assertions = null; }
-      let passed = result.code === 0 && assertions?.schema === 1 && assertions.failures === 0 && Number.isInteger(assertions.assertions) && assertions.assertions > 0 && assertions.skipped === 0;
+      let passed = result.code === 0 && assertions?.schema === 1 && assertions.failures === 0 && Number.isSafeInteger(assertions.assertions) && assertions.assertions > 0 && assertions.skipped === 0;
       let obligationError;
       if (passed && state.analysis) {
         try { for (const key of collectObligationProof(assertions, check, requirements)) proved.add(key); }

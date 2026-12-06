@@ -8,6 +8,7 @@ import { detectProjectPipeline, installDetectedPipeline } from "../src/pipeline-
 import { detectProfile } from "../src/detect.mjs";
 import { parseVerificationResult, installVerificationPolicy, loadVerificationPolicy } from "../src/verification.mjs";
 import { bootstrap } from "../src/bootstrap.mjs";
+import { qualityRecord } from "./helpers/quality-fixture.mjs";
 import { resourceSource } from "../src/resource-gates.mjs";
 
 const put = (root, file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
@@ -210,10 +211,11 @@ test("bound component commands execute in the component and receipt freshness co
   const {runVerification,verificationDecision}=await import('../src/verification.mjs');
   const root=fixture(t,{'.gitignore':'.ai-agent-kit/\n','worker/pyproject.toml':'[project]\nname="worker"','worker/tests/test_total.py':'def test_total(): assert True','worker/total.py':'2'});
   const policy=detectProjectPipeline(root);policy.review_required=false;
-  for(const check of policy.checks){check.command=process.execPath;check.args=['-e',"if(require('fs').readFileSync('total.py','utf8').trim()!=='2')process.exit(1)"];}
+  for(const check of policy.checks){check.command=process.execPath;check.parser="exit";check.args=['-e',"if(require('fs').readFileSync('total.py','utf8').trim()!=='2')process.exit(1)"];}
   put(root,'.ai/verification.json',JSON.stringify(policy));execFileSync('git',['init','-q'],{cwd:root});execFileSync('git',['add','.'],{cwd:root});execFileSync('git',['-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline'],{cwd:root});
   createTask({target:root,id:'APP',goal:'Correct total',acceptanceCriteria:['total is two'],orchestrate:false});installVerificationPolicy({target:root});
   put(root,'worker/total.py','2 ');
+  qualityRecord(root, {}, {taskId:'APP', file:'worker/total.py'});
   const result=runVerification({target:root,id:'APP'});assert.equal(result.status,'PASSED',JSON.stringify(result.blockers));
   put(root,'worker/total.py','3');assert.equal(verificationDecision({target:root,id:'APP'}).status,'BLOCKED');
 });

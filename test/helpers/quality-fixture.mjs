@@ -36,15 +36,15 @@ export function fixture(t, options = {}) {
   return { root, policy };
 }
 export function sourceRef(root, file = "app.py") { return { path: file, sha256: readDeliveryFile(root, file).sha256, line: 1, symbol: "fixture implementation" }; }
-export function qualityRecord(root, overrides = {}) {
+export function qualityRecord(root, overrides = {}, { taskId = "QUALITY", file = "app.py" } = {}) {
   const q = verificationSelection({ target: root }).quality;
-  const ref = sourceRef(root);
-  const record = { schema_version: 1, task_id: "QUALITY", input_hash: deliveryInput(root, "QUALITY"), source_hash: q.scan.source_hash,
+  const ref = sourceRef(root, file);
+  const record = { schema_version: 1, task_id: taskId, input_hash: deliveryInput(root, taskId), source_hash: q.scan.source_hash,
     searched: [ref], reuse: q.scan.source_paths.map(file => ({ path: file, decision: "new", reason: "Fixture search found no suitable existing implementation; behavior is explicitly tested.", candidates: [], callers: [ref] })),
     settings: q.scan.config_paths.map(file => ({ name: "SERVICE_URL", path: file, classification: "deployment", owner: "Fixture component maintainer", source: "Environment through the existing loader", required: true, default: "NONE", type: "URL", units: "not applicable", validation: "Reject absent or invalid URL before side effects", precedence: "Environment overrides test default", phase: "runtime" })),
     findings: q.scan.findings.map(f => ({ fingerprint: f.fingerprint, disposition: "false-positive", reason: "Synthetic fixture reviewed against known behavior" })),
     coverage: q.scan.coverage_gaps.map(g => ({ path: g.path, reason: "Fixture caller surface inspected directly", references: [ref] })), ...overrides };
-  writeDeliveryJson(root, ".ai-agent-kit/runtime/quality/QUALITY.json", record); return record;
+  writeDeliveryJson(root, `.ai-agent-kit/runtime/quality/${taskId}.json`, record); return record;
 }
 export function signer(root, principal, roles, capabilities) {
   const key = generateTeamSigningKeyPair({ keyId: `key-${principal}` }); const issued = new Date(Date.now() - 1000).toISOString();

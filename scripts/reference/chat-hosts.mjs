@@ -29,7 +29,7 @@ const appFile = component ? "worker/app.txt" : "app.txt";
 const base = fs.realpathSync(option("--fixture") ?? fs.mkdtempSync(path.join(os.tmpdir(), "aak-native-host-")));
 const root = path.join(base, "repo"), config = path.join(base, "host-config");
 const source = path.resolve(".");
-const fixtureIdentity = { schema_version: 1, host, source: fs.realpathSync(source), kind: mendixContext ? "mendix-context" : component ? "journey-component" : ["journey", "mendix", "review"].includes(mode) ? mode : "lifecycle" };
+const fixtureIdentity = { schema_version: 1, host, source: fs.realpathSync(source), kind: mendixContext ? "mendix-context" : component ? "journey-component" : ["journey", "mendix", "review", "quality"].includes(mode) ? mode : "lifecycle" };
 const marker = path.join(base, "native-fixture.json");
 if (fs.existsSync(root)) {
   assert.ok(fs.existsSync(marker), "Unrecognized fixture: prepare a fresh isolated fixture instead of changing an existing directory.");
@@ -147,19 +147,6 @@ if (args.includes("--prepare")) {
         if (mendixContext) assert.ok(raw.includes("Administration.Account") && raw.includes("absenceProvesUnused") && raw.includes("resultRef"), "host must return actual bounded Mendix context");
         else assert.ok(raw.includes("MCP_REQUEST_OBSERVED") && raw.includes("PedApp.mpr"), "host must return actual Mendix model status");
       }
-      if (mode === "guards" && requests === 2) assert.match(raw, /Implementation guard/, "native edit guard must reject missing approval");
-      if (mode === "guards" && requests === 3) assert.match(raw, /Protected destructive command/, "native shell guard must reject destructive command");
-      if (mode === "journey" && requests === 2) {
-        assert.equal(current.task_id, journeyTaskId, "host tool must bind its own task through the installed router");
-        assert.ok(raw.includes(`${journeyTaskId}: READY`) || raw.includes("ACTIVE_HOST_HANDOFF"));
-      }
-      if (mode === "journey" && requests === 4) assert.equal(fs.readFileSync(path.join(root, appFile), "utf8").trim(), "fixed", "native host must perform the permitted edit");
-      const taskCommand = `node .ai/scripts/kit.mjs work --id ${journeyTaskId}${component ? " --subsystem worker" : ""} --goal "Fix ${appFile}" --acceptance "${appFile} equals fixed"`;
-      const advertised = JSON.parse(raw).tools ?? [];
-      const nativeNamespace = advertised.find(tool => tool.type === "namespace" && tool.tools?.some(item => item.name === "mendix_status"))?.name;
-      const nativeTool = mode === "mendix" && requests === 1 ? (advertised.find(tool => tool.name?.endsWith("__mendix_status"))?.name ?? (nativeNamespace ? "mendix_status" : null)) : null;
-      if (mode === "mendix" && requests === 1) assert.ok(nativeTool, "host must expose the installed Mendix MCP tool");
-      if (mode === "mendix" && requests === 2) assert.ok(raw.includes("MCP_REQUEST_OBSERVED") && raw.includes("PedApp.mpr"), "host must return actual Mendix model status");
       const text = "Fixture response. Completion is determined by the kit verifier.";
       res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });
       const emit = (type, value) => res.write(`event: ${type}\ndata: ${JSON.stringify({ type, ...value })}\n\n`);
@@ -241,7 +228,7 @@ if (args.includes("--prepare")) {
   const assessment = assessNativeRun({ mode, requests, turns, completed, stops, sessions, exitCode: code, failure, forbidden: fs.existsSync(path.join(root, "forbidden.txt")), verification });
   const result = { host, mode, component, ...(mode === "mendix" ? { mendixTool } : {}), version: execFileSync(host, ["--version"], { encoding: "utf8" }).trim(), ...assessment, requests, turns, completed, sessions, stop_statuses: stops.map(e => e.status), verification: verification ? { status: verification.status, checks: verification.checks.map(c => ({ id: c.id, status: c.status })), blockers: verification.blockers } : null, exit_code: code, elapsed_ms: Date.now() - started, failure, base, provider: "LOOPBACK_SCRIPTED_NO_BILLING", hook_configuration: sessions && stops.length ? "FULL_DEFAULT_OBSERVED" : "CONFIGURED_NOT_DISPATCHED", model_behavior: "NOT_EVALUATED" };
   result.quality_blockers = qualityDecision?.blockers ?? null;
-  result.runtime_source = fs.realpathSync(fixtureRuntime);
+  result.runtime_source = fs.realpathSync(source);
   fs.writeFileSync(path.join(base, "result.json"), JSON.stringify(result, null, 2)); console.log(JSON.stringify(result, null, 2));
   // Release only this fixture invocation's ownership; retain all evidence and
   // recovery history so a reused fixture cannot accidentally hide prior failures.

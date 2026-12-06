@@ -71,6 +71,14 @@ project, use **↑/↓** to move, **Space** to select one or more languages, and
 project-managed. Prefer npm installation? Use
 `npm install --foreground-scripts @hunpeolabs/ai-agent-kit` so the picker is visible.
 
+**Rebuild Mendix in another stack**
+
+Add `--mendix-migrate` to install the optional source-to-application rebuild workflow. Ask your agent to choose the requested frontend, backend and database, recover business behavior, design APIs, implement and verify the target. [Usage and qualification limits →](docs/mendix-migrate.md)
+
+```sh
+npx --yes @hunpeolabs/ai-agent-kit@latest bootstrap --agents codex --mendix-migrate
+```
+
 **For Mendix**
 
 **Optional Mendix support:** add `--mendix` to install or refresh project-bound model tools, MCP, skills and rules. Normal installation stays unchanged. Model inspection is tested; model writes remain gated pending qualification. [Mendix setup and status →](docs/mendix.md)
@@ -88,32 +96,22 @@ npx --yes @hunpeolabs/ai-agent-kit@latest update --latest --apply --mendix
 
 Reload your agent, then ask: “Explain this microflow and find its callers.”
 
-**Rebuild the app in your own stack** — add `--mendix-migrate` (available with the next release):
+**Mendix migration — verified on a real app**
 
-```sh
-npx --yes @hunpeolabs/ai-agent-kit@latest bootstrap --agents codex --mendix-migrate
-```
+For the next release, `--mendix-migrate` lets the agent reconstruct the frontend,
+backend and database in your chosen stack, with retained progress and checks for
+business behavior, APIs, permissions and unused code.
 
-Then ask: “Rebuild this Mendix app in a separate folder using Next.js, FastAPI
-and PostgreSQL. Recover business rules and permissions, remove proven unused
-code, design the APIs, and keep testing and fixing until the scoped checks pass.”
+Ask: “Rebuild this Mendix app in a separate folder using Next.js, FastAPI and
+PostgreSQL. Preserve required behavior, remove proven unused code, design the
+APIs, then test and fix the result end to end.”
 
-Choose the frontend, backend and database independently. The agent traces source
-behavior into requirements, architecture, code and executed checks; saved
-checkpoints help it continue after interruptions. Unknown behavior and stale
-proof block completion. [Workflow →](docs/mendix-migrate.md) ·
-[Real-app results and limits →](docs/mendix-complex-migration-qualification.md)
+![Real-agent migration: verified feature groups grew from 6 to 10 with mendix-migrate and 8 to 10 without kit; both finished 74 of 74 scenarios](docs/assets/benchmarks/mendix-migration-comparison-2026-12-06.svg)
 
-![Verified feature groups: mendix-migrate 6 to 10, without kit 8 to 10; both final builds passed 74 of 74 scenarios](docs/assets/benchmarks/mendix-migration-comparison-2026-12-06.svg)
-
-| One public Mendix app, two independent builds | First runnable | After checks and repairs |
-| --- | ---: | ---: |
-| Agent with `mendix-migrate` | 68/74 passed | 74/74 passed |
-| Agent without the kit | 72/74 passed | 74/74 passed |
-
-The control initially scored higher. These sequential runs show a completed
-rebuild and repair loop; they do not establish a general quality, speed or cost
-advantage. [Method, failures and raw evidence →](docs/mendix-migration-comparison.md)
+Two independent coding agents built running apps from the same public Mendix
+project. Both reached **74/74 scoped scenarios** after repairs. This one-app
+comparison establishes no general quality, speed or cost advantage.
+[Agent runs, failures and evidence →](docs/mendix-migration-comparison.md)
 
 Requires Node.js 20+, npm, your configured coding host, and a Git or SVN working copy. The governed runtime requires Git. The kit uses your
 existing model access. Preserve existing configuration and approve host trust

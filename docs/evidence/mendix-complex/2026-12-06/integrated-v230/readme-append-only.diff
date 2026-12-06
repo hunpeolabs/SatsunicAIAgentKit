@@ -1,0 +1,37 @@
+--- 
++++ 
+@@ -96,6 +96,23 @@
+ 
+ Reload your agent, then ask: “Explain this microflow and find its callers.”
+ 
++**Mendix migration — verified on a real app**
++
++For the next release, `--mendix-migrate` lets the agent reconstruct the frontend,
++backend and database in your chosen stack, with retained progress and checks for
++business behavior, APIs, permissions and unused code.
++
++Ask: “Rebuild this Mendix app in a separate folder using Next.js, FastAPI and
++PostgreSQL. Preserve required behavior, remove proven unused code, design the
++APIs, then test and fix the result end to end.”
++
++![Real-agent migration: verified feature groups grew from 6 to 10 with mendix-migrate and 8 to 10 without kit; both finished 74 of 74 scenarios](docs/assets/benchmarks/mendix-migration-comparison-2026-12-06.svg)
++
++Two independent coding agents built running apps from the same public Mendix
++project. Both reached **74/74 scoped scenarios** after repairs. This one-app
++comparison establishes no general quality, speed or cost advantage.
++[Agent runs, failures and evidence →](docs/mendix-migration-comparison.md)
++
+ Requires Node.js 20+, npm, your configured coding host, and a Git or SVN working copy. The governed runtime requires Git. The kit uses your
+ existing model access. Preserve existing configuration and approve host trust
+ when prompted. [Setup details →](docs/installation-reference.md)
+@@ -147,6 +164,10 @@
+ 
+ For version availability and integration requirements, see [rollout scope →](docs/chat-runtime-scenarios.md#review-evidence-and-rollout) · [Published releases →](https://github.com/phamhungptithcm/SatsunicAIAgentKit/releases)
+ 
++## Star History
++
++[![Star History Chart](https://api.star-history.com/svg?repos=hunpeolabs/SatsunicAIAgentKit&type=Date)](https://www.star-history.com/#hunpeolabs/SatsunicAIAgentKit&Date)
++
+ ---
+ 
+ [Setup](docs/installation-reference.md) · [Workflow](docs/v2-workflows.md) · [Verification](docs/verification.md) · [Upgrade](docs/v2-migration.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

@@ -71,14 +71,6 @@ project, use **↑/↓** to move, **Space** to select one or more languages, and
 project-managed. Prefer npm installation? Use
 `npm install --foreground-scripts @hunpeolabs/ai-agent-kit` so the picker is visible.
 
-**Rebuild Mendix in another stack**
-
-Add `--mendix-migrate` to install the optional source-to-application rebuild workflow. Ask your agent to choose the requested frontend, backend and database, recover business behavior, design APIs, implement and verify the target. [Usage and qualification limits →](docs/mendix-migrate.md)
-
-```sh
-npx --yes @hunpeolabs/ai-agent-kit@latest bootstrap --agents codex --mendix-migrate
-```
-
 **For Mendix**
 
 **Optional Mendix support:** add `--mendix` to install or refresh project-bound model tools, MCP, skills and rules. Normal installation stays unchanged. Model inspection is tested; model writes remain gated pending qualification. [Mendix setup and status →](docs/mendix.md)
@@ -95,6 +87,33 @@ npx --yes @hunpeolabs/ai-agent-kit@latest update --latest --apply --mendix
 ```
 
 Reload your agent, then ask: “Explain this microflow and find its callers.”
+
+**Rebuild the app in your own stack** — add `--mendix-migrate` (available with the next release):
+
+```sh
+npx --yes @hunpeolabs/ai-agent-kit@latest bootstrap --agents codex --mendix-migrate
+```
+
+Then ask: “Rebuild this Mendix app in a separate folder using Next.js, FastAPI
+and PostgreSQL. Recover business rules and permissions, remove proven unused
+code, design the APIs, and keep testing and fixing until the scoped checks pass.”
+
+Choose the frontend, backend and database independently. The agent traces source
+behavior into requirements, architecture, code and executed checks; saved
+checkpoints help it continue after interruptions. Unknown behavior and stale
+proof block completion. [Workflow →](docs/mendix-migrate.md) ·
+[Real-app results and limits →](docs/mendix-complex-migration-qualification.md)
+
+![Verified feature groups: mendix-migrate 6 to 10, without kit 8 to 10; both final builds passed 74 of 74 scenarios](docs/assets/benchmarks/mendix-migration-comparison-2026-12-06.svg)
+
+| One public Mendix app, two independent builds | First runnable | After checks and repairs |
+| --- | ---: | ---: |
+| Agent with `mendix-migrate` | 68/74 passed | 74/74 passed |
+| Agent without the kit | 72/74 passed | 74/74 passed |
+
+The control initially scored higher. These sequential runs show a completed
+rebuild and repair loop; they do not establish a general quality, speed or cost
+advantage. [Method, failures and raw evidence →](docs/mendix-migration-comparison.md)
 
 Requires Node.js 20+, npm, your configured coding host, and a Git or SVN working copy. The governed runtime requires Git. The kit uses your
 existing model access. Preserve existing configuration and approve host trust
@@ -146,6 +165,10 @@ Windsurf · Gemini CLI · Amazon Q · Junie · Cline · Devin · Aider · Contin
 Runtime support varies by host. [Host coverage →](docs/harness-test-matrix.md)
 
 For version availability and integration requirements, see [rollout scope →](docs/chat-runtime-scenarios.md#review-evidence-and-rollout) · [Published releases →](https://github.com/phamhungptithcm/SatsunicAIAgentKit/releases)
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=hunpeolabs/SatsunicAIAgentKit&type=Date)](https://www.star-history.com/#hunpeolabs/SatsunicAIAgentKit&Date)
 
 ---
 

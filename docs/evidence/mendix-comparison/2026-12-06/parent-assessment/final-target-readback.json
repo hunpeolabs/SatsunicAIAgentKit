@@ -1,0 +1,7 @@
+{
+  "status": "PASSED",
+  "files": 23,
+  "mismatches": [],
+  "snapshotManifestSha256": "fee9be0d05b489656cac9a0525cfe99b874615f28c6d4137dd49e2b77eb784ab",
+  "scope": "Actual frozen target source files unchanged after independent58API14browser9source-off and9additional scenario checks; build outputs/dependencies excluded"
+}

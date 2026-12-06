@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-12-06T05:28:54.162330+00:00",
+  "version": "2.3.0",
+  "fullSuite": {
+    "tests": 886,
+    "passed": 862,
+    "failed": 0,
+    "skipped": 24
+  },
+  "migrationFocused": {
+    "passed": 44,
+    "failed": 0
+  },
+  "independentAudit": {
+    "assertions": 75,
+    "cases": 11,
+    "migrationCliCalls": 48,
+    "versionCliCalls": 1,
+    "failed": 0
+  },
+  "actualInstalledRealApp": {
+    "checks": 9,
+    "assertions": 239,
+    "requiredCases": 29,
+    "missingCases": 0,
+    "status": "PASSED"
+  },
+  "runtimeQualifiedTarballSha256": "d66fa3c78cef991ac6288c1ad73612a08af81e5c3528e9c417937284fb0746f6",
+  "scope": "Integrated local candidate. Package/documentation final readback separate; no registry publication or production cutover."
+}

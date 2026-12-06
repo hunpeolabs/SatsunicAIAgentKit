@@ -1,0 +1,9 @@
+   ▲ Next.js 16.0.10
+   - Local:         http://127.0.0.1:3370
+   - Network:       http://127.0.0.1:3370
+
+ ✓ Starting...
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ✓ Ready in 396ms
+(node:15097) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)

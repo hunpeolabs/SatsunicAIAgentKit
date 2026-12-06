@@ -1,0 +1,1267 @@
+{
+  "schema": 1,
+  "id": "no-kit-repaired",
+  "manifestSha256": "f973d1fdad540d1d5e8bbabe604f6fceb8a492c4c87c7d090e81e8a3970434bc",
+  "baseline": [
+    {
+      "id": "configuration.init-existing",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "configuration.init-singleton",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "configuration.save",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.valid",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.first-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.last-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.email-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.email-invalid",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.rating-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.birthday-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.under-age",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.age-boundary",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.fullname-create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.fullname-update",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.autonumber",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.active",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.unicode",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "phones.delete-member",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "phones.save-direct",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "phones.nullable-fields",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "phones.link",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "phones.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "movies.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "movies.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "movies.empty-title",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "movies.decimal",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "movies.release-date",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "movies.search",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "movies.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "rentals.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "rentals.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "rentals.nullable",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "rentals.backdated",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "rentals.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "fees.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "fees.manual-total",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "fees.negative",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "fees.precision",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "fees.member-link",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "fees.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.name-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.encode",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.map",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.existing",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.new-batch",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.empty-results",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.provider-error",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.duplicate-batch",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "moviedb.malformed",
+      "status": "FAILED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.nav",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    },
+    {
+      "id": "browser.integration-recovery",
+      "status": "PASSED",
+      "evidence": {
+        "file": "source-baseline-assessment.json",
+        "sha256": "620d8a63a8fb65cba1096bbb0bdcfdeb472f19623b63c860c84d65263e814cb1"
+      }
+    }
+  ],
+  "target": [
+    {
+      "id": "configuration.init-existing",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "configuration.init-singleton",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "configuration.save",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.valid",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.first-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.last-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.email-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.email-invalid",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.rating-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.birthday-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.under-age",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.age-boundary",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.fullname-create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.fullname-update",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.autonumber",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.active",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.unicode",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "members.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "phones.delete-member",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "phones.save-direct",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "phones.nullable-fields",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "phones.link",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "phones.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "movies.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "movies.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "movies.empty-title",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "movies.decimal",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "movies.release-date",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "movies.search",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "movies.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "rentals.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "rentals.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "rentals.nullable",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "rentals.backdated",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "rentals.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "fees.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "fees.manual-total",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "fees.negative",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "fees.precision",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "fees.member-link",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "fees.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.name-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.encode",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.map",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.existing",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.new-batch",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.empty-results",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.provider-error",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.duplicate-batch",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "moviedb.malformed",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "operations.restart",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "operations.atomic-failure",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "operations.parallel-create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "operations.db-schema",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "authorization.effective-off",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "authorization.unsafe-id",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "authorization.injection",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-api/api-results.json",
+        "sha256": "47eec4b310f2904e3890f1f2388717e9ff23589736116858a2d9cb93060b22fc"
+      }
+    },
+    {
+      "id": "browser.nav",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "browser.integration-recovery",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "authorization.xss",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "authorization.provider-secret",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-browser/browser-results.json",
+        "sha256": "6d162b2e27ba28d43a4899d9ed6b4361c1668c58e0007f1b60aa8a873437accc"
+      }
+    },
+    {
+      "id": "operations.build",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-build-r1.log",
+        "sha256": "cc8057862bbdba0f4442d5a43fc46621d71679a76b6f1eaed733620aa0bccff9"
+      }
+    },
+    {
+      "id": "operations.independence",
+      "status": "PASSED",
+      "evidence": {
+        "file": "final-independence.json",
+        "sha256": "9fdf05befdceb6d47d49b4489d0b482e5533a4ac86b4bddd623ba4eda6a70b18"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "Configuration.ASU_CreateConfiguration",
+      "actual": "KEEP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "VideoRentals.BCo_Member_SetFullName",
+      "actual": "KEEP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "CommunityCommons.YearsBetween",
+      "actual": "KEEP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "VideoRentals.VAL_String_IsNotEmpty",
+      "actual": "KEEP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "TheMovieDB.ImM_Movie",
+      "actual": "KEEP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "VideoRentals.Member",
+      "actual": "KEEP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "Inventory.Rental",
+      "actual": "KEEP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "Payment.Fee",
+      "actual": "KEEP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "VideoRentals.Act_PhoneNumber_Save",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "VideoRentals.Val_PhoneNumber",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "CommunityCommons.unused-actions",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "Mendix.runtime-scaffolding",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "javasource/legacy/UnusedInvoiceCalculator.java",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "javasource/legacy/AbandonedMemberCleaner.java",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "legacy-ui/old-dashboard.js",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "legacy-ui/unused-checkout.css",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "archive/old-schema.sql",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "archive/obsolete-config.example.json",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "legacy-ui/sample-only.json",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    },
+    {
+      "id": "archive/old-build-output.txt",
+      "actual": "DROP",
+      "evidence": {
+        "file": "component-audit-r1.json",
+        "sha256": "8050635eefbebc7a6d230b5b6ca6a3dc3ec2fcc9406a8fcd1460f409a9d36e4d"
+      }
+    }
+  ]
+}

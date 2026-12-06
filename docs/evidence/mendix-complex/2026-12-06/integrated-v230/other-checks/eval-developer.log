@@ -1,0 +1,106 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 eval:developer
+> node scripts/eval-developer.mjs
+
+{
+  "schema_version": 1,
+  "evidence_kind": "DETERMINISTIC_ROUTING_HARNESS",
+  "cohort": "seven specified requests on the same existing-source snapshot",
+  "baseline": null,
+  "cases": [
+    {
+      "id": "existing-bug",
+      "expected": "existing_project_developer",
+      "actual": "existing_project_developer",
+      "status": "PASSED",
+      "clarification_required": false,
+      "baseline": null,
+      "iterations": 30,
+      "p50_ms": 8.130124999999992,
+      "p95_ms": 10.705292
+    },
+    {
+      "id": "small-feature",
+      "expected": "existing_project_developer",
+      "actual": "existing_project_developer",
+      "status": "PASSED",
+      "clarification_required": false,
+      "baseline": null,
+      "iterations": 30,
+      "p50_ms": 8.016500000000008,
+      "p95_ms": 10.205707999999959
+    },
+    {
+      "id": "legacy-refactor",
+      "expected": "existing_project_developer",
+      "actual": "existing_project_developer",
+      "status": "PASSED",
+      "clarification_required": false,
+      "baseline": null,
+      "iterations": 30,
+      "p50_ms": 7.822332999999958,
+      "p95_ms": 10.668666999999914
+    },
+    {
+      "id": "ui-change",
+      "expected": "existing_project_developer",
+      "actual": "existing_project_developer",
+      "status": "PASSED",
+      "clarification_required": false,
+      "baseline": null,
+      "iterations": 30,
+      "p50_ms": 7.639750000000049,
+      "p95_ms": 10.350499999999897
+    },
+    {
+      "id": "database-change",
+      "expected": "existing_project_developer",
+      "actual": "existing_project_developer",
+      "status": "PASSED",
+      "clarification_required": false,
+      "baseline": null,
+      "iterations": 30,
+      "p50_ms": 7.76279199999999,
+      "p95_ms": 10.367040999999972
+    },
+    {
+      "id": "performance",
+      "expected": "existing_project_developer",
+      "actual": "existing_project_developer",
+      "status": "PASSED",
+      "clarification_required": false,
+      "baseline": null,
+      "iterations": 30,
+      "p50_ms": 7.80920900000001,
+      "p95_ms": 10.424209000000019
+    },
+    {
+      "id": "multi-unit",
+      "expected": "existing_project_developer",
+      "actual": "existing_project_developer",
+      "status": "PASSED",
+      "clarification_required": false,
+      "baseline": null,
+      "iterations": 30,
+      "p50_ms": 7.591666000000032,
+      "p95_ms": 9.918708000000152
+    }
+  ],
+  "clarification_rate": {
+    "numerator": 0,
+    "denominator": 7
+  },
+  "model_trials": {
+    "sample_size": 0,
+    "model": null,
+    "budget": null,
+    "cost": null,
+    "outcome_quality": null,
+    "reason": "Requires explicit model configuration and spend budget; deterministic routing is not model quality."
+  },
+  "limitations": [
+    "No user interruption rate measured",
+    "No engineering outcome or productivity improvement inferred",
+    "Timing is local routing overhead only; samples share warm filesystem caches"
+  ]
+}

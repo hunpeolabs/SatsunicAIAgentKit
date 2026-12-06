@@ -1,0 +1,38 @@
+{
+  "time": "2026-12-06T05:27:34.429Z",
+  "checks": [
+    {
+      "name": "unsaved member phone stays in memory",
+      "status": "PASSED"
+    },
+    {
+      "name": "invalid member save retains phone draft without orphans",
+      "status": "PASSED"
+    },
+    {
+      "name": "valid retry atomically saves member and phone",
+      "status": "PASSED"
+    },
+    {
+      "name": "cancel new member discards staged phones",
+      "status": "PASSED"
+    },
+    {
+      "name": "all fee widgets round to cents; API retains eight places and entered total",
+      "status": "PASSED"
+    },
+    {
+      "name": "invalid fee input preserves form and writes nothing",
+      "status": "PASSED"
+    },
+    {
+      "name": "fee validation recovery saves half-up rounded amount",
+      "status": "PASSED"
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "status": "PASSED"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "url": "http://127.0.0.1:3370",
+  "viewport": {
+    "width": 1365,
+    "height": 900
+  },
+  "browserPlugin": "ABSENT",
+  "fallbackReason": "Browser plugin not available",
+  "results": [
+    {
+      "id": "browser.nav",
+      "status": "PASSED",
+      "durationMs": 501.4151669999999
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED",
+      "durationMs": 232.42000000000007
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED",
+      "durationMs": 964.5935
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED",
+      "durationMs": 159.39075000000003
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED",
+      "durationMs": 240.82345799999985
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED",
+      "durationMs": 202.6779160000001
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED",
+      "durationMs": 207.18737499999997
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED",
+      "durationMs": 183.4792499999994
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "FAILED",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(r.items.some(x=>x.total_amount_due==='99.00000000'&&x.rental_fee==='1.12000000'))\n",
+      "durationMs": 216.0837500000007
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED",
+      "durationMs": 210.25141600000006
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED",
+      "durationMs": 103.00404100000014
+    },
+    {
+      "id": "browser.integration-recovery",
+      "status": "PASSED",
+      "durationMs": 289.24383299999954
+    },
+    {
+      "id": "authorization.xss",
+      "status": "PASSED",
+      "durationMs": 168.9730840000002
+    },
+    {
+      "id": "authorization.provider-secret",
+      "status": "PASSED",
+      "durationMs": 67.44995900000049
+    }
+  ],
+  "logs": [
+    {
+      "kind": "error",
+      "message": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "kind": "error",
+      "message": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    }
+  ]
+}

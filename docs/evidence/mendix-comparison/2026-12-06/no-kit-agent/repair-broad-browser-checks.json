@@ -1,0 +1,54 @@
+{
+  "time": "2026-12-06T05:27:07.152Z",
+  "checks": [
+    {
+      "name": "home dashboard loads PostgreSQL counts",
+      "status": "PASSED"
+    },
+    {
+      "name": "blank member validation keeps form",
+      "status": "PASSED"
+    },
+    {
+      "name": "member save and derived full name",
+      "status": "PASSED"
+    },
+    {
+      "name": "nested phone persistence",
+      "status": "PASSED"
+    },
+    {
+      "name": "member cancel discards edits",
+      "status": "PASSED"
+    },
+    {
+      "name": "movie create",
+      "status": "PASSED"
+    },
+    {
+      "name": "MovieDB blank and missing-key recovery",
+      "status": "PASSED"
+    },
+    {
+      "name": "rental with member and movie",
+      "status": "PASSED"
+    },
+    {
+      "name": "fee stores entered amount",
+      "status": "PASSED"
+    },
+    {
+      "name": "configuration persists reload",
+      "status": "PASSED"
+    },
+    {
+      "name": "mobile page fits viewport",
+      "status": "PASSED"
+    },
+    {
+      "name": "browser console has no page errors",
+      "status": "PASSED"
+    }
+  ],
+  "errors": []
+}

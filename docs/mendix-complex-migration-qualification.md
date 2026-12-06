@@ -170,3 +170,30 @@ The general metric calculator and invariant tests live in
 `scripts/reference/mendix-migration-metrics.mjs` and
 `test/mendix-migration-metrics.test.mjs`. Hashes detect changed records; they do
 not authenticate test producers or establish assertion completeness.
+
+## Integrated 2.3.0 candidate follow-up
+
+The local branch was integrated with published 2.2.1 recovery, context and CI
+changes before final review. The resulting suite ran 886 tests: 862 passed, 24
+environmental skips, 0 failures. Three integration causes were repaired without
+weakening production gates: a duplicated native harness block, a component
+fixture that needed the current parser/quality evidence, and an omitted harness
+inventory row. The failed first integration run is retained.
+
+A reproduced migration defect accepted an assertion count beyond JavaScript's
+exact integer range. The counter now uses safe-integer validation; 44 focused
+migration tests pass. An independent installed-tarball follow-up exercised 75
+auditor assertions over 11 cases and 48 migration CLI invocations with no new
+concrete defect in that bounded audit. Synthetic audit fixtures do not replace
+the real source/runtime qualification.
+
+The clean-installed 2.3.0 candidate ran the same actual migrated app checks again:
+9 checks, 239 assertions, 29 required obligation cases, no missing cases, with
+source and target unchanged. This is engine requalification of the retained
+app, not a new agent generation. Archive identities and final runtime readback
+are retained with the integrated-candidate evidence.
+
+A separately blinded no-kit agent control and the README comparison are described
+in [the comparison report](mendix-migration-comparison.md). No universal
+migration-success, error-free operation, speed or cost claim follows from these
+finite measurements.

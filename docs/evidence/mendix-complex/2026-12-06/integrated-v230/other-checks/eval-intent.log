@@ -1,0 +1,26 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 eval:intent
+> node bin/ai-agent-kit.mjs intent eval --config assets/enterprise-ai-agent-os/.ai/config/product-intent.json --fixture assets/enterprise-ai-agent-os/.ai/evals/e2e/product-intent-cases.json
+
+{
+  "schema_version": 1,
+  "status": "PASSED",
+  "fixture_id": "product-genesis-auto-entry-routing-v1",
+  "fixture_hash": "8fbeb45fcd9e1cf72065957bcc59e2bb58dbb8eed7c1e273bfa8ab28f8028b2d",
+  "config_id": "product-genesis-auto-entry-v1",
+  "config_hash": "6115bbb26a632d040396280ab5fdb2e8fbaabc516f8082870d0affc4b0b0864a",
+  "summary": {
+    "total": 50,
+    "passed": 50,
+    "failed": 0,
+    "accuracy": 1,
+    "product_precision": 1,
+    "product_recall": 1
+  },
+  "thresholds": {
+    "minimum_accuracy": 1,
+    "minimum_product_precision": 1,
+    "minimum_product_recall": 1
+  },
+  "failures": []
+}

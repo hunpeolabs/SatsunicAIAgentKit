@@ -1,0 +1,59 @@
+mdl 1;
+create or modify module MyFirstModule;
+create or modify module role MyFirstModule.User;
+
+create or modify image collection MyFirstModule.Images;
+
+create or modify page MyFirstModule.Home_Web (
+  Title: 'Homepage',
+  Layout: Atlas_UI_Resources.Atlas_Default,
+  PopupResizable: true,
+  Class: 'page-dashboard page-dashboard-actions'
+) {
+  container container1 (Class: 'pageheader') {
+    layoutgrid layoutGrid2 {
+      row {
+        column (DesktopWidth: AutoFill) {
+          dynamictext text1 (
+            Content: 'Home',
+            RenderMode: H3,
+            Class: 'pageheader-title',
+            DesignProperties: ('Spacing bottom': 'Small')
+          )
+          dynamictext text2 (
+            Content: 'Welcome to your new app',
+            RenderMode: Paragraph,
+            Class: 'pageheader-subtitle',
+            DesignProperties: ('Color': 'Detail color')
+          )
+        }
+      }
+    }
+  }
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: AutoFill) {
+        container container16 (
+          Class: 'card cardaction',
+          DesignProperties: ('Spacing bottom': 'Large', 'Align content': 'Center align as a column')
+        ) {
+          linkbutton actionButton16 (
+            Tooltip: 'Signal Icon',
+            Action: show page VideoRentals.Member_Overview,
+            Icon: image 'Atlas_UI_Resources.Native_Content.illustration_users',
+            Class: 'card-image',
+            DesignProperties: ('Spacing bottom': 'Medium')
+          )
+          linkbutton actionButton10 (Caption: 'Members', Action: show page VideoRentals.Member_Overview)
+        }
+      }
+      column (DesktopWidth: AutoFill) {
+      }
+      column (DesktopWidth: AutoFill) {
+      }
+    }
+  }
+};
+
+grant view on page MyFirstModule.Home_Web to MyFirstModule.User;
+

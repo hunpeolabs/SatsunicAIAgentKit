@@ -1,0 +1,356 @@
+{
+  "$ID": {
+    "Subtype": 0,
+    "Data": "0wYb1w4OzkSg8AZqGVjgJw=="
+  },
+  "$Type": "Microflows$Microflow",
+  "AllowConcurrentExecution": true,
+  "AllowedModuleRoles": [
+    1
+  ],
+  "ApplyEntityAccess": false,
+  "ConcurrencyErrorMicroflow": "",
+  "ConcurrenyErrorMessage": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "n/1UQmK7BEuGVopc51JZZQ=="
+    },
+    "$Type": "Texts$Text",
+    "Items": [
+      3,
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "CJtpTR3ESUqHR585QJ9ZhA=="
+        },
+        "$Type": "Texts$Translation",
+        "LanguageCode": "en_US",
+        "Text": ""
+      }
+    ]
+  },
+  "Documentation": "",
+  "Excluded": false,
+  "Flows": [
+    3,
+    {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "B8CqXUYaskq8hmoNS0zo3Q=="
+      },
+      "$Type": "Microflows$SequenceFlow",
+      "DestinationBezierVector": "-30;0",
+      "DestinationConnectionIndex": 3,
+      "DestinationPointer": {
+        "Subtype": 0,
+        "Data": "KixcZ184RUOQ1MCRsGWJ8Q=="
+      },
+      "IsErrorHandler": false,
+      "NewCaseValue": {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "69ktSJ2y/06BYiSvP4jgaw=="
+        },
+        "$Type": "Microflows$NoCase"
+      },
+      "OriginBezierVector": "0;0",
+      "OriginConnectionIndex": 1,
+      "OriginPointer": {
+        "Subtype": 0,
+        "Data": "wCY6xhG7G0SxChWXp3mTaw=="
+      }
+    },
+    {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "AyR48ZRunU+RYrzLkZVfvQ=="
+      },
+      "$Type": "Microflows$SequenceFlow",
+      "DestinationBezierVector": "-15;0",
+      "DestinationConnectionIndex": 3,
+      "DestinationPointer": {
+        "Subtype": 0,
+        "Data": "B9yTzBH760qwRMhZpcboTQ=="
+      },
+      "IsErrorHandler": false,
+      "NewCaseValue": {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "A+NfEFMsJEWnw34+J73DAA=="
+        },
+        "$Type": "Microflows$EnumerationCase",
+        "Value": "true"
+      },
+      "OriginBezierVector": "15;0",
+      "OriginConnectionIndex": 1,
+      "OriginPointer": {
+        "Subtype": 0,
+        "Data": "EPmNwZoJIkGKVx86KnMt5A=="
+      }
+    },
+    {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "FHKVtUoJ3k6yLbkV4vCYGQ=="
+      },
+      "$Type": "Microflows$SequenceFlow",
+      "DestinationBezierVector": "0;-30",
+      "DestinationConnectionIndex": 0,
+      "DestinationPointer": {
+        "Subtype": 0,
+        "Data": "+uMsAgQ++Ei8Xb6s1u07ig=="
+      },
+      "IsErrorHandler": false,
+      "NewCaseValue": {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "1aX8Ui5yd0SESPheAl2PmQ=="
+        },
+        "$Type": "Microflows$EnumerationCase",
+        "Value": "false"
+      },
+      "OriginBezierVector": "0;15",
+      "OriginConnectionIndex": 2,
+      "OriginPointer": {
+        "Subtype": 0,
+        "Data": "EPmNwZoJIkGKVx86KnMt5A=="
+      }
+    },
+    {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "lRYhkqbdYEWdn3WPycNODg=="
+      },
+      "$Type": "Microflows$SequenceFlow",
+      "DestinationBezierVector": "-15;0",
+      "DestinationConnectionIndex": 3,
+      "DestinationPointer": {
+        "Subtype": 0,
+        "Data": "EPmNwZoJIkGKVx86KnMt5A=="
+      },
+      "IsErrorHandler": false,
+      "NewCaseValue": {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "Tmnd/1OSgEO33xE9iPAjGg=="
+        },
+        "$Type": "Microflows$NoCase"
+      },
+      "OriginBezierVector": "30;0",
+      "OriginConnectionIndex": 1,
+      "OriginPointer": {
+        "Subtype": 0,
+        "Data": "KixcZ184RUOQ1MCRsGWJ8Q=="
+      }
+    },
+    {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "/w3/Ebycr0mF8ylaRJzWfA=="
+      },
+      "$Type": "Microflows$SequenceFlow",
+      "DestinationBezierVector": "-15;0",
+      "DestinationConnectionIndex": 3,
+      "DestinationPointer": {
+        "Subtype": 0,
+        "Data": "NJoBHRgZy0ivoE3enYjZnw=="
+      },
+      "IsErrorHandler": false,
+      "NewCaseValue": {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "yHj+xrxF30WPLCRKT2XqNQ=="
+        },
+        "$Type": "Microflows$NoCase"
+      },
+      "OriginBezierVector": "30;0",
+      "OriginConnectionIndex": 1,
+      "OriginPointer": {
+        "Subtype": 0,
+        "Data": "+uMsAgQ++Ei8Xb6s1u07ig=="
+      }
+    }
+  ],
+  "MarkAsUsed": false,
+  "MicroflowActionInfo": null,
+  "MicroflowReturnType": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "G9aiVSJrX0mPl3A4qL1fVg=="
+    },
+    "$Type": "DataTypes$BooleanType"
+  },
+  "Name": "ASU_CreateConfiguration",
+  "ObjectCollection": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "B3LixwrW1kWMq6dNEXHAcg=="
+    },
+    "$Type": "Microflows$MicroflowObjectCollection",
+    "Objects": [
+      3,
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "wCY6xhG7G0SxChWXp3mTaw=="
+        },
+        "$Type": "Microflows$StartEvent",
+        "RelativeMiddlePoint": "-265;200",
+        "Size": "20;20"
+      },
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "B9yTzBH760qwRMhZpcboTQ=="
+        },
+        "$Type": "Microflows$EndEvent",
+        "Documentation": "",
+        "RelativeMiddlePoint": "245;195",
+        "ReturnValue": "true",
+        "ReturnValueModel": {
+          "$ID": {
+            "Subtype": 0,
+            "Data": "9+1JA2cW/0io6gmlIHiq9Q=="
+          },
+          "$Type": "Expressions$NoExpression"
+        },
+        "Size": "20;20"
+      },
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "EPmNwZoJIkGKVx86KnMt5A=="
+        },
+        "$Type": "Microflows$ExclusiveSplit",
+        "Caption": "Has Min Age Set?",
+        "Documentation": "",
+        "ErrorHandlingType": "Rollback",
+        "RelativeMiddlePoint": "115;200",
+        "Size": "90;60",
+        "SplitCondition": {
+          "$ID": {
+            "Subtype": 0,
+            "Data": "/dNPP1Glek6e/wjYCh9W5Q=="
+          },
+          "$Type": "Microflows$ExpressionSplitCondition",
+          "Expression": "$Configuration/MemberMinimumAge != empty",
+          "ExpressionModel": {
+            "$ID": {
+              "Subtype": 0,
+              "Data": "RQbLJWOrb0ODsrthiiy/+A=="
+            },
+            "$Type": "Expressions$NoExpression"
+          }
+        }
+      },
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "+uMsAgQ++Ei8Xb6s1u07ig=="
+        },
+        "$Type": "Microflows$ActionActivity",
+        "Action": {
+          "$ID": {
+            "Subtype": 0,
+            "Data": "BF5pq5+Qu0mXzM/T6J6KWg=="
+          },
+          "$Type": "Microflows$ChangeAction",
+          "ChangeVariableName": "Configuration",
+          "Commit": "Yes",
+          "ErrorHandlingType": "Rollback",
+          "Items": [
+            2,
+            {
+              "$ID": {
+                "Subtype": 0,
+                "Data": "BgjlHPV9g0ubAenpChmcfA=="
+              },
+              "$Type": "Microflows$ChangeActionItem",
+              "Association": "",
+              "Attribute": "Configuration.Configuration.MemberMinimumAge",
+              "Type": "Set",
+              "Value": "10",
+              "ValueModel": {
+                "$ID": {
+                  "Subtype": 0,
+                  "Data": "UZQgJawbqUezouk3UpwsfA=="
+                },
+                "$Type": "Expressions$NoExpression"
+              }
+            }
+          ],
+          "RefreshInClient": false
+        },
+        "AutoGenerateCaption": true,
+        "BackgroundColor": "Default",
+        "Caption": "Activity",
+        "Documentation": "",
+        "RelativeMiddlePoint": "115;335",
+        "Size": "120;60"
+      },
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "wOQwI2stFkuSWEi2IDhSCA=="
+        },
+        "$Type": "Microflows$Annotation",
+        "Caption": "This After Start Microflow was added to ensure a Configuration record exists in the database with a proper value set for the min age.",
+        "RelativeMiddlePoint": "-125;90",
+        "Size": "310;80"
+      },
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "KixcZ184RUOQ1MCRsGWJ8Q=="
+        },
+        "$Type": "Microflows$ActionActivity",
+        "Action": {
+          "$ID": {
+            "Subtype": 0,
+            "Data": "ALt1ndGH00ugnOzO/kZExw=="
+          },
+          "$Type": "Microflows$MicroflowCallAction",
+          "ErrorHandlingType": "Rollback",
+          "MicroflowCall": {
+            "$ID": {
+              "Subtype": 0,
+              "Data": "5jJgrlqQhEW3LmNqdAnMCQ=="
+            },
+            "$Type": "Microflows$MicroflowCall",
+            "Microflow": "Configuration.SUB_Configuration_GetCreate",
+            "ParameterMappings": [
+              2
+            ],
+            "Queue": ""
+          },
+          "ResultVariableName": "Configuration",
+          "UseReturnVariable": true
+        },
+        "AutoGenerateCaption": true,
+        "BackgroundColor": "Default",
+        "Caption": "Activity",
+        "Documentation": "",
+        "RelativeMiddlePoint": "-90;200",
+        "Size": "200;60"
+      },
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "NJoBHRgZy0ivoE3enYjZnw=="
+        },
+        "$Type": "Microflows$EndEvent",
+        "Documentation": "",
+        "RelativeMiddlePoint": "245;335",
+        "ReturnValue": "true",
+        "ReturnValueModel": {
+          "$ID": {
+            "Subtype": 0,
+            "Data": "BsIFNgROzEmxs8COKwibYA=="
+          },
+          "$Type": "Expressions$NoExpression"
+        },
+        "Size": "20;20"
+      }
+    ]
+  }
+}

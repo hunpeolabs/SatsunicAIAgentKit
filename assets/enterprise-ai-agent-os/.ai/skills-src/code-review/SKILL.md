@@ -439,3 +439,10 @@ Clearly separate:
 - Unknowns
 
 Never report assumptions as verified defects.
+For runtime code changes or review, compose
+`.ai/skills-src/logging-and-error-handling/SKILL.md` for the affected boundaries.
+Reuse existing diagnostics; verify the relevant failure and recovery outcomes.
+
+For file additions, moves or renames, compose
+`.ai/skills-src/organize-project-structure/SKILL.md` to establish the owning
+package/layer and verify consumers, build inclusion and test placement.

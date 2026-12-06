@@ -286,6 +286,81 @@
       "id": "database-specialist",
       "hint": "Prepare a database migration and verify recovery",
       "expect": "database-change"
+    },
+    {
+      "id": "logging-en",
+      "hint": "Add structured logging and exception handling to the worker",
+      "expect": "logging-and-error-handling"
+    },
+    {
+      "id": "logging-vi",
+      "hint": "Thêm logging và xử lý ngoại lệ cho luồng thanh toán",
+      "expect": "logging-and-error-handling"
+    },
+    {
+      "id": "logging-fix",
+      "hint": "Fix bug in exception handling and add a regression test",
+      "expect": "fix-bug"
+    },
+    {
+      "id": "logging-feature",
+      "hint": "Implement feature with structured logging for import jobs",
+      "expect": "implement-feature"
+    },
+    {
+      "id": "logging-review",
+      "hint": "Code review for exception handling in the worker",
+      "expect": "code-review"
+    },
+    {
+      "id": "logging-copy",
+      "hint": "Write an error message for an expired invitation",
+      "expect": "write-product-content"
+    },
+    {
+      "id": "logging-unrelated",
+      "hint": "Summarize the Git log",
+      "expect": null
+    },
+    {
+      "id": "structure-en",
+      "hint": "Organize project tree and choose file placement for a new worker",
+      "expect": "organize-project-structure"
+    },
+    {
+      "id": "structure-vi",
+      "hint": "Sắp xếp thư mục và đặt file đúng package cho tính năng mới",
+      "expect": "organize-project-structure"
+    },
+    {
+      "id": "structure-explain",
+      "hint": "Explain the project structure without changing files",
+      "expect": "code-review"
+    },
+    {
+      "id": "structure-feature",
+      "hint": "Implement feature in the existing folder structure",
+      "expect": "implement-feature"
+    },
+    {
+      "id": "structure-fix",
+      "hint": "Fix bug caused by file placement and add a regression test",
+      "expect": "fix-bug"
+    },
+    {
+      "id": "structure-review",
+      "hint": "Code review of package layout and imports",
+      "expect": "code-review"
+    },
+    {
+      "id": "structure-unrelated",
+      "hint": "Explain the binary search tree algorithm",
+      "expect": null
+    },
+    {
+      "id": "structure-package-publish",
+      "hint": "Describe the package publishing schedule",
+      "expect": null
     }
   ]
 }

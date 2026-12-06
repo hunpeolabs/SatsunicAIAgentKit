@@ -36,3 +36,11 @@ For production code or configuration changes, follow
 `.ai/guides/reuse-configuration.md`: inspect existing functions and callers,
 record reuse decisions, test changed settings at their actual consumers, and
 include that evidence in authenticated independent review before completion.
+
+For runtime code changes or review, compose
+`.ai/skills-src/logging-and-error-handling/SKILL.md` for the affected boundaries.
+Reuse existing diagnostics; verify the relevant failure and recovery outcomes.
+
+For file additions, moves or renames, compose
+`.ai/skills-src/organize-project-structure/SKILL.md` to establish the owning
+package/layer and verify consumers, build inclusion and test placement.

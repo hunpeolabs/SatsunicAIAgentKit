@@ -5,7 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
-import { ADAPTER_IDS } from "../src/adapters.mjs";
+import { ADAPTER_IDS, selectedSkillRoots } from "../src/adapters.mjs";
+import { generatedSkillContent } from "../src/skill-resource.mjs";
 import { loadScaffoldFiles } from "../src/assets.mjs";
 import {
   findInstalledDependency,
@@ -551,6 +552,33 @@ test("bootstrap rejects symlinked canonical skill resources", { skip: process.pl
 
   await assert.rejects(() => runBootstrap(root), /refuses to read a symbolic link in canonical skill resources/);
   assert.equal(fs.existsSync(path.join(root, ".agents", "skills", "humanize-writing", "references", "external.md")), false);
+});
+
+test("bootstrap distributes logging and project structure guidance to every selected adapter", async (t) => {
+  const guidance = [
+    { skill: "logging-and-error-handling", rule: "logging-and-error-handling", reference: "situations.md" },
+    { skill: "organize-project-structure", rule: "project-structure", reference: "placement-decisions.md" }
+  ];
+  const scaffold = path.resolve("assets/enterprise-ai-agent-os");
+  for (const adapter of ADAPTER_IDS) {
+    await t.test(adapter, async () => {
+      const root = makeRepo(`engineering-guidance-${adapter}`);
+      t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+      await runBootstrap(root, { options: { agents: adapter } });
+      for (const { skill, rule, reference } of guidance) {
+        const rulePath = `.ai/rules/${rule}.md`;
+        assert.equal(fs.readFileSync(path.join(root, rulePath), "utf8"), fs.readFileSync(path.join(scaffold, rulePath), "utf8"));
+        for (const resource of ["SKILL.md", `references/${reference}`]) {
+          const source = `.ai/skills-src/${skill}/${resource}`;
+          const expected = fs.readFileSync(path.join(scaffold, source), "utf8");
+          assert.equal(fs.readFileSync(path.join(root, source), "utf8"), expected);
+          for (const destination of selectedSkillRoots([adapter])) {
+            assert.equal(fs.readFileSync(path.join(root, destination, skill, resource), "utf8"), generatedSkillContent(source, expected));
+          }
+        }
+      }
+    });
+  }
 });
 
 test("bootstrap installs host-loadable skill frontmatter and executable resources", async () => {

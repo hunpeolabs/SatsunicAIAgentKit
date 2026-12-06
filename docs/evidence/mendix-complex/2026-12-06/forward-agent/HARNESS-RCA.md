@@ -1,0 +1,5 @@
+# Browser harness locator RCA
+
+Three failed runs were preserved: initial-browser, initial-browser-2, repair1-browser. The first exact input label lookup included the server validation text; later exact/prefix-with-boundary select label lookups included inline option text without whitespace. The controls remained present and usable. These are harness failures, not three distinct app defects.
+
+The initial correction was too narrow: it fixed one visible label without accounting for the shared nested-label structure used by every select. Revised approach: match the stable visible label prefix for controls scoped to the current dialog, without assuming whitespace between the label and inline control text. Keep exact names for buttons and unambiguous non-select labels. The full flow exercises member rating, phone type, rental movie/member and fee member select controls, providing a regression across all shared variants. No app behavior or acceptance expectation was changed to pass the harness.

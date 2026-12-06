@@ -1,0 +1,29 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 eval:gate
+> node bin/ai-agent-kit.mjs eval gate --baseline test/fixtures/v070/eval-pass.json --candidate test/fixtures/v070/eval-pass.json
+
+{
+  "schema_version": 1,
+  "status": "PASSED",
+  "baseline": {
+    "fixture_id": "safe-edit-v1",
+    "pass_rate": 1,
+    "confidence_interval_95": {
+      "lower": 0.34237195288961925,
+      "upper": 1,
+      "sample_size": 2
+    }
+  },
+  "candidate": {
+    "fixture_id": "safe-edit-v1",
+    "pass_rate": 1,
+    "confidence_interval_95": {
+      "lower": 0.34237195288961925,
+      "upper": 1,
+      "sample_size": 2
+    }
+  },
+  "material_threshold": 0.05,
+  "material_regression": false,
+  "statistically_significant_regression": false
+}

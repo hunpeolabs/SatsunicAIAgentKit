@@ -1,0 +1,34 @@
+
+> @hunpeolabs/ai-agent-kit@2.2.0 eval:team
+> node bin/ai-agent-kit.mjs team eval --fixture assets/enterprise-ai-agent-os/.ai/evals/e2e/team-orchestration-cases.json
+
+{
+  "schema_version": 1,
+  "status": "PASSED",
+  "results": [
+    {
+      "id": "small-doc",
+      "expected": "SOLO",
+      "actual": "SOLO",
+      "status": "PASSED"
+    },
+    {
+      "id": "feature",
+      "expected": "PRODUCT_WORKCELL",
+      "actual": "PRODUCT_WORKCELL",
+      "status": "PASSED"
+    },
+    {
+      "id": "bug",
+      "expected": "BUG_WORKCELL",
+      "actual": "BUG_WORKCELL",
+      "status": "PASSED"
+    },
+    {
+      "id": "security",
+      "expected": "ASSURANCE_WORKCELL",
+      "actual": "ASSURANCE_WORKCELL",
+      "status": "PASSED"
+    }
+  ]
+}

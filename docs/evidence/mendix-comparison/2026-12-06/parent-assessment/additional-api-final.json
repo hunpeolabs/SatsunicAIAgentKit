@@ -1,0 +1,14 @@
+{
+  "scope": "Outside frozen74; does not alter its denominator",
+  "results": [
+    {
+      "id": "additional.source-contains-literal-percent",
+      "status": "FAILED",
+      "error": "{'items': [{'id': 4, 'title': 'Literal 100% source probe', 'description': '', 'rating': '0E-8', 'release_date': None}, {'id': 5, 'title': 'Literal 100X source probe', 'description': '', 'rating': '0E-8', 'release_date': None}], 'total': 2, 'limit': 100, 'offset': 0}"
+    },
+    {
+      "id": "additional.member-draft-phone-atomicity",
+      "status": "PASSED"
+    }
+  ]
+}

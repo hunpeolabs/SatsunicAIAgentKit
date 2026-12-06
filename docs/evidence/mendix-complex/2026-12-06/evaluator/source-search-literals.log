@@ -1,0 +1,4 @@
+[
+  { query: '%', titles: [ 'WildProbe % literal' ] },
+  { query: '_', titles: [ 'WildProbe _ literal' ] }
+]

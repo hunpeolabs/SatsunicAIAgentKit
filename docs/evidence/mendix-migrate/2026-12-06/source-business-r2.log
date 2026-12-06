@@ -1,0 +1,14 @@
+WARNING: This is a vibe-coded PoC, alpha quality, use with caution.
+Configuration "Default" sets no constant values; using each constant's default.
+Parsing test files...
+  Found 10 test(s) in 1 file(s)
+Generating test endpoint and test microflows...
+Injecting test endpoint into project...
+Error: take the project's write lock: open /app/.mxcli/write.lock: read-only file system
+Cleaning up...
+
+ERROR: cleanup failed — the project has been left modified:
+ALTER SETTINGS RUNTIME (AfterStartupMicroflow: ''): exit status 1: Error: take the project's write lock: open /app/.mxcli/write.lock: read-only file system
+
+Check the after-startup microflow and the MxTest module before committing.
+Error: injecting test endpoint: exit status 1

@@ -1,6 +1,9 @@
-import { validateQualityPolicy, inspectQualityEvidence, evaluateConfigurationResult, configurationCoverage } from "./quality-gates.mjs";
+import { validateApplicationPolicy, checkDirectory } from "./application-checks.mjs";
+import { assessMendixQuality, validateMendixCheck, evaluateMendixResult } from "./mendix/quality-gates.mjs";
 import { inspectLanguageSupport } from "./language-support.mjs";
+import { migrationAdmission } from "./mendix-migrate/state.mjs";
 import { assertTaskWorkspaceTarget } from "./paths.mjs";
+import { validateQualityPolicy, inspectQualityEvidence, evaluateConfigurationResult, configurationCoverage } from "./quality-gates.mjs";
 import { validateResourcePolicy, evaluateResourceResult } from "./resource-gates.mjs";
 import { redactSensitive } from "./action-gateway.mjs";
 import crypto from "node:crypto";
@@ -44,7 +47,8 @@ export function validateVerificationPolicy(policy) {
     }
     if (typeof check.required !== "boolean" || typeof check.commit !== "boolean") throw new Error("Checks must declare required and commit booleans.");
     if (!["test", "static", "typecheck", "build", "security", "review", "ci"].includes(check.kind)) throw new Error("Check evidence kind is invalid.");
-    if (!["exit", "json", "ocr", "resource", "cargo-test", "unittest", "pytest", "configuration"].includes(check.parser)) throw new Error("Check parser is invalid.");
+    if (!["exit", "json", "ocr", "resource", "cargo-test", "unittest", "mendix", "pytest", "configuration"].includes(check.parser)) throw new Error("Check parser is invalid.");
+    validateMendixCheck(check);
     if (check.kind === "ci" && check.parser !== "json") throw new Error("CI checks require candidate-bound JSON.");
     if (typeof check.command !== "string" || !check.command || check.command.includes("\0") || !Array.isArray(check.args) || check.args.some((arg) => typeof arg !== "string" || arg.includes("\0"))) throw new Error("Check command must be an executable and argument array.");
     if (!Number.isInteger(check.timeout_ms) || check.timeout_ms < 1 || check.timeout_ms > (check.tier === "release" ? 3600000 : 600000)) throw new Error("Check timeout must be bounded: ordinary checks 600000 ms; release checks 3600000 ms.");
@@ -53,6 +57,7 @@ export function validateVerificationPolicy(policy) {
   }
   if (!policy.checks.some((check) => check.required && check.kind !== "ci" && check.kind !== "review")) throw new Error("At least one required deterministic check is necessary.");
   if (!policy.checks.some((check) => check.required && check.commit)) throw new Error("At least one required commit check is necessary.");
+  validateApplicationPolicy(policy);
   validateResourcePolicy(policy);
   validateQualityPolicy(policy);
   return policy;
@@ -61,8 +66,8 @@ export function validateVerificationPolicy(policy) {
 function protectedSources(root, policy) {
   const inputs = new Set(["package.json", "package-lock.json", "test", "tests", "scripts", ...(policy.protected_paths ?? [])]);
   for (const check of [...policy.checks, ...(policy.runner ? [policy.runner] : [])]) for (const arg of [check.command, ...check.args]) {
-    if (typeof arg === "string" && !arg.startsWith("-") && !/^\.?\/?(?:\.venv|venv|\.ai-agent-kit\/build)\//.test(arg) && fs.existsSync(path.resolve(root, arg))) {
-      const relative = path.relative(root, path.resolve(root, arg)).split(path.sep).join("/");
+    if (typeof arg === "string" && !arg.startsWith("-") && !/^\.?\/?(?:\.venv|venv|\.ai-agent-kit\/build)\//.test(arg) && fs.existsSync(path.resolve(checkDirectory(root, check), arg))) {
+      const relative = path.relative(root, path.resolve(checkDirectory(root, check), arg)).split(path.sep).join("/");
       if (relative && !relative.startsWith("../") && !path.isAbsolute(relative)) inputs.add(relative);
     }
   }
@@ -109,6 +114,11 @@ export function verifyIsolatedPolicy(root, isolated) {
 export function parseVerificationResult(root, check, result, candidateHash) {
   if (result.error?.code === "ENOENT") return { status: "UNAVAILABLE", reason: "Executable is missing." };
   if (result.error || result.signal) return { status: "TOOL_ERROR", reason: result.error?.code ?? result.signal };
+  const diagnostics = `${result.stderr ?? ""}\n${result.stdout ?? ""}`;
+  const moduleIndex = check.args?.indexOf("-m") ?? -1;
+  const moduleName = moduleIndex >= 0 ? check.args[moduleIndex + 1] : null;
+  if (result.status !== 0 && ["pytest", "ruff", "mypy"].includes(moduleName) && new RegExp(`No module named ['"]?${moduleName}(?:['"\\s]|$)`).test(diagnostics)) return { status: "UNAVAILABLE", reason: `Missing ${moduleName} in the pinned Python environment. Restore dependencies; do not modify application code to fix this setup failure.` };
+  if (result.status !== 0 && /(?:^|[\/])(?:mvnw?|gradlew?)(?:\.bat)?$/.test(check.command ?? "") && /JAVA_HOME is not (?:defined correctly|set)|No Java runtime present|Unable to locate a Java Runtime/.test(diagnostics)) return { status: "UNAVAILABLE", reason: "The pinned Java build tool cannot locate its JDK. Repair the build environment before changing application code." };
   if (check.parser === "pytest") {
     const output = `${result.stdout ?? ""}\n${result.stderr ?? ""}`.replace(/\x1b\[[0-9;]*m/g, "");
     const counts = [...output.matchAll(/(?:^|[ ,=])(\d+) passed\b/gm)];
@@ -129,6 +139,10 @@ export function parseVerificationResult(root, check, result, candidateHash) {
   if (check.parser === "exit") return { status: result.status === 0 ? "PASSED" : "FAILED" };
   try {
     const value = JSON.parse(String(result.stdout));
+    if (check.parser === "mendix") {
+      const evaluated = evaluateMendixResult(root, check, value, candidateHash);
+      return result.status === 0 ? evaluated : { ...evaluated, status: "FAILED", reason: "Mendix check exited unsuccessfully." };
+    }
     if (check.parser === "configuration") {
       const evaluated = evaluateConfigurationResult(check.configuration_contract, value);
       return result.status === 0 ? evaluated : { ...evaluated, status: "FAILED", reason: "Configuration probe exited unsuccessfully." };
@@ -147,7 +161,7 @@ export function parseVerificationResult(root, check, result, candidateHash) {
     if (value.schema_version !== 1 || !STATUSES.has(value.status)) throw new Error("Expected schema_version:1 and explicit check status.");
     if (check.kind === "ci" && (value.candidate_hash !== candidateHash || typeof value.run_url !== "string" || !value.run_url.startsWith("https://"))) throw new Error("CI result must match candidate_hash and identify the provider run.");
     return { status: result.status === 0 || value.status !== "PASSED" ? value.status : "FAILED", reason: typeof value.reason === "string" ? redactSensitive(value.reason.slice(0, 1000)) : null, run_url: value.run_url ?? null };
-  } catch (error) { if (["resource", "configuration"].includes(check.parser)) return { status: "TOOL_ERROR", reason: redactSensitive(String(error.message).slice(0, 1000)) }; return { status: "TOOL_ERROR", reason: "Malformed or mismatched provider result. Inspect bounded provider diagnostics in the authorized execution environment." }; }
+  } catch (error) { if (["resource", "mendix", "configuration"].includes(check.parser)) return { status: "TOOL_ERROR", reason: redactSensitive(String(error.message).slice(0, 1000)) }; return { status: "TOOL_ERROR", reason: "Malformed or mismatched provider result. Inspect bounded provider diagnostics in the authorized execution environment." }; }
 }
 function taskSelection(root, policy, tier, id) {
   const task = id ? readDeliveryJson(root, `.ai-agent-kit/runtime/tasks/${deliveryId(id)}.json`) : null;
@@ -179,9 +193,9 @@ export function runVerification(options) {
   const publish = (type, data) => controlMutation(root, (_, append) => append(type, { task_id: id, run_id: runId, tier, ...data }));
   publish("verification.started", { selected_checks: selection.selected.map(c => c.id), input_hash: before, pid: process.pid, selection });
   const checks = [];
-  let expired = false; let executionError = null;
+  let expired = false; let executionError = selection.applications?.blockers.length ? selection.applications.blockers.join(" ") : null;
   try {
-  for (const check of policy.checks.filter(c => selection.selected.some(item => item.id === c.id))) {
+  for (const check of (executionError ? [] : policy.checks.filter(c => selection.selected.some(item => item.id === c.id)))) {
     const remaining = options.deadline == null ? check.timeout_ms : options.deadline - Date.now();
     if (remaining < 1) { expired = true; break; }
     publish("verification.check", { check_id: check.id, status: "RUNNING" });
@@ -206,7 +220,7 @@ export function runVerification(options) {
 
 export function verificationDecision(options, deps = {}) {
   const root = path.resolve(options.target ?? process.cwd()); const id = deliveryId(options.id);
-  const blockers = []; let policy; let inputHash; let candidate; let checks = []; let approvals = []; let review = { status: "NOT_RUN" }; let selection = null; let resourceGates = null; let qualityGates = null; let languageSupport = null;
+  const blockers = []; let policy; let inputHash; let candidate; let checks = []; let approvals = []; let review = { status: "NOT_RUN" }; let selection = null; let resourceGates = null; let qualityGates = null; let languageSupport = null; let mendixQuality = null;
   try {
     policy = loadVerificationPolicy(root); inputHash = deliveryInput(root, id); candidate = deliveryCandidate(root);
     const route = readDeliveryJson(root, `.ai-agent-kit/runtime/tasks/${id}.json`).workflow_routing;
@@ -215,19 +229,26 @@ export function verificationDecision(options, deps = {}) {
     catch (error) { blockers.push(error.message); }
     languageSupport = inspectLanguageSupport(route?.target ?? root, { installationRoot: root });
     if (["REFRESH_REQUIRED", "INSPECTION_FAILED"].includes(languageSupport.status)) blockers.push(`Language support: ${languageSupport.status}. ${languageSupport.next_action}`);
+    {
+      const migration = migrationAdmission(root, { id, workflow_routing: route });
+      if (migration && migration.status !== "PASSED") blockers.push(`Mendix rebuild: ${migration.blockers.join(", ")}. Link the source task and run current migration checks before completion.`);
+    }
     if (!options.checksOnly) {
       const runner = controlEvents(root, "runner.state").filter((event) => event.task_id === id).at(-1);
       if (runner && !["READY", "PASSED"].includes(runner.status)) blockers.push(`Managed runner: ${runner.status}`);
     }
     const tier = options.checksOnly ? (options.tier ?? "handoff") : (options.tier === "release" ? "release" : "handoff");
     selection = taskSelection(root, policy, tier, id);
+    blockers.push(...(selection.applications?.blockers ?? []));
+    mendixQuality = assessMendixQuality(root, policy, selection.impact);
+    if (tier !== "fast") blockers.push(...mendixQuality.blockers);
     if (!options.checksOnly) {
       const run = controlEvents(root, "verification.run").filter(e => e.task_id === id && e.input_hash === inputHash && e.policy_hash === deliveryDigest(policy)).at(-1);
       const started = controlEvents(root, "verification.started").filter(e => e.task_id === id && e.input_hash === inputHash).at(-1);
       const finished = controlEvents(root, "verification.finished").filter(e => e.task_id === id && e.run_id === run?.run_id).at(-1);
       // Legacy direct receipts remain valid, but once a pipeline is started its partial,
       // interrupted or expired outcome cannot inherit a previous run's readiness.
-      if (policy.checks.some(c => c.tier) || run || started) {
+      if (mendixQuality.status === "ENFORCED" || policy.checks.some(c => c.tier) || run || started) {
         const covered = run && selection.selected.every(selected => run.checks.some(check => check.id === selected.id && (!selected.required || check.status === "PASSED")));
         if (!run || !finished || (finished.execution_status ?? finished.status) !== "PASSED" || started?.run_id !== run.run_id || run.tier === "fast" || tier === "release" && run.tier !== "release" || !covered) blockers.push(`A successfully finished current ${tier} pipeline run is required; partial, expired or interrupted runs cannot complete a task.`);
       }
@@ -292,7 +313,7 @@ export function verificationDecision(options, deps = {}) {
       if (!resolution || !request.packet.options.includes(resolution.choice) || request.scope_hash !== scopeHash || Date.parse(request.expires_at) <= Date.now()) blockers.push(`Decision ${request.request_id}: waiting, rejected, stale or expired.`);
     }
   } catch (error) { blockers.push(error.message); }
-  return { schema_version: 1, task_id: id, status: blockers.length ? "BLOCKED" : selection?.partial ? "PARTIAL" : "PASSED", tier: selection?.tier ?? null, selection, resource_gates: resourceGates, quality_gates: qualityGates, language_support: languageSupport, candidate, input_hash: inputHash, policy_hash: policy ? deliveryDigest(policy) : null, checks, review, approvals, blockers, local_success: checks.some((c) => c.kind !== "ci") && checks.filter((c) => c.required && c.kind !== "ci" && !["DEFERRED", "NOT_APPLICABLE"].includes(c.status)).every((c) => c.status === "PASSED"), ci_success: checks.some((c) => c.kind === "ci") ? checks.filter((c) => c.kind === "ci").every((c) => c.status === "PASSED") : null, limitations: ["Host must protect trusted installation and Git control store from candidate writes.", "Local completion is not merge, publication, deployment, or proof of absence of defects."] };
+  return { schema_version: 1, task_id: id, status: blockers.length ? "BLOCKED" : selection?.partial ? "PARTIAL" : "PASSED", tier: selection?.tier ?? null, selection, resource_gates: resourceGates, quality_gates: qualityGates, mendix_quality: mendixQuality, language_support: languageSupport, candidate, input_hash: inputHash, policy_hash: policy ? deliveryDigest(policy) : null, checks, review, approvals, blockers, local_success: checks.some((c) => c.kind !== "ci") && checks.filter((c) => c.required && c.kind !== "ci" && !["DEFERRED", "NOT_APPLICABLE"].includes(c.status)).every((c) => c.status === "PASSED"), ci_success: checks.some((c) => c.kind === "ci") ? checks.filter((c) => c.kind === "ci").every((c) => c.status === "PASSED") : null, limitations: ["Host must protect trusted installation and Git control store from candidate writes.", "Local completion is not merge, publication, deployment, or proof of absence of defects."] };
 }
 export function assertVerifiedCompletion(options, deps) {
   const report = verificationDecision({ target: options.target, id: options.id, tier: options.tier }, deps);

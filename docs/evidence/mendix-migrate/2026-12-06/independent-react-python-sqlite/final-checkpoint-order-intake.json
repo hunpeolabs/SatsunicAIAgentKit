@@ -1,0 +1,11 @@
+{
+  "feature": "order-intake",
+  "status": "IMPLEMENTED",
+  "files": [
+    "server.py",
+    "src/main.jsx",
+    "tests/check.py",
+    "tests/browser.mjs"
+  ],
+  "next": "Execute six-category current-byte checks; parent independent review and host kit verification remain separate."
+}

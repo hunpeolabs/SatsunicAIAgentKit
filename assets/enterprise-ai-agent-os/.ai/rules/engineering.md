@@ -111,3 +111,9 @@ decisions, duplication dispositions, configuration behavior and independent
 review. Keep environment-dependent values behind the existing configuration
 boundary; preserve stable domain constants. Do not add abstractions solely to
 eliminate syntactic similarity. Missing required evidence blocks verified handoff.
+
+## Project structure and placement
+
+For new files and moves, follow `.ai/rules/project-structure.md` and its linked
+skill. Choose paths from package ownership and current conventions, and verify
+consumer resolution, build inclusion and test discovery.

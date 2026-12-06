@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "id": "8003905e-47bc-4999-b22e-1234433a417c",
+  "source": {
+    "root": "/private/tmp/aak-mendix-migrate-proof-20261206/source",
+    "project": "KitQualification.mpr",
+    "version": "11.13.0",
+    "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209"
+  },
+  "target": "/private/tmp/aak-migration-independent-20261206",
+  "stack": {
+    "frontend": "React + Vite",
+    "backend": "Python",
+    "database": "SQLite"
+  },
+  "request": "Independently rebuild Orders functionality from supplied Mendix 11.13 source, preserving business behavior and permissions in a new target.",
+  "features": [
+    {
+      "id": "order-intake",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "total-submit",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "tenant-access",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "manager-review",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "orders-ui",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    }
+  ],
+  "created": "2026-12-06T02:29:17.426Z",
+  "next": "Execute six-category current-byte checks; parent independent review and host kit verification remain separate.",
+  "history": [
+    {
+      "kind": "specification",
+      "at": "2026-12-06T02:31:18.541Z",
+      "inputHash": "312a0713a8a4a809405278b10d8ee4d32115fd5d26a919562bcf53054e4f78c0"
+    },
+    {
+      "kind": "design",
+      "at": "2026-12-06T02:31:18.876Z",
+      "inputHash": "efc005a506fde463701e4d211dad6a4d5e880865070c67ba65bf08f98b030fe0"
+    },
+    {
+      "kind": "specification",
+      "at": "2026-12-06T02:39:53.045Z",
+      "inputHash": "852cc15c542e129c83594d5024fe19b809330129958190b5cc44e5f15c2a10dc"
+    },
+    {
+      "kind": "design",
+      "at": "2026-12-06T02:40:15.556Z",
+      "inputHash": "c22ea236f5ce1f4e5a7a481a687cdb220c4fdc22913c4a2b3cda5400cff92276"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:15.890Z",
+      "inputHash": "716281a9031fa03d11452d833d0882e130e67d93348accce9496f7f92a09dec7"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:16.223Z",
+      "inputHash": "b53310de910abbdd2297afa194d688a77935eb6b5371e006da297a6b1a307a76"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:16.869Z",
+      "inputHash": "c648a09145cb3d4d41528e43b5236397bc3edd11fe271503b4b4aaac52722020"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:17.208Z",
+      "inputHash": "cf4b7a4dae75e80dc5b7cd6c49e96f2c21a835b20f133135f7dc0f9a34e5c24c"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:17.545Z",
+      "inputHash": "d0fbc452f42ff0fedafd30260eb18eced0559f6887419b3dc60ca5145252b177"
+    },
+    {
+      "kind": "specification",
+      "at": "2026-12-06T02:40:18.085Z",
+      "inputHash": "54167112556dd7d9c60c2ff3c72625d8a308997f20d1d7c4acf61356fb2caeac"
+    },
+    {
+      "kind": "design",
+      "at": "2026-12-06T02:40:18.420Z",
+      "inputHash": "c22ea236f5ce1f4e5a7a481a687cdb220c4fdc22913c4a2b3cda5400cff92276"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:18.751Z",
+      "inputHash": "ff1574769d9cb0f81e17b2f44141007a45555682eeb5a60007d8a6a7605fcf33"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:19.078Z",
+      "inputHash": "df064657229b16eb7e4f7329663a171a87973667f1c6f2c3019fa3194de68aab"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:19.406Z",
+      "inputHash": "49e56e029b6f65bcc0a88d8451acf708bbcb19005f3996d36461c49b0c455c05"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:19.736Z",
+      "inputHash": "2a2d05ddab0a4bde7b733c0f3e5db803a1fab744d12a2b7d19edcd55e456f7b6"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T02:40:20.063Z",
+      "inputHash": "5cb8e2fd519b0d60c09231ec75b4d45c13f9cc61774bf5302101b34845fbb75f"
+    }
+  ],
+  "specification": {
+    "features": [
+      {
+        "id": "order-intake",
+        "summary": "Create and edit validated own draft orders with persistent data",
+        "acceptance": [
+          "Quantity must be a positive integer; price must be nonnegative finite decimal",
+          "Number, owner and tenant strings retain 80-character limits; default Draft and Total zero",
+          "Before-commit validation applies to all order writes"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/fac07edb4c5166606fcef4cadffbef20638a26b8cf90095994a6fdd489cf652d.json",
+          ".ai-agent-kit/mendix-migrate/reads/e6af5977f2244f86c419a690165d742012c1bb13671cf7761d300854e3ea486e.json"
+        ]
+      },
+      {
+        "id": "total-submit",
+        "summary": "Employee submits own same-tenant Draft and calculates exact total",
+        "acceptance": [
+          "Only employee role can invoke submission and only on own same-tenant Draft",
+          "Total equals quantity times price using source decimal scale 8 and HalfUp rounding",
+          "Repeat or concurrent submit changes state at most once and rejects non-Draft"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/3dd853ef5c4337bd65ffdccf51b283b499fa3120bc3ddce76627fd206649219d.json",
+          ".ai-agent-kit/mendix-migrate/reads/652deb452d5054c893b264b3f6fbfb3caaa19c6c1d106f3c154b5c8af2dbe5e9.json"
+        ]
+      },
+      {
+        "id": "tenant-access",
+        "summary": "Authenticated tenant-scoped owner or manager access",
+        "acceptance": [
+          "Same-tenant owner can read order; manager can read all own-tenant orders",
+          "Other owner, other tenant and anonymous direct API reads fail",
+          "Actor, tenant and role derive only from authenticated server session"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/45c71a410ae4b69fce363d2d134ae317e5269ab2782870ad8b3e58d76daeb4c6.json",
+          ".ai-agent-kit/mendix-migrate/reads/27d939dae7a64f3fc99fa25de9244209681417b7b6e5246915c25da5d703d0a1.json"
+        ]
+      },
+      {
+        "id": "manager-review",
+        "summary": "Same-tenant manager approves or rejects a submitted order",
+        "acceptance": [
+          "Manager only; tenant matches; source status Submitted",
+          "Approve yields Approved; reject yields Rejected; total is unchanged",
+          "Invalid transitions and concurrent conflicting decisions never overwrite terminal status"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/fe0f6fe5ba7a3cc1df8642206aea5c4f0d34a49acbdef37a16c75e1cb9c062a0.json"
+        ]
+      },
+      {
+        "id": "orders-ui",
+        "summary": "Orders overview plus usable intake, submit and review journeys",
+        "acceptance": [
+          "Overview displays Number, Status and Total",
+          "Employee creation and submission and manager approval/rejection work through real API",
+          "Validation and network errors preserve entered form values and offer retry"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/4221cc7d75316f7b6d5776d376bc4882bd06011ad8ee23c8238e93e0fda329ea.json",
+          ".ai-agent-kit/mendix-migrate/reads/3dd853ef5c4337bd65ffdccf51b283b499fa3120bc3ddce76627fd206649219d.json",
+          ".ai-agent-kit/mendix-migrate/reads/fe0f6fe5ba7a3cc1df8642206aea5c4f0d34a49acbdef37a16c75e1cb9c062a0.json"
+        ]
+      }
+    ],
+    "gaps": [],
+    "excluded": [
+      {
+        "name": "Other marketplace and MyFirstModule functionality",
+        "reason": "Parent scope explicitly Orders only; Orders dependency references are entity, five microflows and overview. Other modules retain no Orders business custom-code references. Generic identity boundary is reimplemented locally; no Mendix runtime or theme copying."
+      },
+      {
+        "name": "Deployment, public account provisioning and production cutover",
+        "reason": "Local disposable forward-test only; no authorization for publication or production."
+      },
+      {
+        "name": "Observed source Orders UI parity and source runtime security enforcement",
+        "reason": "This independent proof is explicitly scoped to raw-source-derived Orders business behavior. Original UI is not exercised here; source security is Off, entity lacks access rules, and Orders is absent from navigation. Target enforces explicit CanAccess predicate and execute grants at a stricter authenticated boundary. No visual or runtime-enforcement parity is claimed."
+      }
+    ]
+  },
+  "design": {
+    "architecture": "Single same-origin Python HTTP service serves Vite-built React UI and JSON API; SQLite holds users, sessions and orders. No calls or runtime dependency on Mendix. Local loopback default.",
+    "api": "POST /api/login {username,password}, GET /api/session, POST /api/logout; GET /api/orders?offset&limit response {items,total}; POST /api/orders {number,quantity,price}; PATCH /api/orders/:id edit own Draft; POST /api/orders/:id/submit {}; POST /api/orders/:id/review {approve:boolean}; returns authenticated order with decimal strings. 400 malformed, 401 anonymous, 403 disallowed role, 404 invisible, 409 transition conflict, 422 validation. Bounded pagination and JSON body size; mutations atomic. Quantity accepts a JSON integer or exact digit string and returns a string.",
+    "data": "Orders id, Number<=80, owner/tenant from server session, Quantity integer>0, Price/Total decimal text with 8 fraction HalfUp, Status Draft/Submitted/Approved/Rejected. Source draft total defaults zero until submission. SQLite transactions and conditional status updates serialize concurrent changes. Sessions use random cookie token persisted by hash; passwords scrypt. No files, jobs, external integrations or associations in Orders source.",
+    "authorization": "CanAccess predicate same tenant AND (owner matches actor OR role=manager). Execute grants restrict submit to employee and review to manager. Local seeded demo identities replace source unspecified authenticated boundary and security-off config; caller cannot set tenant/role/owner. Intentionally adds authenticated browser login, local order intake/edit, logout and recovery so the extracted capabilities are reachable.",
+    "operations": "npm install then npm run build; python3 server.py --port 8766 --db coverage/runtime/orders.sqlite. Optional --seed-demo explicitly provisions local test users and documented password. Tests run own temporary servers/databases in ignored coverage, restart server against same DB and prohibit outbound sockets for independence checks. No deploy, codegen, background tasks or Mendix runtime.",
+    "decisions": [
+      "Use React and Vite, Python standard library HTTP server and SQLite as second developer-selected stack.",
+      "Use source decimal scale 8 and half-up from raw Settings; persist exact strings rather than binary floating point.",
+      "Preserve source Draft->Submitted->Approved|Rejected transitions; non-Draft edit/delete/reopen excluded because absent from source.",
+      "Source Off security and missing runtime entrypoint recorded explicitly; enforce declared business authorization in the target and do not claim observed Mendix parity.",
+      "Ordinary kit pipeline is not present in empty target; parent independent review is required beyond helper receipts.",
+      "Quantity travels as exact decimal integer strings in API/React, preserving source signed 64-bit integers above JavaScript safe integer range."
+    ]
+  },
+  "verification": {
+    "status": "PASSED",
+    "source": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+    "candidate": "4e6a40b53e52afb39c6bcd073db4e6b04947bac81b5b68d4db7d0b1f294c525f",
+    "attempt": "d1b51b89-1104-4ae2-8187-8f5cb4f5ee93",
+    "checks": [
+      {
+        "id": "repeat-build",
+        "category": "build",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 4,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/d1b51b89-1104-4ae2-8187-8f5cb4f5ee93/repeat-build.json"
+      },
+      {
+        "id": "repeat-behavior",
+        "category": "behavior",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 33,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/d1b51b89-1104-4ae2-8187-8f5cb4f5ee93/repeat-behavior.json"
+      },
+      {
+        "id": "repeat-authorization",
+        "category": "authorization",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 32,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/d1b51b89-1104-4ae2-8187-8f5cb4f5ee93/repeat-authorization.json"
+      },
+      {
+        "id": "repeat-browser",
+        "category": "browser",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 29,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/d1b51b89-1104-4ae2-8187-8f5cb4f5ee93/repeat-browser.json"
+      },
+      {
+        "id": "repeat-database",
+        "category": "database",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 8,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/d1b51b89-1104-4ae2-8187-8f5cb4f5ee93/repeat-database.json"
+      },
+      {
+        "id": "repeat-independence",
+        "category": "independence",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 6,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/d1b51b89-1104-4ae2-8187-8f5cb4f5ee93/repeat-independence.json"
+      }
+    ],
+    "sourceStable": true,
+    "targetStable": true,
+    "checkedAt": "2026-12-06T02:41:20.441Z",
+    "claim": "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility."
+  }
+}

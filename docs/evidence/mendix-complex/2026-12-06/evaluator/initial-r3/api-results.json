@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "target": "/private/tmp/aak-complex-video-evidence-20261206/initial-candidate",
+  "scenarioResults": [
+    {
+      "id": "configuration.init-existing",
+      "status": "PASSED",
+      "durationSeconds": 0.5696613329928368
+    },
+    {
+      "id": "configuration.init-singleton",
+      "status": "PASSED",
+      "durationSeconds": 0.5250217920111027
+    },
+    {
+      "id": "configuration.save",
+      "status": "PASSED",
+      "durationSeconds": 0.00910620900685899
+    },
+    {
+      "id": "members.valid",
+      "status": "PASSED",
+      "durationSeconds": 0.007004624989349395
+    },
+    {
+      "id": "members.first-required",
+      "status": "PASSED",
+      "durationSeconds": 0.004126250016270205
+    },
+    {
+      "id": "members.last-required",
+      "status": "PASSED",
+      "durationSeconds": 0.0040101250051520765
+    },
+    {
+      "id": "members.email-required",
+      "status": "PASSED",
+      "durationSeconds": 0.004096667020348832
+    },
+    {
+      "id": "members.email-invalid",
+      "status": "PASSED",
+      "durationSeconds": 0.004624041001079604
+    },
+    {
+      "id": "members.rating-required",
+      "status": "PASSED",
+      "durationSeconds": 0.004215125023620203
+    },
+    {
+      "id": "members.birthday-required",
+      "status": "PASSED",
+      "durationSeconds": 0.0031586249824613333
+    },
+    {
+      "id": "members.under-age",
+      "status": "PASSED",
+      "durationSeconds": 0.0036074999952688813
+    },
+    {
+      "id": "members.age-boundary",
+      "status": "PASSED",
+      "durationSeconds": 0.00573541599442251
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED",
+      "durationSeconds": 0.003539666999131441
+    },
+    {
+      "id": "members.fullname-create",
+      "status": "PASSED",
+      "durationSeconds": 0.005543208011658862
+    },
+    {
+      "id": "members.fullname-update",
+      "status": "PASSED",
+      "durationSeconds": 0.01129558400134556
+    },
+    {
+      "id": "members.autonumber",
+      "status": "PASSED",
+      "durationSeconds": 0.011000041995430365
+    },
+    {
+      "id": "members.active",
+      "status": "PASSED",
+      "durationSeconds": 0.005425125011242926
+    },
+    {
+      "id": "members.unicode",
+      "status": "PASSED",
+      "durationSeconds": 0.005350374995032325
+    },
+    {
+      "id": "members.delete",
+      "status": "PASSED",
+      "durationSeconds": 0.01679433399112895
+    },
+    {
+      "id": "phones.delete-member",
+      "status": "PASSED",
+      "durationSeconds": 0.004243542003678158
+    },
+    {
+      "id": "phones.save-direct",
+      "status": "PASSED",
+      "durationSeconds": 0.013011708011617884
+    },
+    {
+      "id": "phones.nullable-fields",
+      "status": "PASSED",
+      "durationSeconds": 0.004986915999324992
+    },
+    {
+      "id": "phones.link",
+      "status": "PASSED",
+      "durationSeconds": 0.014767915999982506
+    },
+    {
+      "id": "phones.edit",
+      "status": "PASSED",
+      "durationSeconds": 0.007839375000912696
+    },
+    {
+      "id": "movies.create",
+      "status": "PASSED",
+      "durationSeconds": 0.006463375000748783
+    },
+    {
+      "id": "movies.edit",
+      "status": "PASSED",
+      "durationSeconds": 0.007927124999696389
+    },
+    {
+      "id": "movies.empty-title",
+      "status": "PASSED",
+      "durationSeconds": 0.004231124999932945
+    },
+    {
+      "id": "movies.decimal",
+      "status": "PASSED",
+      "durationSeconds": 0.004263750015525147
+    },
+    {
+      "id": "movies.release-date",
+      "status": "FAILED",
+      "error": "('2024-04-30', '2024-05-01')",
+      "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/aak-complex-migration-20261206/evaluator/runners/api_holdout.py\", line 51, in run\n    try:fn();r={'id':id,'status':'PASSED'}\n        ^^^^\n  File \"/private/tmp/aak-complex-migration-20261206/evaluator/runners/api_holdout.py\", line 102, in <lambda>\n    run('movies.release-date',lambda:equal(create('movies',{'release_date':'2024-05-01T00:00:00Z'})['release_date'][:10],'2024-05-01'))\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/aak-complex-migration-20261206/evaluator/runners/api_holdout.py\", line 55, in equal\n    def equal(actual,expected):assert actual==expected,(actual,expected)\n                                      ^^^^^^^^^^^^^^^^\nAssertionError: ('2024-04-30', '2024-05-01')\n",
+      "durationSeconds": 0.004818499990506098
+    },
+    {
+      "id": "movies.search",
+      "status": "PASSED",
+      "durationSeconds": 0.014362000016262755
+    },
+    {
+      "id": "movies.delete",
+      "status": "PASSED",
+      "durationSeconds": 0.009969874983653426
+    },
+    {
+      "id": "rentals.create",
+      "status": "PASSED",
+      "durationSeconds": 0.005146499985130504
+    },
+    {
+      "id": "rentals.edit",
+      "status": "PASSED",
+      "durationSeconds": 0.00820929100154899
+    },
+    {
+      "id": "rentals.nullable",
+      "status": "PASSED",
+      "durationSeconds": 0.003896791982697323
+    },
+    {
+      "id": "rentals.backdated",
+      "status": "PASSED",
+      "durationSeconds": 0.005252542003290728
+    },
+    {
+      "id": "rentals.delete",
+      "status": "PASSED",
+      "durationSeconds": 0.007639917021151632
+    },
+    {
+      "id": "fees.create",
+      "status": "PASSED",
+      "durationSeconds": 0.01811679100501351
+    },
+    {
+      "id": "fees.manual-total",
+      "status": "PASSED",
+      "durationSeconds": 0.007405500015011057
+    },
+    {
+      "id": "fees.negative",
+      "status": "PASSED",
+      "durationSeconds": 0.004469958017580211
+    },
+    {
+      "id": "fees.precision",
+      "status": "PASSED",
+      "durationSeconds": 0.003661875001853332
+    },
+    {
+      "id": "fees.member-link",
+      "status": "PASSED",
+      "durationSeconds": 0.004548083001282066
+    },
+    {
+      "id": "fees.delete",
+      "status": "PASSED",
+      "durationSeconds": 0.013328125001862645
+    },
+    {
+      "id": "moviedb.name-required",
+      "status": "PASSED",
+      "durationSeconds": 0.0013339590223040432
+    },
+    {
+      "id": "moviedb.encode",
+      "status": "PASSED",
+      "durationSeconds": 0.01747966601396911
+    },
+    {
+      "id": "moviedb.map",
+      "status": "PASSED",
+      "durationSeconds": 0.009386708989040926
+    },
+    {
+      "id": "moviedb.existing",
+      "status": "PASSED",
+      "durationSeconds": 0.009475250000832602
+    },
+    {
+      "id": "moviedb.new-batch",
+      "status": "PASSED",
+      "durationSeconds": 0.013900167017709464
+    },
+    {
+      "id": "moviedb.empty-results",
+      "status": "PASSED",
+      "durationSeconds": 0.010014125000452623
+    },
+    {
+      "id": "moviedb.provider-error",
+      "status": "PASSED",
+      "durationSeconds": 0.015700624993769452
+    },
+    {
+      "id": "moviedb.duplicate-batch",
+      "status": "PASSED",
+      "durationSeconds": 0.00651604199083522
+    },
+    {
+      "id": "moviedb.malformed",
+      "status": "FAILED",
+      "error": "('POST', '/import-movies', 500, 502, 'Internal Server Error')",
+      "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/aak-complex-migration-20261206/evaluator/runners/api_holdout.py\", line 51, in run\n    try:fn();r={'id':id,'status':'PASSED'}\n        ^^^^\n  File \"/private/tmp/aak-complex-migration-20261206/evaluator/runners/api_holdout.py\", line 153, in malformed\n    n=total('movies');api('POST','/import-movies',{'movie_name':'malformed'},502);equal(total('movies'),n)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/aak-complex-migration-20261206/evaluator/runners/api_holdout.py\", line 25, in api\n    assert status==expected,(method,path,status,expected,body)\n           ^^^^^^^^^^^^^^^^\nAssertionError: ('POST', '/import-movies', 500, 502, 'Internal Server Error')\n",
+      "durationSeconds": 0.009872665978036821
+    },
+    {
+      "id": "operations.restart",
+      "status": "PASSED",
+      "durationSeconds": 0.5154938750201836
+    },
+    {
+      "id": "operations.atomic-failure",
+      "status": "PASSED",
+      "durationSeconds": 0.02465933299390599
+    },
+    {
+      "id": "operations.parallel-create",
+      "status": "PASSED",
+      "durationSeconds": 0.02719816702301614
+    },
+    {
+      "id": "operations.db-schema",
+      "status": "PASSED",
+      "durationSeconds": 0.004597833001753315
+    },
+    {
+      "id": "authorization.effective-off",
+      "status": "PASSED",
+      "durationSeconds": 0.003713458019774407
+    },
+    {
+      "id": "authorization.unsafe-id",
+      "status": "PASSED",
+      "durationSeconds": 0.0009314579947385937
+    },
+    {
+      "id": "authorization.injection",
+      "status": "PASSED",
+      "durationSeconds": 0.00842299999203533
+    }
+  ],
+  "stubRequests": [
+    {
+      "path": "/search?api_key=local-contract-test&query=A+%26+B+%2B+C%3F",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "A & B + C?"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=Mapping+result",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "Mapping result"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=Mapping+result",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "Mapping result"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=Batch+unique",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "Batch unique"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=empty",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "empty"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=provider-error",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "provider-error"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=duplicate-batch",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "duplicate-batch"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=malformed",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "malformed"
+        ]
+      }
+    }
+  ],
+  "scope": "Independent API/PG execution; local MovieDB contract stub, not live provider acceptance"
+}

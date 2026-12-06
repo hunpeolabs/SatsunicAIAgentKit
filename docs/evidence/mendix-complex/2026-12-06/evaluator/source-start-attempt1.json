@@ -1,0 +1,80 @@
+[
+  {
+    "action": "create_log_subscriber",
+    "response": {
+      "result": 1,
+      "stacktrace": "com.mendix.m2ee.api.AdminException: An unhandled exception occurred!\n\tat com.mendix.m2ee.appcontainer.server.handler.HttpAdminHandler.handle(HttpAdminHandler.java:149)\nCaused by: java.lang.IllegalArgumentException: No enum constant com.mendix.logging.LogLevel.true\n\tat java.base/java.lang.Enum.valueOf(Enum.java:240)\n\tat com.mendix.logging.LogLevel.valueOf(LogLevel.java:22)\n\tat com.mendix.logging.impl.LogManager.createSubscriber(LogManager.java:123)\n\tat com.mendix.m2ee.appcontainer.actions.CreateLogSubscriberAction.execute(CreateLogSubscriberAction.java:50)\n\tat com.mendix.m2ee.appcontainer.server.handler.HttpAdminHandler.handle(HttpAdminHandler.java:129)\n\tat org.eclipse.jetty.server.handler.HandlerWrapper.handle(HandlerWrapper.java:127)\n\tat org.eclipse.jetty.server.Server.handle(Server.java:501)\n\tat org.eclipse.jetty.server.HttpChannel.lambda$handle$1(HttpChannel.java:383)\n\tat org.eclipse.jetty.server.HttpChannel.dispatch(HttpChannel.java:556)\n\tat org.eclipse.jetty.server.HttpChannel.handle(HttpChannel.java:375)\n\tat org.eclipse.jetty.server.HttpConnection.onFillable(HttpConnection.java:272)\n\tat org.eclipse.jetty.io.AbstractConnection$ReadCallback.succeeded(AbstractConnection.java:311)\n\tat org.eclipse.jetty.io.FillInterest.fillable(FillInterest.java:103)\n\tat org.eclipse.jetty.io.ChannelEndPoint$1.run(ChannelEndPoint.java:104)\n\tat org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.runTask(EatWhatYouKill.java:336)\n\tat org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.doProduce(EatWhatYouKill.java:313)\n\tat org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.tryProduce(EatWhatYouKill.java:171)\n\tat org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.produce(EatWhatYouKill.java:135)\n\tat org.eclipse.jetty.util.thread.QueuedThreadPool.runJob(QueuedThreadPool.java:806)\n\tat org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.run(QueuedThreadPool.java:938)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "cause": "No enum constant com.mendix.logging.LogLevel.true",
+      "message": "An unhandled exception occurred!",
+      "actionname": "create_log_subscriber"
+    }
+  },
+  {
+    "action": "start_logging",
+    "response": {
+      "feedback": {},
+      "result": 0
+    }
+  },
+  {
+    "action": "update_appcontainer_configuration",
+    "response": {
+      "feedback": {},
+      "result": 0
+    }
+  },
+  {
+    "action": "start",
+    "response": {
+      "result": 8,
+      "message": "Cannot initialize, BasePath (project directory) has no value yet"
+    }
+  },
+  {
+    "action": "get_admin_action_info",
+    "response": {
+      "feedback": {
+        "action_info": [
+          "update_configuration",
+          "about",
+          "echo",
+          "create_log_subscriber",
+          "runtime_status",
+          "get_current_ddl_command",
+          "reload_model",
+          "server_statistics",
+          "clean_orphan_files",
+          "remove_log_subscriber",
+          "get_ddl_commands",
+          "enable_debugger",
+          "set_log_level",
+          "disable_debugger",
+          "execute_ddl_commands",
+          "set_license",
+          "start_hsqldb_gui",
+          "get_license_information",
+          "get_log_settings",
+          "start",
+          "get_all_thread_stack_traces",
+          "start_logging",
+          "get_admin_action_info",
+          "interrupt_request",
+          "add_mime_type",
+          "update_appcontainer_configuration",
+          "close_stdio",
+          "shutdown",
+          "get_debugger_status",
+          "get_license_information",
+          "about",
+          "get_all_thread_stack_traces",
+          "echo",
+          "get_current_ddl_command",
+          "runtime_status",
+          "server_statistics",
+          "get_admin_action_info"
+        ]
+      },
+      "result": 0
+    }
+  }
+]

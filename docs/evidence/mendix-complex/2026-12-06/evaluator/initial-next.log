@@ -1,0 +1,41 @@
+▲ Next.js 16.5.0 (Turbopack)
+- Local:         http://127.0.0.1:3360
+- Network:       http://127.0.0.1:3360
+✓ Ready in 409ms
+✓ Running next.config.mjs took 41ms
+Turbopack build encountered 1 error:
+./app
+Error: Could not find the Next.js package (next/package.json)
+Resolved from: /private/tmp/aak-complex-video-evidence-20261206/initial-candidate/app
+Filesystem root used for resolution: /private/tmp/aak-complex-video-evidence-20261206/initial-candidate
+
+Possible causes:
+  - node_modules is being reorganized by a concurrent install (e.g. pnpm adding a package with a `next` peer dependency). This is transient and should clear once the install completes.
+  - node_modules/next was removed, renamed, or has a broken symlink.
+  - The workspace root is incorrect — see turbopack.root in the Next.js config docs for how to configure it.
+  - In a monorepo, the Next.js package may only exist in a directory above the closest directory containing a package manager lockfile. The workspace root is detected by locating the nearest package manager lockfile.
+  - Next.js is installed globally rather than as a project dependency. This is not supported; install it locally.
+
+Note: To ensure a hermetic build and a portable cache, files outside of the workspace root are not compiled.
+
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory
+
+
+
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable.
+Error: ENOENT: no such file or directory, open '/private/tmp/aak-complex-video-evidence-20261206/initial-candidate/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/private/tmp/aak-complex-video-evidence-20261206/initial-candidate/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/private/tmp/aak-complex-video-evidence-20261206/initial-candidate/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/private/tmp/aak-complex-video-evidence-20261206/initial-candidate/.next/dev/server/pages/_app/build-manifest.json'
+}
+[?25h

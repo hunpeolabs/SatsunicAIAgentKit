@@ -1,0 +1,5 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 quality:node
+> node scripts/reference/node.mjs --regressions
+
+{"schema_version":1,"status":"UNAVAILABLE","adapter":"node-http-resource-v1","reason":"listen EPERM: operation not permitted 127.0.0.1","sources":[{"path":"node.mjs","sha256":"0fd77fe03ebdf548e030b3db52906af7fcb9ae64b194293b1ff5b4abf689190b"},{"path":"service.mjs","sha256":"6f3dc24f6dd3773ed3ed08782bfe2223fe5e320b979ebe6604ab4ec76882f209"}]}

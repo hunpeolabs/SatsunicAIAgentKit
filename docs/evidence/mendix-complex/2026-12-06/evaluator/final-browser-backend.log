@@ -1,0 +1,62 @@
+INFO:     Started server process [4767]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8863 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49290 - "GET /api/members?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/movies?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/rentals?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/fees?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:49290 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49290 - "GET /api/members?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members?search=Browser+Person HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/phones?member_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "PUT /api/members/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/phones?member_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/phones?member_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49290 - "GET /api/phones?member_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/phones?member_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/phones?member_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/phones?search=discarded-phone HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/movies?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49290 - "GET /api/movies?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/movies?title=Browser+Movie HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/rentals?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/movies?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49322 - "GET /api/members?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49290 - "GET /api/rentals?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/fees?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49290 - "GET /api/fees?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/fees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/movies?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+MovieDB GET failed (HTTPError)
+INFO:     127.0.0.1:49290 - "POST /api/import-movies HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:49290 - "POST /api/import-movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/movies?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/movies?title=Browser+retry+movie HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:49290 - "GET /api/movies?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/members?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50303 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50305 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50307 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50309 - "GET /api/movies?title=%25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50311 - "GET /api/movies?title=_ HTTP/1.1" 200 OK

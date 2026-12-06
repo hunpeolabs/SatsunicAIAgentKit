@@ -1,0 +1,18 @@
+[
+  {
+    "id": "semantic:minimum-age:unset-versus-zero",
+    "actual": {
+      "unsetStatus": 422,
+      "unset": null,
+      "zero": 0
+    }
+  },
+  {
+    "id": "semantic:minimum-age:startup-restart",
+    "actual": {
+      "initial": 0,
+      "explicitZeroRestart": 0,
+      "unsetRestart": 10
+    }
+  }
+]

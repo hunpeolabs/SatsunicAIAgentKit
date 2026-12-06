@@ -1,0 +1,13 @@
+{
+  "scope": "Actual source UI edit/delete completes frozen CRUD scenarios; create in source_browser and movie edit retained separately",
+  "rows": [
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED"
+    }
+  ]
+}

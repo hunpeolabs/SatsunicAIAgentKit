@@ -1,0 +1,9 @@
+moviedb.name-required PASSED 
+moviedb.encode PASSED 
+moviedb.map PASSED 
+moviedb.existing PASSED 
+moviedb.new-batch PASSED 
+moviedb.empty-results PASSED 
+moviedb.provider-error PASSED 
+moviedb.duplicate-batch PASSED 
+moviedb.malformed PASSED 

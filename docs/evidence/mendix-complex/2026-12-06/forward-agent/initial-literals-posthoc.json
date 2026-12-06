@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "assertions": 13,
+  "failures": 1,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "source-contains-literal-wildcards-and-case",
+      "status": "FAILED",
+      "assertions": 13,
+      "error": "literal '%' in movies.title",
+      "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 13, in case\n    try:action();RESULTS.append({'name':name,'status':'PASSED','assertions':COUNT-before})\n        ^^^^^^^^\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 181, in run\n    expect(result['total']==1,'literal '+repr(marker)+' in '+table+'.'+field)\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 10, in expect\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: literal '%' in movies.title\n"
+    }
+  ],
+  "recordedAt": "2026-12-06T04:17:32.059730+00:00",
+  "qualification": "Post-hoc literalContains scenario group run against unchanged initial app bytes; outside parent74"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "independent-orders-rebuild",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "react": "https://registry.npmjs.org/react/-/react-19.2.0.tgz",
+    "react-dom": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.0.tgz",
+    "vite": "https://registry.npmjs.org/vite/-/vite-8.3.2.tgz"
+  },
+  "devDependencies": {
+    "playwright": "https://registry.npmjs.org/playwright/-/playwright-1.58.2.tgz"
+  }
+}

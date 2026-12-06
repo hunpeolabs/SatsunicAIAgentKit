@@ -1,0 +1,16 @@
+mdl 1;
+-- navigation PROFILE: Responsive
+--   Kind: Responsive
+create or modify navigation Responsive
+  app title 'Mendix'
+  home page MyFirstModule.Home_Web
+{
+  menu item 'Home' ( OnClick: show page MyFirstModule.Home_Web with (DisabledDuringExecution: false), Icon: glyph 57377 )
+  menu item 'Members' ( OnClick: show page VideoRentals.Member_Overview with (DisabledDuringExecution: false), Icon: glyph 57352 )
+  menu item 'Configuration' ( OnClick: call microflow Configuration.ACT_Configuration_View with (DisabledDuringExecution: false), Icon: glyph 57369 )
+  menu item 'Movies' ( OnClick: show page Inventory.Movie_Overview, Icon: glyph 57353 )
+  menu item 'Rentals' ( OnClick: show page Inventory.Rental_Overview, Icon: glyph 57657 )
+  menu item 'Fees' ( OnClick: show page Payment.Fee_Overview, Icon: glyph 57672 )
+};
+
+WARNING: This is a vibe-coded PoC, alpha quality, use with caution.

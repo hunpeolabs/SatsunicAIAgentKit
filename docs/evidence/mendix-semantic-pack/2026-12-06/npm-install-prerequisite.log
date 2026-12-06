@@ -1,0 +1,23 @@
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+
+> better-sqlite3@12.11.1 install
+> prebuild-install || node-gyp rebuild --release
+
+(node:72956) [DEP0176] DeprecationWarning: fs.R_OK is deprecated, use fs.constants.R_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+> @hunpeolabs/ai-agent-kit@2.3.0 postinstall
+> node dist/bin/postinstall.mjs
+
+AI Agent Kit: installing kit into /private/tmp/aak-semantic-pack-review-v2-20261206/consumer
+[1/7] Checking Node and the target working copy...
+AI Agent Kit postinstall failed: Language selection required — no project language was detected. No kit files were written.
+Available: Python, TypeScript, JavaScript, Rust, Java, C, C++, Dart / Flutter, Swift, Mendix, Go, HTML / CSS.
+In a terminal, use npm install --foreground-scripts @hunpeolabs/ai-agent-kit for the arrow-key picker, or rerun your npx bootstrap command.
+In agent chat, tell your agent which languages to use; it can pass --languages python,typescript to bootstrap. Unattended npm installs can set AI_AGENT_KIT_LANGUAGES=python,typescript.
+Choose one or more languages; SDKs are not installed by this selection.
+npm error code 1
+npm error path /private/tmp/aak-semantic-pack-review-v2-20261206/consumer/node_modules/@hunpeolabs/ai-agent-kit
+npm error command failed
+npm error command sh -c node dist/bin/postinstall.mjs
+npm error A complete log of this run can be found in: /private/tmp/aak-migration-upgrade-npm-cache-20261206/_logs/2026-12-06T14_58_51_652Z-debug-0.log

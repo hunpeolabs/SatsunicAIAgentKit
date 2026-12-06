@@ -1,0 +1,23 @@
+{
+  "frozenAt": "2026-12-06T03:55:30.303008+00:00",
+  "scope": "repaired candidate after BUG001-005; source unsaved-parent-phone observation pending",
+  "files": {
+    "next.config.mjs": "89570ea1164a18960790f87823533b65f8190584b22b314619f7be963efe64ad",
+    "README.md": "9d384f89f787bdc7e7afc80e50e1d7da798d6d4cf604d2828e431660828a8bf9",
+    ".gitignore": "5c11269679970e4a39e01fac0533b91250df5847c0f8ba079842e0743b35e828",
+    "package-lock.json": "e902325f2d47f0dd1639ebfa783622d3ea29fde52ad2942fe929d177188b693a",
+    "package.json": "7338e31c0835fdc7b9f4a387682d8e69c299a840a151fc215b2bb1243bd34d53",
+    "app/layout.js": "db1470c623a65b7830b74ab6f817ebef1858637d05f2c69bbf70e3fa79e7b0e0",
+    "app/page.js": "e596b920594af8c08ba7ee1142e0e6e4aacd7fa871d2b771d4c0511c4cafdf2a",
+    "app/style.css": "2a2ba9008329c21942c4ba91ca494f34c1a078a70c1e94dde5d91c68debdb2cd",
+    "tests/browser-service.py": "8566c887d7a9df7169b95b2ec85eda4f3805ae041b262f18765e295d1e89d98f",
+    "tests/browser.mjs": "c6c93521bbc977831ebbe5e2e52127231f765b037f58196114e90b65af8a26ba",
+    "tests/restricted_backend.py": "2e3e73e9bea2273c3ecc03aadb14d23a7380ecdd0f10b8e3b44796d90cf0c651",
+    "tests/probe.py": "b9fed8a423c288b80e0562aa801625dab13202cd47d91aa053655cd4b33578d3",
+    "backend/requirements.txt": "16a3d510fe826688e695f7105c2d127e293fcecdf367396ff1f67e4a829f13c3",
+    "backend/source_constants.json": "cdcbac687e8947f8bc0c15db300c6f429be0778818657d7a70c8f87ec5d79f7c",
+    "backend/app.py": "ef01707bfbca8347b9338cc46aad8e372f9748fe642adf3b46040b39211b994b",
+    "app/api/[...path]/route.js": "c6dfd7befad3bdba1a371be85e850a8995360311d3c22115bde339452798ff5c"
+  },
+  "aggregateSha256": "bdfdb42af0cd287bbd008df68709a69172bb12814d7a0bdf64b8f73ea6a59951"
+}

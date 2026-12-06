@@ -1,0 +1,10 @@
+{
+  "assertions": 77,
+  "failures": 0,
+  "ignoredPathsRefused": 8,
+  "trackedBefore": "Migration is not ready for verification: IMPLEMENTATION_FILES_MISSING, VERIFICATION_REQUIRED",
+  "trackedAfter": "Migration is not ready for verification: IMPLEMENTATION_FILES_MISSING, VERIFICATION_STALE",
+  "tracePages": 11,
+  "traceFirstCount": 1,
+  "traceTotal": 1001
+}

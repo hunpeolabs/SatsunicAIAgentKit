@@ -42,12 +42,10 @@ verifier. Passing checks does not authorize a commit, push, or release.
 
 ## Less repeated work, measured
 
-[![Six Stop events with a code change at event four: the direct verifier runs six checks; the session-aware handler runs two. Both host adapter fixtures match.](docs/assets/benchmarks/chat-efficiency-v210.png)](docs/assets/benchmarks/chat-efficiency-v210.svg)
+[![Measured check executions: direct verifier 6, evidence reuse 2.](docs/assets/benchmarks/check-reuse-2026-12-06.png)](docs/assets/benchmarks/check-reuse-2026-12-06.svg)
 
-**Four duplicate check runs avoided; changed code still reverified.** This local
-fixture compares two entry paths to the same current verifier. It measures check
-executions, not model time, token savings, or a previous-version speedup.
-[Protocol, data and broader evidence →](docs/efficiency-evidence.md)
+**Changed code still rechecked.** Measured local checks; no model calls.
+[Method and raw data →](docs/efficiency-evidence.md)
 
 ## Start in your agent
 
@@ -71,6 +69,14 @@ project, use **↑/↓** to move, **Space** to select one or more languages, and
 project-managed. Prefer npm installation? Use
 `npm install --foreground-scripts @hunpeolabs/ai-agent-kit` so the picker is visible.
 
+**Rebuild Mendix in another stack**
+
+Add `--mendix-migrate` to install the optional source-to-application rebuild workflow. Ask your agent to choose the requested frontend, backend and database, recover business behavior, design APIs, implement and verify the target. [Usage and qualification limits →](docs/mendix-migrate.md)
+
+```sh
+npx --yes @hunpeolabs/ai-agent-kit@latest bootstrap --agents codex --mendix-migrate
+```
+
 **For Mendix**
 
 **Optional Mendix support:** add `--mendix` to install or refresh project-bound model tools, MCP, skills and rules. Normal installation stays unchanged. Model inspection is tested; model writes remain gated pending qualification. [Mendix setup and status →](docs/mendix.md)
@@ -87,6 +93,18 @@ npx --yes @hunpeolabs/ai-agent-kit@latest update --latest --apply --mendix
 ```
 
 Reload your agent, then ask: “Explain this microflow and find its callers.”
+
+**Mendix migration**
+
+For the next release, `--mendix-migrate` lets the agent reconstruct the frontend,
+backend and database in your chosen stack, with retained progress and checks for
+business behavior, APIs, permissions and unused code.
+
+Ask: “Rebuild this Mendix app in a separate folder using Next.js, FastAPI and
+PostgreSQL. Preserve required behavior, remove proven unused code, design the
+APIs, then test and fix the result end to end.”
+
+[Migration guide and qualification →](docs/mendix-migrate.md)
 
 Requires Node.js 20+, npm, your configured coding host, and a Git or SVN working copy. The governed runtime requires Git. The kit uses your
 existing model access. Preserve existing configuration and approve host trust
@@ -138,6 +156,10 @@ Windsurf · Gemini CLI · Amazon Q · Junie · Cline · Devin · Aider · Contin
 Runtime support varies by host. [Host coverage →](docs/harness-test-matrix.md)
 
 For version availability and integration requirements, see [rollout scope →](docs/chat-runtime-scenarios.md#review-evidence-and-rollout) · [Published releases →](https://github.com/phamhungptithcm/SatsunicAIAgentKit/releases)
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=hunpeolabs/SatsunicAIAgentKit&type=Date)](https://www.star-history.com/#hunpeolabs/SatsunicAIAgentKit&Date)
 
 ---
 

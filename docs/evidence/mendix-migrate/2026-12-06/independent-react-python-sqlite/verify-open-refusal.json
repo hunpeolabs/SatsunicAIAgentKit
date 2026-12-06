@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "id": "final-build",
+      "category": "build",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "build",
+        "coverage/mendix-migrate/final-build.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/final-build.json"
+    },
+    {
+      "id": "final-behavior",
+      "category": "behavior",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "behavior",
+        "coverage/mendix-migrate/final-behavior.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/final-behavior.json"
+    },
+    {
+      "id": "final-authorization",
+      "category": "authorization",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "authorization",
+        "coverage/mendix-migrate/final-authorization.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/final-authorization.json"
+    },
+    {
+      "id": "final-browser",
+      "category": "browser",
+      "command": [
+        "node",
+        "tests/browser.mjs",
+        "coverage/mendix-migrate/final-browser.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/final-browser.json"
+    },
+    {
+      "id": "final-database",
+      "category": "database",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "database",
+        "coverage/mendix-migrate/final-database.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/final-database.json"
+    },
+    {
+      "id": "final-independence",
+      "category": "independence",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "independence",
+        "coverage/mendix-migrate/final-independence.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/final-independence.json"
+    }
+  ]
+}

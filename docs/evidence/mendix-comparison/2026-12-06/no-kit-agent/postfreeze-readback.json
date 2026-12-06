@@ -1,0 +1,7 @@
+{
+  "checked_utc": "2026-12-06T05:18:11.170474+00:00",
+  "changed_target_files_since_freeze": [],
+  "earliest_observed_clock": "2026-12-06 05:04:53 UTC",
+  "timing_note": "freeze elapsed_seconds is measured from manifest/start capture at 05:05:12.526802Z; earliest observed tool clock preceded this by about 19 seconds",
+  "cost_telemetry": "unknown"
+}

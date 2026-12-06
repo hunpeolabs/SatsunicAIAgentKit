@@ -34,6 +34,8 @@ import {
 import { checkCodeGraph, checkCocoIndex, refreshIndexes } from "./tools.mjs";
 import { getPackageVersion } from "./version.mjs";
 import { generatedSkillContent } from "./skill-resource.mjs";
+import { MENDIX_SKILLS } from "./mendix/guidance.mjs";
+import { MIGRATION_SKILL } from "./mendix-migrate/setup.mjs";
 
 const MAX_SKILL_RESOURCE_FILES = 512;
 const MAX_SKILL_RESOURCE_BYTES = 2 * 1024 * 1024;
@@ -100,7 +102,7 @@ function syncSkills(root, transaction, dryRun, selectedAdapters) {
       const sourceRel = path.relative(root, path.join(srcRoot, entry.name)).replaceAll("\\", "/");
       throw new Error(`Bootstrap refuses to read a symbolic link in canonical skill resources: ${sourceRel}`);
     }
-    if (!entry.isDirectory() || entry.name === "mendix-development") continue;
+    if (!entry.isDirectory() || Object.hasOwn(MENDIX_SKILLS, entry.name) || entry.name === MIGRATION_SKILL) continue;
     const skillRoot = path.join(srcRoot, entry.name);
     if (!fs.existsSync(path.join(skillRoot, "SKILL.md"))) continue;
     for (const source of canonicalSkillFiles(root, skillRoot)) {
@@ -222,7 +224,8 @@ export async function bootstrap(options, deps = {}) {
 
   try {
     if (options.dryRun) {
-      if (options.mendix) { const { planMendix } = await import("./mendix/setup.mjs"); io.log(JSON.stringify(planMendix({ ...options, target: root }), null, 2)); }
+      if (options.mendix || options.mendixMigrate) { const { planMendix } = await import("./mendix/setup.mjs"); io.log(JSON.stringify(planMendix({ ...options, target: root }), null, 2)); }
+      if (options.mendixMigrate) { const { planMigrationSetup } = await import("./mendix-migrate/setup.mjs"); io.log(JSON.stringify(planMigrationSetup({ ...options, target: root }), null, 2)); }
       const planned = adaptFilesToRepository(installationFiles(selectedAdapters, languageSelection), repository);
       io.log(`AI Agent Kit Bootstrap: DRY RUN
 
@@ -365,9 +368,13 @@ No source-control history or branches were changed.`);
     const alreadyCurrent = transaction.filesCreated.length === 0 && transaction.filesUpdated.length === 0;
     const readiness = inspectReadiness(root);
     progress(7, "Saving the installation report and next steps...");
-    if (options.mendix) {
+    if (options.mendix || options.mendixMigrate) {
       const { setupMendix } = await import("./mendix/setup.mjs");
       transaction.mendix = await setupMendix({ ...options, target: root, adapters: selectedAdapters }, { ...deps.mendix, io });
+      if (options.mendixMigrate) {
+        const { setupMigration } = await import("./mendix-migrate/setup.mjs");
+        transaction.mendixMigrate = await setupMigration({ ...options, target: root, adapters: selectedAdapters }, { io });
+      }
     }
     const summary = setupSummary({ root, transaction, selectedAdapters, packageVersion, toolStatus: finalToolStatus, readiness });
     writeTransactionReport(transaction);

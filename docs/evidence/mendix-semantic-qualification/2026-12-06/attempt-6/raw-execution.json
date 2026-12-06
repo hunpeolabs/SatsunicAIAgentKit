@@ -1,0 +1,639 @@
+[
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "SELECT nspname FROM pg_namespace WHERE nspname=ANY(%s)",
+    "params": [
+      [
+        "semantic_q_1796568821225_4ef9e3",
+        "semantic_q_1796568821225_4ef9e3_old"
+      ]
+    ],
+    "rows": []
+  },
+  {
+    "at": "2026-12-06T14:53:42.014Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/configuration",
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 10
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:42.020Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "PUT",
+    "endpoint": "/configuration",
+    "request": {
+      "member_minimum_age": null
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": null
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:42.025Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "PUT",
+    "endpoint": "/configuration",
+    "request": {
+      "member_minimum_age": 0
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 0
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:42.468Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/configuration",
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 0
+    }
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "UPDATE configuration SET member_minimum_age=NULL WHERE id=1",
+    "params": [],
+    "rows": []
+  },
+  {
+    "at": "2026-12-06T14:53:43.041Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/configuration",
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 10
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.048Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/movies",
+    "request": {
+      "title": "Precise semantic movie",
+      "rating": "1.12345678",
+      "release_date": "2000-01-02T00:00:00Z"
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "title": "Precise semantic movie",
+      "description": "",
+      "rating": "1.12345678",
+      "release_date": "2000-01-02T00:00:00+00:00"
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.052Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/movies",
+    "request": {
+      "title": "Offset semantic movie",
+      "release_date": "2000-01-01T19:00:00-05:00"
+    },
+    "status": 201,
+    "body": {
+      "id": 2,
+      "title": "Offset semantic movie",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": "2000-01-02T00:00:00+00:00"
+    }
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "SELECT rating AS value FROM movies WHERE id=%s",
+    "params": [
+      1
+    ],
+    "rows": [
+      {
+        "value": "1.12345678"
+      }
+    ]
+  },
+  {
+    "at": "2026-12-06T14:53:43.602Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/movies",
+    "request": {
+      "title": "Sem % marker"
+    },
+    "status": 201,
+    "body": {
+      "id": 3,
+      "title": "Sem % marker",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.606Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/movies",
+    "request": {
+      "title": "Sem _ marker"
+    },
+    "status": 201,
+    "body": {
+      "id": 4,
+      "title": "Sem _ marker",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.611Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/movies",
+    "request": {
+      "title": "Sem \\ marker"
+    },
+    "status": 201,
+    "body": {
+      "id": 5,
+      "title": "Sem \\ marker",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.615Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/movies",
+    "request": {
+      "title": "Sem plain"
+    },
+    "status": 201,
+    "body": {
+      "id": 6,
+      "title": "Sem plain",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.622Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/movies?title=%25",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 3,
+          "title": "Sem % marker",
+          "description": "",
+          "rating": "0.00000000",
+          "release_date": null
+        }
+      ],
+      "total": 1
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.627Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/movies?title=_",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 4,
+          "title": "Sem _ marker",
+          "description": "",
+          "rating": "0.00000000",
+          "release_date": null
+        }
+      ],
+      "total": 1
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.632Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/movies?title=%5C",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 5,
+          "title": "Sem \\ marker",
+          "description": "",
+          "rating": "0.00000000",
+          "release_date": null
+        }
+      ],
+      "total": 1
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.636Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/movies?title=plain",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 6,
+          "title": "Sem plain",
+          "description": "",
+          "rating": "0.00000000",
+          "release_date": null
+        }
+      ],
+      "total": 1
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.640Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/movies?title=PLAIN",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 6,
+          "title": "Sem plain",
+          "description": "",
+          "rating": "0.00000000",
+          "release_date": null
+        }
+      ],
+      "total": 1
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:43.647Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/members",
+    "request": {
+      "first_name": "Semantic",
+      "last_name": "Member",
+      "email": "semantic@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01"
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "first_name": "Semantic",
+      "last_name": "Member",
+      "full_name": "Semantic Member",
+      "active": true,
+      "email": "semantic@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "created_at": "2026-12-06T14:53:43.642932+00:00",
+      "changed_at": "2026-12-06T14:53:43.642932+00:00"
+    }
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "CREATE FUNCTION semantic_second_write() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.phone_number='fail-second-write' THEN RAISE EXCEPTION 'qualification second-write failure'; END IF; RETURN NEW; END $$",
+    "params": [],
+    "rows": []
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "CREATE TRIGGER semantic_second_write BEFORE INSERT ON phones FOR EACH ROW EXECUTE FUNCTION semantic_second_write()",
+    "params": [],
+    "rows": []
+  },
+  {
+    "at": "2026-12-06T14:53:43.877Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/members",
+    "request": {
+      "first_name": "Atomic",
+      "last_name": "Member",
+      "email": "semantic@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "phones": [
+        {
+          "phone_number": "first-write"
+        },
+        {
+          "phone_number": "fail-second-write"
+        }
+      ]
+    },
+    "status": 503,
+    "body": {
+      "error": "The database operation could not be completed. Retry your changes."
+    }
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "SELECT count(*)::int AS n FROM members WHERE first_name='Atomic'",
+    "params": [],
+    "rows": [
+      {
+        "n": 0
+      }
+    ]
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "SELECT count(*)::int AS n FROM phones WHERE phone_number IN ('first-write','fail-second-write')",
+    "params": [],
+    "rows": [
+      {
+        "n": 0
+      }
+    ]
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "DROP TRIGGER semantic_second_write ON phones",
+    "params": [],
+    "rows": []
+  },
+  {
+    "at": "2026-12-06T14:53:44.216Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/members",
+    "request": {
+      "first_name": "Atomic",
+      "last_name": "Member",
+      "email": "semantic@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "phones": [
+        {
+          "phone_number": "first-write"
+        },
+        {
+          "phone_number": "fail-second-write"
+        }
+      ]
+    },
+    "status": 201,
+    "body": {
+      "id": 3,
+      "first_name": "Atomic",
+      "last_name": "Member",
+      "full_name": "Atomic Member",
+      "active": true,
+      "email": "semantic@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "created_at": "2026-12-06T14:53:44.212188+00:00",
+      "changed_at": "2026-12-06T14:53:44.212188+00:00"
+    }
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "SELECT count(*)::int AS n FROM members WHERE first_name='Atomic'",
+    "params": [],
+    "rows": [
+      {
+        "n": 1
+      }
+    ]
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3",
+    "sql": "SELECT count(*)::int AS n FROM phones WHERE phone_number IN ('first-write','fail-second-write')",
+    "params": [],
+    "rows": [
+      {
+        "n": 2
+      }
+    ]
+  },
+  {
+    "at": "2026-12-06T14:53:44.437Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "POST",
+    "endpoint": "/fees",
+    "request": {
+      "rental_fee": "1.12345678"
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "member_id": null,
+      "rental_id": null,
+      "rental_fee": "1.12345678",
+      "late_fee": "0.00000000",
+      "total_amount_due": "0.00000000",
+      "discount": "0.00000000"
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:47.387Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/fees/1",
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_id": null,
+      "rental_id": null,
+      "rental_fee": "1.12345678",
+      "late_fee": "0.00000000",
+      "total_amount_due": "0.00000000",
+      "discount": "0.00000000"
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:47.583Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/fees",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 2,
+          "member_id": null,
+          "rental_id": null,
+          "rental_fee": "1.12000000",
+          "late_fee": "2.99000000",
+          "total_amount_due": "3.13000000",
+          "discount": "-1.13000000"
+        },
+        {
+          "id": 1,
+          "member_id": null,
+          "rental_id": null,
+          "rental_fee": "1.12345678",
+          "late_fee": "0.00000000",
+          "total_amount_due": "0.00000000",
+          "discount": "0.00000000"
+        }
+      ],
+      "total": 2
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:47.626Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/phones",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 4,
+          "member_id": 3,
+          "phone_number": "fail-second-write",
+          "phone_number_type": null
+        },
+        {
+          "id": 3,
+          "member_id": 3,
+          "phone_number": "first-write",
+          "phone_number_type": null
+        }
+      ],
+      "total": 2
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:47.729Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/phones",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 4,
+          "member_id": 3,
+          "phone_number": "fail-second-write",
+          "phone_number_type": null
+        },
+        {
+          "id": 3,
+          "member_id": 3,
+          "phone_number": "first-write",
+          "phone_number_type": null
+        }
+      ],
+      "total": 2
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:47.774Z",
+    "base": "http://127.0.0.1:8858/api",
+    "method": "GET",
+    "endpoint": "/phones",
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": 4,
+          "member_id": 3,
+          "phone_number": "fail-second-write",
+          "phone_number_type": null
+        },
+        {
+          "id": 3,
+          "member_id": 3,
+          "phone_number": "first-write",
+          "phone_number_type": null
+        }
+      ],
+      "total": 2
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:48.421Z",
+    "base": "http://127.0.0.1:8859/api",
+    "method": "GET",
+    "endpoint": "/configuration",
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 0
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:48.423Z",
+    "base": "http://127.0.0.1:8859/api",
+    "method": "PUT",
+    "endpoint": "/configuration",
+    "request": {
+      "member_minimum_age": null
+    },
+    "status": 422,
+    "body": {
+      "error": "Member minimum age must be an integer.",
+      "fields": {}
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:48.428Z",
+    "base": "http://127.0.0.1:8859/api",
+    "method": "PUT",
+    "endpoint": "/configuration",
+    "request": {
+      "member_minimum_age": 0
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 0
+    }
+  },
+  {
+    "at": "2026-12-06T14:53:48.895Z",
+    "base": "http://127.0.0.1:8859/api",
+    "method": "GET",
+    "endpoint": "/configuration",
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 0
+    }
+  },
+  {
+    "dbSchema": "semantic_q_1796568821225_4ef9e3_old",
+    "sql": "UPDATE configuration SET member_minimum_age=NULL WHERE id=1",
+    "params": [],
+    "rows": []
+  },
+  {
+    "at": "2026-12-06T14:53:49.452Z",
+    "base": "http://127.0.0.1:8859/api",
+    "method": "GET",
+    "endpoint": "/configuration",
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 10
+    }
+  }
+]

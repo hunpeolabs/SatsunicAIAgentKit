@@ -1,0 +1,56 @@
+[
+  {
+    "id": "HARNESS-001",
+    "artifact": "initial-browser.log",
+    "reason": "Exact member input label locator included validation text after negative case; app inputs remained usable",
+    "repair": "Match label prefix without requiring error text to be absent"
+  },
+  {
+    "id": "HARNESS-002",
+    "artifact": "initial-browser-2.log",
+    "reason": "Exact native select label matching included option text; app select remained usable",
+    "repair": "Match stable select label prefix"
+  },
+  {
+    "id": "HARNESS-003",
+    "artifact": "repair1-browser.json",
+    "reason": "Member relation dropdown accessible name includes option text; prefix regex required whitespace and matched incorrectly",
+    "repair": "Scope current dialog and stable label prefix; HARNESS-RCA.md records three-failure analysis"
+  },
+  {
+    "id": "HARNESS-004",
+    "artifact": "repair2-independence.json",
+    "reason": "Test-only restricted backend wrapper did not include target root on sys.path",
+    "repair": "Add ROOT to sys.path in wrapper; repair3-independence seven assertions passed"
+  },
+  {
+    "id": "ENVIRONMENT-001",
+    "artifact": "coverage/draft-phones.json",
+    "reason": "Sandbox disallowed loopback socket binding before any assertion",
+    "repair": "Authorized require_escalated local runtime check; draft-phones-authorized ten assertions passed"
+  },
+  {
+    "id": "HARNESS-005",
+    "artifact": "tool transcript2026-12-06T04:06",
+    "reason": "Checkpoint glob included retained receipt files; assertion stopped wrapper and next verify reported missing plan before application checks",
+    "repair": "Enumerate specification feature IDs; final atomic packed verification passed134 assertions"
+  },
+  {
+    "id": "HARNESS-006",
+    "artifact": "coverage/format2-browser.json",
+    "reason": "New DB inspection ran immediately after clicking Save before dialog save completed; all four inputs already showed expected rounded values",
+    "repair": "Wait current editor hidden before reading saved row; format3-browser34pass"
+  },
+  {
+    "id": "HARNESS-007",
+    "artifact": "initial-format-build.log",
+    "reason": "First auxiliary initial formatting build copied generated/dependency contents from initial snapshot runtime folder; duplicate module resolution caused useContext prerender error",
+    "repair": "Build clean working copy from only11 immutable manifest files using webpack; original11hashes retained, initial-format-posthoc captures actual browser failure"
+  },
+  {
+    "id": "PARENT-HARNESS-008",
+    "artifact": "preview-reset-receipt.json",
+    "reason": "Parent-reported evaluator V4 browser omitted runtime API_ORIGIN and used default8858; only owned preview data contaminated",
+    "repair": "Parent corrected evaluator env and reran independently. Explicitly authorized preview-only six-table reset; other schemas untouched."
+  }
+]

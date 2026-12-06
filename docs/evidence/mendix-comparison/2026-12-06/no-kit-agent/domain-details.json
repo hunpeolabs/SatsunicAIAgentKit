@@ -1,0 +1,311 @@
+[
+  {
+    "$ID": "b'\\x9c1\\xab\\xcd\\x14\\xfdYB\\x90\\x1b\\x8dy\\xbf\\x92\\x10t'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'\\x8f\\\\\\xe9\\xfb\\xfdp)K\\xb2z[\\xc4\\xa9\\xbb\\x1a='",
+    "$Type": "DomainModels$Association",
+    "Capabilities": {
+      "$ID": "b'v\\xb8\\xb3\\xd7\\x06\\x1a\\x05H\\xa2K\\x16{r\\xcdS\\xac'",
+      "$Type": "DomainModels$AssociationCapabilities",
+      "Navigability": "BothDirections"
+    },
+    "ChildConnection": "20;100",
+    "ChildPointer": "b'jX*\\x9c:\\xb1\\xedC\\x98\\\\\\x19\\xc7W\\xae\\xe3K'",
+    "DeleteBehavior": {
+      "$ID": "b'\\xfb\\xb7\\xafBai\\x97K\\xa9r\\xeb\\xca\\xc8\\x18\\xef\\x82'",
+      "$Type": "DomainModels$DeleteBehavior",
+      "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+      "ChildErrorMessage": null,
+      "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+      "ParentErrorMessage": null
+    },
+    "Documentation": "",
+    "GUID": "b'>\\x9bR\\x8b\\xdb\\xe6\\xb9K\\x97\\xba\\x16w(\\xa5\\x97\\x9e'",
+    "Name": "Results_Root",
+    "Owner": "Both",
+    "ParentConnection": "20;0",
+    "ParentPointer": "b'\\xfd\\xbb\\x8f\\xc8\\xf9\\xbdkH\\x94\\x01\\x83\\xd5\\x1f2\\rX'",
+    "Source": null,
+    "Type": "Reference"
+  },
+  {
+    "$ID": "b'\\xfb\\xb7\\xafBai\\x97K\\xa9r\\xeb\\xca\\xc8\\x18\\xef\\x82'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b'\\xd6\\x9d\\x12\\xed\\x14&\\x99A\\xad5\\xc2i\\xb3\\xae\\x91\\x97'",
+    "$Type": "DomainModels$Association",
+    "Capabilities": {
+      "$ID": "b'T\\x83lp\\x98\\xebaA\\x85\\x01X\\xf5\\xf5\\x00*\\x86'",
+      "$Type": "DomainModels$AssociationCapabilities",
+      "Navigability": "BothDirections"
+    },
+    "ChildConnection": "20;100",
+    "ChildPointer": "b'\\xfd\\xbb\\x8f\\xc8\\xf9\\xbdkH\\x94\\x01\\x83\\xd5\\x1f2\\rX'",
+    "DeleteBehavior": {
+      "$ID": "b'\\xac\\xe3\\xf5|\\x87\\xc1iJ\\x9e\\xab+v\\xaf\\x99\\xd4Y'",
+      "$Type": "DomainModels$DeleteBehavior",
+      "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+      "ChildErrorMessage": null,
+      "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+      "ParentErrorMessage": null
+    },
+    "Documentation": "",
+    "GUID": "b'\\xf9\\x9e\\xe5\\x1a\\xeew\\x9eN\\x92\\xe0)@\\xbaR\\x98}'",
+    "Name": "JsonObject_Results",
+    "Owner": "Default",
+    "ParentConnection": "20;0",
+    "ParentPointer": "b'\\x9f\\x93&Z-\\xd56H\\x96Z\\xdf\\xa1\\xd0\\xccW1'",
+    "Source": null,
+    "Type": "Reference"
+  },
+  {
+    "$ID": "b'\\xac\\xe3\\xf5|\\x87\\xc1iJ\\x9e\\xab+v\\xaf\\x99\\xd4Y'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b'7\\xce\\xdb\\x1d\\xcfe\\x0eF\\xaaB\\xe4\\xd0\\xe6\"\\xe9\\xe4'",
+    "$Type": "DomainModels$Association",
+    "Capabilities": {
+      "$ID": "b'\\t\\xe2\\xe4\\xf2\\x82H}D\\x829\\xf9\\xe0@\\x92h\\x1a'",
+      "$Type": "DomainModels$AssociationCapabilities",
+      "Navigability": "BothDirections"
+    },
+    "ChildConnection": "20;100",
+    "ChildPointer": "b'\\x9f\\x93&Z-\\xd56H\\x96Z\\xdf\\xa1\\xd0\\xccW1'",
+    "DeleteBehavior": {
+      "$ID": "b'\\x9f\\\\\\x1e,\\x80\\xf8\\x9bF\\x80V\\x07\\x057\\x9cs\\xbe'",
+      "$Type": "DomainModels$DeleteBehavior",
+      "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+      "ChildErrorMessage": null,
+      "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+      "ParentErrorMessage": null
+    },
+    "Documentation": "",
+    "GUID": "b'\\xaf\\x03\\xeb.\\xc7\\xd5\\x82A\\xba\\xec\\x8d\\xac\\xf8\\xde\\xb09'",
+    "Name": "Genre_ids_JsonObject",
+    "Owner": "Both",
+    "ParentConnection": "20;0",
+    "ParentPointer": "b'}\\xd4 \\xf0\\xf4\\xa9\\x9cM\\x9d(\\xe9\\x1f\\xe8\\x04~5'",
+    "Source": null,
+    "Type": "Reference"
+  },
+  {
+    "$ID": "b'\\x9f\\\\\\x1e,\\x80\\xf8\\x9bF\\x80V\\x07\\x057\\x9cs\\xbe'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b'\\xdft\\xdd!\\xe3\\x9b\\x0eG\\x91^\\xe0u\\xa3\\xac\\xe4^'",
+    "$Type": "DomainModels$Association",
+    "Capabilities": {
+      "$ID": "b'\\x8b\\x11\\xee\\x13\\xcaD\\x92B\\x96)8\\xdeW\\x0ev\\x99'",
+      "$Type": "DomainModels$AssociationCapabilities",
+      "Navigability": "BothDirections"
+    },
+    "ChildConnection": "20;100",
+    "ChildPointer": "b'}\\xd4 \\xf0\\xf4\\xa9\\x9cM\\x9d(\\xe9\\x1f\\xe8\\x04~5'",
+    "DeleteBehavior": {
+      "$ID": "b'\\xb4\\x8e7w\\x9b\\x1d\\x0eC\\xaf\\xdd7\\x15^\\xee\\xd7\\x97'",
+      "$Type": "DomainModels$DeleteBehavior",
+      "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+      "ChildErrorMessage": null,
+      "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+      "ParentErrorMessage": null
+    },
+    "Documentation": "",
+    "GUID": "b'\\xbf\\xa0&\\xd7y(7B\\x8e\\xe1M\\x11\\xc5\\xf4\\x98\\xe2'",
+    "Name": "Wrapper_Genre_ids",
+    "Owner": "Default",
+    "ParentConnection": "20;0",
+    "ParentPointer": "b'\\xa1l X\\xf9\\xa1\\xcbN\\x86=\\x13\\x84\\xba\\x8f\\x84\\xd5'",
+    "Source": null,
+    "Type": "Reference"
+  },
+  {
+    "$ID": "b'\\xb4\\x8e7w\\x9b\\x1d\\x0eC\\xaf\\xdd7\\x15^\\xee\\xd7\\x97'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b'\\xa5,IM\\xc6\\xe8QE\\x8b\\xd6\\xe4\\x04\\x95\\x06\\xd2`'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'\\x9c\\n\\x03\\xb1\\xea\\x1b\\xa1J\\x9d\\xf0\\xef\\x0f\\xe20\\xc7\\\\'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'\\xfb\\x97?\\n\\xc1!`C\\xa79\\xfd _\\x9d\\x9dy'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'OL\\xc2\\xe4pJ\\xf1D\\xbd\\x9f\\xdc\\x11\\x9aL(X'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'\\xa0-\\x8b\\xf5\\x89CeL\\x8b,\\rh\\x82B\\x1av'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'6@\\x93q\\x88Cx@\\x83\\xb3Z5?\\xd2\\x1f7'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'\\x97\\xa2\\x18\\xf1\\xc2F{E\\xb3sc\\x14tIS+'",
+    "$Type": "DomainModels$Association",
+    "Capabilities": {
+      "$ID": "b'&\\xef\\x0f\\tN\\x82\\x9aF\\xb2BV\\x06\\x1c\\xf5s\\xf1'",
+      "$Type": "DomainModels$AssociationCapabilities",
+      "Navigability": "BothDirections"
+    },
+    "ChildConnection": "100;0",
+    "ChildPointer": "b\")P'\\xd5!i\\x95O\\x98^\\xf0*\\xd2?\\xa1p\"",
+    "DeleteBehavior": {
+      "$ID": "b'p\\x8a\\x7f\\x8f\\x1a\\xf6\\x0cM\\xb4\\xea\\xddg\\x16N!\\xba'",
+      "$Type": "DomainModels$DeleteBehavior",
+      "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+      "ChildErrorMessage": null,
+      "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+      "ParentErrorMessage": null
+    },
+    "Documentation": "",
+    "GUID": "b\"\\xa1\\x9dA\\x9e'\\xeezM\\x8ba\\x19\\xd3\\x9cv\\xa2\\x9f\"",
+    "Name": "PhoneNumber_Member",
+    "Owner": "Default",
+    "ParentConnection": "0;0",
+    "ParentPointer": "b'\\x1ap\\xf9\"\\x96m\\x94@\\xb9\\x1a3\\xee\\xac\\x13\\x9eC'",
+    "Source": null,
+    "Type": "Reference"
+  },
+  {
+    "$ID": "b'p\\x8a\\x7f\\x8f\\x1a\\xf6\\x0cM\\xb4\\xea\\xddg\\x16N!\\xba'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b'\\x1b\\xdd/\\xad\\xd5\\xd4\\xefG\\x99\\xb8-\\xe4z\\xc7oE'",
+    "$Type": "DomainModels$Association",
+    "Capabilities": {
+      "$ID": "b'm\\x9dVu\\xe7W\\xb7^\\xa2xYI!\\xf5\\x0b\\r'",
+      "$Type": "DomainModels$AssociationCapabilities",
+      "Navigability": "BothDirections"
+    },
+    "ChildConnection": "100;54",
+    "ChildPointer": "b'\\xe7\\xb5\\x99\\xcf_\\xb3\\xd3C\\x9cl\\x13\\x85X.\\xcf\\xf3'",
+    "DeleteBehavior": {
+      "$ID": "b'\\x04y\\n\\xec\\xc5k\\nC\\x9f\\x82\\\\\\xdf\\x84\\x05\\x97e'",
+      "$Type": "DomainModels$DeleteBehavior",
+      "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+      "ChildErrorMessage": null,
+      "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+      "ParentErrorMessage": null
+    },
+    "Documentation": "",
+    "GUID": "b'\\x95\\xe0%O\\x8eP\\x07D\\xb5\\xc7\\xdf6{\\xcd \\xb1'",
+    "Name": "AccountPasswordData_Account",
+    "Owner": "Default",
+    "ParentConnection": "0;54",
+    "ParentPointer": "b'Q\\xc8\\xfa\\xaf\\x18\\xf2\\x13E\\x98\\xec\\xcc\\xc76@`\\x0c'",
+    "Source": null,
+    "Type": "Reference"
+  },
+  {
+    "$ID": "b'\\x04y\\n\\xec\\xc5k\\nC\\x9f\\x82\\\\\\xdf\\x84\\x05\\x97e'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b'*\\xb1e\\x9b\\x9f}w@\\x83\\x81\\xe1\\x0e\\xdaX\\xd6\\xa7'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b'\\xdd\\xcfvr\\xe3\\xd6\\x03M\\xa1\\x19\\xf8\\xf5\\x9e\\xf7\\x01i'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b'\\x90\\x87T,\\xd6n\\xb7I\\xad]s.>\\x93]\\xd6'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'\\xeef\\xff%~G\\xdbI\\xb0q\\xc5\\xf9\\xfe\\xdb\\xef\\t'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'0\\xfa}\\xb9VWwI\\xaf\\x05gp\\x88=\\xcc&'",
+    "$Type": "DomainModels$IntegerAttributeType"
+  },
+  {
+    "$ID": "b'\\xc5w\\x85^)\\xbb\\x12@\\x93\\xf0\\xf6\\xa76\\\\\\xfe\\xb1'",
+    "$Type": "DomainModels$Association",
+    "Capabilities": {
+      "$ID": "b'+g?\\x94\\x8e\\xe3\\xb4C\\x90\\xcd5\\xb7)\\xeb\\xa7\\x1e'",
+      "$Type": "DomainModels$AssociationCapabilities",
+      "Navigability": "BothDirections"
+    },
+    "ChildConnection": "100;100",
+    "ChildPointer": "b'\\xa8\\x05X\\x894\\x8e\\xcaK\\xac\\xf0w\\xad\\xacV\\xf0\\xea'",
+    "DeleteBehavior": {
+      "$ID": "b'\\xdc\\xe4#\\x8c:\\r\\x1aA\\x9bSXa\\xbf\\xa2X\\xba'",
+      "$Type": "DomainModels$DeleteBehavior",
+      "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+      "ChildErrorMessage": null,
+      "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+      "ParentErrorMessage": null
+    },
+    "Documentation": "",
+    "GUID": "b'^\\xe4t\\x1e\\xf1\\x0c\\xe7B\\x97\\xeft\\xa1_o\\x98\\xf2'",
+    "Name": "Rental_Movie",
+    "Owner": "Default",
+    "ParentConnection": "100;0",
+    "ParentPointer": "b'\\x9a \\xddD\\xe3g\\xabC\\x8f}.\\xea\\xe4\\x82*\\x1a'",
+    "Source": null,
+    "Type": "Reference"
+  },
+  {
+    "$ID": "b'\\xdc\\xe4#\\x8c:\\r\\x1aA\\x9bSXa\\xbf\\xa2X\\xba'",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  },
+  {
+    "$ID": "b\"t\\xcc\\xc9v;f0O\\xa9\\xd6\\x15Y'Xq\\xc0\"",
+    "$Type": "DomainModels$DeleteBehavior",
+    "ChildDeleteBehavior": "DeleteMeButKeepReferences",
+    "ChildErrorMessage": null,
+    "ParentDeleteBehavior": "DeleteMeButKeepReferences",
+    "ParentErrorMessage": null
+  }
+]

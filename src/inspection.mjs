@@ -1,3 +1,4 @@
+import { checkDirectory } from "./application-checks.mjs";
 import { findNonGitWorkingCopy } from "./repository.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -27,7 +28,12 @@ export function inspectReadiness(root) {
   catch (error) { blockers.push(`Manifest: ${error.message}`); }
   try { policy = validateVerificationPolicy(readDeliveryJson(root, ".ai/verification.json")); }
   catch (error) { blockers.push(`Configure executable verification: ${error.message}`); }
-  const checks = (policy?.checks ?? []).map(check => ({ id: check.id, command: check.command, args: check.args, required: check.required, tool_available: Boolean(executableIdentity(check.command, root)), declared_version: check.tool_version }));
+  const checks = (policy?.checks ?? []).map(check => {
+    let available = false;
+    try { available = Boolean(executableIdentity(check.command, checkDirectory(root, check))); }
+    catch (error) { blockers.push(`Check ${check.id} environment: ${error.message}`); }
+    return { id: check.id, command: check.command, args: check.args, ...(check.cwd ? {cwd:check.cwd} : {}), required: check.required, tool_available: available, declared_version: check.tool_version };
+  });
   for (const check of checks) if (check.required && !check.tool_available) blockers.push(`Required executable unavailable: ${check.command}`);
   if (context.project_state === "unknown") blockers.push("Target context is unknown; inspect evidence and resolve the actual target.");
   if (findNonGitWorkingCopy(root)) return { status: "GUIDANCE_READY", project_state: context.project_state, checks, blockers, next_action: "Use the installed skills and rules in the agent chat; run project checks with host tools. Git-backed task verification is unavailable.", read_only: true };

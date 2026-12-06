@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { MENDIX_SKILLS, MENDIX_RULES } from "../src/mendix/guidance.mjs";
 import { pathToFileURL } from "node:url";
 import { runSmokeCommand, NPM_UPDATE_SUITE_TIMEOUT_MS } from "./harness/smoke-command.mjs";
 
@@ -37,10 +39,13 @@ try {
     || /\.py[co]$/.test(entry)
   );
   assert.deepEqual(forbiddenPackageState, [], `package contains local or generated state: ${forbiddenPackageState.join(", ")}`);
-  for (const file of ["dist/src/mendix/setup.mjs", "dist/src/mendix/bridge.mjs", "dist/src/mendix/binding-template.mjs", "dist/src/mendix/toolchain.json", "assets/mendix/mendix-development/SKILL.md"]) assert.ok(packedPaths.includes(file), `Missing opt-in asset: ${file}`);
-  for (const file of ["dist/src/quality-gates.mjs", "dist/src/quality-source.mjs", "dist/src/quality-python.py", "assets/enterprise-ai-agent-os/.ai/guides/reuse-configuration.md"]) assert.ok(packedPaths.includes(file), `Missing quality asset: ${file}`);
+  for (const file of ["dist/src/mendix/read-context.mjs", "dist/src/mendix/intent.mjs", "dist/src/mendix/diagnostics.mjs", "dist/src/mendix/setup.mjs", "dist/src/mendix/bridge.mjs", "dist/src/mendix/binding-template.mjs", "dist/src/mendix/toolchain.json", "assets/mendix/mendix-development/SKILL.md"]) assert.ok(packedPaths.includes(file), `Missing opt-in asset: ${file}`);
   for (const file of ["dist/src/language-pipelines.mjs", "dist/src/language-support.mjs", "dist/src/language-picker.mjs", "docs/language-support.md", "assets/enterprise-ai-agent-os/.ai/guides/language-verification.md", "assets/enterprise-ai-agent-os/.ai/scripts/check_mendix_model.mjs", ...["rust", "c-cpp", "dart", "swift", "mendix"].map(name => `assets/enterprise-ai-agent-os/.ai/quality-profiles/${name}.yaml`)]) assert.ok(packedPaths.includes(file), `Missing language support asset: ${file}`);
+  for (const file of ["dist/src/quality-gates.mjs", "dist/src/quality-source.mjs", "dist/src/quality-python.py", "assets/enterprise-ai-agent-os/.ai/guides/reuse-configuration.md"]) assert.ok(packedPaths.includes(file), `Missing quality asset: ${file}`);
   const tarball = path.join(temporaryRoot, packResult[0].filename);
+  for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const rel of resources) assert.ok(packedPaths.includes(`assets/mendix/${skill}/${rel}`), `Missing Mendix guidance: ${skill}/${rel}`);
+  for (const name of MENDIX_RULES) assert.ok(packedPaths.includes(`assets/mendix/${name}`), `Missing Mendix rule: ${name}`);
+  assert.ok(packedPaths.includes("dist/src/mendix/guidance.mjs"));
   const packedCliRoot = path.join(temporaryRoot, "packed-cli");
   fs.mkdirSync(packedCliRoot);
   execute("git", ["init"], packedCliRoot);

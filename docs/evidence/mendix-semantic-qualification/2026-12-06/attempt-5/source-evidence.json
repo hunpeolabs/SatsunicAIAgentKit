@@ -1,0 +1,37 @@
+{
+  "provenance": {
+    "path": "forward-agent/source-provenance.json",
+    "copied": "source-evidence/provenance.json",
+    "sha256": "539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+  },
+  "decimal": {
+    "path": "evaluator/source-api-probe-r2.log",
+    "copied": "source-evidence/decimal.log",
+    "sha256": "b9758a3c9b3a5adae931ea2c8e3a362b41d953488b4919150abe9ecdc18d9711"
+  },
+  "widget": {
+    "path": "evaluator/source-fee-values.log",
+    "copied": "source-evidence/widget.log",
+    "sha256": "44004f2d2f3f1fe84bd47b3ea7e9075b8195b60b3e662d464239da6002c98656"
+  },
+  "widgetRunner": {
+    "path": "evaluator/runners/source_browser.mjs",
+    "copied": "source-evidence/widgetRunner.mjs",
+    "sha256": "cc49987f69bf44550cb03b34002c54074be4ebbebc0f1f6cacf089cb227029b6"
+  },
+  "widgetFormat": {
+    "path": "forward-agent/source-decimal-widget-format.json",
+    "copied": "source-evidence/widgetFormat.json",
+    "sha256": "7a9fc58e0ab0cf37d79e58b0495a937ebbd05160bfa15d4d52228ea3a34d0b0c"
+  },
+  "search": {
+    "path": "forward-agent/source-filter-summary.json",
+    "copied": "source-evidence/search.json",
+    "sha256": "5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+  },
+  "core": {
+    "path": "evaluator/source-core-r4/source-core-results.json",
+    "copied": "source-evidence/core.json",
+    "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+  }
+}

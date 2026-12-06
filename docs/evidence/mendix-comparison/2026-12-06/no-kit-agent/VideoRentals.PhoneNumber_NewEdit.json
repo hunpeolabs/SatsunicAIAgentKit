@@ -1,0 +1,886 @@
+{
+  "$ID": {
+    "Subtype": 0,
+    "Data": "giD/S/bP3EeGjxB3Xoh34Q=="
+  },
+  "$Type": "Forms$Page",
+  "AllowedModuleRoles": [
+    1
+  ],
+  "Appearance": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "kbV8SMLnhUO3P/6Tm3coOQ=="
+    },
+    "$Type": "Forms$Appearance",
+    "Class": "",
+    "DesignProperties": [
+      3
+    ],
+    "DynamicClasses": "",
+    "Style": ""
+  },
+  "CanvasHeight": 600,
+  "CanvasWidth": 800,
+  "Documentation": "",
+  "Excluded": false,
+  "FormCall": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "QXxwAV3vvEKf6m6U0X/4LA=="
+    },
+    "$Type": "Forms$LayoutCall",
+    "Arguments": [
+      2,
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "1fezI1K0JEuctEuQf4tuWg=="
+        },
+        "$Type": "Forms$FormCallArgument",
+        "Parameter": "Atlas_UI_Resources.PopupLayout.Main",
+        "Widgets": [
+          2,
+          {
+            "$ID": {
+              "Subtype": 0,
+              "Data": "eoKE+/Ozy02AuQm5olHL2Q=="
+            },
+            "$Type": "Forms$LayoutGrid",
+            "Appearance": {
+              "$ID": {
+                "Subtype": 0,
+                "Data": "FGAKKyMG+06ynz8TZkV18Q=="
+              },
+              "$Type": "Forms$Appearance",
+              "Class": "",
+              "DesignProperties": [
+                3
+              ],
+              "DynamicClasses": "",
+              "Style": ""
+            },
+            "ConditionalVisibilitySettings": null,
+            "Name": "layoutGrid1",
+            "Rows": [
+              2,
+              {
+                "$ID": {
+                  "Subtype": 0,
+                  "Data": "hF3beL1+mk+ugY3EDws2Cg=="
+                },
+                "$Type": "Forms$LayoutGridRow",
+                "Appearance": {
+                  "$ID": {
+                    "Subtype": 0,
+                    "Data": "wNVTpIUJbky0qZj0LY+rHQ=="
+                  },
+                  "$Type": "Forms$Appearance",
+                  "Class": "",
+                  "DesignProperties": [
+                    3
+                  ],
+                  "DynamicClasses": "",
+                  "Style": ""
+                },
+                "Columns": [
+                  2,
+                  {
+                    "$ID": {
+                      "Subtype": 0,
+                      "Data": "QhxUy/DslkCAiQbW6VWDIg=="
+                    },
+                    "$Type": "Forms$LayoutGridColumn",
+                    "Appearance": {
+                      "$ID": {
+                        "Subtype": 0,
+                        "Data": "+xn2VeZbm0em8HQOOyHa2g=="
+                      },
+                      "$Type": "Forms$Appearance",
+                      "Class": "",
+                      "DesignProperties": [
+                        3
+                      ],
+                      "DynamicClasses": "",
+                      "Style": ""
+                    },
+                    "PhoneWeight": -1,
+                    "TabletWeight": -1,
+                    "VerticalAlignment": "None",
+                    "Weight": 7,
+                    "Widgets": [
+                      2,
+                      {
+                        "$ID": {
+                          "Subtype": 0,
+                          "Data": "pGq6WHBzNUqZzNCE60yB8Q=="
+                        },
+                        "$Type": "Forms$DataView",
+                        "Appearance": {
+                          "$ID": {
+                            "Subtype": 0,
+                            "Data": "R0zicqFfEkCocu6/Eqx7VA=="
+                          },
+                          "$Type": "Forms$Appearance",
+                          "Class": "",
+                          "DesignProperties": [
+                            3
+                          ],
+                          "DynamicClasses": "",
+                          "Style": ""
+                        },
+                        "ConditionalVisibilitySettings": null,
+                        "DataSource": {
+                          "$ID": {
+                            "Subtype": 0,
+                            "Data": "RtgsOpi7KUGon0iNEU6dsA=="
+                          },
+                          "$Type": "Forms$DataViewSource",
+                          "EntityRef": {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "ueKokg5ObECTFfLx8eZOLQ=="
+                            },
+                            "$Type": "DomainModels$DirectEntityRef",
+                            "Entity": "VideoRentals.PhoneNumber"
+                          }
+                        },
+                        "Editable": true,
+                        "FooterWidgets": [
+                          2,
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "gn0GOYMoKkGzju57XFbnlg=="
+                            },
+                            "$Type": "Forms$ActionButton",
+                            "Action": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "BQNVCuMKkE6ppMkWFC/aSw=="
+                              },
+                              "$Type": "Forms$SaveChangesClientAction",
+                              "ClosePage": true,
+                              "DisabledDuringExecution": true,
+                              "SyncAutomatically": false
+                            },
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "l8IbkAQEu02PhCBr6m77OA=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "ButtonStyle": "Success",
+                            "CaptionTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "nfubNxxtnUGDYQEv7jMAUg=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "lwkQP8Jo/ku9gufGQAYJFA=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "in/Ldct6zECdyJLVl5SxAg=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "JC0tif6+nEacJqBDRA94tg=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "nl_NL",
+                                    "Text": "Opslaan"
+                                  },
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "ak6BsSzAT0q4qsxsfYS1wA=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Save"
+                                  }
+                                ]
+                              }
+                            },
+                            "ConditionalVisibilitySettings": null,
+                            "Icon": null,
+                            "Name": "actionButton1",
+                            "RenderType": "Button",
+                            "TabIndex": 0,
+                            "Tooltip": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "ERbnuxh9qEmf8eTOkRXeSw=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            }
+                          },
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "e1NIxL7+GkqdGR2nQshuDg=="
+                            },
+                            "$Type": "Forms$ActionButton",
+                            "Action": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "bUS6GReFnEOtZldThC9sww=="
+                              },
+                              "$Type": "Forms$CancelChangesClientAction",
+                              "ClosePage": true,
+                              "DisabledDuringExecution": true
+                            },
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "HyiS/zXgC0uqUCH+y3SV7g=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "ButtonStyle": "Default",
+                            "CaptionTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "6T5OoFgs3Eiq7/LyxidwoQ=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "vNq6iC/d+kCEL0cG04vC1w=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "7MNst/xXZEq+Bqp7J67y3g=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "AEgt9YS360Sj65eyu6AkBw=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "nl_NL",
+                                    "Text": "Annuleren"
+                                  },
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "rhoh7STyIUeper+43/g9zg=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Cancel"
+                                  }
+                                ]
+                              }
+                            },
+                            "ConditionalVisibilitySettings": null,
+                            "Icon": null,
+                            "Name": "actionButton2",
+                            "RenderType": "Button",
+                            "TabIndex": 0,
+                            "Tooltip": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "RDwnIDHnVk+6bo4qhw7jIA=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            }
+                          }
+                        ],
+                        "LabelWidth": 0,
+                        "Name": "dataView6",
+                        "NoEntityMessage": {
+                          "$ID": {
+                            "Subtype": 0,
+                            "Data": "TmDrU6wvrUK0vYUdPLipNw=="
+                          },
+                          "$Type": "Texts$Text",
+                          "Items": [
+                            3
+                          ]
+                        },
+                        "ReadOnlyStyle": "Control",
+                        "ShowFooter": true,
+                        "TabIndex": 0,
+                        "Widgets": [
+                          2,
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "ZZ/Go47gJEqD/ZHD7Jn+cA=="
+                            },
+                            "$Type": "Forms$TextBox",
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "iYDEGvc6ZU+TIvzGJ8oz1Q=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "AttributeRef": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "d7dRByKt7kGcey19clwetA=="
+                              },
+                              "$Type": "DomainModels$AttributeRef",
+                              "Attribute": "VideoRentals.PhoneNumber.PhoneNumber",
+                              "EntityRef": null
+                            },
+                            "Autocomplete": true,
+                            "AutocompletePurpose": "On",
+                            "ConditionalEditabilitySettings": null,
+                            "ConditionalVisibilitySettings": null,
+                            "Editable": "Always",
+                            "FormattingInfo": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "+j8T8eW//Eilm/Ycff5i1g=="
+                              },
+                              "$Type": "Forms$FormattingInfo",
+                              "CustomDateFormat": "",
+                              "DateFormat": "Date",
+                              "DecimalPrecision": 2,
+                              "EnumFormat": "Text",
+                              "GroupDigits": false
+                            },
+                            "InputMask": "",
+                            "IsPasswordBox": false,
+                            "KeyboardType": "Default",
+                            "LabelTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "5AIoQM8DAkygkxlWdLdccw=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "JOIO+D39tE6MhvHEnm/r9g=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "HjGW80Fdn0yersjTbEgPqQ=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "BJVVqNWkyFum2boGLsrg8g=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Phone number"
+                                  }
+                                ]
+                              }
+                            },
+                            "MaxLengthCode": -1,
+                            "Name": "textBox1",
+                            "OnChangeAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "q/XmTo6YLEidwyEJtwL3QA=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": false
+                            },
+                            "OnEnterAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "GjNEpVe2XUioPek6XS9DHg=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": false
+                            },
+                            "OnEnterKeyPressAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "EJg2+83xDE6MhuxvYQlIrQ=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": false
+                            },
+                            "OnLeaveAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "LnC+dtsAy0+MSU7iGCDLEw=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": false
+                            },
+                            "Placeholder": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "ivoj+te6UUKSvX6JSMPwzA=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            },
+                            "ReadOnlyStyle": "Inherit",
+                            "ScreenReaderLabel": null,
+                            "SourceVariable": null,
+                            "SubmitBehaviour": "OnEndEditing",
+                            "SubmitOnInputDelay": 300,
+                            "TabIndex": 0,
+                            "Validation": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "F52A+gamLUmr6JKC9NjTMw=="
+                              },
+                              "$Type": "Forms$WidgetValidation",
+                              "Expression": "",
+                              "ExpressionModel": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "XwS2g/ET6keGCF4bpNq6pA=="
+                                },
+                                "$Type": "Expressions$NoExpression"
+                              },
+                              "Message": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "mlCtzFKOnUiSiH6J8oTuxA=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "pWBz8RfJqUmiRoSXoRjt5w=="
+                            },
+                            "$Type": "Forms$RadioButtonGroup",
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "ZAvXZtriY0STHX/gOAO/qA=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "AttributeRef": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "H2miZBEGnUi2z/3REyQqsQ=="
+                              },
+                              "$Type": "DomainModels$AttributeRef",
+                              "Attribute": "VideoRentals.PhoneNumber.PhoneNumberType",
+                              "EntityRef": null
+                            },
+                            "ConditionalEditabilitySettings": null,
+                            "ConditionalVisibilitySettings": null,
+                            "Editable": "Always",
+                            "LabelTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "/RYgasQbiEK+d86JvasjBg=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "PGyJOGNMMU+/QdEzvPOqmA=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "D4epFF/Kc0mwPHNMRpqBdA=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "Z/RxGfsf/lOiykRPXT39QA=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Phone number type"
+                                  }
+                                ]
+                              }
+                            },
+                            "Name": "radioButtons1",
+                            "OnChangeAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "uJoWT0xM2kiyIUAstSnG4A=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": false
+                            },
+                            "OnEnterAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "9Uh3X5tBkkOXlbt3Da1YPw=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": false
+                            },
+                            "OnLeaveAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "cahc915kOk+4lOgdAHZi2Q=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": false
+                            },
+                            "ReadOnlyStyle": "Inherit",
+                            "RenderHorizontal": true,
+                            "ScreenReaderLabel": null,
+                            "SourceVariable": null,
+                            "TabIndex": 0,
+                            "Validation": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "P1CT6EFXuEGWvzoCqAhF2A=="
+                              },
+                              "$Type": "Forms$WidgetValidation",
+                              "Expression": "",
+                              "ExpressionModel": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "WR8mdkDTC0+j3NMmeUNhPA=="
+                                },
+                                "$Type": "Expressions$NoExpression"
+                              },
+                              "Message": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "FZexMMSPFEK9Uj2AKrodbg=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "Hc8JbMfypkG+kOIeeccNBw=="
+                            },
+                            "$Type": "Forms$ReferenceSelector",
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "COdOYJACqEy7jgTcVZ5yuw=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "AttributeRef": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "xuwvd2ofUUSd4XofRjpN4A=="
+                              },
+                              "$Type": "DomainModels$AttributeRef",
+                              "Attribute": "VideoRentals.Member.FirstName",
+                              "EntityRef": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "ZqEzlqq690eBsYTiogzIsw=="
+                                },
+                                "$Type": "DomainModels$IndirectEntityRef",
+                                "Steps": [
+                                  2,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "jGucJn60O02K2t6XUqoulQ=="
+                                    },
+                                    "$Type": "DomainModels$EntityRefStep",
+                                    "Association": "VideoRentals.PhoneNumber_Member",
+                                    "DestinationEntity": "VideoRentals.Member"
+                                  }
+                                ]
+                              }
+                            },
+                            "ConditionalEditabilitySettings": null,
+                            "ConditionalVisibilitySettings": null,
+                            "Editable": "Always",
+                            "EmptyOptionCaption": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "OZSJAR7dJkqlNRlIhKRnng=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            },
+                            "FormattingInfo": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "LbZpz3VRJkeZ/AC2xoWdMw=="
+                              },
+                              "$Type": "Forms$FormattingInfo",
+                              "CustomDateFormat": "",
+                              "DateFormat": "Date",
+                              "DecimalPrecision": 2,
+                              "EnumFormat": "Text",
+                              "GroupDigits": false
+                            },
+                            "GotoFormSettings": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "BveSWNL5B06LW4AIA3Rt+A=="
+                              },
+                              "$Type": "Forms$FormSettings",
+                              "Form": "",
+                              "TitleOverride": null
+                            },
+                            "LabelTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "lNtdOdsnY0SC0kubUMCSCA=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "bKzigqch5EWjXPJfoDxPAg=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "pNT95QY9MUKcPs4hkWQOVg=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "8+vR0dqdrFyEwedRcKXByA=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Member"
+                                  }
+                                ]
+                              }
+                            },
+                            "Name": "referenceSelector1",
+                            "OnChangeAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "URTvG6VAF0GzwPDD0tW0UQ=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": false
+                            },
+                            "PopupFormSettings": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "rnQ5EKgvAkugno3gIVFHAw=="
+                              },
+                              "$Type": "Forms$FormSettings",
+                              "Form": "",
+                              "TitleOverride": null
+                            },
+                            "ReadOnlyStyle": "Inherit",
+                            "RenderMode": "DropDown",
+                            "ScreenReaderLabel": null,
+                            "SelectorSource": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "InvJzKIYgEqCq9T4IV7PQQ=="
+                              },
+                              "$Type": "Forms$NewSelectorDatabaseSource",
+                              "DatabaseConstraints": [
+                                2
+                              ],
+                              "SortBar": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "59M9d3wZyU6weh2DASHXuQ=="
+                                },
+                                "$Type": "Forms$GridSortBar",
+                                "SortItems": [
+                                  2
+                                ]
+                              }
+                            },
+                            "TabIndex": 0,
+                            "Validation": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "YKwi4RwliEWip2cdaiXNRg=="
+                              },
+                              "$Type": "Forms$WidgetValidation",
+                              "Expression": "",
+                              "ExpressionModel": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "bXC0wJsf4E+Sd4S/y1ptbw=="
+                                },
+                                "$Type": "Expressions$NoExpression"
+                              },
+                              "Message": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "mZ5SgtvimkmVl6jxcA3Xjw=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "ConditionalVisibilitySettings": null,
+                "HorizontalAlignment": "None",
+                "SpacingBetweenColumns": true,
+                "VerticalAlignment": "None"
+              }
+            ],
+            "TabIndex": 0,
+            "Width": "FullWidth"
+          }
+        ]
+      }
+    ],
+    "Form": "Atlas_UI_Resources.PopupLayout"
+  },
+  "MarkAsUsed": false,
+  "Name": "PhoneNumber_NewEdit",
+  "PopupCloseAction": "",
+  "PopupHeight": 0,
+  "PopupResizable": true,
+  "PopupWidth": 0,
+  "Title": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "Mjgmv5V6BkqftnsIDfUUIQ=="
+    },
+    "$Type": "Texts$Text",
+    "Items": [
+      3,
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "Yqwd6134rVezfmRsQpljHA=="
+        },
+        "$Type": "Texts$Translation",
+        "LanguageCode": "en_US",
+        "Text": "Edit Phone Number"
+      },
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "jfOy5CRSOVWfnARQjXDW+Q=="
+        },
+        "$Type": "Texts$Translation",
+        "LanguageCode": "nl_NL",
+        "Text": "Phone Number Bewerken"
+      }
+    ]
+  },
+  "Url": ""
+}

@@ -1,0 +1,14 @@
+{
+  "architecture": "Single same-origin Python HTTP service serves Vite-built React UI and JSON API; SQLite holds users, sessions and orders. No calls or runtime dependency on Mendix. Local loopback default.",
+  "api": "POST /api/login {username,password}, GET /api/session, POST /api/logout; GET /api/orders?offset&limit response {items,total}; POST /api/orders {number,quantity,price}; PATCH /api/orders/:id edit own Draft; POST /api/orders/:id/submit {}; POST /api/orders/:id/review {approve:boolean}; returns authenticated order with decimal strings. 400 malformed, 401 anonymous, 403 disallowed role, 404 invisible, 409 transition conflict, 422 validation. Bounded pagination and JSON body size; mutations atomic.",
+  "data": "Orders id, Number<=80, owner/tenant from server session, Quantity integer>0, Price/Total decimal text with 8 fraction HalfUp, Status Draft/Submitted/Approved/Rejected. Source draft total defaults zero until submission. SQLite transactions and conditional status updates serialize concurrent changes. Sessions use random cookie token persisted by hash; passwords scrypt. No files, jobs, external integrations or associations in Orders source.",
+  "authorization": "CanAccess predicate same tenant AND (owner matches actor OR role=manager). Execute grants restrict submit to employee and review to manager. Local seeded demo identities replace source unspecified authenticated boundary and security-off config; caller cannot set tenant/role/owner. Intentionally adds authenticated browser login, local order intake/edit, logout and recovery so the extracted capabilities are reachable.",
+  "operations": "npm install then npm run build; python3 server.py --port 8766 --db coverage/runtime/orders.sqlite. Optional --seed-demo explicitly provisions local test users and documented password. Tests run own temporary servers/databases in ignored coverage, restart server against same DB and prohibit outbound sockets for independence checks. No deploy, codegen, background tasks or Mendix runtime.",
+  "decisions": [
+    "Use React and Vite, Python standard library HTTP server and SQLite as second developer-selected stack.",
+    "Use source decimal scale 8 and half-up from raw Settings; persist exact strings rather than binary floating point.",
+    "Preserve source Draft->Submitted->Approved|Rejected transitions; non-Draft edit/delete/reopen excluded because absent from source.",
+    "Source Off security and missing runtime entrypoint recorded explicitly; enforce declared business authorization in the target and do not claim observed Mendix parity.",
+    "Ordinary kit pipeline is not present in empty target; parent independent review is required beyond helper receipts."
+  ]
+}

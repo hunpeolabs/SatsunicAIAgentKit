@@ -1,0 +1,314 @@
+mdl 1;
+create or modify module TheMovieDB;
+
+create or modify constant TheMovieDB.APIKey (
+  Type: String,
+  DefaultValue: ''
+);
+
+@Position(20, 20)
+create or modify non-persistent entity TheMovieDB.Root (
+  Page: Integer default 0,
+  Total_results: Integer default 0,
+  Total_pages: Integer default 0
+);
+
+@Position(95, 165)
+create or modify non-persistent entity TheMovieDB.Results (
+);
+
+@Position(170, 310)
+create or modify non-persistent entity TheMovieDB.JsonObject (
+  Popularity: Decimal default 0,
+  Vote_count: Integer default 0,
+  Video: Boolean default false,
+  Poster_path: String(unlimited),
+  _id: Integer default 0,
+  Adult: Boolean default false,
+  Backdrop_path: String(unlimited),
+  Original_language: String(unlimited),
+  Original_title: String(unlimited),
+  Title: String(unlimited),
+  Vote_average: Decimal default 0,
+  Overview: String(unlimited),
+  Release_date: String(unlimited)
+);
+
+@Position(245, 590)
+create or modify non-persistent entity TheMovieDB.Genre_ids (
+);
+
+@Position(320, 735)
+create or modify non-persistent entity TheMovieDB.Wrapper (
+  Value: Integer default 0
+);
+
+@Position(420, 20)
+create or modify non-persistent entity TheMovieDB.Request (
+  MovieName: String(200)
+);
+
+@anchor(from: (20, 0), to: (20, 100))
+create or modify association TheMovieDB.Results_Root
+from TheMovieDB.Results to TheMovieDB.Root
+owner Both;
+
+@anchor(from: (20, 0), to: (20, 100))
+create or modify association TheMovieDB.JsonObject_Results
+from TheMovieDB.JsonObject to TheMovieDB.Results;
+
+@anchor(from: (20, 0), to: (20, 100))
+create or modify association TheMovieDB.Genre_ids_JsonObject
+from TheMovieDB.Genre_ids to TheMovieDB.JsonObject
+owner Both;
+
+@anchor(from: (20, 0), to: (20, 100))
+create or modify association TheMovieDB.Wrapper_Genre_ids
+from TheMovieDB.Wrapper to TheMovieDB.Genre_ids;
+
+create or modify json structure TheMovieDB.JSON_Movie
+  folder 'Integration'
+  sample $${
+  "page": 1,
+  "total_results": 1,
+  "total_pages": 1,
+  "results": [
+    {
+      "popularity": 1.0,
+      "vote_count": 1,
+      "video": false,
+      "poster_path": "",
+      "id": 1,
+      "adult": false,
+      "backdrop_path": "",
+      "original_language": "",
+      "original_title": "",
+      "genre_ids": [
+        1,
+        2
+      ],
+      "title": "",
+      "vote_average": 1.0,
+      "overview": "",
+      "release_date": "2018-07-13"
+    }
+  ]
+}$$
+  CUSTOM NAME map (
+    'id' as '_id',
+    item of 'genre_ids' as 'Wrapper',
+    item of 'results' as 'JsonObject'
+  );
+
+create or modify import mapping TheMovieDB.ImM_Movie
+  folder 'Integration'
+  with json structure TheMovieDB.JSON_Movie
+{
+  create TheMovieDB.Root {
+    Page = page,
+    Total_results = total_results,
+    Total_pages = total_pages,
+    create TheMovieDB.Results_Root/TheMovieDB.Results = results {
+      create TheMovieDB.JsonObject_Results/TheMovieDB.JsonObject = results {
+        Popularity = popularity,
+        Vote_count = vote_count,
+        Video = video,
+        Poster_path = poster_path,
+        _id = id,
+        Adult = adult,
+        Backdrop_path = backdrop_path,
+        Original_language = original_language,
+        Original_title = original_title,
+        create TheMovieDB.Genre_ids_JsonObject/TheMovieDB.Genre_ids = genre_ids {
+          create TheMovieDB.Wrapper_Genre_ids/TheMovieDB.Wrapper = genre_ids {
+            Value = Value
+          }
+        },
+        Title = title,
+        Vote_average = vote_average,
+        Overview = overview,
+        Release_date = release_date
+      }
+    }
+  }
+};
+
+create or modify microflow TheMovieDB.ACT_Request_New ()
+folder 'Microflows'
+begin
+  @start(90, 200)
+  @position(230, 200)
+  @curve(from: (30, 0), to: (-30, 0))
+  $NewRequest = create TheMovieDB.Request;
+  @position(420, 200)
+  @curve(from: (30, 0), to: (-15, 0))
+  show page TheMovieDB.Request_NewEdit;
+  @position(575, 200)
+  return;
+end;
+
+create or modify microflow TheMovieDB.ACT_TheMovieDB_GetMoviesByName (
+  @position(-1355, -90)
+  $Request: TheMovieDB.Request
+)
+folder 'Microflows'
+begin
+  @start(-1355, 50)
+  @position(-1230, 50)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-30, 0)), false: (from: (0, 15), to: (0, -30)))
+  @caption 'Has Movie Name'
+  if VideoRentals.VAL_String_IsNotEmpty(String = $Request/MovieName) then
+    @position(-1040, 50)
+    @curve(from: (30, 0), to: (-30, 0))
+    declare $MovieName_Encoded String = urlEncode($Request/MovieName);
+    @position(-850, 50)
+    @curve(from: (30, 0), to: (-15, 0))
+    $Response = call rest service get 'https://api.themoviedb.org/3/search/movie?api_key={1}&query={2}' with ({1} = @TheMovieDB.APIKey, {2} = $MovieName_Encoded) (
+    Timeout: 300,
+  ) returns response on error begin
+      @position(-850, 185)
+      @anchor(from: bottom)
+      @curve(from: (0, 30), to: (0, -30))
+      log error node 'ACT_TheMovieDB_GetMoviesByName' 'There was an error with the GET call. See stacktrace for more details' with stacktrace;
+      @position(-850, 285)
+      @anchor(from: bottom, to: top)
+      @curve(from: (0, 30), to: (0, -15))
+      show message 'There was an error with connecting to The MovieDB' type Error blocking;
+      @position(-850, 360)
+      @anchor(to: top)
+      return;
+    end error;
+    @position(-675, 50)
+    @anchor(true: (from: right), false: (from: bottom))
+    @curve(true: (from: (15, 0), to: (-30, 0)), false: (from: (0, 15), to: (0, -30)))
+    @caption 'Has Response'
+    if $Response != empty then
+      @position(-500, 50)
+      @curve(from: (30, 0), to: (-30, 0))
+      $Root = import from mapping TheMovieDB.ImM_Movie($Response);
+      @position(-310, 50)
+      @curve(from: (30, 0), to: (-15, 0))
+      retrieve $Results from $Root/TheMovieDB.Results_Root;
+      @position(-135, 50)
+      @anchor(true: (from: right), false: (from: bottom))
+      @curve(true: (from: (15, 0), to: (-30, 0)), false: (from: (0, 15), to: (0, -30)))
+      @caption 'Returned Results'
+      if $Root/Total_results != empty and $Root/Total_results > 0 then
+        @position(40, 50)
+        @curve(from: (30, 0), to: (-30, 0))
+        retrieve $Movies from $Results/TheMovieDB.JsonObject_Results;
+        @position(230, 50)
+        @curve(from: (30, 0), to: (-30, 0))
+        $MovieList = create list of Inventory.Movie;
+        @position(730, 50)
+        @size(780, 260)
+        @anchor(from: right, to: left)
+        @curve(from: (30, 0), to: (-30, 0))
+        loop $Item in $List
+        begin
+          @position(130, 130)
+          @curve(from: (30, 0), to: (-15, 0))
+          retrieve $Movie_Existing from Inventory.Movie
+    where Title = $IteratorMovies/Title
+    first;
+          @position(305, 130)
+          @anchor(true: (from: right), false: (from: bottom))
+          @curve(true: (from: (15, 0), to: (-30, 0)), false: (from: (0, 15), to: (0, -15)))
+          @caption 'Didn''t Find Movie'
+          if $Movie_Existing = empty then
+            @position(480, 130)
+            @curve(from: (30, 0), to: (-30, 0))
+            $NewMovie = create Inventory.Movie (Title = $IteratorMovies/Title, Description = $IteratorMovies/Overview, Rating = $IteratorMovies/Vote_average);
+            @position(640, 130)
+            @curve(from: (30, 0), to: (-15, 0))
+            add $NewMovie to $MovieList;
+            @position(750, 130)
+            continue;
+          else
+            @position(305, 215)
+            @anchor(to: top)
+            continue;
+          end if;
+        end loop;
+        @position(1220, 50)
+        @curve(from: (30, 0), to: (-30, 0))
+        commit $MovieList refresh;
+        @position(1410, 50)
+        @curve(from: (30, 0), to: (-15, 0))
+        $Count = count $MovieList;
+        @position(1585, 50)
+        @anchor(true: (from: right), false: (from: bottom))
+        @curve(true: (from: (15, 0), to: (-30, 0)), false: (from: (0, 15), to: (0, -30)))
+        @merge(1930, 50, 90, 60)
+        @caption 'Count > 0'
+        if $Count > 0 then
+          @position(1755, 50)
+          @curve(from: (30, 0), to: (-15, 0))
+          show message 'Good job! {1} movies were added to your database!' type Information with ({1} = toString($Count)) blocking;
+        else
+          @position(1585, 170)
+          @anchor(to: top)
+          @curve(from: (30, 0), to: (0, 15))
+          show message '0 Movies were added to your database likely due to duplicate records.' type Information blocking;
+        end if;
+        @position(2105, 50)
+        @curve(from: (30, 0), to: (-15, 0))
+        close page;
+        @position(2255, 50)
+        return;
+      else
+        @position(-135, 185)
+        @anchor(from: bottom, to: top)
+        @curve(from: (0, 30), to: (0, -15))
+        show message 'No results were found matching this criteria of "{1}" Please try another Movie Name' type Information with ({1} = $Request/MovieName) blocking;
+        @position(-135, 360)
+        @anchor(to: top)
+        return;
+      end if;
+    else
+      @position(-675, 185)
+      @anchor(from: bottom, to: top)
+      @curve(from: (0, 30), to: (0, -15))
+      show message 'No results were found matching this criteria of "{1}" Please try another Movie Name' type Information with ({1} = $Request/MovieName) blocking;
+      @position(-675, 360)
+      @anchor(to: top)
+      return;
+    end if;
+  else
+    @position(-1230, 185)
+    @anchor(from: bottom, to: top)
+    @curve(from: (0, 30), to: (0, -15))
+    validation feedback $Request/MovieName message 'Required';
+    @position(-1230, 360)
+    @anchor(to: top)
+    return;
+  end if;
+end;
+
+create or modify page TheMovieDB.Request_NewEdit folder 'Pages' (
+  Title: 'Add Inventory',
+  Layout: Atlas_UI_Resources.PopupLayout,
+  PopupWidth: 0,
+  PopupHeight: 0,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: AutoFill) {
+        dataview dataView5 (ReadOnlyStyle: Control) {
+          textbox textBox1 (Label: 'Movie name', Attribute: MovieName)
+          footer {
+            actionbutton actionButton1 (
+              Caption: 'Add',
+              Action: call microflow TheMovieDB.ACT_TheMovieDB_GetMoviesByName with (ProgressBar: Blocking, ProgressMessage: 'One moment...'),
+              ButtonStyle: Success
+            )
+            actionbutton actionButton2 (Caption: 'Cancel', Action: cancel changes close page)
+          }
+        }
+      }
+    }
+  }
+};
+

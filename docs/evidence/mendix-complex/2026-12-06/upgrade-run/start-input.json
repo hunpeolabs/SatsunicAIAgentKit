@@ -1,0 +1,8 @@
+{
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "Python/FastAPI",
+    "database": "PostgreSQL"
+  },
+  "request": "Requalify the public video app using the upgraded installed semantic graph, custom-source evidence, and per-case closure. This is a verification upgrade of an already agent-built target, not a second independent generation."
+}

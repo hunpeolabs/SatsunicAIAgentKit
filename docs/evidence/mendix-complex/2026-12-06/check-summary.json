@@ -1,0 +1,90 @@
+{
+  "scope": "Final runtime code plus source-only benchmark additions; documentation-only final pack readback recorded separately",
+  "focusedTests": {
+    "passed": 43,
+    "failed": 0,
+    "log": "kit-analysis-tests-r7.log"
+  },
+  "fullSuite": {
+    "tests": 814,
+    "passed": 790,
+    "failed": 0,
+    "skipped": 24,
+    "log": "kit-final-full-tests-r3.log",
+    "skipReason": "Environment-gated native/SVN fixtures; not upgraded to native qualification"
+  },
+  "lint": "PASSED",
+  "syntax": "PASSED",
+  "skillValidation": "PASSED",
+  "otherCheckPhases": [
+    {
+      "phase": "validate-capabilities",
+      "status": "PASSED",
+      "log": "kit-final-validate-capabilities.log"
+    },
+    {
+      "phase": "eval-pulse",
+      "status": "PASSED",
+      "log": "kit-final-eval-pulse.log"
+    },
+    {
+      "phase": "eval-gate",
+      "status": "PASSED",
+      "log": "kit-final-eval-gate.log"
+    },
+    {
+      "phase": "eval-system-design",
+      "status": "PASSED",
+      "log": "kit-final-eval-system-design.log"
+    },
+    {
+      "phase": "eval-team",
+      "status": "PASSED",
+      "log": "kit-final-eval-team.log"
+    },
+    {
+      "phase": "eval-routing",
+      "status": "PASSED",
+      "log": "kit-final-eval-routing.log"
+    },
+    {
+      "phase": "eval-intent",
+      "status": "PASSED",
+      "log": "kit-final-eval-intent.log"
+    },
+    {
+      "phase": "eval-memory",
+      "status": "PASSED",
+      "log": "kit-final-eval-memory.log"
+    },
+    {
+      "phase": "conformance-adapters",
+      "status": "PASSED",
+      "log": "kit-final-conformance-adapters.log"
+    },
+    {
+      "phase": "evidence-verify",
+      "status": "PASSED",
+      "log": "kit-final-evidence-verify.log"
+    },
+    {
+      "phase": "security-supply-chain",
+      "status": "PASSED",
+      "log": "kit-final-security-supply-chain.log"
+    }
+  ],
+  "packedSmoke": "PASSED",
+  "independentAudit": {
+    "assertions": 144,
+    "failures": 0,
+    "evidence": "independent-kit-audit/final-summary.json"
+  },
+  "installedRealApp": {
+    "assertions": 239,
+    "requiredCases": 29,
+    "missingCases": 0,
+    "evidence": "upgrade-run/case-bound-verification-final-stdout.json"
+  },
+  "hostManagedCompletion": "NOT_RUN",
+  "published": false
+}

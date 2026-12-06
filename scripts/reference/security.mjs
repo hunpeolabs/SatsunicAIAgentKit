@@ -20,7 +20,7 @@ try {
   if (!fs.existsSync(path.join(modules, "eslint/lib/api.js"))) throw Object.assign(new Error("Run npm ci --prefix test/reference-security to provide the pinned scoped SAST adapter."), { unavailable: true });
   const { ESLint } = await import(pathToFileURL(path.join(modules, "eslint/lib/api.js")));
   const { default: security } = await import(pathToFileURL(path.join(modules, "eslint-plugin-security/index.js")));
-  const linter = new ESLint({ cwd: target, overrideConfigFile: true, overrideConfig: [{ files: ["**/*.mjs", "**/*.js", "**/*.cjs"], plugins: { security }, languageOptions: { ecmaVersion: "latest", sourceType: "module" }, rules }] });
+  const linter = new ESLint({ cwd: target, overrideConfigFile: true, overrideConfig: [{ files: ["**/*.mjs", "**/*.js", "**/*.cjs", "**/*.jsx"], plugins: { security }, languageOptions: { ecmaVersion: "latest", sourceType: "module", parserOptions: { ecmaFeatures: { jsx: true } } }, rules }] });
   report.tools = { node: process.version, eslint: JSON.parse(fs.readFileSync(path.join(modules, "eslint/package.json"))).version, security_rules: JSON.parse(fs.readFileSync(path.join(modules, "eslint-plugin-security/package.json"))).version, enabled_rules: Object.keys(rules), secret_rules: "aak-recognizable-secrets-v1" };
   const list = spawnSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], { cwd: target, encoding: "utf8", timeout: 10000, maxBuffer: 4 * 1024 * 1024 });
   if (list.status !== 0) throw Object.assign(new Error("Source inventory is unavailable; provide a readable Git target."), { unavailable: true });
@@ -31,7 +31,7 @@ try {
     const stat = fs.lstatSync(file); if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 2 * 1024 * 1024) throw new Error(`Uninspectable security input: ${relative}`);
     const source = fs.readFileSync(file, "utf8");
     report.findings.push(...secrets(source).map(finding => ({ path: relative, ...finding })));
-    if (/\.[mc]?js$/.test(relative)) {
+    if (/\.(?:[mc]?js|jsx)$/.test(relative)) {
       const results = await linter.lintText(source, { filePath: file });
       for (const result of results) for (const finding of result.messages) if (finding.severity === 2) report.findings.push({ path: relative, line: finding.line, rule: finding.ruleId ?? "parse", message: finding.message });
     }

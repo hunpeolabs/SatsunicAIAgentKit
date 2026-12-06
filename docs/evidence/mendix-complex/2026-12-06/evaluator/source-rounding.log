@@ -1,0 +1,7 @@
+[
+  { input: '1.125', blurred: '1.13' },
+  { input: '-1.125', blurred: '-1.13' },
+  { input: '1.1249', blurred: '1.12' },
+  { input: '0.005', blurred: '0.01' },
+  { input: '-0.005', blurred: '-0.01' }
+]

@@ -1,0 +1,7 @@
+{
+  "tool": "mendix_list",
+  "arguments": {
+    "type": "modules",
+    "limit": 100
+  }
+}

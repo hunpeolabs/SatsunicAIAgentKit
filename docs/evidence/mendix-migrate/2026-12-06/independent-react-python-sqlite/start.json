@@ -1,0 +1,1 @@
+{"stack": {"frontend": "React + Vite", "backend": "Python", "database": "SQLite"}, "request": "Independently rebuild Orders functionality from supplied Mendix 11.13 source, preserving business behavior and permissions in a new target."}

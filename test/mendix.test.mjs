@@ -14,6 +14,9 @@ import { parseBootstrapArgs, parseUpdateArgs, main } from "../src/cli.mjs";
 import { bootstrap } from "../src/bootstrap.mjs";
 import { persistRuntimeBundle, verifyRuntimeBundle } from "../src/mendix/runtime-bundle.mjs";
 import { beginSetup, recoverSetup } from "../src/mendix/setup-transaction.mjs";
+import { MENDIX_SKILLS, MENDIX_RULES } from "../src/mendix/guidance.mjs";
+import { compileContext } from "../src/context-compiler.mjs";
+import { createTask } from "../src/governed-runtime.mjs";
 import { pathToFileURL } from "node:url";
 
 function fixture(t) {
@@ -108,7 +111,9 @@ test("MX ordinary bootstrap preserves an enabled extension without provisioning"
   const root = fixture(t); spawnSync("git", ["init", "-q"], { cwd: root }); const quiet = { log() {} };
   await bootstrap({ target: root, agents: "codex" }, { io: quiet });
   await setupMendix({ target: root, adapters: ["codex"] }, mockTools(root));
-  const paths = [STATE, ".codex/config.toml", ".agents/skills/mendix-development/SKILL.md", ".ai-agent-kit/mendix/runtime/bridge.mjs"];
+  const paths = [STATE, ".codex/config.toml", ".ai-agent-kit/mendix/runtime/bridge.mjs",
+    ...Object.entries(MENDIX_SKILLS).flatMap(([skill, resources]) => resources.map(name => `.agents/skills/${skill}/${name}`)),
+    ...MENDIX_RULES.map(name => `.ai/rules/${name}`)];
   const before = paths.map(p => fs.readFileSync(path.join(root, p), "utf8"));
   await bootstrap({ target: root, agents: "codex" }, { io: quiet, mendix: { provisionMxcli() { assert.fail(); } } });
   assert.deepEqual(paths.map(p => fs.readFileSync(path.join(root, p), "utf8")), before);
@@ -317,4 +322,114 @@ test("MX non-Git model inspection preserves SVN metadata without requiring its C
   assert.equal((await createBridge(root, deps)("mendix_status")).governance, "UNAVAILABLE_NON_GIT");
   assert.equal(fs.existsSync(path.join(root, ".gitignore")), false);
   assert.equal(fs.readFileSync(path.join(root, ".svn/sentinel"), "utf8"), "preserve metadata");
+});
+
+test("MX added workflow helpers install, upgrade and retain native read classification only while intact", async t => {
+  const { root, deps } = await installed(t);
+  const { readOnlyTool } = await import("../src/hook-guards.mjs");
+  const state = readState(root), rel = ".ai-agent-kit/mendix/runtime/read-context.mjs";
+  for (const name of ["read-context.mjs", "intent.mjs", "diagnostics.mjs"]) assert.ok(fs.existsSync(path.join(root, ".ai-agent-kit/mendix/runtime", name)));
+  assert.equal(readOnlyTool({ cwd: root, tool_name: "mcp__ai-agent-kit-mendix__mendix_context" }).readOnly, true);
+  // A prior schema-1 installation has no workflow helper baseline. Setup adds
+  // those files through the normal journal and leaves existing custom guidance.
+  for (const name of ["read-context.mjs", "intent.mjs", "diagnostics.mjs"]) {
+    const file = `.ai-agent-kit/mendix/runtime/${name}`; delete state.baselines[file]; fs.rmSync(path.join(root, file));
+  }
+  fs.writeFileSync(path.join(root, STATE), JSON.stringify(state));
+  await setupMendix({ target: root, adapters: ["codex", "claude"] }, deps);
+  assert.ok(fs.existsSync(path.join(root, rel)));
+  fs.appendFileSync(path.join(root, rel), "\n// altered helper\n");
+  assert.equal(readOnlyTool({ cwd: root, tool_name: "mcp__ai-agent-kit-mendix__mendix_context" }).readOnly, false);
+});
+
+
+for (const adapter of ["codex", "claude"]) test(`MX ${adapter} installs complete linked guidance only for selected host`, async t => {
+  const root = fixture(t);
+  await setupMendix({ target: root, adapters: [adapter] }, mockTools(root));
+  const hostRoot = adapter === "codex" ? ".agents/skills" : ".claude/skills";
+  const otherRoot = adapter === "codex" ? ".claude/skills" : ".agents/skills";
+  for (const prefix of [".ai/skills-src", hostRoot]) {
+    for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const name of resources) {
+      const file = path.join(root, prefix, skill, name);
+      const content = fs.readFileSync(file, "utf8");
+      assert.equal(content, fs.readFileSync(new URL(`../assets/mendix/${skill}/${name}`, import.meta.url), "utf8"));
+      for (const match of content.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+        if (!/^https?:/.test(match[1])) assert.ok(fs.existsSync(path.resolve(path.dirname(file), match[1])), `broken installed link: ${file} -> ${match[1]}`);
+      }
+    }
+  }
+  for (const name of MENDIX_RULES) assert.ok(fs.existsSync(path.join(root, ".ai/rules", name)));
+  assert.equal(fs.existsSync(path.join(root, otherRoot)), false);
+  assert.equal(readState(root).writeReady, false);
+});
+
+test("MX legacy guidance upgrade adds specialists and preserves local convention", async t => {
+  const { root, deps, state } = await installed(t);
+  for (const rel of Object.keys(state.baselines)) {
+    if (/mendix-(modeling|debugging|review)\//.test(rel) || rel.endsWith("mendix-engineering.md")) {
+      fs.rmSync(path.join(root, rel)); delete state.baselines[rel];
+    }
+  }
+  const entry = ".ai/skills-src/mendix-development/SKILL.md";
+  state.baselines[entry] = "---\nname: mendix-development\n---\nLegacy entry.\n";
+  write(root, entry, state.baselines[entry]);
+  const convention = ".ai/skills-src/mendix-development/references/verification.md";
+  fs.appendFileSync(path.join(root, convention), "\nLocal acceptance: preserve the order number.\n");
+  write(root, STATE, state);
+  await setupMendix({ target: root, adapters: ["codex", "claude"] }, deps);
+  assert.match(fs.readFileSync(path.join(root, entry), "utf8"), /mendix-modeling/);
+  assert.match(fs.readFileSync(path.join(root, convention), "utf8"), /Local acceptance/);
+  assert.ok(fs.existsSync(path.join(root, ".agents/skills/mendix-modeling/references/engineering-decisions.md")));
+  assert.equal(fs.readFileSync(path.join(root, "App.mpr"), "utf8"), "fixture model");
+});
+
+test("MX new guidance collision preserves user content and leaves setup inactive", async t => {
+  const root = fixture(t), rel = ".ai/skills-src/mendix-review/SKILL.md";
+  write(root, rel, "User's existing review skill.");
+  await assert.rejects(setupMendix({ target: root, adapters: ["codex"] }, mockTools(root)), /unverified local changes/);
+  assert.equal(fs.readFileSync(path.join(root, rel), "utf8"), "User's existing review skill.");
+  assert.equal(readState(root), null);
+  assert.equal(fs.existsSync(path.join(root, ".codex/config.toml")), false);
+});
+
+test("MX guidance files roll back together on failed setup and journal recovery", async t => {
+  const root = fixture(t);
+  await assert.rejects(setupMendix({ target: root, adapters: ["codex", "claude"] }, mockTools(root, { probeBridge: async () => { throw new Error("probe failure"); } })), /probe failure/);
+  for (const prefix of [".ai/skills-src", ".agents/skills", ".claude/skills"]) {
+    for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const name of resources) assert.equal(fs.existsSync(path.join(root, prefix, skill, name)), false);
+  }
+  const rel = ".ai/skills-src/mendix-modeling/references/engineering-decisions.md";
+  beginSetup(root, new Map([[rel, "new"], [".ai/rules/mendix-engineering.md", "new"]])).apply();
+  assert.equal(recoverSetup(root).status, "ROLLED_BACK");
+  assert.equal(fs.existsSync(path.join(root, rel)), false);
+  assert.throws(() => beginSetup(root, new Map([[".ai/skills-src/mendix-modeling/unowned.md", "bad"]])), /Unsupported/);
+});
+
+test("MX compiled context recognizes model paths, loads core only and preserves explicit specialist routing", async t => {
+  const { root } = await installed(t);
+  const git = args => { const r = spawnSync("git", args, { cwd: root, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); };
+  git(["init", "-q"]); git(["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "--allow-empty", "-qm", "fixture"]);
+  const assets = new URL("../assets/enterprise-ai-agent-os/", import.meta.url);
+  for (const rel of [".ai/core", ".ai/skills-src/humanize-writing"]) fs.cpSync(new URL(rel, assets), path.join(root, rel), { recursive: true });
+  for (const [id, paths] of [["model", ["App.mpr"]], ["contents", ["sub\\mprcontents\\**"]], ["other", ["docs/readme.md"]]]) {
+    createTask({ target: root, id, goal: "Sửa cách tính tổng", paths, orchestrate: false });
+    const pack = compileContext({ target: root, id, budget: 100000 }).pack;
+    const guidance = pack.items.filter(item => /mendix-(development|modeling|debugging|review|engineering|model-safety)/.test(item.path));
+    assert.equal(guidance.length, id === "other" ? 0 : 3);
+    for (const item of guidance) assert.equal(item.selectionReason, "mandatory governed context");
+    assert.notEqual(pack.status, "BLOCKED");
+  }
+  const file = path.join(root, ".ai-agent-kit/runtime/tasks/model.json");
+  const task = JSON.parse(fs.readFileSync(file, "utf8"));
+  task.skill_routing = { status: "ROUTED", skill: "mendix-review/SKILL.md", config_hash: "fixture", route_id: "review" };
+  write(root, path.relative(root, file), task);
+  const pack = compileContext({ target: root, id: "model", budget: 100000 }).pack;
+  assert.ok(pack.items.some(item => item.path === ".ai/skills-src/mendix-review/SKILL.md"));
+  assert.equal(pack.items.some(item => item.path.includes("mendix-modeling/references/")), false);
+  const small = compileContext({ target: root, id: "model", budget: 500 }).pack;
+  assert.equal(small.status, "BLOCKED");
+  assert.ok(small.exclusions.some(item => item.path.includes("mendix-") && /required context/.test(item.reason)));
+  fs.rmSync(path.join(root, STATE));
+  const disabled = compileContext({ target: root, id: "contents", budget: 100000 }).pack;
+  assert.equal(disabled.items.some(item => /mendix-(development|engineering|model-safety)/.test(item.path)), false);
 });

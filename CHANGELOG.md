@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.3.0 (release candidate)
+
+- Add optional `--mendix-migrate` for agent-led rebuilds into independently chosen frontend, backend and database stacks.
+- Retain source evidence, scoped requirements, architecture decisions and feature checkpoints across interruptions.
+- Add cited semantic graphs, entrypoint traces, conservative exclusions and residual-unknown gates; require executed behavior coverage for every retained obligation/case.
+- Require current build, behavior, authorization, browser, database and independence checks; block incomplete and stale migration completion.
+- Add a public multi-feature Mendix8 benchmark with a labeled dirty variant, frozen scenario/cleanup rates, actual source-runtime comparison and retained bug/fix loops.
+- Add Orders fixture qualification and an independent source-only agent forward test; disclose source UI/security and production-data limits.
+- Add optional Mendix engineering skills, model quality verification and selective language pipelines. See the linked feature documentation for supported boundaries.
+- Reject assertion counters outside the exact integer range and preserve component, quality and native-host checks when integrating the current release.
+- See [candidate release notes](docs/releases/v2.3.0-mendix-reconstruction.md) for usage, scope and rollout limits.
+
 ## 2.2.1 - 2026-12-05
 
 - Include installation and recovery changes omitted from the 2.2.0 package: selective language guidance, keyboard selection for new projects, and actionable background npm recovery.

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "attempt": "final-v5",
+  "manifestSha256": "f973d1fdad540d1d5e8bbabe604f6fceb8a492c4c87c7d090e81e8a3970434bc",
+  "evidenceClass": "LOCAL_RECORDED_EXECUTION",
+  "scope": "One MIT educational Mendix8.18.1 public app plus eight separately labeled synthetic unused artifacts; not enterprise or population-wide qualification",
+  "scenarioCounts": {
+    "PASSED": 74,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 0
+  },
+  "featureCompletion": {
+    "numerator": 10,
+    "denominator": 10,
+    "percent": 100
+  },
+  "scenarioPass": {
+    "numerator": 74,
+    "denominator": 74,
+    "percent": 100
+  },
+  "executionCoverage": {
+    "numerator": 74,
+    "denominator": 74,
+    "percent": 100
+  },
+  "observedFailureRate": {
+    "numerator": 0,
+    "denominator": 74,
+    "percent": 0
+  },
+  "unresolvedScenarioRate": {
+    "numerator": 0,
+    "denominator": 74,
+    "percent": 0
+  },
+  "sourceBaselineCoverage": {
+    "numerator": 62,
+    "denominator": 63,
+    "percent": 98.41269841269842
+  },
+  "observedParity": {
+    "numerator": 62,
+    "denominator": 63,
+    "percent": 98.41269841269842
+  },
+  "exclusionPrecision": {
+    "numerator": 12,
+    "denominator": 12,
+    "percent": 100
+  },
+  "exclusionRecall": {
+    "numerator": 12,
+    "denominator": 12,
+    "percent": 100
+  },
+  "requiredPreservation": {
+    "numerator": 8,
+    "denominator": 8,
+    "percent": 100
+  },
+  "unsafeDrops": [],
+  "unknownDrops": [],
+  "unresolvedComponents": [],
+  "targetAcceptancePassed": true,
+  "observedSourceParityPassed": false,
+  "limitations": [
+    "Rates describe this frozen sample and attempt, not a population success probability",
+    "Recorded artifact hashes do not authenticate the runner or prove assertion quality",
+    "Missing/blocked cases remain in the frozen denominator",
+    "Target acceptance alone does not certify source parity, managed completion or release readiness"
+  ]
+}

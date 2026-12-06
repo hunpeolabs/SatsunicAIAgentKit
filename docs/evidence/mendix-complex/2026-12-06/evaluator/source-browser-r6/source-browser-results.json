@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "browser.nav",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.integration-recovery",
+      "status": "PASSED"
+    }
+  ],
+  "logs": [],
+  "scope": "Actual Mendix8.18.1 UI in Chromium UTC; original flows/pages. Integration recovery uses actual UI and local TLS provider contract; retry corrects failed query without clearing form."
+}

@@ -1,0 +1,19 @@
+browser.nav PASSED 
+browser.feedback PASSED 
+browser.member-form FAILED locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog').last().getByLabel('Member rating', { exact: true })[22m
+
+members.cancel FAILED locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('row').filter({ hasText: 'Browser Edited' }).getByRole('button', { name: 'Edit', exact: true })[22m
+
+node:internal/modules/run_main:105
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Target page, context or browser has been closed
+    at run (/private/tmp/aak-complex-migration-20261206/evaluator/runners/browser_holdout.mjs:10:248)
+    at async file:///private/tmp/aak-complex-migration-20261206/evaluator/runners/browser_holdout.mjs:18:2
+
+Node.js v24.1.0

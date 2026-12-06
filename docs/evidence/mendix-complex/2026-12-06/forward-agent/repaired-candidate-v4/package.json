@@ -1,0 +1,1 @@
+{"name":"lackluster-video-rebuild","version":"0.1.0","private":true,"scripts":{"build":"next build","start":"next start --hostname 127.0.0.1","dev":"next dev --hostname 127.0.0.1"},"dependencies":{"next":"latest","react":"latest","react-dom":"latest"},"devDependencies":{"playwright":"1.58.2"}}

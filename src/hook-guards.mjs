@@ -82,13 +82,17 @@ export function approvalGuard(root, input, record = process.env.AI_AGENT_APPROVA
 // exact status request with a command that disables locks and fsmonitor hooks.
 // No pipes, substitutions, redirects, -C, config overrides or arbitrary options.
 export function readOnlyTool(event, adapter = "claude") {
-  const mendixRead = /^mcp__ai[-_]agent[-_]kit[-_]mendix(?:__|\.)mendix_(?:status|list|describe|impact|search|validate)$/.test(event.tool_name ?? "");
+  const mendixRead = /^mcp__ai[-_]agent[-_]kit[-_]mendix(?:__|\.)mendix_(?:status|list|describe|impact|search|validate|context|read_result|doctor)$/.test(event.tool_name ?? "");
   if (mendixRead && event.cwd) {
     try {
       const root = fs.realpathSync(event.cwd);
       const metadata = JSON.parse(fs.readFileSync(path.join(root, ".ai-agent-kit/mendix/installation.json"), "utf8"));
       const rel = ".ai-agent-kit/mendix/runtime/bridge.mjs";
-      if (metadata.schema === 1 && metadata.readReady && metadata.baselines?.[rel] === fs.readFileSync(path.join(root, rel), "utf8")) return { readOnly: true };
+      const runtime = Object.entries(metadata.baselines ?? {}).filter(([file]) => file.startsWith(".ai-agent-kit/mendix/runtime/"));
+      if (metadata.schema === 1 && metadata.readReady && runtime.some(([file]) => file === rel) && runtime.every(([file, expected]) => {
+        const resolved = path.resolve(root, file);
+        return resolved.startsWith(path.join(root, ".ai-agent-kit/mendix/runtime") + path.sep) && fs.realpathSync(resolved) === resolved && !fs.lstatSync(resolved).isSymbolicLink() && expected === fs.readFileSync(resolved, "utf8");
+      })) return { readOnly: true };
     } catch { /* A custom or unavailable server retains normal tool gates. */ }
   }
   if (["Read", "Glob", "Grep", "WebSearch", "WebFetch", "update_plan"].includes(event.tool_name)) return { readOnly: true };

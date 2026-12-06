@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "assertions": 39,
+  "failures": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "source-contains-literal-wildcards-and-case",
+      "status": "PASSED",
+      "assertions": 39
+    }
+  ],
+  "recordedAt": "2026-12-06T04:46:13.415231+00:00"
+}

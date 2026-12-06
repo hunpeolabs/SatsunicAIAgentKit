@@ -1,3 +1,5 @@
+import { detectProfile } from "./detect.mjs";
+import { selectLanguageSupport, previousLanguageProfiles, includeLanguageAsset, filterLanguageAssets, retiredLanguageDecision } from "./language-support.mjs";
 import { resolveRepository, adaptFilesToRepository } from "./repository.mjs";
 import { recoverLegacyBaselines } from "./baselines.mjs";
 import crypto from "node:crypto";
@@ -44,8 +46,8 @@ function installedAdapterIds(installation) {
   return ["claude", "codex"].filter((id) => installation.adapters?.[id] !== false);
 }
 
-function incomingFiles({ selectedAdapters }, sourceFiles) {
-  const files = new Map(sourceFiles ?? loadInstallationFiles());
+function incomingFiles({ selectedAdapters, languageSelection }, sourceFiles) {
+  const files = filterLanguageAssets(new Map(sourceFiles ?? loadInstallationFiles({ include: file => includeLanguageAsset(file, languageSelection) })), languageSelection);
   const activeSkillRoots = selectedSkillRoots(selectedAdapters);
   for (const rel of [...files.keys()]) {
     const skillRoot = ALL_SKILL_ROOTS.find((root) => rel.startsWith(`${root}/`));
@@ -148,7 +150,9 @@ export function planUpdate(options, deps = {}) {
   for (const entry of installation.managedFiles) if (!isApprovedConfigPath(normalizeRelPath(entry.path))) throw new Error("Invalid installation ownership path");
   const legacyBaselines = recoverLegacyBaselines(root, installation.managedFiles);
   const selectedAdapters = installedAdapterIds(installation);
-  const files = adaptFilesToRepository(incomingFiles({ selectedAdapters }, deps.scaffoldFiles), resolveRepository(runner, root));
+  const detection = detectProfile(root);
+  const languageSelection = selectLanguageSupport(detection, previousLanguageProfiles(installation), installation.languageSelection?.requested_languages ?? []);
+  const files = adaptFilesToRepository(incomingFiles({ selectedAdapters, languageSelection }, deps.scaffoldFiles), resolveRepository(runner, root));
   const optionalRunner = { run: (command, args, runOptions) => runner.run(command, args, { ...runOptions, timeout: 5000 }) };
   filterOptionalIntegrations(files, { codegraph: checkCodeGraph(optionalRunner, root), cocoindex: checkCocoIndex(optionalRunner, root) });
   const plan = createOwnershipPlan(files, { selectedAdapters })
@@ -162,7 +166,7 @@ export function planUpdate(options, deps = {}) {
     }));
   const retired = (installation.managedFiles ?? [])
     .filter((entry) => !files.has(entry.path))
-    .map((entry) => ({ path: entry.path, mode: entry.mode, action: "PRESERVE_RETIRED", reason: "no longer managed by incoming version" }));
+    .map((entry) => retiredLanguageDecision(root, entry) ?? ({ path: entry.path, mode: entry.mode, action: "PRESERVE_RETIRED", reason: "no longer managed by incoming version" }));
   if (options.resolutions) {
     const rel = normalizeRelPath(options.resolutions);
     if (hasSymlinkComponent(root, rel)) throw new Error("Unsafe update resolution path");
@@ -186,6 +190,8 @@ export function planUpdate(options, deps = {}) {
   return {
     schemaVersion: 1,
     operation: "update",
+    languageSelection,
+    technologies: detection.technologies,
     repositoryRoot: root,
     sourceControl: resolveRepository(runner, root),
     installedVersion: installation.version ?? "legacy",
@@ -254,6 +260,17 @@ export function applyUpdate(options, deps = {}) {
       return report;
     }
     for (const decision of plan.decisions) {
+      if (decision.action === "REMOVE_UNUSED_LANGUAGE") {
+        const target = path.join(root, decision.path);
+        if (hasSymlinkComponent(root, decision.path) || !fs.lstatSync(target).isFile() || fs.lstatSync(target).nlink > 1 || fs.readFileSync(target, "utf8") !== decision.local) throw new Error(`Language asset changed before removal: ${decision.path}`);
+        const previous = fs.readFileSync(target);
+        write(path.relative(root, path.join(backupRoot, decision.path)), previous);
+        written.push({ rel: decision.path, existed: true, previous });
+        fs.unlinkSync(target);
+        writeCount += 1;
+        if (deps.failAfterWrites === writeCount) throw new Error(`Injected update failure after write ${writeCount}`);
+        continue;
+      }
       if (!["CREATE", "UPDATE", "MERGE"].includes(decision.action)) continue;
       const rel = normalizeRelPath(decision.path);
       const target = path.join(root, rel);
@@ -286,12 +303,14 @@ export function applyUpdate(options, deps = {}) {
     });
     const activePaths = new Set(managedFiles.map((entry) => entry.path));
     for (const retired of previousInstallation.managedFiles ?? []) {
-      if (!activePaths.has(retired.path)) managedFiles.push({ ...retired, retired: true });
+      if (!activePaths.has(retired.path) && !plan.decisions.some(item => item.path === retired.path && ["REMOVE_UNUSED_LANGUAGE", "FORGET_MISSING_LANGUAGE"].includes(item.action))) managedFiles.push({ ...retired, retired: true });
     }
     managedFiles.sort((left, right) => left.path.localeCompare(right.path));
     const nextInstallation = {
       ...previousInstallation,
       version: plan.incomingVersion,
+      languageSelection: plan.languageSelection,
+      technologies: plan.technologies,
       contractVersion: 3,
       repositoryCommit: plan.repositoryCommit,
       sourceControl: plan.sourceControl,
@@ -325,6 +344,8 @@ export function renderUpdatePlan(plan, mode = "DRY RUN") {
 Repository: ${plan.repositoryRoot}
 Installed version: ${plan.installedVersion}
 Incoming version: ${plan.incomingVersion}
+Language profiles: ${plan.languageSelection.profiles.join(", ") || "none detected; shared core only"}
+Language SDKs installed: none
 Decision summary: ${Object.entries(plan.summary).map(([key, value]) => `${key}=${value}`).join(", ") || "none"}
 
 Decisions:

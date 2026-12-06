@@ -1,0 +1,68 @@
+[
+  {
+    "action": "create_log_subscriber",
+    "response": {
+      "feedback": {},
+      "result": 0
+    }
+  },
+  {
+    "action": "start_logging",
+    "response": {
+      "result": 1,
+      "stacktrace": "com.mendix.m2ee.api.AdminException: An unhandled exception occurred!\n\tat com.mendix.m2ee.appcontainer.server.handler.HttpAdminHandler.handle(HttpAdminHandler.java:149)\nCaused by: com.mendix.logging.LoggingException: Logging has already been started.\n\tat com.mendix.logging.impl.LogManager.start(LogManager.java:59)\n\tat com.mendix.m2ee.appcontainer.actions.StartLoggingAction.execute(StartLoggingAction.java:35)\n\tat com.mendix.m2ee.appcontainer.server.handler.HttpAdminHandler.handle(HttpAdminHandler.java:129)\n\tat org.eclipse.jetty.server.handler.HandlerWrapper.handle(HandlerWrapper.java:127)\n\tat org.eclipse.jetty.server.Server.handle(Server.java:501)\n\tat org.eclipse.jetty.server.HttpChannel.lambda$handle$1(HttpChannel.java:383)\n\tat org.eclipse.jetty.server.HttpChannel.dispatch(HttpChannel.java:556)\n\tat org.eclipse.jetty.server.HttpChannel.handle(HttpChannel.java:375)\n\tat org.eclipse.jetty.server.HttpConnection.onFillable(HttpConnection.java:272)\n\tat org.eclipse.jetty.io.AbstractConnection$ReadCallback.succeeded(AbstractConnection.java:311)\n\tat org.eclipse.jetty.io.FillInterest.fillable(FillInterest.java:103)\n\tat org.eclipse.jetty.io.ChannelEndPoint$1.run(ChannelEndPoint.java:104)\n\tat org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.runTask(EatWhatYouKill.java:336)\n\tat org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.doProduce(EatWhatYouKill.java:313)\n\tat org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.tryProduce(EatWhatYouKill.java:171)\n\tat org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.run(EatWhatYouKill.java:129)\n\tat org.eclipse.jetty.util.thread.ReservedThreadExecutor$ReservedThread.run(ReservedThreadExecutor.java:375)\n\tat org.eclipse.jetty.util.thread.QueuedThreadPool.runJob(QueuedThreadPool.java:806)\n\tat org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.run(QueuedThreadPool.java:938)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "cause": "Logging has already been started.",
+      "message": "An unhandled exception occurred!",
+      "actionname": "start_logging"
+    }
+  },
+  {
+    "action": "update_configuration",
+    "response": {
+      "feedback": {},
+      "result": 0
+    }
+  },
+  {
+    "action": "start",
+    "response": {
+      "feedback": {
+        "dbname": "default"
+      },
+      "result": 2,
+      "message": "The database to be used does not exist."
+    }
+  },
+  {
+    "action": "get_ddl_commands",
+    "response": {
+      "feedback": {
+        "count": 0
+      },
+      "result": 0
+    }
+  },
+  {
+    "action": "execute_ddl_commands",
+    "response": {
+      "feedback": {},
+      "result": 0
+    }
+  },
+  {
+    "action": "start",
+    "response": {
+      "feedback": {},
+      "result": 0
+    }
+  },
+  {
+    "action": "runtime_status",
+    "response": {
+      "feedback": {
+        "status": "running"
+      },
+      "result": 0
+    }
+  }
+]

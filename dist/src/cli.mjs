@@ -373,6 +373,7 @@ Options:
   --target <path>          Repository to bootstrap. Defaults to the current directory.
   --preset <name>          Installation contract: governed or full. Defaults to governed.
   --profile <name|auto>    Force a profile or use auto detection. Defaults to auto.
+  --languages <list>      Choose languages for a new project; otherwise detect automatically.
   --dry-run                Show planned files without writing, installing, or indexing.
   --install-tools          Disabled. Use tools install --apply after reviewing tools plan.
   --no-install-tools       Keep bootstrap policy-only and skip tool installation.
@@ -381,6 +382,7 @@ Options:
   --deep                   Refresh ready indexes; never installs global tools.
   --agents <list|all>      Install comma-separated adapters. Defaults to all.
   --mendix                Set up optional Mendix project tools, MCP and guidance.
+  --mendix-migrate        Add optional Mendix-to-other-stack rebuild workflow.
   --mendix-project <path>  Select one relative .mpr path when multiple apps exist.
                            Available: ${ADAPTER_IDS.join(", ")}.
   --claude-only            Legacy alias for --agents claude.
@@ -866,12 +868,13 @@ export function parseUpdateArgs(argv) {
     else if (arg === "--apply") options.apply = true;
     else if (arg === "--latest") options.latest = true;
     else if (arg === "--mendix") options.mendix = true;
+    else if (arg === "--mendix-migrate") options.mendixMigrate = true;
     else if (arg === "--mendix-project") { options.mendixProject = argv[++index]; if (!options.mendixProject) throw new Error("--mendix-project requires a relative .mpr path"); }
     else if (arg === "--resolutions") { options.resolutions = argv[++index]; if (!options.resolutions) throw new Error("--resolutions requires a file"); }
     else throw new Error(`Unknown update option: ${arg}`);
   }
   if (options.dryRun === options.apply) throw new Error("update requires exactly one of --dry-run or --apply");
-  if (options.mendixProject && !options.mendix) throw new Error("--mendix-project requires --mendix");
+  if (options.mendixProject && !options.mendix && !options.mendixMigrate) throw new Error("--mendix-project requires --mendix or --mendix-migrate");
   if (options.latest && options.resolutions) throw new Error("Resolve the exact downloaded version with --resolutions before checking for another version");
   return options;
 }
@@ -1121,6 +1124,7 @@ export function parseBootstrapArgs(argv) {
     preset: "governed",
     profile: "auto",
     nonInteractive: false,
+    requireLanguageSelection: true,
     yes: false,
     installTools: false,
     refreshIndexes: false,
@@ -1140,6 +1144,10 @@ export function parseBootstrapArgs(argv) {
       case "--target":
         options.target = argv[++index];
         if (!options.target) throw new Error("--target requires a path");
+        break;
+      case "--languages":
+        options.languages = argv[++index];
+        if (!options.languages || options.languages.startsWith("--")) throw new Error("--languages requires a comma-separated list");
         break;
       case "--profile":
         options.profile = argv[++index];
@@ -1178,6 +1186,9 @@ export function parseBootstrapArgs(argv) {
       case "--mendix":
         options.mendix = true;
         break;
+      case "--mendix-migrate":
+        options.mendixMigrate = true;
+        break;
       case "--mendix-project":
         options.mendixProject = argv[++index];
         if (!options.mendixProject) throw new Error("--mendix-project requires a relative .mpr path");
@@ -1211,7 +1222,7 @@ export function parseBootstrapArgs(argv) {
   if (options.agents && (options.claudeOnly || options.codexOnly)) {
     throw new Error("--agents cannot be combined with --claude-only or --codex-only");
   }
-  if (options.mendixProject && !options.mendix) throw new Error("--mendix-project requires --mendix");
+  if (options.mendixProject && !options.mendix && !options.mendixMigrate) throw new Error("--mendix-project requires --mendix or --mendix-migrate");
   resolveAdapterIds(options);
   return options;
 }
@@ -1250,14 +1261,15 @@ async function runWork(argv, io, deps) {
   }
   const routing = routeTask({ ...options, stateTarget: root, hint: options.hint ?? options.goal });
   if (session) bindChatTask({ target: root, id: options.id, session });
-  let result = { verification_boundary: inspectVerificationBoundary(root), status: routing.status, task_id: options.id, routing, execution: "ACTIVE_HOST_HANDOFF", next_action: "Continue the scoped task in the active host. No additional coding worker is required." };
+  let result = { verification_boundary: inspectVerificationBoundary(root), status: routing.status, task_id: options.id, routing, execution: "ACTIVE_HOST_HANDOFF", next_action: routing.language_support.next_action ?? "Continue the scoped task in the active host. No additional coding worker is required." };
   if (routing.status === "READY" && options.run) {
-    if (routing.constraints?.read_only) result = { ...result, status: "BLOCKED", next_action: "This task is read-only. Review in the active host; a writable worker requires an explicit scope change." };
+    if (["REFRESH_REQUIRED", "INSPECTION_FAILED"].includes(routing.language_support.status)) result = { ...result, status: "BLOCKED", next_action: routing.language_support.next_action };
+    else if (routing.constraints?.read_only) result = { ...result, status: "BLOCKED", next_action: "This task is read-only. Review in the active host; a writable worker requires an explicit scope change." };
     else if (routing.request_action === "status" || ["product_discovery", "status"].includes(routing.workflow)) result.next_action = routing.workflow === "product_discovery" ? "Use discover to start the explicitly requested product workflow." : "Use status --id TASK for current evidence.";
     else result = { ...result, ...(await runManagedTask({ target: root, id: options.id, onProgress: event => process.stderr.write(`[verification] ${JSON.stringify(event)}\n`), ...deps.managedRunner })), execution: "FOREGROUND_WORKER" };
   }
   if (options.format === "json") io.log(JSON.stringify(result, null, 2));
-  else io.log(`${options.id}: ${result.status}\nRoute: ${routing.workflow} (${routing.project_state}, ${routing.task_intent})\nTarget: ${routing.target ?? "unresolved"}\n${routing.confirmation.question ?? result.blockers?.join("; ") ?? result.next_action}\nVerification setup: ${result.verification_boundary.status}. ${result.verification_boundary.next_action}`);
+  else io.log(`${options.id}: ${result.status}\nRoute: ${routing.workflow} (${routing.project_state}, ${routing.task_intent})\nTarget: ${routing.target ?? "unresolved"}\n${routing.confirmation.question ?? result.blockers?.join("; ") ?? result.next_action}\nLanguage support: ${routing.language_support.status}${routing.language_support.profiles?.length ? ` (${routing.language_support.profiles.join(", ")})` : ""}.\nVerification setup: ${result.verification_boundary.status}. ${result.verification_boundary.next_action}`);
   return ["READY", "PASSED"].includes(result.status) ? 0 : 1;
 }
 
@@ -1270,6 +1282,10 @@ export async function main(argv = process.argv.slice(2), io = console, deps = {}
     if (receipt) { for (const line of receipt.lines) io.log(line); return receipt.code; }
   }
   const command = argv[0];
+  if (command === "migrate") {
+    const { runMigrationCli } = await import("./mendix-migrate/cli.mjs");
+    return runMigrationCli(argv.slice(1), io, deps.mendixMigrate);
+  }
   if (command === "metrics") {
     const options = { target: process.cwd() };
     for (let i = 1; i < argv.length; i++) { if (!["--target", "--from", "--to"].includes(argv[i]) || !argv[i + 1]) throw new Error("metrics accepts --target, --from and --to"); options[argv[i].slice(2)] = argv[++i]; }
@@ -1781,13 +1797,17 @@ export async function main(argv = process.argv.slice(2), io = console, deps = {}
     if (options.latest) { updateLatest(options, { ...deps, io }); return 0; }
     const result = options.apply ? applyUpdate(options, deps) : planUpdate(options, deps);
     io.log(renderUpdatePlan(result, options.apply ? result.status : "DRY RUN"));
-    if (options.mendix && result.status !== "NEEDS_REVIEW") {
+    if ((options.mendix || options.mendixMigrate) && result.status !== "NEEDS_REVIEW") {
       const { setupMendix, planMendix } = await import("./mendix/setup.mjs");
       const mendixOptions = { ...options, target: result.repositoryRoot };
       if (!options.apply || options.dryRun) io.log(JSON.stringify(planMendix(mendixOptions), null, 2));
       else {
         const installation = JSON.parse(fs.readFileSync(path.join(mendixOptions.target, ".ai-agent-kit/installation.json"), "utf8"));
         await setupMendix({ ...mendixOptions, adapters: Object.keys(installation.adapters).filter(id => installation.adapters[id]) }, { ...deps.mendix, io });
+        if (options.mendixMigrate) {
+          const { setupMigration } = await import("./mendix-migrate/setup.mjs");
+          await setupMigration({ ...mendixOptions, adapters: Object.keys(installation.adapters).filter(id => installation.adapters[id]) }, { io });
+        }
       }
     }
     return result.status === "NEEDS_REVIEW" ? 1 : 0;
@@ -1807,7 +1827,7 @@ export async function main(argv = process.argv.slice(2), io = console, deps = {}
       io.log(JSON.stringify(recoverInstallation({ ...options, transaction }, deps), null, 2)); return 0;
     }
     const options = parseUpdateArgs(argv.slice(1));
-    if (options.latest || options.resolutions || options.mendix || options.mendixProject) throw new Error("--latest, --resolutions and --mendix are update options, not uninstall options");
+    if (options.latest || options.resolutions || options.mendix || options.mendixMigrate || options.mendixProject) throw new Error("--latest, --resolutions, --mendix and --mendix-migrate are update options, not uninstall options");
     io.log(options.apply ? JSON.stringify(uninstallInstallation(options, deps), null, 2) : renderUninstallPreview(options, deps));
     return 0;
   }

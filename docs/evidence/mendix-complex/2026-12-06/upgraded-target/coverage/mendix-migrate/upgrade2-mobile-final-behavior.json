@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "assertions": 78,
+  "failures": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "configuration-default-and-save",
+      "status": "PASSED",
+      "assertions": 13
+    },
+    {
+      "name": "member-required-feedback",
+      "status": "PASSED",
+      "assertions": 2
+    },
+    {
+      "name": "member-age-boundary",
+      "status": "PASSED",
+      "assertions": 3
+    },
+    {
+      "name": "member-edit-and-names",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "name": "member-validation",
+      "status": "PASSED",
+      "assertions": 6
+    },
+    {
+      "name": "phone-source-direct-save-and-edit",
+      "status": "PASSED",
+      "assertions": 5
+    },
+    {
+      "name": "movie-crud-defaults-search",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "name": "rentals-fees-associations-delete",
+      "status": "PASSED",
+      "assertions": 13
+    },
+    {
+      "name": "moviedb-import-mapping-dedup",
+      "status": "PASSED",
+      "assertions": 5
+    },
+    {
+      "name": "moviedb-duplicate-batch",
+      "status": "PASSED",
+      "assertions": 2
+    },
+    {
+      "name": "moviedb-empty-errors-atomicity",
+      "status": "PASSED",
+      "assertions": 7
+    },
+    {
+      "name": "other-crud-edges",
+      "status": "PASSED",
+      "assertions": 6
+    },
+    {
+      "name": "source-attribute-search-controls",
+      "status": "PASSED",
+      "assertions": 8
+    }
+  ],
+  "recordedAt": "2026-12-06T04:46:10.664545+00:00",
+  "obligations": [
+    {
+      "id": "capability.configuration",
+      "case": "configuration-default-and-save",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.Configuration.ASU_CreateConfiguration",
+      "case": "configuration-default-and-save",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.members",
+      "case": "member-required-feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.VideoRentals.VAL_String_IsNotEmpty",
+      "case": "member-required-feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.VideoRentals.Member",
+      "case": "member-required-feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.members",
+      "case": "member-age-boundary",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.CommunityCommons.YearsBetween",
+      "case": "member-age-boundary",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.members",
+      "case": "member-edit-and-names",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.VideoRentals.BCo_Member_SetFullName",
+      "case": "member-edit-and-names",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.members",
+      "case": "member-validation",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.phones",
+      "case": "phone-source-direct-save-and-edit",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.movies",
+      "case": "movie-crud-defaults-search",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.rentals",
+      "case": "rentals-fees-associations-delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.fees",
+      "case": "rentals-fees-associations-delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.Inventory.Rental",
+      "case": "rentals-fees-associations-delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.Payment.Fee",
+      "case": "rentals-fees-associations-delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.movie-import",
+      "case": "moviedb-import-mapping-dedup",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.TheMovieDB.ImM_Movie",
+      "case": "moviedb-import-mapping-dedup",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.movie-import",
+      "case": "moviedb-duplicate-batch",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.movie-import",
+      "case": "moviedb-empty-errors-atomicity",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.movies",
+      "case": "source-attribute-search-controls",
+      "status": "PASSED"
+    }
+  ]
+}

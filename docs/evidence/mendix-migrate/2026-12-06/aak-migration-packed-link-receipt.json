@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "sourceTask": "PACKED-MIGRATION",
+  "source": "/private/tmp/aak-migration-packed-source-20261206",
+  "target": "/private/tmp/aak-migration-packed-empty-target-20261206",
+  "migration": "2a103f97-8dda-49ba-96ca-20da1ee2cbed",
+  "status": "LINKED"
+}

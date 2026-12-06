@@ -161,6 +161,17 @@ export function writeConfigFile(root, transaction, relPath, content, options = {
   return { action: existing == null ? "created" : "updated" };
 }
 
+export function removeConfigFile(root, transaction, relPath, expected) {
+  const rel = normalizeRelPath(relPath);
+  if (!isApprovedConfigPath(rel) || hasSymlinkComponent(root, rel)) throw new Error(`Unsafe removal path: ${rel}`);
+  const file = path.join(root, rel), stat = fs.lstatSync(file);
+  if (!stat.isFile() || stat.nlink > 1 || fs.readFileSync(file, "utf8") !== expected) throw new Error(`Managed file changed before removal: ${rel}`);
+  backupExisting(root, transaction, rel);
+  transaction.touched.add(rel);
+  fs.unlinkSync(file);
+  (transaction.filesRemoved ??= []).push(rel);
+}
+
 export function rollback(root, transaction) {
   for (const rel of [...transaction.touched].reverse()) {
     const backup = transaction.backups.find((item) => item.relPath === rel);

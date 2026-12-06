@@ -33,14 +33,15 @@ export function updateLatest(options, deps = {}) {
   if (current) for (let index = 0; index < 3; index++) {
     if (incoming[index] !== current[index]) { newer = incoming[index] > current[index]; break; }
   }
-  if (!newer && current && options.mendix) latest = installed.version;
+  const refreshMendix = options.mendix || options.mendixMigrate;
+  if (!newer && current && refreshMendix) latest = installed.version;
   const dependency = findInstalledDependency(root);
   let dependencyVersion = null;
   if (dependency) {
     try { dependencyVersion = JSON.parse(fs.readFileSync(path.join(root, "node_modules", PACKAGE, "package.json"), "utf8")).version; } catch { /* Missing package needs acquisition. */ }
   }
   const dependencyDrift = dependency && latest === installed.version && dependencyVersion !== latest;
-  if (!newer && !dependencyDrift && !options.mendix) {
+  if (!newer && !dependencyDrift && !refreshMendix) {
     io.log(`DONE — Installed ${installed.version}; latest published ${latest}. No downgrade or reinstall needed.`);
     return { status: "ALREADY_CURRENT", installedVersion: installed.version, latestVersion: latest };
   }
@@ -49,7 +50,7 @@ export function updateLatest(options, deps = {}) {
   const adapters = Object.entries(installed.adapters ?? {}).filter(([, active]) => active).map(([id]) => id);
   io.log(`[2/3] Downloading ${latest} and upgrading the existing installation in place...`);
   const spec = `${PACKAGE}@${latest}`;
-  const mendixArgs = options.mendix ? ["--mendix", ...(options.mendixProject ? ["--mendix-project", options.mendixProject] : [])] : [];
+  const mendixArgs = refreshMendix ? [...(options.mendix ? ["--mendix"] : []), ...(options.mendixMigrate ? ["--mendix-migrate"] : []), ...(options.mendixProject ? ["--mendix-project", options.mendixProject] : [])] : [];
   let args;
   if (dependency) {
     const flag = { dependencies: "--save-prod", devDependencies: "--save-dev", optionalDependencies: "--save-optional" }[dependency];
@@ -71,7 +72,7 @@ export function updateLatest(options, deps = {}) {
   io.log("[3/3] Confirming the installed version and saved report...");
   let actual;
   try { actual = JSON.parse(fs.readFileSync(metadata, "utf8")); } catch { throw new Error("Package download finished, but installation metadata is unavailable. Ask your agent to complete activation; do not delete existing files."); }
-  if (dependency && (actual.version !== latest || dependencyDrift || options.mendix)) {
+  if (dependency && (actual.version !== latest || dependencyDrift || refreshMendix)) {
     io.log("      Confirming activation after package acquisition...");
     const activationArgs = ["exec", "--offline", "--yes", "--package", spec, "--", "ai-agent-kit", "bootstrap", "--target", root];
     if (adapters.length) activationArgs.push("--agents", adapters.join(","));

@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "status": "PASSED_WITH_DECLARED_SCOPE",
+  "published": false,
+  "base_commit": "ddc1229164f1ebe7c67ff7a1d95335bb892c6cb8",
+  "source_sha256": {
+    "README.md": "39ac05eaf9894fd072f24df19ede3e4dd8e247cf89bb52f4cfb781808c4af5d5",
+    "assets/enterprise-ai-agent-os/.ai/core/code-quality-intelligence.md": "9562a64dfa0c7a7eb7e467addb6491eebdda6f1435c9abf37a7f2952de808221",
+    "assets/enterprise-ai-agent-os/.ai/guides/language-verification.md": "43398fa1ec780b0be97be36af375b0d0a851f3c655cbab5c1a36bbb093d7b8d8",
+    "assets/enterprise-ai-agent-os/.ai/manifest.yaml": "3f6a105c1fa8da16b255dc5cd246476c378abfeaf615a2d17a42d6d74a34831c",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/c-cpp.yaml": "03eb9c54d4e7604ded5424a8c1e114e9ae2e6f9b405cb4b093ae7d3d575d507e",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/dart.yaml": "a42f1e17e73a37b2df02e2c123d963cae93cd2b21314d41522dd468e1b576edc",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/mendix.yaml": "f22acd4beedcdbacaa4017e3040b84082b6afab3f32b338e5b197654948d41c7",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/rust.yaml": "82610139a95a4db06330d727861e908ac77d93eada8ce008ad6231b6f41daf89",
+    "assets/enterprise-ai-agent-os/.ai/quality-profiles/swift.yaml": "0d40484bb56c3aba60efbe29262108bbb55a5cf10d5b493c57803c47db29d9dc",
+    "assets/enterprise-ai-agent-os/.ai/scripts/check_mendix_model.mjs": "5f83418689eab1e91087466712fbf2a4bf9928fd2e1796b677e17b413433668b",
+    "dist/src/detect.mjs": "bfd4426f0ab8123e61c291bb290a4cc0b6aef270fe4389ca675b18ad87951c1d",
+    "dist/src/language-pipelines.mjs": "0b21b368700be984eec1a9bbfcc3af419260c044d307ba1e881d557a83e0e2ea",
+    "dist/src/pipeline-policy.mjs": "686671304948b64f18885862e61e0692ef62e61ca0841ba0ce11c9cab90a87a1",
+    "dist/src/resource-gates.mjs": "9e14dc8da217e6eeee5b5a69f8ad11444f5405ef10638222be05516c6bc46f5b",
+    "dist/src/setup-report.mjs": "afbae85c097740e8453b9270b38cdccbe51f02651ce034fe791c474ead797a38",
+    "dist/src/verification.mjs": "51f3e65c7b204ff613538f3b5243199ebf2cb7188493cc571ad85a622eda9c87",
+    "docs/language-support.md": "f63f56a7a03c9b7d090edc4d58328ae608f1dbab6353303f5ac6f12cf33037ce",
+    "scripts/harness/matrix.json": "d16889382816d2e91ec52a78b12d03c366a02ba1345551dfd4715acb3e065b8e",
+    "scripts/reference/languages.mjs": "d7dc6af6b760ad7e87949af59005397fd9f2e890657ecad3b9a3f9c2eba747b2",
+    "scripts/reference/mendix-qualification.mjs": "c3c6059486475a41b9964c1fa0158725e76b1072d583027dea9c7de2afb20f6a",
+    "scripts/smoke-packed.mjs": "4ab5e0fb7202f17c07add0f8678177249f5d4c4e54f07f6eec68658bd47c0e04",
+    "src/detect.mjs": "bfd4426f0ab8123e61c291bb290a4cc0b6aef270fe4389ca675b18ad87951c1d",
+    "src/language-pipelines.mjs": "0b21b368700be984eec1a9bbfcc3af419260c044d307ba1e881d557a83e0e2ea",
+    "src/pipeline-policy.mjs": "686671304948b64f18885862e61e0692ef62e61ca0841ba0ce11c9cab90a87a1",
+    "src/resource-gates.mjs": "9e14dc8da217e6eeee5b5a69f8ad11444f5405ef10638222be05516c6bc46f5b",
+    "src/setup-report.mjs": "afbae85c097740e8453b9270b38cdccbe51f02651ce034fe791c474ead797a38",
+    "src/verification.mjs": "51f3e65c7b204ff613538f3b5243199ebf2cb7188493cc571ad85a622eda9c87",
+    "test/language-pipelines.test.mjs": "91e0c6c032ae179d499f9b95c7f50885fe22c8e04125ca09e5de3c328830af3d"
+  },
+  "evidence_directory": "languages-2026-12-04",
+  "full_suite": {
+    "passed": 639,
+    "failed": 0,
+    "skipped": 24,
+    "skip_reason": "Native SVN/SVNadmin unavailable; unrelated native SVN qualification remains separate.",
+    "scope": "Before final CMake protected-input fix; followed by 32 language and 68 governance regression tests."
+  },
+  "language_tests": {
+    "passed": 32,
+    "failed": 0
+  },
+  "governance_tests": {
+    "passed": 68,
+    "failed": 0
+  },
+  "native": {
+    "schema_version": 1,
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.23.0",
+    "scope": "DISPOSABLE_NATIVE_PROJECTS",
+    "work": "/var/folders/6g/9r8lrj_90sn7yy_57xl51skc0000gn/T/aak-language-projects-ToeyHq",
+    "scenarios": [
+      {
+        "name": "python-unittest",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "python-tests",
+            "command": "python3",
+            "args": [
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests",
+              "-p",
+              "*test*.py"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "python-playwright",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "python-tests",
+            "command": "./.venv/bin/python",
+            "args": [
+              "-m",
+              "pytest",
+              "-q",
+              "--tracing",
+              "retain-on-failure"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "javascript",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "test",
+            "command": "npm",
+            "args": [
+              "run",
+              "test"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "typescript",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "typecheck",
+            "command": "npm",
+            "args": [
+              "run",
+              "typecheck"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "test",
+            "command": "npm",
+            "args": [
+              "run",
+              "test"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "rust",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "rust-format",
+            "command": "cargo",
+            "args": [
+              "fmt",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "rust-check",
+            "command": "cargo",
+            "args": [
+              "check",
+              "--workspace",
+              "--all-targets",
+              "--locked"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "rust-tests",
+            "command": "cargo",
+            "args": [
+              "test",
+              "--workspace",
+              "--locked"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "c",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "native-configure",
+            "command": "cmake",
+            "args": [
+              "-S",
+              ".",
+              "-B",
+              ".ai-agent-kit/build/cmake",
+              "-DBUILD_TESTING=ON"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "native-build",
+            "command": "cmake",
+            "args": [
+              "--build",
+              ".ai-agent-kit/build/cmake",
+              "--config",
+              "Debug"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "native-tests",
+            "command": "ctest",
+            "args": [
+              "--test-dir",
+              ".ai-agent-kit/build/cmake",
+              "-C",
+              "Debug",
+              "--output-on-failure",
+              "--no-tests=error"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "cpp",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "native-configure",
+            "command": "cmake",
+            "args": [
+              "-S",
+              ".",
+              "-B",
+              ".ai-agent-kit/build/cmake",
+              "-DBUILD_TESTING=ON"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "native-build",
+            "command": "cmake",
+            "args": [
+              "--build",
+              ".ai-agent-kit/build/cmake",
+              "--config",
+              "Debug"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "native-tests",
+            "command": "ctest",
+            "args": [
+              "--test-dir",
+              ".ai-agent-kit/build/cmake",
+              "-C",
+              "Debug",
+              "--output-on-failure",
+              "--no-tests=error"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "dart",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "dart-format",
+            "command": "dart",
+            "args": [
+              "format",
+              "--output=none",
+              "--set-exit-if-changed",
+              "."
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "dart-analyze",
+            "command": "dart",
+            "args": [
+              "analyze"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "dart-tests",
+            "command": "dart",
+            "args": [
+              "test"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "swift",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "swift-build",
+            "command": "swift",
+            "args": [
+              "build"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "swift-tests",
+            "command": "swift",
+            "args": [
+              "test"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      },
+      {
+        "name": "java",
+        "status": "PASSED",
+        "checks": [
+          {
+            "id": "maven-tests",
+            "command": "mvn",
+            "args": [
+              "-B",
+              "-ntp",
+              "test"
+            ],
+            "status": "PASSED"
+          },
+          {
+            "id": "maven-package",
+            "command": "mvn",
+            "args": [
+              "-B",
+              "-ntp",
+              "package",
+              "-DskipTests"
+            ],
+            "status": "PASSED"
+          }
+        ],
+        "policy": "PINNED",
+        "policyAfterBuild": "UNCHANGED",
+        "positive": "PASSED",
+        "negative": "PASSED"
+      }
+    ],
+    "status": "PASSED"
+  },
+  "mendix": {
+    "schema": 1,
+    "status": "PASSED",
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v22.22.2",
+    "version": "11.13.0",
+    "steps": [
+      "official blank app passes baseline validation",
+      "two behavior assertions reproduce the bug",
+      "installation preserved the valid baseline",
+      "unbound session rejected by real governance binding",
+      "real MDL preflight, semantic diff and official candidate validation passed without changing baseline",
+      "validated candidate applied through actual task/session authority and trusted one-use receipt",
+      "receipt replay rejected",
+      "applied model passed official validation",
+      "installed model verification command passes on the changed model",
+      "same two behavior assertions pass after the guarded fix",
+      "official CLI reloads and validates the changed model; this is not Studio Pro GUI reopening"
+    ],
+    "nativeStudioPro": "NOT_RUN",
+    "windows": "NOT_RUN",
+    "productionWritesEnabled": false,
+    "mxcli": {
+      "path": "/tool-cache/v0.35.0/linux-x64/mxcli",
+      "version": "v0.35.0",
+      "sha256": "f781abf05142144999dda97fc75a41af4c98c379d7b4adcd1f235de7607f195b",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    "target": {
+      "version": "11.13.0",
+      "format": 2,
+      "platform": "linux",
+      "arch": "x64",
+      "mxcliSha256": "f781abf05142144999dda97fc75a41af4c98c379d7b4adcd1f235de7607f195b"
+    }
+  },
+  "packed_install": "PASSED",
+  "static_checks": {
+    "lint": "PASSED",
+    "syntax": "PASSED",
+    "capability_validation": "PASSED",
+    "adapter_conformance": "12/12 PASSED; not a live-host qualification",
+    "harness_inventory": "55 rows; 48 mapped test files"
+  },
+  "not_qualified": [
+    "Native Gradle and Flutter execution",
+    "Native uv, Poetry and Pipenv execution",
+    "Windows language toolchains",
+    "Xcode device schemes and signing",
+    "Mendix native Studio Pro GUI reopening",
+    "Every framework or monorepo layout",
+    "Live host sessions in this language qualification"
+  ],
+  "recovered_attempts": [
+    "Mendix tool download timed out; retry used an isolated copy of checksum-verified tools.",
+    "Native harness corrected virtualenv linkage, Dart assertion formatting and Swift XCTest name resolution before the final 10/10 run."
+  ],
+  "limitations": "Native fixture proof does not establish arbitrary application coverage, resource budgets or independent approval. Existing pinned policies require reviewed migration."
+}

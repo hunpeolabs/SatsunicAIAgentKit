@@ -1,3 +1,7 @@
+import crypto from "node:crypto";
+import { discoverApplications, checkDirectory } from "./application-checks.mjs";
+import { isKitOnlyPackage } from "./detect.mjs";
+import { detectLanguagePipelines, manifestText } from "./language-pipelines.mjs";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -12,15 +16,22 @@ function resourceDefaults(root) {
 }
 
 // Detect executable npm entry points, never infer that their assertions are sufficient.
-export function detectNpmPipeline(root, { allowUnpinnedDetection = false } = {}) {
+export function detectNpmPipeline(root, { allowUnpinnedDetection = false, packageEnvironment = null } = {}) {
   const manifest = readDeliveryJson(root, "package.json");
-  const hasLock = fs.existsSync(path.join(root, "package-lock.json"));
-  if (!hasLock && !allowUnpinnedDetection) throw new Error("Automatic pipeline setup requires package-lock.json; configure other package managers explicitly.");
+  const locks = [["npm", "package-lock.json"], ["pnpm", "pnpm-lock.yaml"], ["yarn", "yarn.lock"]].filter(([, file]) => fs.existsSync(path.join(root, file)));
+  const declared = manifest.packageManager?.split("@")[0];
+  if (declared && !["npm", "pnpm", "yarn"].includes(declared)) throw new Error("Unsupported JavaScript package manager; configure its actual commands explicitly.");
+  if (locks.length > 1 || declared && locks.length && locks[0][0] !== declared) throw new Error("Conflicting JavaScript package manager and lockfiles; select the authoritative project environment.");
+  if (packageEnvironment && (declared && declared !== packageEnvironment.manager || locks.length && locks[0][0] !== packageEnvironment.manager)) throw new Error("Workspace and component package managers conflict.");
+  const manager = declared ?? locks[0]?.[0] ?? packageEnvironment?.manager ?? "npm", hasLock = locks.length > 0 || Boolean(packageEnvironment);
+  if (!hasLock && !allowUnpinnedDetection) throw new Error("Automatic pipeline setup requires a matching package lockfile; configure the project environment before pinning.");
+  for (const [, file] of locks) manifestText(root, file, 16 * 1024 * 1024);
+
   const scripts = manifest.scripts ?? {};
   let names;
   if (scripts.check) {
     const parts = scripts.check.split(/\s*&&\s*/);
-    const parsed = parts.map((part) => part.match(/^npm\s+(?:run\s+)?([\w:.-]+)$/)?.[1]);
+    const parsed = parts.map((part) => part.match(/^(?:npm|pnpm|yarn)\s+(?:run\s+)?([\w:.-]+)$/)?.[1]);
     names = parsed.every(Boolean) && parsed.every((name) => typeof scripts[name] === "string") ? [...new Set(parsed)] : ["check"];
   } else names = ["lint", "syntax", "typecheck", "test", "build"].filter((name) => scripts[name]);
   if (typeof scripts["check:release"] === "string" && !names.includes("check:release")) names.push("check:release");
@@ -29,14 +40,15 @@ export function detectNpmPipeline(root, { allowUnpinnedDetection = false } = {})
     schema_version: 1,
     ...resourceDefaults(root),
     review_required: true,
+    protected_paths: ["pnpm-lock.yaml", "yarn.lock", "pnpm-workspace.yaml", ".npmrc", ".yarnrc.yml", "tsconfig.json", "playwright.config.ts", "playwright.config.js"],
     runner: { command: "codex", args: ["exec", "--sandbox", "workspace-write", "--json", "-"], timeout_ms: 600000, max_turns: 9, max_total_ms: 14400000 },
-    checks: names.map((name) => ({ id: name.replaceAll(":", "-"), tier: name === "check:release" ? "release" : /^(lint|syntax|typecheck|test)$/.test(name) ? "fast" : "handoff", kind: /typecheck/.test(name) && !/node\s+--check|scripts\/typecheck\.mjs|npm run syntax/.test(scripts[name]) ? "typecheck" : /lint|syntax|typecheck/.test(name) ? "static" : /build|packed/.test(name) ? "build" : /security/.test(name) ? "security" : "test", required: true, commit: /^(lint|syntax|typecheck|test)$/.test(name) || !names.some(candidate => /^(lint|syntax|typecheck|test)$/.test(candidate)) && name !== "check:release", parser: "exit", command: "npm", args: ["run", name], timeout_ms: name === "check:release" ? 3600000 : 600000, tool_version: hasLock ? "npm; package-lock.json pins dependencies" : "npm; dependency lock not yet present, review before pinning" }))
+    checks: names.map((name) => ({ id: name.replaceAll(":", "-"), tier: name === "check:release" ? "release" : /^(lint|syntax|typecheck|test)$/.test(name) ? "fast" : "handoff", kind: /typecheck/.test(name) && !/node\s+--check|scripts\/typecheck\.mjs|npm run syntax/.test(scripts[name]) ? "typecheck" : /lint|syntax|typecheck/.test(name) ? "static" : /build|packed/.test(name) ? "build" : /security/.test(name) ? "security" : "test", required: true, commit: /^(lint|syntax|typecheck|test)$/.test(name) || !names.some(candidate => /^(lint|syntax|typecheck|test)$/.test(candidate)) && name !== "check:release", parser: "exit", command: manager, args: ["run", name], timeout_ms: name === "check:release" ? 3600000 : 600000, tool_version: hasLock ? `${manager}; ${locks[0]?.[1] ?? packageEnvironment.lock} pins dependencies` : `${manager}; dependency lock not yet present, review before pinning` }))
   });
 }
 
-export function detectProjectPipeline(root, options = {}) {
+function detectExistingPipeline(root, options = {}) {
   root = path.resolve(root);
-  if (fs.existsSync(path.join(root, "package.json"))) return detectNpmPipeline(root, options);
+  const nodePolicy = fs.existsSync(path.join(root, "package.json")) && !isKitOnlyPackage(readDeliveryJson(root, "package.json")) ? detectNpmPipeline(root, options) : null;
   if (fs.existsSync(path.join(root, "pom.xml"))) {
     const testRoot = path.join(root, "src/test"); let count = 0; let inspected = 0;
     const visit = directory => {
@@ -52,16 +64,77 @@ export function detectProjectPipeline(root, options = {}) {
       }
     };
     visit(testRoot);
+    const pom = manifestText(root, "pom.xml");
+    for (const match of pom.matchAll(/<module>\s*([^<]+?)\s*<\/module>/g)) visit(path.join(checkDirectory(root, {cwd:match[1].trim()}),"src/test"));
     if (!count) throw new Error("Maven manifest found but no readable src/test Java/Kotlin implementation. Configure real test commands explicitly.");
     const wrapper = path.join(root, "mvnw"); let command = "mvn";
     if (fs.existsSync(wrapper) && fs.lstatSync(wrapper).isFile() && !fs.lstatSync(wrapper).isSymbolicLink() && (fs.statSync(wrapper).mode & 0o111)) command = "./mvnw";
     return validateVerificationPolicy({ schema_version: 1, ...resourceDefaults(root), review_required: true,
       runner: { command: "codex", args: ["exec", "--sandbox", "workspace-write", "--json", "-"], timeout_ms: 600000, max_turns: 9, max_total_ms: 14400000 },
-      protected_paths: ["pom.xml", "src/test", ".mvn", ...(command === "./mvnw" ? ["mvnw"] : [])],
-      checks: [{ id: "maven-tests", tier: "fast", command, args: ["-B", "-ntp", "test"], kind: "test", required: true, commit: true, parser: "exit", timeout_ms: 600000, tool_version: "Maven/JDK resolved at execution; pom.xml pins project dependencies" },
+      protected_paths: [...(nodePolicy?.protected_paths ?? []), "pom.xml", "src/test", ".mvn", ...(command === "./mvnw" ? ["mvnw"] : [])],
+      checks: [...(nodePolicy?.checks ?? []), { id: "maven-tests", tier: "fast", command, args: ["-B", "-ntp", "test"], kind: "test", required: true, commit: true, parser: "exit", timeout_ms: 600000, tool_version: "Maven/JDK resolved at execution; pom.xml pins project dependencies" },
         { id: "maven-package", tier: "handoff", command, args: ["-B", "-ntp", "package", "-DskipTests"], kind: "build", required: true, commit: false, parser: "exit", timeout_ms: 600000, tool_version: "Maven/JDK resolved at execution; pom.xml pins project dependencies" }] });
   }
-  throw new Error("No supported executable pipeline detected. Configure .ai/verification.json with the project's actual test/build commands; supported detection is npm lockfiles or Maven with test sources.");
+  return nodePolicy;
+}
+
+function detectSinglePipeline(root, options = {}) {
+  root = path.resolve(root);
+  const existing = detectExistingPipeline(root, options);
+  const additional = detectLanguagePipelines(root, options);
+  if (!existing && !additional.length) throw new Error("No supported executable pipeline detected. Ask the agent to configure the project's real checks in .ai/verification.json. Automatic detection supports npm, Maven/Gradle, Python, Cargo, CMake C/C++, Dart/Flutter, Swift packages and Mendix model checks. Xcode schemes and custom build systems need explicit project checks.");
+  if (!additional.length) return existing;
+  return validateVerificationPolicy({
+    schema_version: 1, ...resourceDefaults(root), review_required: true,
+    ...(existing ?? {}),
+    protected_paths: [...new Set([...(existing?.protected_paths ?? []), ...additional.flatMap(item => item.protected_paths)])],
+    checks: [...(existing?.checks ?? []), ...additional.flatMap(item => item.checks)]
+  });
+}
+
+function workspaceEnvironment(root, directory) {
+  if (directory === ".") return null;
+  let parent = path.posix.dirname(directory);
+  while (true) {
+    const name = parent === "." ? "package.json" : `${parent}/package.json`;
+    const text = manifestText(root, name);
+    if (text) {
+      const pkg = JSON.parse(text), members = Array.isArray(pkg.workspaces) ? pkg.workspaces : pkg.workspaces?.packages;
+      const relative = parent === "." ? directory : directory.slice(parent.length + 1);
+      if (Array.isArray(members) && members.some(pattern => typeof pattern === "string" && /^[A-Za-z0-9_@./*-]+$/.test(pattern) && !pattern.includes("..") && new RegExp(`^${pattern.split("*").map(part => part.replace(/[.]/g, "\\.")).join("[^/]*")}$`).test(relative))) {
+        const locks = [["npm","package-lock.json"],["pnpm","pnpm-lock.yaml"],["yarn","yarn.lock"]].filter(([,file]) => fs.existsSync(path.join(root,parent,file)));
+        const manager = pkg.packageManager?.split("@")[0] ?? locks[0]?.[0];
+        if (locks.length !== 1 || manager !== locks[0][0]) throw new Error("Workspace needs one matching package-manager lockfile.");
+        const lock = parent === "." ? locks[0][1] : `${parent}/${locks[0][1]}`;
+        manifestText(root,lock,16*1024*1024);
+        return {manager,lock,root:parent,protected_paths:[name,lock,...[".npmrc",".yarnrc.yml","pnpm-workspace.yaml"].map(file=>parent === "." ? file : `${parent}/${file}`)]};
+      }
+    }
+    if (parent === ".") return null;
+    parent = path.posix.dirname(parent);
+  }
+}
+
+export function detectProjectPipeline(root, options = {}) {
+  root = path.resolve(root);
+  const applications = discoverApplications(root);
+  if (!applications.length) return detectSinglePipeline(root, options);
+  const checks = [], protectedPaths = new Set(); let primary;
+  for (const app of applications) {
+    const local = path.join(root, app.root);
+    const environment = app.languages.includes("javascript") ? workspaceEnvironment(root,app.root) : null;
+    if (environment) { app.workspace_root = environment.root; for (const file of environment.protected_paths) protectedPaths.add(file); }
+    const policy = detectSinglePipeline(local, { ...options, packageEnvironment:environment, python: app.languages.includes("python") });
+    primary ??= policy;
+    const prefix = app.root === "." ? "" : `${app.root}/`;
+    for (const item of policy.protected_paths ?? []) protectedPaths.add(prefix + item);
+    for (const check of policy.checks) {
+      const nested = app.root !== ".";
+      checks.push({ ...check, ...(nested ? { id: `app-${crypto.createHash("sha256").update(app.root).digest("hex").slice(0, 8)}-${check.id}`, cwd: app.root } : {}), application: app.root,
+        ...(check.mendix_contract ? { cwd: ".", mendix_contract: { ...check.mendix_contract, project: prefix + check.mendix_contract.project } } : {}) });
+    }
+  }
+  return validateVerificationPolicy({ ...primary, ...resourceDefaults(root), applications: applications.map(({ root: directory, languages, workspace_root }) => ({ root: directory, languages, ...(workspace_root == null ? {} : {workspace_root}) })), protected_paths: [...protectedPaths], checks });
 }
 
 export function installDetectedPipeline(options) {

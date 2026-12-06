@@ -148,10 +148,10 @@ test("bootstrap creates local AI-agent files without staging, branch, commit, pu
   assert.ok(fs.existsSync(path.join(root, ".ai", "evals", "behavioral-cases.json")));
   assert.ok(fs.existsSync(path.join(root, ".ai", "templates", "code-quality-review.md")));
   assert.ok(fs.existsSync(path.join(root, ".ai", "templates", "memory-entry.yaml")));
-  assert.ok(fs.existsSync(path.join(root, ".ai", "quality-profiles", "go.yaml")));
-  assert.ok(fs.existsSync(path.join(root, ".ai", "quality-profiles", "java.yaml")));
-  assert.ok(fs.existsSync(path.join(root, ".ai", "quality-profiles", "python.yaml")));
-  assert.ok(fs.existsSync(path.join(root, ".ai", "quality-profiles", "typescript-javascript.yaml")));
+  assert.equal(fs.existsSync(path.join(root, ".ai", "quality-profiles", "go.yaml")), false);
+  assert.equal(fs.existsSync(path.join(root, ".ai", "quality-profiles", "java.yaml")), false);
+  assert.equal(fs.existsSync(path.join(root, ".ai", "quality-profiles", "python.yaml")), false);
+  assert.equal(fs.existsSync(path.join(root, ".ai", "quality-profiles", "typescript-javascript.yaml")), false);
   assert.ok(fs.existsSync(path.join(root, ".ai", "quality-profiles", "web-app.yaml")));
   assert.ok(fs.existsSync(path.join(root, ".ai", "quality-profiles", "seo-geo.yaml")));
   assert.ok(fs.existsSync(path.join(root, ".ai", "quality-profiles", "visual-design.yaml")));
@@ -347,6 +347,7 @@ test("bootstrap defaults to fast policy-only mode unless deep setup is requested
 test("governed and full presets preserve the same quality contract", async () => {
   const governedRoot = makeRepo("governed-contract");
   const fullRoot = makeRepo("full-contract");
+  for (const root of [governedRoot, fullRoot]) fs.writeFileSync(path.join(root, "app.js"), "export const value = 1;\n");
   await runBootstrap(governedRoot, { options: { preset: "governed" } });
   await runBootstrap(fullRoot, { options: { preset: "full" } });
   const contractFiles = [
@@ -749,6 +750,7 @@ test("activation menu previews or imports the selected kit preset", async () => 
       {
         runner: createMockRunner(),
         selectActivationAction: async () => "governed",
+        pickLanguages: async () => ["typescript"],
         transactionId: "20260728T000001Z-activation-governed",
         packageVersion: "0.4.2-test"
       }
@@ -849,6 +851,7 @@ test("postinstall imports governed kit only for a direct project dependency", as
     deps: {
       runner: createMockRunner(),
       transactionId: "20260728T000002Z-postinstall",
+      pickLanguages: async () => ["python"],
       packageVersion: "0.4.2-test"
     }
   });
@@ -1081,6 +1084,8 @@ test("configuration validation still rejects generated skill drift", async () =>
 
 test("agent configuration validation rejects malformed and tagged YAML scalars", async () => {
   const root = makeRepo("invalid-yaml");
+  fs.writeFileSync(path.join(root, "App.java"), "class App {}\n");
+  fs.writeFileSync(path.join(root, "index.html"), "<h1>Test</h1>\n");
   await runBootstrap(root);
   fs.appendFileSync(
     path.join(root, ".ai", "quality-profiles", "java.yaml"),

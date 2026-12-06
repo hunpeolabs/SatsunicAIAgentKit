@@ -1,0 +1,26 @@
+{
+  "mdl": "mdl 1;\ncreate or modify microflow Orders.Submit (\n  $Order: Orders.Order,\n  $Actor: String,\n  $Tenant: String\n)\nreturns Boolean as $Success\nbegin\n  if $Order/OwnerName != $Actor or $Order/Tenant != $Tenant or $Order/Status != 'Draft' then\n    return false;\n  end if;\n  $Total = call microflow Orders.CalculateTotal(Quantity = $Order/Quantity, Price = $Order/Price);\n  change $Order (Total = $Total, Status = 'Submitted') commit;\n  return true;\nend;\n\ngrant execute on microflow Orders.Submit to Orders.Employee;\n",
+  "resultRef": "5eb7dbccb06e36c7a3568414163cf07d0183b9e71fb22cade0d359896b909c81",
+  "offset": 0,
+  "totalChars": 511,
+  "hasMore": false,
+  "nextOffset": null,
+  "offsetUnit": "utf16",
+  "warnings": "",
+  "coverage": {
+    "status": "PARTIAL",
+    "source": "mxcli catalog and describe",
+    "absenceProvesUnused": false,
+    "limitations": [
+      "Dynamic references and unsupported model constructs may be absent.",
+      "An MDL description is not a lossless representation of every stored model property."
+    ]
+  },
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/3dd853ef5c4337bd65ffdccf51b283b499fa3120bc3ddce76627fd206649219d.json"
+}

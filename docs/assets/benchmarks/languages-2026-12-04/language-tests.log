@@ -1,0 +1,40 @@
+✔ JavaScript: detect required project checks without executing or altering source (18.580583ms)
+✔ TypeScript: detect required project checks without executing or altering source (18.692958ms)
+✔ Python + Playwright: detect required project checks without executing or altering source (15.238708ms)
+✔ Rust: detect required project checks without executing or altering source (29.3905ms)
+✔ Java Maven: detect required project checks without executing or altering source (20.535167ms)
+✔ Java Gradle: detect required project checks without executing or altering source (26.733709ms)
+✔ C: detect required project checks without executing or altering source (19.457917ms)
+✔ C++: detect required project checks without executing or altering source (16.484459ms)
+✔ Dart: detect required project checks without executing or altering source (14.33175ms)
+✔ Swift: detect required project checks without executing or altering source (22.317791ms)
+✔ Mendix: detect required project checks without executing or altering source (11.329208ms)
+✔ pnpm: preserve the project's package manager (14.925875ms)
+✔ yarn: preserve the project's package manager (15.2945ms)
+✔ conflicting JS lockfiles cannot silently switch dependency resolution (2.84075ms)
+✔ Python uv: preserve environment selection (18.146625ms)
+✔ Python poetry: preserve environment selection (15.914875ms)
+✔ Python pipenv: preserve environment selection (14.984125ms)
+✔ Python environment conflicts and missing tests return actionable setup failures (2.548292ms)
+✔ local virtualenv is selected without pinning its symlink as authored source (141.0205ms)
+✔ mixed root projects retain both backend and frontend checks (39.372417ms)
+✔ test fixtures nested inside unrelated assets do not invent a Python application (11.671ms)
+✔ CMake refuses zero-test success and reuses an unambiguous preset chain (26.842709ms)
+✔ Flutter uses its SDK commands without misclassifying pure Dart (18.4395ms)
+✔ Rust: reject missing regression test sources (1.524042ms)
+✔ Dart: reject missing regression test sources (2.056958ms)
+✔ Swift: reject missing regression test sources (1.851334ms)
+✔ Mendix model consistency cannot replace application behavior (65.387958ms)
+✔ missing or entirely skipped Rust and unittest results cannot pass on exit zero (0.521375ms)
+✔ new language source extensions participate in resource risk selection (1.409334ms)
+✔ manifest symlinks fail safely and existing pinned policies are preserved (269.600333ms)
+✔ Python + Playwright installation reports the generated checks and preserves application files (1841.704375ms)
+✔ CMake generated build output cannot become a protected policy input (400.807459ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3294.649417

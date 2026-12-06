@@ -13,6 +13,8 @@ Turn a coding request into a scoped task, a tested change, and a clear handoff�
 **Codex, Claude Code, or your preferred coding agent**. Keep your editor, model,
 and conversation. The kit adds repository guidance, task memory, and verification.
 
+**Languages:** Rust, Python, TypeScript, JavaScript, Java, C, C++, Dart, Swift, and Mendix. Installs matching language guidance for your project; SDKs stay project-managed. [Toolchain support](docs/language-support.md).
+
 [Get started](#start-in-your-agent) · [See the workflow](#from-request-to-handoff) · [Evidence](#built-to-be-checked) · [npm](https://www.npmjs.com/package/@hunpeolabs/ai-agent-kit)
 
 ## More control over the work. Less work managing the agent.
@@ -61,6 +63,20 @@ npx --yes @hunpeolabs/ai-agent-kit@latest bootstrap --agents codex
 
 ```sh
 npx --yes @hunpeolabs/ai-agent-kit@latest bootstrap --agents claude
+```
+
+Existing projects detect their languages and continue automatically. For a new
+project, use **↑/↓** to move, **Space** to select one or more languages, and
+**Enter** to continue. Only matching language guidance is installed; SDKs stay
+project-managed. Prefer npm installation? Use
+`npm install --foreground-scripts @hunpeolabs/ai-agent-kit` so the picker is visible.
+
+**Rebuild Mendix in another stack**
+
+Add `--mendix-migrate` to install the optional source-to-application rebuild workflow. Ask your agent to choose the requested frontend, backend and database, recover business behavior, design APIs, implement and verify the target. [Usage and qualification limits →](docs/mendix-migrate.md)
+
+```sh
+npx --yes @hunpeolabs/ai-agent-kit@latest bootstrap --agents codex --mendix-migrate
 ```
 
 **For Mendix**

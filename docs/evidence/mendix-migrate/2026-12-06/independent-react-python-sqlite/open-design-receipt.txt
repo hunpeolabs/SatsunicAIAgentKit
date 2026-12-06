@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "NOT_READY",
+  "source": {
+    "root": "/private/tmp/aak-mendix-migrate-proof-20261206/source",
+    "project": "KitQualification.mpr",
+    "version": "11.13.0",
+    "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209"
+  },
+  "currentSourceRevision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "target": "/private/tmp/aak-migration-independent-20261206",
+  "stack": {
+    "frontend": "React + Vite",
+    "backend": "Python",
+    "database": "SQLite"
+  },
+  "features": [
+    {
+      "id": "order-intake",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "total-submit",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "tenant-access",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "manager-review",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "orders-ui",
+      "status": "PENDING",
+      "files": []
+    }
+  ],
+  "blockers": [
+    "FEATURES_INCOMPLETE",
+    "VERIFICATION_REQUIRED"
+  ],
+  "verification": null,
+  "next": "Read source modules, code, permissions and entrypoints; record evidence and gaps before designing the target.",
+  "permissions": "UNCHANGED",
+  "evidenceClass": "LOCAL_EXECUTION"
+}

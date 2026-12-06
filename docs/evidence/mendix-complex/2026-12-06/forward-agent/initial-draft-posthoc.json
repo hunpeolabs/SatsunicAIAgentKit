@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "assertions": 5,
+  "failures": 2,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "new-member-draft-phone-validation-retry",
+      "status": "FAILED",
+      "assertions": 4,
+      "error": "successful parent and both draft phones committed",
+      "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 13, in case\n    try:action();RESULTS.append({'name':name,'status':'PASSED','assertions':COUNT-before})\n        ^^^^^^^^\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 151, in lifecycle\n    expect(linked['total']==2,'successful parent and both draft phones committed')\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 10, in expect\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: successful parent and both draft phones committed\n"
+    },
+    {
+      "name": "new-member-draft-phone-database-atomicity",
+      "status": "FAILED",
+      "assertions": 1,
+      "error": "second phone DB failure surfaces recoverable response",
+      "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 13, in case\n    try:action();RESULTS.append({'name':name,'status':'PASSED','assertions':COUNT-before})\n        ^^^^^^^^\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 160, in rollback\n    expect(s.api('/members','POST',data)[0]==503,'second phone DB failure surfaces recoverable response')\n  File \"/private/tmp/aak-complex-video-target-20261206/tests/probe.py\", line 10, in expect\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: second phone DB failure surfaces recoverable response\n"
+    }
+  ],
+  "recordedAt": "2026-12-06T04:05:15.791656+00:00",
+  "qualification": "Post-hoc draft-phone scenario group measured against unchanged initial app; outside frozen parent74"
+}

@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "id": "build",
+      "category": "build",
+      "command": [
+        "/opt/homebrew/Cellar/node/24.1.0/bin/node",
+        "tests/check.mjs",
+        "build",
+        "coverage/mendix-migrate/build-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json"
+      ],
+      "features": [
+        "create",
+        "total",
+        "access",
+        "submit",
+        "review"
+      ],
+      "resultFile": "coverage/mendix-migrate/build-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json",
+      "timeoutMs": 600000
+    },
+    {
+      "id": "behavior",
+      "category": "behavior",
+      "command": [
+        "/opt/homebrew/Cellar/node/24.1.0/bin/node",
+        "tests/check.mjs",
+        "behavior",
+        "coverage/mendix-migrate/behavior-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json"
+      ],
+      "features": [
+        "create",
+        "total",
+        "access",
+        "submit",
+        "review"
+      ],
+      "resultFile": "coverage/mendix-migrate/behavior-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json",
+      "timeoutMs": 600000
+    },
+    {
+      "id": "authorization",
+      "category": "authorization",
+      "command": [
+        "/opt/homebrew/Cellar/node/24.1.0/bin/node",
+        "tests/check.mjs",
+        "authorization",
+        "coverage/mendix-migrate/authorization-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json"
+      ],
+      "features": [
+        "create",
+        "total",
+        "access",
+        "submit",
+        "review"
+      ],
+      "resultFile": "coverage/mendix-migrate/authorization-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json",
+      "timeoutMs": 600000
+    },
+    {
+      "id": "browser",
+      "category": "browser",
+      "command": [
+        "/opt/homebrew/Cellar/node/24.1.0/bin/node",
+        "tests/check.mjs",
+        "browser",
+        "coverage/mendix-migrate/browser-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json"
+      ],
+      "features": [
+        "create",
+        "total",
+        "access",
+        "submit",
+        "review"
+      ],
+      "resultFile": "coverage/mendix-migrate/browser-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json",
+      "timeoutMs": 600000
+    },
+    {
+      "id": "database",
+      "category": "database",
+      "command": [
+        "/opt/homebrew/Cellar/node/24.1.0/bin/node",
+        "tests/check.mjs",
+        "database",
+        "coverage/mendix-migrate/database-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json"
+      ],
+      "features": [
+        "create",
+        "total",
+        "access",
+        "submit",
+        "review"
+      ],
+      "resultFile": "coverage/mendix-migrate/database-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json",
+      "timeoutMs": 600000
+    },
+    {
+      "id": "independence",
+      "category": "independence",
+      "command": [
+        "/opt/homebrew/Cellar/node/24.1.0/bin/node",
+        "tests/check.mjs",
+        "independence",
+        "coverage/mendix-migrate/independence-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json"
+      ],
+      "features": [
+        "create",
+        "total",
+        "access",
+        "submit",
+        "review"
+      ],
+      "resultFile": "coverage/mendix-migrate/independence-8c10c2b1-a3bd-43ef-8b2f-7f064dc8034d.json",
+      "timeoutMs": 600000
+    }
+  ]
+}

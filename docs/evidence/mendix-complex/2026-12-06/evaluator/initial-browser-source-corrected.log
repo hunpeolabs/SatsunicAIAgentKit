@@ -1,0 +1,18 @@
+browser.nav PASSED 
+browser.feedback PASSED 
+browser.member-form PASSED 
+members.cancel PASSED 
+browser.phone-form PASSED 
+phones.cancel PASSED 
+browser.movie-form FAILED Stored movie appears on wrong calendar day
+browser.rental-form FAILED Rental due date moved to prior day
+browser.fee-form FAILED The expression evaluated to a falsy value:
+
+  assert(r.items.some(x=>x.total_amount_due==='99.00000000'&&x.rental_fee==='1.12000000'))
+
+browser.config-form PASSED 
+configuration.cancel PASSED 
+browser.integration-recovery PASSED 
+authorization.xss PASSED 
+authorization.provider-secret PASSED 
+SUMMARY 14 passed 11 failed 3

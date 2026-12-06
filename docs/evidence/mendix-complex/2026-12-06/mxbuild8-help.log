@@ -1,0 +1,224 @@
+
+   __  __      ____        _ _     _ 
+  |  \/  |    |  _ \      (_) |   | |
+  | \  / |_  _| |_) |_   _ _| | __| |
+  | |\/| \ \/ /  _ <| | | | | |/ _` |
+  | |  | |>  <| |_) | |_| | | | (_| |
+  |_|  |_/_/\_\____/ \__,_|_|_|\__,_|
+
+   v8.18.1.13528
+
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+* Assertion: should not be reached at tramp-amd64.c:606
+
+
+=================================================================
+	Native Crash Reporting
+=================================================================
+Got a SIGABRT while executing native code. This usually indicates
+a fatal error in the mono runtime or one of the native libraries 
+used by your application.
+=================================================================
+
+=================================================================
+	Native stacktrace:
+=================================================================
+	0x55555560e03c - mono : (null)
+	0x55555560e3dc - mono : (null)
+	0x5555555bd01c - mono : (null)
+	0x55555560d61f - mono : (null)
+	0x7fffff51f050 - /lib/x86_64-linux-gnu/libc.so.6 : (null)
+	0x7fffff56deec - /lib/x86_64-linux-gnu/libc.so.6 : (null)
+	0x7fffff51efb2 - /lib/x86_64-linux-gnu/libc.so.6 : gsignal
+	0x7fffff509472 - /lib/x86_64-linux-gnu/libc.so.6 : abort
+	0x555555580052 - mono : (null)
+	0x555555872cd5 - mono : (null)
+	0x5555558915db - mono : (null)
+	0x555555891ad3 - mono : monoeg_assertion_message
+	0x555555609e50 - mono : (null)
+	0x5555555c25b2 - mono : (null)
+	0x555555581fe6 - mono : (null)
+	0x555555795ccf - mono : (null)
+	0x5555556a0339 - mono : (null)
+	0x5555556aa504 - mono : (null)
+	0x555555687a02 - mono : (null)
+	0x55555568920d - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555691553 - mono : (null)
+	0x555555586d6d - mono : (null)
+	0x55555578dbfe - mono : (null)
+	0x55555579673d - mono : (null)
+	0x5555556aa6e0 - mono : (null)
+	0x555555687a02 - mono : (null)
+	0x55555568920d - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555691553 - mono : (null)
+	0x555555586d6d - mono : (null)
+	0x55555578dbfe - mono : (null)
+	0x55555579673d - mono : (null)
+	0x555555690765 - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555691553 - mono : (null)
+	0x555555586d6d - mono : (null)
+	0x55555578dbfe - mono : (null)
+	0x55555579673d - mono : (null)
+	0x5555556aa6e0 - mono : (null)
+	0x555555687a02 - mono : (null)
+	0x55555568920d - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555691553 - mono : (null)
+	0x555555586d6d - mono : (null)
+	0x55555578dbfe - mono : (null)
+	0x55555579e9c4 - mono : (null)
+	0x55555571d13a - mono : (null)
+	0x555555732c69 - mono : (null)
+	0x5555556860db - mono : (null)
+	0x555555685806 - mono : (null)
+	0x55555568f397 - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x555555689625 - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x555555689625 - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555689625 - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555689625 - mono : (null)
+	0x555555689625 - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x5555556895aa - mono : (null)
+	0x555555691553 - mono : (null)
+	0x555555586d6d - mono : (null)
+	0x55555578dbfe - mono : (null)
+	0x5555557912fd - mono : (null)
+	0x55555558fea6 - mono : mono_jit_exec
+	0x555555591651 - mono : mono_main
+	0x555555580493 - mono : (null)
+	0x7fffff50a24a - /lib/x86_64-linux-gnu/libc.so.6 : (null)
+	0x7fffff50a305 - /lib/x86_64-linux-gnu/libc.so.6 : __libc_start_main
+	0x555555580901 - mono : _start
+
+=================================================================
+	Telemetry Dumper:
+=================================================================
+Pkilling 0x7ffffd2e36c0 from 0x7fffff4e0780
+Entering thread summarizer pause from 0x7fffff4e0780
+Finished thread summarizer pause from 0x7fffff4e0780.
+
+Waiting for dumping threads to resume
+
+=================================================================
+	External Debugger Dump:
+=================================================================
+mono_gdb_render_native_backtraces not supported on this platform, unable to find gdb or lldb
+
+=================================================================
+	Basic Fault Address Reporting
+=================================================================
+Memory around native instruction pointer (0x7fffff56deec):0x7fffff56dedc  04 00 44 89 e2 89 de 89 c7 b8 ea 00 00 00 0f 05  ..D.............
+0x7fffff56deec  89 c5 f7 dd 3d 00 f0 ff ff b8 00 00 00 00 0f 47  ....=..........G
+0x7fffff56defc  c5 e9 7a ff ff ff 66 0f 1f 44 00 00 4c 89 ef e8  ..z...f..D..L...
+0x7fffff56df0c  50 b2 ff ff e9 4e ff ff ff 0f 1f 00 4c 89 ef e8  P....N......L...
+
+=================================================================
+	Managed Stacktrace:
+=================================================================
+	  at <unknown> <0xffffffff>
+	  at System.Object:runtime_invoke_direct_void <0x00036>
+	  at <unknown> <0xffffffff>
+	  at System.Windows.Forms.Control:get_DefaultBackColor <0x00002>
+	  at Mendix.Modeler.Theming.StyleSheet:.cctor <0x0038e>
+	  at System.Object:runtime_invoke_direct_void <0x00036>
+	  at <unknown> <0xffffffff>
+	  at Mendix.Modeler.Microflows.StartEvent:.ctor <0x0001a>
+	  at Mendix.Modeler.Microflows.StartEvent:.ctor <0x00014>
+	  at <Module>:runtime_invoke_direct_void__this___IMicroflowObjectCollection <0x00094>
+	  at <unknown> <0xffffffff>
+	  at System.Reflection.RuntimeConstructorInfo:InternalInvoke <0x00034>
+	  at System.Reflection.RuntimeConstructorInfo:InternalInvoke <0x00020>
+	  at System.Reflection.RuntimeConstructorInfo:DoInvoke <0x000de>
+	  at System.Reflection.RuntimeConstructorInfo:Invoke <0x00016>
+	  at System.Reflection.ConstructorInfo:Invoke <0x00016>
+	  at Mendix.Modeler.Storage.Caches.CachedType:CreateInstance <0x00120>
+	  at Mendix.Modeler.Storage.Operations.UnitContentsLoader:ConstructObjectInternal <0x0006a>
+	  at Mendix.Modeler.Storage.Operations.UnitContentsLoader:ConvertFromStorage <0x0008c>
+	  at Mendix.Modeler.Storage.Operations.UnitContentsLoader:FillProperties <0x00216>
+	  at Mendix.Modeler.Storage.Operations.UnitContentsLoader:ConstructObjectInternal <0x0010a>
+	  at Mendix.Modeler.Storage.Operations.UnitContentsLoader:ConvertFromStorage <0x0008c>
+	  at Mendix.Modeler.Storage.Operations.UnitContentsLoader:FillProperties <0x0025e>
+	  at Mendix.Modeler.Storage.Operations.UnitContentsLoader:ConstructObjectInternal <0x0010a>
+	  at Mendix.Modeler.Storage.Operations.UnitContentsLoader:ConstructUnitFromContents <0x0001c>
+	  at Mendix.Modeler.Storage.Operations.UnitLoader:ConstructUnit <0x00056>
+	  at Mendix.Modeler.Storage.Operations.UnitLoader:LoadUnits <0x0009a>
+	  at Mendix.Modeler.Storage.Operations.UnitLoader:LoadChildUnits <0x0020c>
+	  at Mendix.Modeler.Storage.Operations.UnitLoader:LoadChildUnits <0x003c6>
+	  at Mendix.Modeler.Storage.Operations.UnitLoader:Load <0x000aa>
+	  at Mendix.Modeler.Storage.Database:Load <0x00018>
+	  at Mendix.Modeler.Storage.Database:Load <0x00014>
+	  at <>c__DisplayClass46_0:<OpenProject>b__0 <0x00012>
+	  at System.Func`2:invoke_TResult_T <0x00072>
+	  at <>c__DisplayClass24_0`1:<Do>b__0 <0x0001c>
+	  at System.Func`2:invoke_TResult_T <0x00072>
+	  at <>c__DisplayClass5_0`1:<Do>b__1 <0x00016>
+	  at System.Func`1:invoke_TResult <0x0006e>
+	  at Mendix.Modeler.Utility.DbConnectors.DbConnector:WithoutTransactionDo <0x00016>
+	  at Mendix.Modeler.Utility.DbConnectors.SQLiteConnector:Do <0x000c8>
+	  at Mendix.Modeler.Storage.Database:Do <0x00086>
+	  at Mendix.Modeler.Projects.SystemModule:OpenProject <0x0005a>
+	  at Mendix.Modeler.Projects.SystemModule:LoadSystemModule <0x0001c>
+	  at Mendix.Modeler.ModelerCore:Init <0x00046>
+	  at Mendix.Modeler.ModelerCore:Create <0x00026>
+	  at Mendix.CommandLine.Shared.ApplicationContainerFactory:InitializeModelerCore <0x00056>
+	  at Mendix.CommandLine.Shared.ApplicationContainerFactory:Init <0x00038>
+	  at Mendix.CommandLine.Shared.ApplicationContainerFactory:GetInstance <0x00014>
+	  at Mendix.CommandLine.Shared.ApplicationContainerFactory:GetInstance <0x00008>
+	  at Mendix.CommandLine.Shared.ProgramHelper:InitializeAndRun <0x0000c>
+	  at Mendix.MxBuild.Program:Main <0x0004a>
+	  at <Module>:runtime_invoke_direct_int_string[] <0x00096>
+=================================================================

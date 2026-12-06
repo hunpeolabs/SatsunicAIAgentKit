@@ -1,0 +1,21 @@
+{
+  "id": "repeat-browser",
+  "category": "browser",
+  "command": [
+    "node",
+    "tests/browser.mjs",
+    "coverage/mendix-migrate/repeat-browser.json"
+  ],
+  "features": [
+    "order-intake",
+    "total-submit",
+    "tenant-access",
+    "manager-review",
+    "orders-ui"
+  ],
+  "timeoutMs": 120000,
+  "resultFile": "coverage/mendix-migrate/repeat-browser.json",
+  "code": 0,
+  "stdout": "Browser evidence: /private/tmp/aak-migration-independent-20261206/coverage/browser-eflZUk\n{\"schema\":1,\"assertions\":29,\"failures\":0,\"skipped\":0}\n",
+  "stderr": ""
+}

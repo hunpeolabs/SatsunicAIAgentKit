@@ -1,0 +1,69 @@
+
+   __  __      ____        _ _     _ 
+  |  \/  |    |  _ \      (_) |   | |
+  | \  / |_  _| |_) |_   _ _| | __| |
+  | |\/| \ \/ /  _ <| | | | | |/ _` |
+  | |  | |>  <| |_) | |_| | | | (_| |
+  |_|  |_/_/\_\____/ \__,_|_|_|\__,_|
+
+   v8.18.1.13528
+
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+Usage: mxbuild [OPTIONS]+ FILENAME
+Build Mendix Deployment Packages (.mda files) using the command-line.
+The specified FILENAME is assumed to be a Mendix Project (.mpr) file
+that is located inside a project directory.
+
+Options:
+  -h, --help                 show this message and exit.
+      --serve                indicates if MxBuild should be executing in 
+                               service mode.
+      --host=ADDRESS         the listening ADDRESS (ip/hostname) used while 
+                               serving. Default ADDRESS is localhost.
+      --port=PORT            the TCP PORT number used while serving. Default 
+                               PORT number is 6543.
+      --java-home=DIRECTORY  the Java home DIRECTORY that is used for running 
+                               Ant.
+      --java-exe-path=FILENAME
+                             the Java executable FILENAME that is used for 
+                               running Ant.
+      --target=VALUE         the target of this build: 'package' or 'deploy'.
+                               the default is 'package'.
+      --check-java-dependencies
+                             internal option to check Java dependencies with 
+                               the 'jdeps' tool as part of the 'package' build.
+  -o, --output=FILENAME      the FILENAME of the MDA file to create (only for 
+                               target 'package').
+                               the default is 'out.mda' in the current 
+                               directory.
+      --model-version=VERSION
+                             the model VERSION that is embedded in the 
+                               deployment package.
+      --model-description=DESCRIPTION
+                             the model DESCRIPTION that is embedded in the 
+                               deployment package.
+      --project-name=NAME    the project NAME that is registered in the 
+                               Mendix Runtime.
+      --loose-version-check  use less strict version check, i.e., allow 
+                               conversion from earlier versions.
+      --write-errors=FILENAME
+                             write all errors, warnings and deprecations in 
+                               the project to FILENAME, in JSON format.
+                               the file is only written if the project has 
+                               errors.

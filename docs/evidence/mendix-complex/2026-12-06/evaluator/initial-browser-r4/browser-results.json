@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "url": "http://127.0.0.1:3360",
+  "viewport": {
+    "width": 1365,
+    "height": 900
+  },
+  "browserPlugin": "ABSENT",
+  "fallbackReason": "Browser plugin not available",
+  "results": [
+    {
+      "id": "browser.nav",
+      "status": "PASSED",
+      "durationMs": 188.81304099999988
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED",
+      "durationMs": 123.55454200000008
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED",
+      "durationMs": 183.02362500000004
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED",
+      "durationMs": 59.66099999999983
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED",
+      "durationMs": 123.59566699999982
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED",
+      "durationMs": 99.4487909999998
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "FAILED",
+      "error": "Stored movie appears on wrong calendar day",
+      "durationMs": 103.44349999999986
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "FAILED",
+      "error": "Rental due date moved to prior day",
+      "durationMs": 110.04187499999989
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED",
+      "durationMs": 104.20641699999987
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED",
+      "durationMs": 93.27420799999982
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED",
+      "durationMs": 48.680875000000015
+    },
+    {
+      "id": "browser.integration-recovery",
+      "status": "PASSED",
+      "durationMs": 116.89699999999993
+    },
+    {
+      "id": "authorization.xss",
+      "status": "PASSED",
+      "durationMs": 69.32233300000007
+    },
+    {
+      "id": "authorization.provider-secret",
+      "status": "PASSED",
+      "durationMs": 42.064124999999876
+    }
+  ],
+  "logs": [
+    {
+      "kind": "error",
+      "message": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "kind": "error",
+      "message": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    }
+  ]
+}

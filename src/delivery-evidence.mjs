@@ -1,3 +1,6 @@
+import { checkDirectory } from "./application-checks.mjs";
+import { mendixQualityInput, mendixCheckEnvironment } from "./mendix/quality-gates.mjs";
+import { migrationInput } from "./mendix-migrate/state.mjs";
 import { loadVerificationPolicy, parseVerificationResult } from "./verification.mjs";
 import { controlEvents } from "./managed-control.mjs";
 import { redactSensitive } from "./action-gateway.mjs";
@@ -98,7 +101,9 @@ export function deliveryInput(root, id) {
   for (const document of registered) if (readDeliveryFile(root, document.path).sha256 !== document.sha256) throw new Error("Registered product document evidence is stale.");
   const pinned = controlEvents(root, "verification.policy").at(-1);
   const verificationPolicy = pinned ? { baseline: deliveryDigest(pinned.policy), current: deliveryDigest(readDeliveryJson(root, pinned.source)), sources: deliveryDigest(pinned.protected_sources) } : null;
-  return deliveryDigest({ verification_policy: verificationPolicy, candidate: deliveryCandidate(root), task: { id: task.id, goal: task.goal, acceptance: task.acceptance_criteria, plan: task.plan, context: task.context, capability_hash: task.capability_hash, ...(task.workflow_routing ? { workflow_scope: { target: task.workflow_routing.target, scope: task.workflow_routing.scope, task_intent: task.workflow_routing.task_intent, workflow: task.workflow_routing.workflow } } : {}) }, contract, registered_documents: registered });
+  const mendixModels = mendixQualityInput(root, pinned?.policy);
+  const rebuild = migrationInput(root, id);
+  return deliveryDigest({ ...(rebuild ? { mendix_rebuild: rebuild } : {}), ...(mendixModels.length ? { mendix_models: mendixModels } : {}), verification_policy: verificationPolicy, candidate: deliveryCandidate(root), task: { id: task.id, goal: task.goal, acceptance: task.acceptance_criteria, plan: task.plan, context: task.context, capability_hash: task.capability_hash, ...(task.workflow_routing ? { workflow_scope: { target: task.workflow_routing.target, scope: task.workflow_routing.scope, task_intent: task.workflow_routing.task_intent, workflow: task.workflow_routing.workflow } } : {}) }, contract, registered_documents: registered });
 }
 export function deliveryScopeSnapshot(root) {
   const names = (args) => { const result = spawnSync("git", ["ls-files", ...args, "-z"], { cwd: root, encoding: "utf8", timeout: 30000, maxBuffer: 16 * 1024 * 1024 }); if (result.status !== 0 || result.error) throw new Error("Scope snapshot is unavailable."); return result.stdout.split("\0").filter(Boolean); };
@@ -147,10 +152,11 @@ export function runDeliveryCheck(options) {
   if (timeout > 600000 && !(matchingDefinition && definition.tier === "release")) throw new Error("Only a pinned release check may run longer than 600000 ms.");
   if (matchingDefinition) timeout = Math.min(timeout, definition.timeout_ms);
   const inputHash = deliveryInput(root, id);
-  const tool = executableIdentity(command, root);
+  const cwd = matchingDefinition ? checkDirectory(root, definition) : root;
+  const tool = executableIdentity(command, cwd);
   const started = new Date().toISOString();
-  const result = spawnCommandSync(command, args, { cwd: root, encoding: "utf8", timeout, maxBuffer: 4 * 1024 * 1024, shell: false, env: { ...process.env, ...options.environment } });
-  let unchanged = deliveryDigest(tool) === deliveryDigest(executableIdentity(command, root));
+  const result = spawnCommandSync(command, args, { cwd, encoding: "utf8", timeout, maxBuffer: 4 * 1024 * 1024, shell: false, env: { ...process.env, ...options.environment, ...(matchingDefinition ? mendixCheckEnvironment(root, definition, inputHash) : {}) } });
+  let unchanged = deliveryDigest(tool) === deliveryDigest(executableIdentity(command, cwd));
   try { unchanged = unchanged && deliveryInput(root, id) === inputHash; } catch { unchanged = false; /* Deleted or unreadable requirements invalidate the execution receipt. */ }
   let measurements = [];
   try {
@@ -162,7 +168,7 @@ export function runDeliveryCheck(options) {
   } catch { /* Non-metric output remains ordinary command evidence, never a benchmark. */ }
   const parsed = matchingDefinition ? parseVerificationResult(root, definition, result, inputHash) : { status: result.error?.code === "ENOENT" ? "UNAVAILABLE" : result.error || result.signal ? "TOOL_ERROR" : result.status === 0 ? "PASSED" : "FAILED" };
   if (parsed.status !== "PASSED") parsed.diagnostics = redactSensitive(`${result.stderr ?? ""}\n${result.stdout ?? ""}`.slice(-4000));
-  const record = { schema_version: 1, task_id: id, check_id: check, policy_hash: matchingDefinition ? deliveryDigest(policy) : null, timeout_ms: timeout, result: parsed, evidence_level: "LOCAL_EXECUTED", tool, input_hash: inputHash, command_hash: deliveryDigest({ command, args }), measurements, started_at: started, finished_at: new Date().toISOString(), exit_code: result.status, signal: result.signal ?? null, error_code: result.error?.code ?? null, stdout_hash: deliveryDigest(String(result.stdout ?? "")), stderr_hash: deliveryDigest(String(result.stderr ?? "")), status: !unchanged ? "STALE" : parsed.status, candidate_unchanged: unchanged };
+  const record = { ...(matchingDefinition && definition.cwd ? { cwd: definition.cwd } : {}), schema_version: 1, task_id: id, check_id: check, policy_hash: matchingDefinition ? deliveryDigest(policy) : null, timeout_ms: timeout, result: parsed, evidence_level: "LOCAL_EXECUTED", tool, input_hash: inputHash, command_hash: deliveryDigest({ command, args }), measurements, started_at: started, finished_at: new Date().toISOString(), exit_code: result.status, signal: result.signal ?? null, error_code: result.error?.code ?? null, stdout_hash: deliveryDigest(String(result.stdout ?? "")), stderr_hash: deliveryDigest(String(result.stderr ?? "")), status: !unchanged ? "STALE" : parsed.status, candidate_unchanged: unchanged };
   record.receipt_hash = deliveryDigest(record);
   writeDeliveryJson(root, evidencePath(id, record.receipt_hash), record);
   recordExecution(root, record);
@@ -173,7 +179,7 @@ export function verifyExecutionEvidence(root, id, hash, inputHash, requirePassed
   const copy = { ...record }; delete copy.receipt_hash;
   if (record.schema_version !== 1 || record.task_id !== id || record.receipt_hash !== hash || deliveryDigest(copy) !== hash) throw new Error("Execution receipt integrity or task binding failed.");
   if (!executionObserved(root, record)) throw new Error("Execution receipt was not observed by the trusted runner.");
-  if (record.tool && deliveryDigest(record.tool) !== deliveryDigest(executableIdentity(record.tool.command, root))) throw new Error("Execution tool identity is stale.");
+  if (record.tool && deliveryDigest(record.tool) !== deliveryDigest(executableIdentity(record.tool.command, checkDirectory(root, record)))) throw new Error("Execution tool identity is stale.");
   if (record.input_hash !== inputHash) throw new Error("Execution evidence is stale for the candidate or requirements.");
   if (record.evidence_level !== "LOCAL_EXECUTED" || (requirePassed && (record.status !== "PASSED" || record.exit_code !== 0 || record.error_code || record.signal || !record.candidate_unchanged))) throw new Error("Execution evidence did not pass.");
   return record;

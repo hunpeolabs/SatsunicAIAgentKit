@@ -46,6 +46,8 @@ export function setupSummary({ root, transaction, selectedAdapters, packageVersi
   const svn = nonGit ? probeSvn({ target: root }) : null;
   const pending = [
     ...hostActions,
+    ...(transaction.languageSelection?.detection_incomplete ? ["Project scanning reached its bound. Ask your agent to inspect the intended component; previously installed language profiles were retained."] : []),
+    ...(transaction.pipelineDetection?.checks?.includes("mendix-behavior") ? ["Ask your agent to connect the existing Mendix behavior regression command. Model validation is configured separately and cannot satisfy behavior coverage."] : []),
     ...(svn?.status === "UNAVAILABLE" ? [svn.next] : []),
     ...readiness.blockers.map(message => message.includes("configure-project-checks") ? "Ask your agent to identify the real test/build commands for this project and configure verification." : message),
     ...(nonGit ? ["Use your agent with the installed guidance and project checks. Git-backed task verification and automatic completion hooks are not active.", "Keep .ai-agent-kit/ local; use your source-control client to review generated guidance before submitting it."] : ["Ask your agent to review and pin the project checks and identify the required independent reviewer before the first verified handoff. Installation does not approve its own checks or review."]),
@@ -57,6 +59,7 @@ export function setupSummary({ root, transaction, selectedAdapters, packageVersi
     preserved: transaction.filesPreserved.length,
     customizations_preserved: transaction.customizationsPreserved ?? [],
     hooks: transaction.hookPreflight, hosts, optional_tools: toolStatus, svn,
+    language_selection: transaction.languageSelection, removed: transaction.filesRemoved ?? [],
     verification: readiness.status, pipeline_detection: transaction.pipelineDetection ?? { status: "EXISTING_POLICY_PRESERVED" }, next_steps: pending
   };
   return `AI Agent Kit — DONE (installation complete)
@@ -69,6 +72,10 @@ Python: not required by Codex/Claude default hooks
 Optional indexes: CodeGraph ${toolStatus.codegraph}; CocoIndex ${toolStatus.cocoindex}
 Missing optional indexes use native repository search; daily work can continue.
 Verification: ${readiness.status}
+Language profiles: ${transaction.languageSelection?.profiles.join(", ") || "none detected; shared core only"}
+Language SDKs installed: none
+Unused language files removed: ${transaction.filesRemoved?.length ?? 0}; modified files preserved
+Detected checks: ${transaction.pipelineDetection?.checks?.join(", ") ?? "existing policy or project configuration required"}
 
 Next steps:
 ${pending.map((item, index) => `${index + 1}. ${item}`).join("\n")}

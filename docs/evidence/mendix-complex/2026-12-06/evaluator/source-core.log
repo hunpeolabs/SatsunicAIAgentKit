@@ -1,0 +1,10 @@
+node:internal/modules/run_main:105
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Execution context was destroyed, most likely because of a navigation.
+    at /private/tmp/aak-complex-migration-20261206/evaluator/runners/source_core.mjs:3:22 {
+  name: 'Error'
+}
+
+Node.js v24.1.0

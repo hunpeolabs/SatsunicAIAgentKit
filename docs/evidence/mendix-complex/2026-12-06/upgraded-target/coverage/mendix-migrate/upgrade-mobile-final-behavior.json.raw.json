@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "assertions": 78,
+  "failures": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "configuration-default-and-save",
+      "status": "PASSED",
+      "assertions": 13
+    },
+    {
+      "name": "member-required-feedback",
+      "status": "PASSED",
+      "assertions": 2
+    },
+    {
+      "name": "member-age-boundary",
+      "status": "PASSED",
+      "assertions": 3
+    },
+    {
+      "name": "member-edit-and-names",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "name": "member-validation",
+      "status": "PASSED",
+      "assertions": 6
+    },
+    {
+      "name": "phone-source-direct-save-and-edit",
+      "status": "PASSED",
+      "assertions": 5
+    },
+    {
+      "name": "movie-crud-defaults-search",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "name": "rentals-fees-associations-delete",
+      "status": "PASSED",
+      "assertions": 13
+    },
+    {
+      "name": "moviedb-import-mapping-dedup",
+      "status": "PASSED",
+      "assertions": 5
+    },
+    {
+      "name": "moviedb-duplicate-batch",
+      "status": "PASSED",
+      "assertions": 2
+    },
+    {
+      "name": "moviedb-empty-errors-atomicity",
+      "status": "PASSED",
+      "assertions": 7
+    },
+    {
+      "name": "other-crud-edges",
+      "status": "PASSED",
+      "assertions": 6
+    },
+    {
+      "name": "source-attribute-search-controls",
+      "status": "PASSED",
+      "assertions": 8
+    }
+  ],
+  "recordedAt": "2026-12-06T04:41:47.700913+00:00"
+}

@@ -1,0 +1,67 @@
+
+   __  __      ____        _ _     _ 
+  |  \/  |    |  _ \      (_) |   | |
+  | \  / |_  _| |_) |_   _ _| | __| |
+  | |\/| \ \/ /  _ <| | | | | |/ _` |
+  | |  | |>  <| |_) | |_| | | | (_| |
+  |_|  |_/_/\_\____/ \__,_|_|_|\__,_|
+
+   v8.18.1.13528
+
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+Starting build for Mendix Project file: /bench/baseline-original/Lackluster_Video_Ch12.mpr
+Using the following options:
+ * Build target: Deploy
+Reading project file...
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+libpng warning: Interlace handling should be turned on when using png_read_image
+Building project...
+Executing step 'Synchronize with file system'
+ * Synchronizing with file system...
+libpng warning: Interlace handling should be turned on when using png_read_image
+Executing step 'Initialize'
+ * Preparing deployment...
+Executing step 'Check prerequisites'
+ * Checking for errors...
+libpng warning: Interlace handling should be turned on when using png_read_image
+Executing step 'Clean deployment directory'
+ * Cleaning web deployment directory...
+ * Cleaning data broker files...
+ * Cleaning deployment directory...
+Executing step 'Prepare deployment'
+ * Writing files...
+Executing step 'Build deployment structure'
+ * Exporting a theme...
+ * Exporting pages...
+ * Exporting metadata...
+ * Exporting custom widgets...
+ * Generating data broker files...
+ * Compiling Java...
+ * Generating integration files...
+Executing step 'Save model to deployment directory'
+ * Saving model to deployment directory...
+BUILD SUCCEEDED

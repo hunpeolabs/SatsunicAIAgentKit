@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "NOT_READY",
+  "source": {
+    "root": "/private/tmp/aak-complex-upgraded-source-20261206",
+    "project": "Lackluster_Video_Ch12.mpr",
+    "version": "8.18.1.13528",
+    "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786"
+  },
+  "currentSourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "target": "/private/tmp/aak-complex-upgraded-target-20261206",
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "Python/FastAPI",
+    "database": "PostgreSQL"
+  },
+  "features": [
+    {
+      "id": "members",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "phones",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "configuration",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "movies",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "rentals",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "fees",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "movie-import",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "navigation",
+      "status": "PENDING",
+      "files": []
+    }
+  ],
+  "blockers": [
+    "FEATURES_INCOMPLETE",
+    "VERIFICATION_REQUIRED"
+  ],
+  "analysis": {
+    "digest": "7cb3c547b3472b2d3cbaed7c17d5ec9fde6087d8ee230edcf33a920b7f132b52",
+    "status": "READY_FOR_DESIGN",
+    "counts": {
+      "nodes": 28,
+      "edges": 8,
+      "entrypoints": 10,
+      "reachable": 16,
+      "obligations": 16
+    },
+    "openUnknowns": []
+  },
+  "verification": null,
+  "next": "Resolve analysis blockers, map retained obligations to features, then renew target design and checks.",
+  "permissions": "UNCHANGED",
+  "evidenceClass": "LOCAL_EXECUTION"
+}

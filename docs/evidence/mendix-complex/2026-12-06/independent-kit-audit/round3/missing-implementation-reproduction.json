@@ -1,0 +1,208 @@
+{
+  "checkpointFile": "app.mjs",
+  "exists": false,
+  "beforeVerify": {
+    "schema": 1,
+    "status": "NOT_READY",
+    "source": {
+      "root": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round3/source",
+      "project": "Fixture.mpr",
+      "version": "synthetic",
+      "revision": "77381b1f8efdf13845937447c50607c2378ce6fe92686c68166a9eab442e80a8"
+    },
+    "currentSourceRevision": "77381b1f8efdf13845937447c50607c2378ce6fe92686c68166a9eab442e80a8",
+    "target": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round3/target",
+    "stack": {
+      "frontend": "fixture",
+      "backend": "Node",
+      "database": "fixture"
+    },
+    "features": [
+      {
+        "id": "fixture",
+        "status": "IMPLEMENTED",
+        "files": [
+          "app.mjs"
+        ]
+      }
+    ],
+    "blockers": [
+      "VERIFICATION_REQUIRED"
+    ],
+    "analysis": {
+      "digest": "c866331ef41bb1dae1dcb3cf4127342efe47e223d64493b546cd879fb9ed45d1",
+      "status": "READY_FOR_DESIGN",
+      "counts": {
+        "nodes": 1,
+        "edges": 0,
+        "entrypoints": 1,
+        "reachable": 1,
+        "obligations": 1
+      },
+      "openUnknowns": []
+    },
+    "verification": null,
+    "next": "Delete before verify boundary",
+    "permissions": "UNCHANGED",
+    "evidenceClass": "LOCAL_EXECUTION"
+  },
+  "afterVerify": {
+    "schema": 1,
+    "status": "PASSED",
+    "source": {
+      "root": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round3/source",
+      "project": "Fixture.mpr",
+      "version": "synthetic",
+      "revision": "77381b1f8efdf13845937447c50607c2378ce6fe92686c68166a9eab442e80a8"
+    },
+    "currentSourceRevision": "77381b1f8efdf13845937447c50607c2378ce6fe92686c68166a9eab442e80a8",
+    "target": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round3/target",
+    "stack": {
+      "frontend": "fixture",
+      "backend": "Node",
+      "database": "fixture"
+    },
+    "features": [
+      {
+        "id": "fixture",
+        "status": "IMPLEMENTED",
+        "files": [
+          "app.mjs"
+        ]
+      }
+    ],
+    "blockers": [],
+    "analysis": {
+      "digest": "c866331ef41bb1dae1dcb3cf4127342efe47e223d64493b546cd879fb9ed45d1",
+      "status": "READY_FOR_DESIGN",
+      "counts": {
+        "nodes": 1,
+        "edges": 0,
+        "entrypoints": 1,
+        "reachable": 1,
+        "obligations": 1
+      },
+      "openUnknowns": []
+    },
+    "verification": {
+      "status": "PASSED",
+      "source": "77381b1f8efdf13845937447c50607c2378ce6fe92686c68166a9eab442e80a8",
+      "candidate": "1ea2e654096793c5c27404d4261e4c3b9bbc8eda270c86d59965e9fc12a35d3c",
+      "contract": "f327622206275c367f0e7682138221b6c15adb1543031e6c20bbf9303b7dddb9",
+      "attempt": "0214e77a-8872-468b-851d-30d20fa7ff27",
+      "checks": [
+        {
+          "id": "missing-build",
+          "category": "build",
+          "features": [
+            "fixture"
+          ],
+          "status": "PASSED",
+          "assertions": {
+            "schema": 1,
+            "assertions": 1,
+            "failures": 0,
+            "skipped": 0,
+            "obligations": []
+          },
+          "evidence": ".ai-agent-kit/mendix-migrate/attempts/0214e77a-8872-468b-851d-30d20fa7ff27/missing-build.json"
+        },
+        {
+          "id": "missing-behavior",
+          "category": "behavior",
+          "features": [
+            "fixture"
+          ],
+          "status": "PASSED",
+          "assertions": {
+            "schema": 1,
+            "assertions": 1,
+            "failures": 0,
+            "skipped": 0,
+            "obligations": [
+              {
+                "id": "valid-input",
+                "case": "valid",
+                "status": "PASSED"
+              }
+            ]
+          },
+          "evidence": ".ai-agent-kit/mendix-migrate/attempts/0214e77a-8872-468b-851d-30d20fa7ff27/missing-behavior.json"
+        },
+        {
+          "id": "missing-authorization",
+          "category": "authorization",
+          "features": [
+            "fixture"
+          ],
+          "status": "PASSED",
+          "assertions": {
+            "schema": 1,
+            "assertions": 1,
+            "failures": 0,
+            "skipped": 0,
+            "obligations": []
+          },
+          "evidence": ".ai-agent-kit/mendix-migrate/attempts/0214e77a-8872-468b-851d-30d20fa7ff27/missing-authorization.json"
+        },
+        {
+          "id": "missing-browser",
+          "category": "browser",
+          "features": [
+            "fixture"
+          ],
+          "status": "PASSED",
+          "assertions": {
+            "schema": 1,
+            "assertions": 1,
+            "failures": 0,
+            "skipped": 0,
+            "obligations": []
+          },
+          "evidence": ".ai-agent-kit/mendix-migrate/attempts/0214e77a-8872-468b-851d-30d20fa7ff27/missing-browser.json"
+        },
+        {
+          "id": "missing-database",
+          "category": "database",
+          "features": [
+            "fixture"
+          ],
+          "status": "PASSED",
+          "assertions": {
+            "schema": 1,
+            "assertions": 1,
+            "failures": 0,
+            "skipped": 0,
+            "obligations": []
+          },
+          "evidence": ".ai-agent-kit/mendix-migrate/attempts/0214e77a-8872-468b-851d-30d20fa7ff27/missing-database.json"
+        },
+        {
+          "id": "missing-independence",
+          "category": "independence",
+          "features": [
+            "fixture"
+          ],
+          "status": "PASSED",
+          "assertions": {
+            "schema": 1,
+            "assertions": 1,
+            "failures": 0,
+            "skipped": 0,
+            "obligations": []
+          },
+          "evidence": ".ai-agent-kit/mendix-migrate/attempts/0214e77a-8872-468b-851d-30d20fa7ff27/missing-independence.json"
+        }
+      ],
+      "missingObligations": [],
+      "sourceStable": true,
+      "targetStable": true,
+      "checkedAt": "2026-12-06T04:48:05.780Z",
+      "claim": "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility."
+    },
+    "next": "Delete before verify boundary",
+    "permissions": "UNCHANGED",
+    "evidenceClass": "LOCAL_EXECUTION"
+  },
+  "qualification": "Runner makes genuine unrelated arithmetic assertions and falsely declares case identity; runtime cannot assess assertion relevance but can check its own required implementation path exists"
+}

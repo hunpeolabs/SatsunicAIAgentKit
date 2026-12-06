@@ -1,0 +1,10 @@
+Dec 06, 2026 4:42:43 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: checkpointClose start
+Dec 06, 2026 4:42:43 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: checkpointClose synched
+Dec 06, 2026 4:42:43 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: checkpointClose script done
+Dec 06, 2026 4:42:43 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: checkpointClose end
+Dec 06, 2026 4:42:43 AM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.

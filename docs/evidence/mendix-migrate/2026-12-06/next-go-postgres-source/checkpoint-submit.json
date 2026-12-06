@@ -1,0 +1,10 @@
+{
+  "feature": "submit",
+  "status": "IMPLEMENTED",
+  "files": [
+    "backend/main.go",
+    "backend/schema.sql",
+    "frontend/app/page.js"
+  ],
+  "next": "Run all source-derived acceptance checks"
+}

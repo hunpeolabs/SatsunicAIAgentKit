@@ -106,8 +106,16 @@ test("J10: protected host-work bridge accepts only intake and binds results to e
   const argv = parseHostWorkCommand('node .ai/scripts/kit.mjs work --id TASK --goal "Fix app.mjs"');
   assert.ok(parseHostWorkCommand('node .ai/scripts/kit.mjs work --id TASK --goal "Fix foo() and A&B"'));
   assert.deepEqual(argv, ["work", "--id", "TASK", "--goal", "Fix app.mjs"]);
+  const component = parseHostWorkCommand('node .ai/scripts/kit.mjs work --id TASK --subsystem "services/worker" --goal "Fix component"');
+  assert.ok(component, "component intake must use the protected native bridge");
+  saveHostWorkResult(root, "component-session", component, { code: 0, lines: ["TASK: READY"] });
+  assert.equal(readHostWorkResult(root, "component-session", component).code, 0);
+  assert.equal(readHostWorkResult(root, "component-session", component.map(value => value === "services/worker" ? "services/api" : value)), null);
   for (const command of [
     'node .ai/scripts/kit.mjs work --id TASK --run',
+    'node .ai/scripts/kit.mjs work --id TASK --subsystem ../outside',
+    'node .ai/scripts/kit.mjs work --id TASK --subsystem /outside',
+    'node .ai/scripts/kit.mjs work --id TASK --subsystem services/../outside',
     'node .ai/scripts/kit.mjs runtime policy install --id TASK',
     'node .ai/scripts/kit.mjs work --id TASK --target /another/repo',
     'node .ai/scripts/kit.mjs work --id TASK --goal "$(touch bad)"',
@@ -121,7 +129,7 @@ test("J10: protected host-work bridge accepts only intake and binds results to e
   assert.equal(readHostWorkResult(root, "session-1", [...argv.slice(0, -1), "Different request"]), null);
   assert.equal(readHostWorkResult(root, "session-1", argv, Date.now() + 31000), null);
   const directory = path.join(root, ".git/ai-agent-kit/chat-work");
-  const file = path.join(directory, fs.readdirSync(directory)[0]);
+  const file = path.join(directory, fs.readdirSync(directory).find(name => JSON.parse(fs.readFileSync(path.join(directory, name), "utf8")).sessionId === "session-1"));
   fs.unlinkSync(file); fs.symlinkSync(path.join(root, "package.json"), file);
   assert.throws(() => readHostWorkResult(root, "session-1", argv));
 });

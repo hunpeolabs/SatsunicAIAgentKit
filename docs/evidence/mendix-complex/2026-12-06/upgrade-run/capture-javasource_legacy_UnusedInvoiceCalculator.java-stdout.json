@@ -1,0 +1,8 @@
+{
+  "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "path": "javasource/legacy/UnusedInvoiceCalculator.java",
+  "sha256": "e852ebe2eb013e4d63d6e4b2886c3a5fda54579ffab3c65f83571418e3522c37",
+  "content": "package legacy;\npublic final class UnusedInvoiceCalculator { public static int calculate(int days) { return days * 999; } }\n",
+  "truncated": false,
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/667baa6885950de52a4953c4bcefd24cb84ed7e0e942389ab32c378e8bf623e9.json"
+}

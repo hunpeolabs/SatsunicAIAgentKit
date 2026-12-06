@@ -1,0 +1,37 @@
+[
+  {
+    "QualifiedName": "VideoRentals.PhoneNumber_Member",
+    "FromEntity": "VideoRentals.PhoneNumber",
+    "ToEntity": "VideoRentals.Member",
+    "ToDeleteBehavior": "DeleteMeButKeepReferences",
+    "FromDeleteBehavior": "DeleteMeButKeepReferences"
+  },
+  {
+    "QualifiedName": "Payment.Fee_Member",
+    "FromEntity": "Payment.Fee",
+    "ToEntity": "VideoRentals.Member",
+    "ToDeleteBehavior": "DeleteMeButKeepReferences",
+    "FromDeleteBehavior": "DeleteMeButKeepReferences"
+  },
+  {
+    "QualifiedName": "Payment.Fee_Rental",
+    "FromEntity": "Payment.Fee",
+    "ToEntity": "Inventory.Rental",
+    "ToDeleteBehavior": "DeleteMeButKeepReferences",
+    "FromDeleteBehavior": "DeleteMeButKeepReferences"
+  },
+  {
+    "QualifiedName": "Inventory.Rental_Movie",
+    "FromEntity": "Inventory.Rental",
+    "ToEntity": "Inventory.Movie",
+    "ToDeleteBehavior": "DeleteMeButKeepReferences",
+    "FromDeleteBehavior": "DeleteMeButKeepReferences"
+  },
+  {
+    "QualifiedName": "Inventory.Rental_Member",
+    "FromEntity": "Inventory.Rental",
+    "ToEntity": "VideoRentals.Member",
+    "ToDeleteBehavior": "DeleteMeButKeepReferences",
+    "FromDeleteBehavior": "DeleteMeButKeepReferences"
+  }
+]

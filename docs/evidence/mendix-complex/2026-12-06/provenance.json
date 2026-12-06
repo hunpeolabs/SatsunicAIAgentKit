@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/PacktPublishing/Building-Low-Code-Applications-with-Mendix",
+  "commit": "f4a8d70ed8b06e6360ecf81baf88a01faafdaf72",
+  "path": "Chapter12/Lackluster_Video_Ch12.mpk",
+  "gitBlobSha1": "100131bfc557e117ddf82aa9175bd1baa1f6106e",
+  "archiveSha256": "3051608b0dde1da5688ca0a1ed65712414b9c1966d0495e23995c0d42ad34585",
+  "license": "MIT",
+  "copyright": "2020 Packt",
+  "mendixVersion": "8.18.1.13528",
+  "readerVersion": "v0.35.0",
+  "baselineStatus": "IN_PROGRESS",
+  "targetStack": {
+    "frontend": "Next.js",
+    "backend": "Python",
+    "database": "PostgreSQL"
+  },
+  "limitations": [
+    "Educational public app, not enterprise-scale",
+    "Source SecurityOff; declared roles do not establish source enforcement",
+    "Provider credential absent; local provider contracts not live acceptance",
+    "Dirty variant adds eight labeled synthetic unreachable files; original model preserved"
+  ]
+}

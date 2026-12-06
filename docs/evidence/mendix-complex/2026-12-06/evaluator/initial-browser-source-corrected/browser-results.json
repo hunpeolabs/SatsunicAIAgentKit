@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "url": "http://127.0.0.1:3360",
+  "viewport": {
+    "width": 1365,
+    "height": 900
+  },
+  "browserPlugin": "ABSENT",
+  "fallbackReason": "Browser plugin not available",
+  "results": [
+    {
+      "id": "browser.nav",
+      "status": "PASSED",
+      "durationMs": 171.71229200000005
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED",
+      "durationMs": 106.38850000000002
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED",
+      "durationMs": 185.9174169999999
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED",
+      "durationMs": 56.913750000000164
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED",
+      "durationMs": 124.07466699999986
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED",
+      "durationMs": 108.06425000000013
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "FAILED",
+      "error": "Stored movie appears on wrong calendar day",
+      "durationMs": 92.38691700000004
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "FAILED",
+      "error": "Rental due date moved to prior day",
+      "durationMs": 202.29362500000002
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "FAILED",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(r.items.some(x=>x.total_amount_due==='99.00000000'&&x.rental_fee==='1.12000000'))\n",
+      "durationMs": 399.33825000000024
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED",
+      "durationMs": 168.73925000000008
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED",
+      "durationMs": 81.54087499999969
+    },
+    {
+      "id": "browser.integration-recovery",
+      "status": "PASSED",
+      "durationMs": 269.5068329999999
+    },
+    {
+      "id": "authorization.xss",
+      "status": "PASSED",
+      "durationMs": 96.31529200000023
+    },
+    {
+      "id": "authorization.provider-secret",
+      "status": "PASSED",
+      "durationMs": 191.35287500000004
+    }
+  ],
+  "logs": [
+    {
+      "kind": "error",
+      "message": "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+    },
+    {
+      "kind": "error",
+      "message": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    }
+  ]
+}

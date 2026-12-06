@@ -1,0 +1,6 @@
+.ai-agent-kit/
+.next/
+node_modules/
+coverage/
+__pycache__/
+.env*

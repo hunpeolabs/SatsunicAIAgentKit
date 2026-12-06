@@ -3,6 +3,19 @@
   "description": "Source-maintained coverage obligations. No claimed pass without executed evidence; this inventory is not an approval store.",
   "rows": [
     {
+      "id": "language-verification-setup",
+      "area": "Language detection, selective setup, keyboard selection and verification composition",
+      "level": "LOCAL_BEHAVIOR",
+      "check_id": "test",
+      "files": [
+        "test/language-pipelines.test.mjs",
+        "test/selective-language-support.test.mjs",
+        "test/language-picker.test.mjs",
+        "test/workflow-integration-review.test.mjs"
+      ],
+      "expectation": "All requested language profiles detect supported manifests; preserve environments, source and existing policies; reject ambiguity, missing tests and invalid success. New terminal installs require choices; existing projects proceed automatically. Terminal cleanup must allow normal process exit. Fixture detection is distinct from native toolchain qualification."
+    },
+    {
       "id": "source-control-installation",
       "area": "Git and SVN discovery, installation, update and repository boundaries",
       "level": "LOCAL_BEHAVIOR",
@@ -35,7 +48,11 @@
       "level": "LOCAL_BEHAVIOR",
       "check_id": "test",
       "files": [
-        "test/mendix.test.mjs"
+        "test/mendix.test.mjs",
+        "test/mendix-workflow.test.mjs",
+        "test/mendix-migrate.test.mjs",
+        "test/mendix-migration-analysis.test.mjs",
+        "test/mendix-migration-metrics.test.mjs"
       ],
       "expectation": "Normal paths remain unchanged; discovery, typed reads, conflicts, tool integrity, cancellation and synthetic transaction recovery pass. Mocked writes do not qualify a real Mendix version."
     },
@@ -45,7 +62,8 @@
       "level": "LOCAL_BEHAVIOR",
       "check_id": "test",
       "files": [
-        "test/chat-session.test.mjs"
+        "test/chat-session.test.mjs",
+        "test/native-host-harness.test.mjs"
       ],
       "expectation": "Host/workspace/session isolation, help without task, resume, concurrency, fresh verification, bounded recovery, and independently signed exact-policy migration scenarios pass."
     },

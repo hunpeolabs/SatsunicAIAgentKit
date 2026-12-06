@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "id": "repeat-build",
+      "category": "build",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "build",
+        "coverage/mendix-migrate/repeat-build.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/repeat-build.json"
+    },
+    {
+      "id": "repeat-behavior",
+      "category": "behavior",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "behavior",
+        "coverage/mendix-migrate/repeat-behavior.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/repeat-behavior.json"
+    },
+    {
+      "id": "repeat-authorization",
+      "category": "authorization",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "authorization",
+        "coverage/mendix-migrate/repeat-authorization.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/repeat-authorization.json"
+    },
+    {
+      "id": "repeat-browser",
+      "category": "browser",
+      "command": [
+        "node",
+        "tests/browser.mjs",
+        "coverage/mendix-migrate/repeat-browser.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/repeat-browser.json"
+    },
+    {
+      "id": "repeat-database",
+      "category": "database",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "database",
+        "coverage/mendix-migrate/repeat-database.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/repeat-database.json"
+    },
+    {
+      "id": "repeat-independence",
+      "category": "independence",
+      "command": [
+        "python3",
+        "tests/check.py",
+        "independence",
+        "coverage/mendix-migrate/repeat-independence.json"
+      ],
+      "features": [
+        "order-intake",
+        "total-submit",
+        "tenant-access",
+        "manager-review",
+        "orders-ui"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/repeat-independence.json"
+    }
+  ]
+}

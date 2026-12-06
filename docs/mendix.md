@@ -36,6 +36,9 @@ project and rejects commands disguised as model names or searches.
 
 ## What is ready
 
+For focused context, paginated reads, environment diagnostics, optional change
+contracts and their verification limits, see [the workflow guide](mendix-workflow.md).
+
 | Capability | Current implementation and evidence |
 | --- | --- |
 | Detect app and exact version | Real MPRv1 9.24.30.51827 and MPRv2 11.13.0 reads; filename-derived app name is labeled. |

@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "AccessRules": 0,
+      "Assocs": 0,
+      "Attrs": 7,
+      "Entity": "Orders.Order",
+      "Events": 1,
+      "Indexes": 0,
+      "Type": "Persistent",
+      "Validations": 0
+    }
+  ],
+  "total": 1,
+  "offset": 0,
+  "limit": 100,
+  "hasMore": false,
+  "nextOffset": null,
+  "resultRef": "78f65b96c9b191f5a64830437d1cbff433c8f206be3a5fb40f145470ccd16842",
+  "warnings": "",
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/7b1d35f36452d898747d5ad60e948e051edb681be54671c318174a3688ea085e.json"
+}

@@ -1,6 +1,6 @@
 {
   "name": "@hunpeolabs/ai-agent-kit",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Repository-aware engineering workflows with automatic verification, durable recovery, and evidence-bound delivery.",
   "type": "module",
   "bin": {
@@ -110,7 +110,8 @@
     "harness:matrix": "node scripts/harness-matrix.mjs",
     "release:readiness": "node scripts/release-readiness.mjs",
     "smoke:npm-update": "node scripts/smoke-npm-update.mjs",
-    "quality:svn": "node scripts/reference/svn.mjs"
+    "quality:svn": "node scripts/reference/svn.mjs",
+    "quality:mendix-migrate": "node scripts/reference/mendix-migrate.mjs"
   },
   "engines": {
     "node": ">=20"

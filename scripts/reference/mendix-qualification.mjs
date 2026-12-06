@@ -38,11 +38,14 @@ try {
   const testArgs = model => ["test", regression, "-p", model, "--local", "--db-type", "hsqldb", "--skip-app-startup", "--require-assertions"];
   const red = await step("red", mxcli.path, [...testArgs(project), "--junit", path.join(output, "red.xml")], 600000);
   assert.notEqual(red.code, 0); junit(path.join(output, "red.xml"), 2); report.steps.push("two behavior assertions reproduce the bug");
-  const written = await step("guarded-write", process.execPath, [path.join(base, "scripts/reference/mendix-write.mjs"), "--fixture", fixture, "--cache", cacheRoot, "--change", path.join(base, "test/fixtures/mendix/fix.mdl")], 600000);
+  const written = await step("guarded-write", process.execPath, [path.join(base, "scripts/reference/mendix-write.mjs"), "--fixture", fixture, "--cache", cacheRoot, "--change", path.join(base, "test/fixtures/mendix/fix.mdl"), "--intent"], 600000);
   const applied = JSON.parse(requireSuccess(written, "Guarded model change failed"));
   fs.writeFileSync(path.join(output, "guarded-write.json"), JSON.stringify(applied, null, 2));
   assert.equal(applied.status, "PASSED"); report.steps.push(...applied.steps); report.target = applied.target;
   const fixed = path.join(applied.root, applied.project);
+  const modelCheck = await step("installed-model-check", process.execPath, ["--input-type=module", "-e", "process.chdir(process.argv[1]); await import(process.argv[2]);", applied.root, path.join(applied.root, ".ai/scripts/check_mendix_model.mjs")]);
+  requireSuccess(modelCheck, "Installed model verification node failed");
+  report.steps.push("installed model verification command passes on the changed model");
   requireSuccess(await step("green", mxcli.path, [...testArgs(fixed), "--junit", path.join(output, "green.xml")], 600000), "Fixed behavior regression failed");
   junit(path.join(output, "green.xml"), 0); report.steps.push("same two behavior assertions pass after the guarded fix");
   requireSuccess(await step("reopen-with-official-validator", mxcli.path, ["docker", "check", "-p", fixed]), "Post-regression model validation failed");

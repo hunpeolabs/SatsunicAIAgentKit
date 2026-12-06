@@ -1,0 +1,16 @@
+
+F
+======================================================================
+FAIL: test_add (test_app.AppTest.test_add)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/6g/9r8lrj_90sn7yy_57xl51skc0000gn/T/aak-language-projects-ToeyHq/python-unittest/tests/test_app.py", line 4, in test_add
+    def test_add(self): self.assertEqual(add(1, 1), 2)
+                        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 3 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+

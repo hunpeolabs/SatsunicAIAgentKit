@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { MENDIX_SKILLS, MENDIX_RULES } from "../src/mendix/guidance.mjs";
 
 const workspace = process.cwd();
 const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), "ai-agent-kit-packed-"));
@@ -48,13 +49,17 @@ try {
     || /\.py[co]$/.test(entry)
   );
   assert.deepEqual(forbiddenPackageState, [], `package contains local or generated state: ${forbiddenPackageState.join(", ")}`);
-  for (const file of ["dist/src/mendix/setup.mjs", "dist/src/mendix/bridge.mjs", "dist/src/mendix/binding-template.mjs", "dist/src/mendix/toolchain.json", "assets/mendix/mendix-development/SKILL.md"]) assert.ok(packedPaths.includes(file), `Missing opt-in asset: ${file}`);
+  for (const file of ["dist/src/mendix/read-context.mjs", "dist/src/mendix/intent.mjs", "dist/src/mendix/diagnostics.mjs", "dist/src/mendix/setup.mjs", "dist/src/mendix/bridge.mjs", "dist/src/mendix/binding-template.mjs", "dist/src/mendix/toolchain.json", "assets/mendix/mendix-development/SKILL.md"]) assert.ok(packedPaths.includes(file), `Missing opt-in asset: ${file}`);
+  for (const file of ["dist/src/language-pipelines.mjs", "dist/src/language-support.mjs", "dist/src/language-picker.mjs", "docs/language-support.md", "assets/enterprise-ai-agent-os/.ai/guides/language-verification.md", "assets/enterprise-ai-agent-os/.ai/scripts/check_mendix_model.mjs", ...["rust", "c-cpp", "dart", "swift", "mendix"].map(name => `assets/enterprise-ai-agent-os/.ai/quality-profiles/${name}.yaml`)]) assert.ok(packedPaths.includes(file), `Missing language support asset: ${file}`);
   const tarball = path.join(temporaryRoot, packResult[0].filename);
+  for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const rel of resources) assert.ok(packedPaths.includes(`assets/mendix/${skill}/${rel}`), `Missing Mendix guidance: ${skill}/${rel}`);
+  for (const name of MENDIX_RULES) assert.ok(packedPaths.includes(`assets/mendix/${name}`), `Missing Mendix rule: ${name}`);
+  assert.ok(packedPaths.includes("dist/src/mendix/guidance.mjs"));
   const packedCliRoot = path.join(temporaryRoot, "packed-cli");
   fs.mkdirSync(packedCliRoot);
   execute("git", ["init"], packedCliRoot);
   fs.writeFileSync(path.join(packedCliRoot, "package.json"), `${JSON.stringify({ name: "packed-cli-runner", private: true })}\n`);
-  execute(npmCommand, ["install", tarball], packedCliRoot);
+  execute(npmCommand, ["install", tarball], packedCliRoot, { env: { AI_AGENT_KIT_LANGUAGES: "python" } });
   const packedCli = path.join(packedCliRoot, "node_modules", "@hunpeolabs", "ai-agent-kit", "dist", "bin", "ai-agent-kit.mjs");
   const executePacked = (args, cwd, options) => execute(process.execPath, [packedCli, ...args], cwd, options);
   const fixture = path.join(temporaryRoot, "fixture");
@@ -85,12 +90,29 @@ try {
   assert.equal(fs.existsSync(path.join(fixture, ".ai-agent-kit/mendix")), false);
   fs.rmSync(path.join(fixture, "App.mpr"));
 
+  // Exercise selective language installation from the packed CLI, then add a
+  // second language using the installed, offline-bound update entrypoint.
+  const selective = path.join(temporaryRoot, "python selective");
+  fs.mkdirSync(selective); execute("git", ["init"], selective);
+  fs.writeFileSync(path.join(selective, "pyproject.toml"), '[project]\nname="sample"\nversion="0.1.0"\n');
+  fs.writeFileSync(path.join(selective, "test_app.py"), "def test_app(): assert 1+1 == 2\n");
+  executePacked(["bootstrap", "--agents", "codex,claude"], selective);
+  assert.equal(fs.existsSync(path.join(selective, ".ai/quality-profiles/python.yaml")), true);
+  assert.equal(fs.existsSync(path.join(selective, ".ai/quality-profiles/rust.yaml")), false);
+  assert.equal(fs.existsSync(path.join(selective, ".ai/scripts/check_mendix_model.mjs")), false);
+  const verificationBefore = fs.readFileSync(path.join(selective, ".ai/verification.json"), "utf8");
+  fs.writeFileSync(path.join(selective, "Cargo.toml"), '[package]\nname="worker"\n');
+  execute(process.execPath, [path.join(selective, ".ai/scripts/kit.mjs"), "update", "--apply"], selective);
+  assert.equal(fs.existsSync(path.join(selective, ".ai/quality-profiles/rust.yaml")), true);
+  assert.equal(fs.readFileSync(path.join(selective, ".ai/verification.json"), "utf8"), verificationBefore);
+  console.log("packed selective language installation and local expansion passed");
+
   // npx runs the package outside the application dependency tree. Exercise the
   // installed hook files themselves, with no local package.json/node_modules.
   const externalFixture = path.join(temporaryRoot, "external bootstrap with spaces");
   fs.mkdirSync(externalFixture);
   execute("git", ["init"], externalFixture);
-  executePacked(["bootstrap", "--agents", "codex,claude"], externalFixture);
+  executePacked(["bootstrap", "--agents", "codex,claude", "--languages", "python"], externalFixture);
   assert.equal(fs.existsSync(path.join(externalFixture, "package.json")), false);
   assert.equal(fs.existsSync(path.join(externalFixture, "node_modules")), false);
   for (const adapter of ["codex", "claude"]) {

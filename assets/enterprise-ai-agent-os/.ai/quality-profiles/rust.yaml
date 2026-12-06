@@ -1,0 +1,22 @@
+version: 1
+id: rust
+name: Rust Quality Profile
+detect:
+  files:
+    - "Cargo.toml"
+    - "Cargo.lock"
+    - "rust-toolchain.toml"
+preferred_commands:
+  verification:
+    - "cargo fmt --all -- --check"
+    - "cargo check --workspace --all-targets --locked"
+    - "cargo test --workspace --locked"
+required_review:
+  - "ownership and borrowing across API boundaries"
+  - "unsafe blocks and FFI invariants"
+  - "panic paths, error propagation and cancellation"
+  - "Arc cycles, lock ordering, channel backpressure and task cleanup"
+  - "workspace features, MSRV and target compatibility"
+reject_if:
+  - "Required checks are missing, failed, stale, or report no executed tests"
+  - "The report claims runtime behavior from compilation or model validation alone"

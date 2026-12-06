@@ -1,3 +1,5 @@
+import { parseLanguages, pickLanguages, languageSelectionRequired } from "./language-picker.mjs";
+import { selectLanguageSupport, previousLanguageProfiles, includeLanguageAsset, filterLanguageAssets, retiredLanguageDecision } from "./language-support.mjs";
 import { resolveRepository, adaptFilesToRepository } from "./repository.mjs";
 import { recoverLegacyBaselines } from "./baselines.mjs";
 import { filterOptionalIntegrations } from "./optional-integrations.mjs";
@@ -17,7 +19,7 @@ import {
 } from "./adapters.mjs";
 import { loadInstallationFiles } from "./assets.mjs";
 import { detectProjectContext, detectProfile } from "./detect.mjs";
-import { createTransaction, rollback, saveMergeConflicts, writeConfigFile, writeTransactionReport } from "./file-ops.mjs";
+import { createTransaction, removeConfigFile, rollback, saveMergeConflicts, writeConfigFile, writeTransactionReport } from "./file-ops.mjs";
 import { getBranch, getCommit, getManagedDiff, getStatus, requireRepositoryRoot, statusToObject } from "./repository.mjs";
 import { hasSymlinkComponent, isApprovedConfigPath, isProtectedApplicationPath } from "./paths.mjs";
 import { createOwnershipPlan, finalizeOwnership, ownedContent } from "./ownership.mjs";
@@ -32,6 +34,8 @@ import {
 import { checkCodeGraph, checkCocoIndex, refreshIndexes } from "./tools.mjs";
 import { getPackageVersion } from "./version.mjs";
 import { generatedSkillContent } from "./skill-resource.mjs";
+import { MENDIX_SKILLS } from "./mendix/guidance.mjs";
+import { MIGRATION_SKILL } from "./mendix-migrate/setup.mjs";
 
 const MAX_SKILL_RESOURCE_FILES = 512;
 const MAX_SKILL_RESOURCE_BYTES = 2 * 1024 * 1024;
@@ -98,7 +102,7 @@ function syncSkills(root, transaction, dryRun, selectedAdapters) {
       const sourceRel = path.relative(root, path.join(srcRoot, entry.name)).replaceAll("\\", "/");
       throw new Error(`Bootstrap refuses to read a symbolic link in canonical skill resources: ${sourceRel}`);
     }
-    if (!entry.isDirectory() || entry.name === "mendix-development") continue;
+    if (!entry.isDirectory() || Object.hasOwn(MENDIX_SKILLS, entry.name) || entry.name === MIGRATION_SKILL) continue;
     const skillRoot = path.join(srcRoot, entry.name);
     if (!fs.existsSync(path.join(skillRoot, "SKILL.md"))) continue;
     for (const source of canonicalSkillFiles(root, skillRoot)) {
@@ -113,8 +117,8 @@ function syncSkills(root, transaction, dryRun, selectedAdapters) {
   }
 }
 
-function installationFiles(selectedAdapters) {
-  const files = loadInstallationFiles();
+function installationFiles(selectedAdapters, selection) {
+  const files = filterLanguageAssets(loadInstallationFiles({ include: file => includeLanguageAsset(file, selection) }), selection);
   for (const rel of [...files.keys()]) {
     if (ALL_SKILL_ROOTS.some((root) => rel.startsWith(`${root}/`))) {
       files.delete(rel);
@@ -192,6 +196,15 @@ export async function bootstrap(options, deps = {}) {
     const previousAdapters = Object.entries(priorInstallation.adapters ?? {}).filter(([, enabled]) => enabled).map(([id]) => id);
     if (previousAdapters.length) selectedAdapters = resolveAdapterIds({ agents: previousAdapters });
   }
+  let requestedLanguages = options.languages != null ? parseLanguages(options.languages) : priorInstallation?.languageSelection?.requested_languages ?? [];
+  let languageSelection = selectLanguageSupport(detection, previousLanguageProfiles(priorInstallation), requestedLanguages);
+  const hasImplementation = detection.context.evidence.some(entry => ["source", "migration", "infrastructure"].includes(entry.kind));
+  if (options.requireLanguageSelection && !options.dryRun && !priorInstallation && !languageSelection.profiles.length && !hasImplementation) {
+    if (detection.incomplete) throw new Error("Language detection is incomplete. Inspect the intended component or supply --languages before installation. No kit files were written.");
+    if (options.nonInteractive) throw languageSelectionRequired();
+    requestedLanguages = parseLanguages(await (deps.pickLanguages ?? pickLanguages)(deps.terminal));
+    languageSelection = selectLanguageSupport(detection, [], requestedLanguages);
+  }
   const priorSetup = priorInstallation?.setup_observation ?? null;
   const txId = deps.transactionId ?? transactionId(deps.now ?? new Date());
   const transaction = createTransaction(
@@ -204,14 +217,16 @@ export async function bootstrap(options, deps = {}) {
     { createDirectories: !options.dryRun }
   );
   transaction.sourceControl = repository;
+  transaction.languageSelection = languageSelection;
   transaction.legacyBaselines = recoverLegacyBaselines(root, priorInstallation?.managedFiles ?? []);
   transaction.priorManaged = new Map((priorInstallation?.managedFiles ?? []).map(entry => [entry.path, entry]));
   let finalToolStatus = { codegraph: "BLOCKED", cocoindex: "BLOCKED" };
 
   try {
     if (options.dryRun) {
-      if (options.mendix) { const { planMendix } = await import("./mendix/setup.mjs"); io.log(JSON.stringify(planMendix({ ...options, target: root }), null, 2)); }
-      const planned = adaptFilesToRepository(installationFiles(selectedAdapters), repository);
+      if (options.mendix || options.mendixMigrate) { const { planMendix } = await import("./mendix/setup.mjs"); io.log(JSON.stringify(planMendix({ ...options, target: root }), null, 2)); }
+      if (options.mendixMigrate) { const { planMigrationSetup } = await import("./mendix-migrate/setup.mjs"); io.log(JSON.stringify(planMigrationSetup({ ...options, target: root }), null, 2)); }
+      const planned = adaptFilesToRepository(installationFiles(selectedAdapters, languageSelection), repository);
       io.log(`AI Agent Kit Bootstrap: DRY RUN
 
 Repository: ${root}
@@ -219,6 +234,8 @@ Preset: ${preset}
 Detected profile: ${detection.profile}
 Project context: ${detection.context?.project_state ?? "unknown"} (${detection.context?.evidence?.length ?? 0} evidence items)
 Selected adapters: ${adapterLabels(selectedAdapters).join(", ")}
+Language profiles: ${languageSelection.profiles.join(", ") || "none detected; shared core only"}
+Language SDKs installed: none
 Planned file operations:
 ${[...planned.keys()].map((file) => `- ${file}`).join("\n")}
 - Selected root instruction files use managed sections
@@ -235,7 +252,7 @@ No source-control history or branches were changed.`);
     progress(2, `Preparing ${adapterLabels(selectedAdapters).join(", ")} configuration and checking optional integrations...`);
     const optionalRunner = { run: (command, args, runOptions) => runner.run(command, args, { ...runOptions, timeout: Math.min(runOptions?.timeout ?? 5000, 5000) }) };
     const toolStatus = { codegraph: checkCodeGraph(optionalRunner, root), cocoindex: checkCocoIndex(optionalRunner, root) };
-    const scaffoldFiles = adaptFilesToRepository(installationFiles(selectedAdapters), repository);
+    const scaffoldFiles = adaptFilesToRepository(installationFiles(selectedAdapters, languageSelection), repository);
     // Do not configure hosts to spawn executables that do not exist. A later
     // reinstall discovers newly installed tools; user-supplied servers are merged.
     filterOptionalIntegrations(scaffoldFiles, toolStatus);
@@ -303,6 +320,13 @@ No source-control history or branches were changed.`);
       writeConfigFile(root, transaction, baseSnapshot, content);
       return { ...entry, baseKind: "upstream", installedSha256: crypto.createHash("sha256").update(content, "utf8").digest("hex"), baseSnapshot, baseSha256: crypto.createHash("sha256").update(content, "utf8").digest("hex") };
     });
+    const activePaths = new Set(managedFiles.map(entry => entry.path));
+    for (const previous of priorInstallation?.managedFiles ?? []) {
+      if (activePaths.has(previous.path)) continue;
+      const retired = retiredLanguageDecision(root, previous);
+      if (retired?.action === "REMOVE_UNUSED_LANGUAGE") removeConfigFile(root, transaction, previous.path, retired.local);
+      else if (retired?.action !== "FORGET_MISSING_LANGUAGE") managedFiles.push({ ...previous, retired: true });
+    }
     const installation = {
       package: "@hunpeolabs/ai-agent-kit",
       version: packageVersion,
@@ -314,6 +338,7 @@ No source-control history or branches were changed.`);
       repositoryCommit: gitInfo.commit,
       profile: detection.profile,
       technologies: detection.technologies,
+      languageSelection,
       detectedVersions: detection.versions,
       detectedManifests: detection.manifests,
       adapters: adapterFlags(selectedAdapters),
@@ -343,9 +368,13 @@ No source-control history or branches were changed.`);
     const alreadyCurrent = transaction.filesCreated.length === 0 && transaction.filesUpdated.length === 0;
     const readiness = inspectReadiness(root);
     progress(7, "Saving the installation report and next steps...");
-    if (options.mendix) {
+    if (options.mendix || options.mendixMigrate) {
       const { setupMendix } = await import("./mendix/setup.mjs");
       transaction.mendix = await setupMendix({ ...options, target: root, adapters: selectedAdapters }, { ...deps.mendix, io });
+      if (options.mendixMigrate) {
+        const { setupMigration } = await import("./mendix-migrate/setup.mjs");
+        transaction.mendixMigrate = await setupMigration({ ...options, target: root, adapters: selectedAdapters }, { io });
+      }
     }
     const summary = setupSummary({ root, transaction, selectedAdapters, packageVersion, toolStatus: finalToolStatus, readiness });
     writeTransactionReport(transaction);

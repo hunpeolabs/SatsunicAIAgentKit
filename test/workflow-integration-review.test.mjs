@@ -100,9 +100,21 @@ test('a direct component target binds task state and language support to its ins
   await main(['work', '--target', component, '--id', 'direct-component', '--goal', 'Fix worker output', '--format', 'json'], { log: line => lines.push(line) });
   const output = JSON.parse(lines.join('\n'));
   assert.equal(output.routing.language_support.status, 'REFRESH_REQUIRED');
-  assert.equal(fs.realpathSync(output.routing.workspace_root), fs.realpathSync(root));
+  assert.equal(fs.realpathSync.native(output.routing.workspace_root), fs.realpathSync.native(root));
   assert.equal(fs.existsSync(path.join(root, '.ai-agent-kit/runtime/tasks/direct-component.json')), true);
   assert.equal(fs.existsSync(path.join(component, '.ai-agent-kit/runtime/tasks/direct-component.json')), false);
+});
+
+test('native canonical and temporary path aliases resolve the same installed workspace', async t => {
+  const root = await fixture(t), canonical = fs.realpathSync.native(root);
+  assert.equal(inspectLanguageSupport(canonical, { installationRoot: root }).status, 'READY');
+  assert.equal(inspectLanguageSupport(root, { installationRoot: canonical }).status, 'READY');
+  put(root, 'worker/main.rs', 'fn main() {}');
+  for (const owner of [root, canonical]) {
+    const route = routeTask({ target: path.join(owner, 'worker'), goal: 'Fix worker output' });
+    assert.equal(fs.realpathSync.native(route.workspace_root), canonical);
+    assert.equal(route.language_support.status, 'REFRESH_REQUIRED');
+  }
 });
 
 for (const adapter of ['codex', 'claude']) test(`${adapter}: empty or misplaced hooks cannot validate as ready`, async t => {

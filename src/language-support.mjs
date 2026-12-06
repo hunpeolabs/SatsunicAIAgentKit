@@ -53,9 +53,9 @@ export function inspectLanguageSupport(root, { installationRoot = root } = {}) {
     root = path.resolve(root);
     const lexicalRelative = path.relative(installationRoot, root);
     const linkedTarget = lexicalRelative && !lexicalRelative.startsWith("..") && !path.isAbsolute(lexicalRelative) && hasSymlinkComponent(installationRoot, lexicalRelative);
-    // Git canonicalizes macOS /var and /tmp aliases; compare the same identity.
-    installationRoot = fs.realpathSync(installationRoot);
-    root = fs.realpathSync(root);
+    // Native canonicalization also resolves Windows short/long path aliases.
+    installationRoot = fs.realpathSync.native(installationRoot);
+    root = fs.realpathSync.native(root);
     const relative = path.relative(installationRoot, root);
     if (linkedTarget || relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative) || (relative && hasSymlinkComponent(installationRoot, relative))) {
       return { status: "INSPECTION_FAILED", missing: [], reason: "Task target is outside its installation workspace", next_action: "Resolve the task to its own repository before implementation." };

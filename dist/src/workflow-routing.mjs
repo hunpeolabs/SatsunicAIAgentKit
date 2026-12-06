@@ -78,8 +78,8 @@ function resolveTarget(options, previous) {
   if (fs.existsSync(root) && !fs.existsSync(path.join(root, ".ai-agent-kit/installation.json"))) {
     const owner = spawnSync("git", ["rev-parse", "--show-toplevel"], { cwd: root, encoding: "utf8", timeout: 2000, maxBuffer: 16384 });
     if (owner.status === 0 && owner.stdout.trim()) {
-      const candidate = path.resolve(owner.stdout.trim());
-      const relative = path.relative(candidate, fs.realpathSync(root));
+      const candidate = fs.realpathSync.native(path.resolve(owner.stdout.trim()));
+      const relative = path.relative(candidate, fs.realpathSync.native(root));
       if (relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)
         && fs.existsSync(path.join(candidate, ".ai-agent-kit/installation.json"))) workspaceRoot = candidate;
     }

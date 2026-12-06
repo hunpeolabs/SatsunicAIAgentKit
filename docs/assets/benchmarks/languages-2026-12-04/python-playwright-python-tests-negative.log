@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_page[chromium] ______________________________
+
+page = <Page url='about:blank'>
+
+    def test_page(page):
+        page.set_content("<h1>" + heading() + "</h1>")
+>       assert page.locator("h1").inner_text() == "Ready"
+E       AssertionError: assert 'Broken' == 'Ready'
+E         
+E         - Ready
+E         + Broken
+
+tests/test_page.py:4: AssertionError
+=============================== warnings summary ===============================
+tests/test_page.py::test_page[chromium]
+  /private/tmp/aak-languages-python/lib/python3.14/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'base_url' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_page.py::test_page[chromium] - AssertionError: assert 'Brok...
+1 failed, 1 warning in 0.59s
+
+

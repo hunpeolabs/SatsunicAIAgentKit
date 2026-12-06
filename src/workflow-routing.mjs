@@ -1,3 +1,4 @@
+import { inspectLanguageSupport } from "./language-support.mjs";
 import { requestConstraints } from "./task-constraints.mjs";
 import { routeSkill, loadSkillRoutingConfig } from "./skill-routing.mjs";
 import crypto from "node:crypto";
@@ -71,7 +72,19 @@ function resolveTarget(options, previous) {
   const subsystem = options.subsystem ?? options.issue?.subsystem;
   const target = subsystem ? path.resolve(root, subsystem) : root;
   if (subsystem && path.relative(root, target).startsWith("..")) return { target: null, reason: "SUBSYSTEM_OUTSIDE_TARGET", alternatives: [] };
-  return { target, workspace_root: root, repository_url: remote ?? null, explicit: Boolean(explicitPath || subsystem || remote), subsystem: subsystem ?? null };
+  let workspaceRoot = root;
+  // A direct component path still belongs to the installed Git workspace.
+  // Git establishes the repository boundary; do not adopt arbitrary ancestors.
+  if (fs.existsSync(root) && !fs.existsSync(path.join(root, ".ai-agent-kit/installation.json"))) {
+    const owner = spawnSync("git", ["rev-parse", "--show-toplevel"], { cwd: root, encoding: "utf8", timeout: 2000, maxBuffer: 16384 });
+    if (owner.status === 0 && owner.stdout.trim()) {
+      const candidate = fs.realpathSync.native(path.resolve(owner.stdout.trim()));
+      const relative = path.relative(candidate, fs.realpathSync.native(root));
+      if (relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative)
+        && fs.existsSync(path.join(candidate, ".ai-agent-kit/installation.json"))) workspaceRoot = candidate;
+    }
+  }
+  return { target, workspace_root: workspaceRoot, repository_url: remote ?? null, explicit: Boolean(explicitPath || subsystem || remote), subsystem: subsystem ?? null };
 }
 
 // A routing decision cannot grant capabilities, approve a check, or change policy.
@@ -98,7 +111,7 @@ export function routeTask(input = {}) {
     const current = previous.target ? detectProjectContext(previous.target) : null;
     // A vanished/unreadable target is material; ordinary commits and failed checks are not.
     const materialChange = current && ((current.project_state === "unknown") !== (previous.project_state === "unknown"));
-    if (!materialChange) return { ...previous, request_action: intent, reused: true };
+    if (!materialChange) return { ...previous, request_action: intent, language_support: inspectLanguageSupport(previous.target, { installationRoot: previous.workspace_root }), reused: true };
     if (["status", "resume"].includes(intent)) intent = previous.task_intent;
   }
   const resolution = resolveTarget(options, previous);
@@ -133,6 +146,7 @@ export function routeTask(input = {}) {
     workspace_root: resolution.workspace_root ?? null, repository_url: resolution.repository_url ?? null,
     constraints: requestConstraints(hint, intent),
     project_state: state, observed_project_state: observedState, task_intent: intent, scope, workflow, reason,
+    language_support: inspectLanguageSupport(resolution.target, { installationRoot: resolution.workspace_root }),
     evidence: context.evidence, boundaries: context.boundaries, surrounding_context: resolution.workspace_root && resolution.workspace_root !== resolution.target ? detectProjectContext(resolution.workspace_root) : null, inspection: { errors: context.errors, incomplete: context.incomplete, read_only: true },
     confirmation: {
       status: ambiguous ? "REQUIRED" : options.answer || options.correction ? "CONFIRMED" : resolution.explicit || options.scope || options.intent || options.workflow ? "EXPLICIT" : "INFERRED",

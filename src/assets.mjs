@@ -12,7 +12,7 @@ export const SCAFFOLD_ROOT = SCAFFOLD_CANDIDATES.find((candidate) => fs.existsSy
 const SKIP_PARTS = new Set(["__pycache__", ".ai-agent-kit", ".codegraph", ".cocoindex_code", ".npmignore"]);
 const SKIP_SUFFIXES = [".pyc", ".pyo"];
 
-export function loadScaffoldFiles(root = SCAFFOLD_ROOT) {
+export function loadScaffoldFiles(root = SCAFFOLD_ROOT, { include = () => true } = {}) {
   const files = new Map();
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -22,7 +22,7 @@ export function loadScaffoldFiles(root = SCAFFOLD_ROOT) {
       if (rel.startsWith(".ai/local/") || rel.startsWith(".ai/generated/")) continue;
       if (entry.isDirectory()) {
         walk(full);
-      } else if (!SKIP_SUFFIXES.some((suffix) => entry.name.endsWith(suffix))) {
+      } else if (!SKIP_SUFFIXES.some((suffix) => entry.name.endsWith(suffix)) && include(rel)) {
         files.set(rel, fs.readFileSync(full, "utf8"));
       }
     }
@@ -35,8 +35,8 @@ export function loadScaffoldFiles(root = SCAFFOLD_ROOT) {
 // to the exact runtime doing the installation, without editing the app manifest
 // or resolving a newer package at every hook invocation. File URLs also preserve
 // spaces and Windows drive letters. Re-bootstrap on each machine/cache move.
-export function loadInstallationFiles() {
-  const files = loadScaffoldFiles();
+export function loadInstallationFiles(options = {}) {
+  const files = loadScaffoldFiles(SCAFFOLD_ROOT, options);
   for (const rel of [".ai/scripts/chat_session.mjs", ".ai/scripts/final_task_report.mjs", ".ai/scripts/governed_action_gateway.mjs", ".ai/scripts/policy_guard.mjs", ".ai/scripts/kit.mjs"]) {
     const content = files.get(rel);
     if (!content) continue;

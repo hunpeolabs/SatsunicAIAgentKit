@@ -1,3 +1,4 @@
+import { inspectLanguageSupport } from "./language-support.mjs";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -160,6 +161,12 @@ export function compileContext(options, deps = {}) {
   ].join("\n");
   const intent = words(intentText);
   const candidates = [];
+  const languageSupport = inspectLanguageSupport(task.workflow_routing?.target ?? root, { installationRoot: root });
+  if (languageSupport.status !== "NOT_INSTALLED") candidates.push({
+    path: `task://${task.id}/language-support`, mandatory: true, score: Number.MAX_SAFE_INTEGER,
+    provenance: "project-language-detection",
+    content: `Language support: ${languageSupport.status}.\nInstallation: ${languageSupport.installation_root ?? root}\nRead the matching quality profiles before implementing or verifying this task:\n${(languageSupport.profiles ?? []).map(name => `.ai/quality-profiles/${name}.yaml`).join("\n")}\n${languageSupport.next_action ?? "Use the project's configured checks; language detection does not change the pinned verification policy or install SDKs."}`
+  });
   for (const relPath of REQUIRED_CONTEXT) {
     const file = path.join(root, relPath);
     if (fs.existsSync(file) && !hasSymlinkComponent(root, relPath) && fs.lstatSync(file).isFile()) {
@@ -258,11 +265,12 @@ export function compileContext(options, deps = {}) {
   }
   const requiredPaths = [...new Set([...REQUIRED_CONTEXT, ...candidates.filter(item => item.mandatory).map(item => item.path)])];
   const missingMandatory = requiredPaths.filter((relPath) => !items.some((item) => item.path === relPath));
-  const status = missingMandatory.length ? "BLOCKED" : intelligence.mode;
+  const status = missingMandatory.length || ["REFRESH_REQUIRED", "INSPECTION_FAILED"].includes(languageSupport.status) ? "BLOCKED" : intelligence.mode;
   for (const relPath of missingMandatory) exclusions.push({ path: relPath, reason: "required context missing or over budget" });
   const pack = {
     schemaVersion: 2,
     status,
+    languageSupport,
     task: {
       id: task.id,
       goal: task.goal,

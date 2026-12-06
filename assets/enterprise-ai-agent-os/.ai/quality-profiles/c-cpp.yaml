@@ -1,0 +1,21 @@
+version: 1
+id: c-cpp
+name: C-Cpp Quality Profile
+detect:
+  files:
+    - "CMakeLists.txt"
+    - "CMakePresets.json"
+    - "Makefile"
+preferred_commands:
+  verification:
+    - "cmake --build <reviewed-build-directory>"
+    - "ctest --test-dir <reviewed-build-directory> --output-on-failure --no-tests=error"
+required_review:
+  - "C and C++ standard, compiler, ABI and target compatibility"
+  - "ownership, RAII, bounds, use-after-free and double-free"
+  - "undefined behavior, integer overflow and allocation failure"
+  - "thread synchronization, atomics and lock ordering"
+  - "ASan, UBSan and TSan in supported separate configurations; report unsupported targets"
+reject_if:
+  - "Required checks are missing, failed, stale, or report no executed tests"
+  - "The report claims runtime behavior from compilation or model validation alone"

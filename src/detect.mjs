@@ -2,8 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SKIP_DIRS = new Set([
+  ".ai", ".agents", ".claude", ".codex", ".cursor", ".windsurf", ".cline", ".continue", ".amazonq", ".junie",
   ".git", ".svn", ".hg", "$tf", "_darcs", ".bzr", ".jj",
-  "node_modules", ".venv", "venv", ".build", ".dart_tool", "__pycache__",
+  "node_modules", "vendor", "Pods", ".gradle", ".swiftpm", ".next", ".venv", "venv", ".build", ".dart_tool", "__pycache__",
   "target",
   "build",
   "dist",
@@ -23,16 +24,17 @@ function sortEntries(entries) {
 }
 
 export function collectRepositoryFiles(root, maxFiles = 5000) {
-  const files = [];
-  function walk(dir) {
-    if (files.length >= maxFiles) return;
+  const files = []; let visited = 0;
+  function walk(dir, depth = 0) {
+    if (depth > 12 || files.length >= maxFiles || visited >= 10000) { files.incomplete = true; return; }
     const entries = sortEntries(fs.readdirSync(dir, { withFileTypes: true }));
     for (const entry of entries) {
-      if (files.length >= maxFiles) return;
+      if (++visited > 10000 || files.length >= maxFiles) { files.incomplete = true; return; }
       if (entry.isDirectory() && SKIP_DIRS.has(entry.name)) continue;
       const full = path.join(dir, entry.name);
       const rel = path.relative(root, full).replaceAll("\\", "/");
-      if (entry.isDirectory()) walk(full);
+      if (rel === ".github/skills") continue;
+      if (entry.isDirectory()) walk(full, depth + 1);
       else if (entry.isFile()) files.push(rel);
     }
   }
@@ -67,6 +69,17 @@ function packageManifests(root, files) {
         return [];
       }
     });
+}
+
+export function isKitOnlyPackage(manifest) {
+  const dependencies = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"].flatMap(key => Object.keys(manifest[key] ?? {}));
+  return dependencies.length > 0 && dependencies.every(name => name === "@hunpeolabs/ai-agent-kit") && Object.keys(manifest.scripts ?? {}).length === 0;
+}
+
+function isEmptyPackage(manifest) {
+  const dependencies = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"].flatMap(key => Object.keys(manifest[key] ?? {})).filter(name => name !== "@hunpeolabs/ai-agent-kit");
+  const scripts = Object.entries(manifest.scripts ?? {}).filter(([name, command]) => !(name === "test" && command === 'echo "Error: no test specified" && exit 1'));
+  return dependencies.length === 0 && scripts.length === 0;
 }
 
 function dependencyCatalog(manifests) {
@@ -118,9 +131,11 @@ export function detectProfile(root, requestedProfile = "auto") {
   const pubspec = firstManifest(root, files, "pubspec.yaml");
 
   const tech = {
-    node: packages.length > 0,
+    node: packages.some(manifest => !isKitOnlyPackage(manifest.data) && !isEmptyPackage(manifest.data)),
+    javascript: hasLower(/\.(?:[cm]?js|jsx)$/),
+    htmlCss: hasLower(/\.(?:html?|css|scss|sass|less)$/),
     typescript: dependencies.has("typescript") || has((file) => file.endsWith("tsconfig.json") || /\.(?:ts|tsx|mts|cts)$/i.test(file)),
-    java: has((file) => path.posix.basename(file) === "pom.xml" || file.endsWith(".java")),
+    java: has((file) => /^(?:pom\.xml|build\.gradle(?:\.kts)?)$/.test(path.posix.basename(file)) || file.endsWith(".java")),
     springBoot: pomHasSpringBoot || hasLower(/(?:^|\/)application\.(?:yml|yaml|properties)$/),
     python: has((file) => /(?:^|\/)(?:pyproject\.toml|requirements[^/]*\.txt|pipfile)$/i.test(file) || file.endsWith(".py")),
     fastapi: dependencyMatches(dependencies, /^fastapi$/) || (pythonManifest && manifestContains(root, files, new Set(["pyproject.toml", "requirements.txt", "requirements-dev.txt", "pipfile"]), /fastapi/i)),
@@ -128,8 +143,8 @@ export function detectProfile(root, requestedProfile = "auto") {
     flask: dependencyMatches(dependencies, /^flask$/) || (pythonManifest && manifestContains(root, files, new Set(["pyproject.toml", "requirements.txt", "requirements-dev.txt", "pipfile"]), /flask/i)),
     go: Boolean(goManifest),
     rust: hasLower(/(?:^|\/)cargo\.toml$|\.rs$/),
-    c: hasLower(/\.c$/),
-    cpp: hasLower(/\.(?:cpp|cc|cxx|hpp|hxx)$/),
+    c: hasLower(/\.(?:c|h)$/),
+    cpp: hasLower(/\.(?:cpp|cc|cxx|hpp|hxx)$|(?:^|\/)cmakelists\.txt$/),
     dart: Boolean(pubspec) || hasLower(/\.dart$/),
     swift: hasLower(/(?:^|\/)package\.swift$|\.swift$|\.xcodeproj\//),
     mendix: hasLower(/\.mpr$/),
@@ -175,7 +190,8 @@ export function detectProfile(root, requestedProfile = "auto") {
     versions,
     manifests,
     protectedPaths,
-    sampledFileCount: files.length
+    sampledFileCount: files.length,
+    incomplete: Boolean(files.incomplete)
   };
 }
 

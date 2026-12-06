@@ -1,0 +1,94 @@
+{
+  "node": {
+    "command": [
+      "node",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "v24.23.0"
+  },
+  "python": {
+    "command": [
+      "python",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "Python 3.14.4"
+  },
+  "pytest": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "pytest 9.2.0"
+  },
+  "playwright": {
+    "command": [
+      "python",
+      "-m",
+      "playwright",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "Version 1.65.3"
+  },
+  "rust": {
+    "command": [
+      "rustc",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "cargo": {
+    "command": [
+      "cargo",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "cmake": {
+    "command": [
+      "cmake",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake)."
+  },
+  "clang": {
+    "command": [
+      "clang",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+  },
+  "dart": {
+    "command": [
+      "dart",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "Dart SDK version: 3.11.1 (stable) (Tue Feb 24 00:03:07 2026 -0800) on \"macos_arm64\""
+  },
+  "swift": {
+    "command": [
+      "swift",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "Apple Swift version 6.3.1 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)\nTarget: arm64-apple-macosx26.0\nswift-driver version: 1.148.6"
+  },
+  "maven": {
+    "command": [
+      "mvn",
+      "--version"
+    ],
+    "exit": 0,
+    "version": "Apache Maven 3.9.10 (5f519b97e944483d878815739f519b2eade0a91d)\nMaven home: /opt/homebrew/Cellar/maven/3.9.10/libexec\nJava version: 17.0.16, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk@17/17.0.16/libexec/openjdk.jdk/Contents/Home\nDefault locale: en_US, platform encoding: UTF-8\nOS name: \"mac os x\", version: \"26.6.2\", arch: \"aarch64\", family: \"mac\""
+  }
+}

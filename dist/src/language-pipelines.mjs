@@ -16,11 +16,11 @@ export function pipelineFiles(root) {
   };
   walk(root, 0); return files;
 }
-export function manifestText(root, file) {
+export function manifestText(root, file, maxBytes = 256 * 1024) {
   const absolute = path.join(root, file);
   if (!fs.existsSync(absolute)) return "";
   const stat = fs.lstatSync(absolute);
-  if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 256 * 1024) throw new Error(`Cannot safely inspect ${file}; use explicit project verification.`);
+  if (!stat.isFile() || stat.isSymbolicLink() || stat.size > maxBytes) throw new Error(`Cannot safely inspect ${file}; use explicit project verification.`);
   return fs.readFileSync(absolute, "utf8");
 }
 export const nativeCheck = (id, command, args, kind = "test", tier = "fast") => ({ id, command, args, kind, tier, required: true, commit: tier === "fast", parser: "exit", timeout_ms: 600000, tool_version: "Project toolchain; executable identity recorded at execution" });
@@ -47,7 +47,7 @@ export function detectLanguagePipelines(root) {
     else if (exists(root, local)) command = `./${local}`;
     const check = (id, module, args, kind = "test") => nativeCheck(id, command, [...prefix, "-m", module, ...args], kind);
     const unittest = !/pytest/i.test(config) && files.filter(file => /test.*\.py$/.test(file)).some(file => /(?:import unittest|from unittest)/.test(manifestText(root, file)));
-    const checks = [unittest ? { ...check("python-tests", "unittest", ["discover", "-s", exists(root, "tests") ? "tests" : "."]), parser: "unittest" } : { ...check("python-tests", "pytest", ["-q", ...(/pytest-playwright(?:-asyncio)?\b/.test(config) ? ["--tracing", "retain-on-failure"] : [])]), parser: "pytest" }];
+    const checks = [unittest ? { ...check("python-tests", "unittest", ["discover", "-s", exists(root, "tests") ? "tests" : ".", "-p", "*test*.py"]), parser: "unittest" } : { ...check("python-tests", "pytest", ["-q", ...(/pytest-playwright(?:-asyncio)?\b/.test(config) ? ["--tracing", "retain-on-failure"] : [])]), parser: "pytest" }];
     if (/\bruff\b/.test(config) || exists(root, "ruff.toml") || exists(root, ".ruff.toml")) checks.unshift(check("python-lint", "ruff", ["check", "."], "static"));
     if (/\bmypy\b/.test(config) || exists(root, "mypy.ini")) checks.push(check("python-types", "mypy", ["."], "typecheck"));
     groups.push(group(checks, [...configFiles, "uv.lock", "poetry.lock", "Pipfile.lock", "ruff.toml", ".ruff.toml", "mypy.ini", "conftest.py", "tests", "test"]));
@@ -70,11 +70,23 @@ export function detectLanguagePipelines(root) {
   if (exists(root, "CMakeLists.txt")) {
     manifestText(root, "CMakeLists.txt");
     const build = ".ai-agent-kit/build/cmake";
+    if (exists(root, "CMakePresets.json")) {
+      const presets = JSON.parse(manifestText(root, "CMakePresets.json"));
+      const choose = key => (presets[key] ?? []).filter(item => !item.hidden);
+      const configure = choose("configurePresets"), builds = choose("buildPresets"), tests = choose("testPresets");
+      if (configure.length !== 1 || builds.length !== 1 || tests.length !== 1 || builds[0].configurePreset !== configure[0].name || tests[0].configurePreset !== configure[0].name) throw new Error("CMake: select matching configure/build/test presets in verification policy; target and toolchain cannot be guessed.");
+      groups.push(group([
+        nativeCheck("native-configure", "cmake", ["--preset", configure[0].name], "build"),
+        nativeCheck("native-build", "cmake", ["--build", "--preset", builds[0].name], "build"),
+        nativeCheck("native-tests", "ctest", ["--preset", tests[0].name, "--output-on-failure", "--no-tests=error"])
+      ], files.filter(file => /(^|\/)(?:CMakeLists.txt|CMakePresets.json|CMakeUserPresets.json)$|\.cmake$/.test(file))));
+    } else {
     groups.push(group([
       nativeCheck("native-configure", "cmake", ["-S", ".", "-B", build, "-DBUILD_TESTING=ON"], "build"),
       nativeCheck("native-build", "cmake", ["--build", build, "--config", "Debug"], "build"),
       nativeCheck("native-tests", "ctest", ["--test-dir", build, "-C", "Debug", "--output-on-failure", "--no-tests=error"])
     ], files.filter(file => /(^|\/)(?:CMakeLists.txt|CMakePresets.json|CMakeUserPresets.json)$|\.cmake$/.test(file))));
+  }
   }
   if (exists(root, "pubspec.yaml")) {
     const config = manifestText(root, "pubspec.yaml");

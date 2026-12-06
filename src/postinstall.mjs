@@ -61,14 +61,14 @@ export async function runPostinstall(options = {}) {
     if (adapters.length) adapterArgs = ["--agents", adapters.join(",")];
   }
 
+  const languages = (options.env ?? process.env).AI_AGENT_KIT_LANGUAGES;
   io.log(`AI Agent Kit: installing kit into ${inspection.target}`);
   await main(
     [
       "bootstrap",
       "--preset", "governed",
-      "--non-interactive",
       "--yes",
-      "--target", inspection.target, ...adapterArgs
+      "--target", inspection.target, ...adapterArgs, ...(languages != null ? ["--languages", languages] : [])
     ],
     io,
     options.deps

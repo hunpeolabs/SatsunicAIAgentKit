@@ -1,0 +1,24 @@
+Test Suite 'All tests' started at 2026-12-04 16:15:31.070.
+Test Suite 'QualificationPackageTests.xctest' started at 2026-12-04 16:15:31.071.
+Test Suite 'AddTests' started at 2026-12-04 16:15:31.071.
+Test Case '-[QualificationTests.AddTests testAddition]' started.
+/private/var/folders/6g/9r8lrj_90sn7yy_57xl51skc0000gn/T/aak-language-projects-ToeyHq/swift/Tests/QualificationTests/AddTests.swift:3: error: -[QualificationTests.AddTests testAddition] : XCTAssertEqual failed: ("3") is not equal to ("2")
+Test Case '-[QualificationTests.AddTests testAddition]' failed (1.453 seconds).
+Test Suite 'AddTests' failed at 2026-12-04 16:15:32.524.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1.453 (1.453) seconds
+Test Suite 'QualificationPackageTests.xctest' failed at 2026-12-04 16:15:32.524.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1.453 (1.453) seconds
+Test Suite 'All tests' failed at 2026-12-04 16:15:32.524.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1.453 (1.454) seconds
+◇ Test run started.
+↳ Testing Library Version: 1743
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version--58304C5D6DBC2206.txt
+[1/3] Write Objects.LinkFileList
+[2/3] Linking QualificationPackageTests
+Build complete! (0.76s)
+

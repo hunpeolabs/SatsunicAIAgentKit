@@ -60,10 +60,10 @@ export async function verifyPublishedPackage(options, deps = {}) {
 export function verifyArchiveInstallation({ packageName, version, bytes }, deps = {}) {
   if (!/^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(packageName ?? "") || !/^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/.test(version ?? "") || !Buffer.isBuffer(bytes) || !bytes.length || bytes.length > 64 * 1024 * 1024) throw new Error("Exact package identity and bounded archive bytes are required.");
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "aak-published-sanity-"));
-  const execute = deps.execute ?? ((command, args, cwd) => spawnCommandSync(command, args, { cwd, encoding: "utf8", timeout: 180000, maxBuffer: 4 * 1024 * 1024, shell: false }));
+  const execute = deps.execute ?? ((command, args, cwd, env = {}) => spawnCommandSync(command, args, { cwd, env: { ...process.env, ...env }, encoding: "utf8", timeout: 180000, maxBuffer: 4 * 1024 * 1024, shell: false }));
   const checks = [];
-  const run = (check, command, args, cwd) => {
-    const result = execute(command, args, cwd);
+  const run = (check, command, args, cwd, env) => {
+    const result = execute(command, args, cwd, env);
     if (result.status !== 0 || result.error) throw new Error(`Published artifact check ${check} failed; stop promotion and inspect CI evidence.`);
     checks.push({ id: check, status: "PASSED", output_sha256: sha(String(result.stdout ?? ""), "sha256") });
     return String(result.stdout ?? "");
@@ -74,14 +74,15 @@ export function verifyArchiveInstallation({ packageName, version, bytes }, deps 
     fs.writeFileSync(path.join(install, "package.json"), JSON.stringify({ private: true, name: "published-package-sanity" }));
     const npm = process.platform === "win32" ? "npm.cmd" : "npm";
     run("install-repository-init", "git", ["init", "--quiet"], install);
-    run("clean-install", npm, ["install", "--no-audit", "--no-fund", archive], install);
+    // Empty unattended projects must declare their intended language.
+    run("clean-install", npm, ["install", "--no-audit", "--no-fund", archive], install, { AI_AGENT_KIT_LANGUAGES: "python" });
     const cli = path.join(install, "node_modules", ...packageName.split("/"), "dist/bin/ai-agent-kit.mjs");
     const observed = run("version-readback", process.execPath, [cli, "--version"], fixture).trim();
     if (observed !== version) throw new Error("Installed package reports a different version.");
     run("fixture-init", "git", ["init", "--quiet"], fixture);
-    run("dry-run", process.execPath, [cli, "bootstrap", "--dry-run", "--target", fixture, "--agents", "codex", "--no-install-tools", "--no-refresh-indexes"], fixture);
+    run("dry-run", process.execPath, [cli, "bootstrap", "--dry-run", "--target", fixture, "--agents", "codex", "--languages", "python", "--no-install-tools", "--no-refresh-indexes"], fixture);
     if (fs.existsSync(path.join(fixture, ".ai-agent-kit/installation.json"))) throw new Error("Published dry-run applied installation state.");
-    run("bootstrap", process.execPath, [cli, "bootstrap", "--target", fixture, "--agents", "codex", "--no-install-tools", "--no-refresh-indexes"], fixture);
+    run("bootstrap", process.execPath, [cli, "bootstrap", "--target", fixture, "--agents", "codex", "--languages", "python", "--no-install-tools", "--no-refresh-indexes"], fixture);
     if (!deps.execute && !fs.existsSync(path.join(fixture, ".ai/core/product-delivery.md"))) throw new Error("Published package omitted the product delivery contract.");
     run("status", process.execPath, [cli, "status", "--target", fixture], fixture);
     run("update-preview", process.execPath, [cli, "update", "--dry-run", "--target", fixture], fixture);

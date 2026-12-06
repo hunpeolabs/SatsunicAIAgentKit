@@ -1,0 +1,5 @@
+
+> @hunpeolabs/ai-agent-kit@2.1.0 harness:inventory
+> node scripts/harness-matrix.mjs --inventory
+
+{"schema_version":1,"status":"PASSED","rows":55,"mapped_test_files":50,"scope":"INVENTORY_ONLY"}

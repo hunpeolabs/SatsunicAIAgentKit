@@ -189,6 +189,10 @@ test("real green handoff and release checks cannot replace missing matrix eviden
   // Inventory placeholders exist only in this disposable gate fixture, never as
   // substitute coverage/evidence for the real release candidate.
   for (const file of loadHarnessMatrix().rows.flatMap(row => row.files ?? [])) fs.writeFileSync(path.join(root, file), "// Gate fixture inventory\n");
+  // A known documentation-only change isolates release assurance from resource qualification.
+  execFileSync("git", ["add", "."], { cwd: root });
+  execFileSync("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "fixture baseline"], { cwd: root });
+  fs.writeFileSync(path.join(root, "README.md"), "Documentation-only candidate\n");
   writePolicy(root, detectNpmPipeline(root));
   fs.writeFileSync(path.join(root, "README.md"), "Release gate fixture.\n");
   // A green handoff needs a known candidate baseline. An unborn repository is

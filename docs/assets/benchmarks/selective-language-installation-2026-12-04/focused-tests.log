@@ -1,0 +1,42 @@
+✔ picker displays the whole catalog, rejects empty Enter and accepts multiple Space selections (3.701ms)
+✔ arrows wrap, Space toggles off and a single language is valid (0.577958ms)
+✔ cancellation "\u0003" restores the terminal (0.454666ms)
+✔ cancellation "\u0004" restores the terminal (0.140708ms)
+✔ closed input cancels instead of hanging (0.157417ms)
+✔ non-TTY input returns actionable setup information without waiting (0.116917ms)
+✔ explicit choices normalize aliases, reject missing or unknown languages and deduplicate (0.22725ms)
+✔ initially idle stdin is paused after selection so the installer can exit (0.157792ms)
+✔ Python: only matching language assets enter the installation contract (215.901417ms)
+✔ JavaScript: only matching language assets enter the installation contract (102.932542ms)
+✔ TypeScript: only matching language assets enter the installation contract (96.324334ms)
+✔ Rust: only matching language assets enter the installation contract (100.853542ms)
+✔ Java: only matching language assets enter the installation contract (105.830875ms)
+✔ C: only matching language assets enter the installation contract (121.920791ms)
+✔ C++: only matching language assets enter the installation contract (106.1865ms)
+✔ Dart: only matching language assets enter the installation contract (103.893042ms)
+✔ Swift: only matching language assets enter the installation contract (113.329875ms)
+✔ Mendix: only matching language assets enter the installation contract (165.863125ms)
+✔ Empty: only matching language assets enter the installation contract (128.805125ms)
+✔ nested mixed projects select a union without counting dependencies or generated kit files (26.3495ms)
+✔ npm installation of the kit alone does not turn Python into a JavaScript project (36.46275ms)
+✔ Python installation remains selective on rerun and passes the installed language contract validator (2227.447083ms)
+✔ dry run selects matching assets without writing installation state (135.690417ms)
+✔ new language is detected at intake and added locally without replacing verification (1828.714666ms)
+✔ removed language retires only unchanged owned files and preserves customized files (2513.541167ms)
+✔ bootstrap retirement rolls back if later installation validation fails (2938.721125ms)
+✔ unowned and symlinked unused profiles are never deleted (2675.263125ms)
+✔ a bounded partial scan retains previously installed language support (24.63475ms)
+✔ update rollback restores an unused profile after removal has happened (1750.47ms)
+✔ new CLI project requires a choice before writes, and explicit selection survives refresh (2312.900625ms)
+✔ interactive new project uses picker once; existing mixed project never asks (2039.841875ms)
+✔ cancelled and invalid selections leave a new project untouched (101.006875ms)
+✔ npm postinstall forwards explicit unattended language choices and preserves them on reinstall (2810.300584ms)
+✔ existing unsupported-language source keeps shared guidance without a new-project picker (1055.059583ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23987.408417

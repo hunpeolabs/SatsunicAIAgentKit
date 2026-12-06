@@ -5,9 +5,9 @@ Code Quality Intelligence makes AI-assisted changes language-aware and platform-
 ## Required Behavior
 
 1. Detect languages, versions, frameworks, build tools, package managers, runtimes, application/platform type, delivery surface, test tools, linters, formatters, database access, API contracts, concurrency primitives, and memory-sensitive paths from source files.
-2. Select the smallest matching quality profile set:
+2. Select the smallest matching quality profile set. Installation includes only detected language profiles. If task intake reports `language_support: REFRESH_REQUIRED`, follow `.ai/guides/language-verification.md` to add the missing guidance from the installed package before implementation:
    - `universal.yaml` for every project.
-   - language profiles such as `go.yaml`, `java.yaml`, `python.yaml`, `typescript-javascript.yaml`, and `frontend-html-css.yaml`.
+   - language profiles such as `go.yaml`, `java.yaml`, `python.yaml`, `typescript-javascript.yaml`, `rust.yaml`, `c-cpp.yaml`, `dart.yaml`, `swift.yaml`, `mendix.yaml`, and `frontend-html-css.yaml`.
    - platform/domain profiles such as `web-app.yaml`, `mobile-app.yaml`, `desktop-app.yaml`, `infrastructure.yaml`, and `devops.yaml`.
    - cross-cutting profiles such as `api.yaml`, `database.yaml`, `concurrency.yaml`, `memory.yaml`, `product-content.yaml`, `human-writing.yaml`, and `marketing-growth.yaml` when applicable. Select `product-content.yaml` whenever user-facing text, accessible text, or displayed-data meaning changes; this gate is independent of whether natural-voice prose editing was requested and requires the eight Human Interface principles plus target-platform fit.
 3. Prefer existing repository commands and config over generic suggestions.
@@ -37,3 +37,5 @@ Every implementation, bug fix, PR/MR review, and handoff must include:
 - code quality risks reviewed
 - remaining quality gaps or recommended follow-up
 - Product Language Gate status and `.ai/templates/product-content-review.md` evidence, including eight-principle Human Interface mapping and target-platform fit, whenever user-facing content or displayed-data semantics changed
+
+For project verification setup, load `.ai/guides/language-verification.md`. Reuse the existing toolchain and resolve missing prerequisites in the active chat before claiming completion.

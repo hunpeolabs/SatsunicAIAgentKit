@@ -1,3 +1,4 @@
+import { assertTaskWorkspaceTarget } from "./paths.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -62,7 +63,7 @@ export function bindChatTask({ target, id, session }) {
   const key = identity(target, session.adapter, session.session_id);
   deliveryId(id);
   const task = readDeliveryJson(key.root, `.ai-agent-kit/runtime/tasks/${id}.json`);
-  if (task.workflow_routing?.target && fs.realpathSync(task.workflow_routing.target) !== key.root) throw new Error("Task target differs from the conversation workspace.");
+  assertTaskWorkspaceTarget(key.root, task.workflow_routing);
   return controlMutation(key.root, (events, append) => {
     const current = latest(events, key.session_key);
     if (!current) throw new Error("Host session is not registered.");

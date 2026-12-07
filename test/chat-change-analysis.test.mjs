@@ -231,8 +231,19 @@ test("unsafe Git refs and path control characters are rejected without executing
   assert.equal(analyzeChatChanges({ ...f.options, left: { ...f.options.left, base_commit: "--help" } }).status, "UNKNOWN");
   assert.throws(() => planChatMergeRequests({ ...f.options, left: { ...f.options.left, branch: "--help" } }), /valid separate branch/);
   assert.throws(() => planChatMergeRequests({ ...f.options, right: { ...f.options.right, branch: "chat-a" } }), /distinct delivery branches/);
-  fs.writeFileSync(path.join(f.left, "evil\nname.mjs"), "ignored");
-  assert.equal(analyzeChatChanges(f.options).status, "UNKNOWN");
+  const invalidRoot = analyzeChatChanges({ ...f.options, left: { ...f.options.left, execution_root: `${f.left}\nchild` } });
+  assert.equal(invalidRoot.status, "UNKNOWN"); assert.match(invalidRoot.evidence.reason, /Unsafe execution root path/);
+  // Git trees can contain names the Windows filesystem cannot materialize.
+  // Exercise that real untrusted input without failing in fixture creation.
+  const unsafeName = "evil\nname.mjs", blob = git(f.left, "rev-parse", "HEAD:order.mjs");
+  const listing = execFileSync("git", ["--no-optional-locks", "ls-tree", "-z", "HEAD"], { cwd: f.left });
+  const tree = execFileSync("git", ["--no-optional-locks", "mktree", "-z"], { cwd: f.left, input: Buffer.concat([listing, Buffer.from(`100644 blob ${blob}\t${unsafeName}\0`)]), encoding: "utf8" }).trim();
+  const candidate = git(f.left, "commit-tree", tree, "-p", "HEAD", "-m", "fixture: unsafe Git tree path");
+  git(f.left, "update-ref", "refs/heads/chat-a", candidate);
+  assert.equal(fs.existsSync(path.join(f.left, unsafeName)), false);
+  const report = analyzeChatChanges(f.options);
+  assert.equal(report.status, "UNKNOWN"); assert.equal(report.human_required, false);
+  assert.match(report.evidence.reason, /unsafe.*path|invalid path/i);
 });
 test("binary, deleted and new surfaces stay honestly unknown without prompting the user", t => {
   for (const change of ["binary", "delete", "new"]) {

@@ -19,6 +19,7 @@ function fixture(t) {
   const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "aak-chat-delivery-")));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   git(root, "init", "-q", "-b", "dev"); git(root, "config", "user.name", "Fixture"); git(root, "config", "user.email", "fixture@invalid.local");
+  git(root, "config", "core.autocrlf", "true");
   fs.mkdirSync(path.join(root, ".ai")); fs.writeFileSync(path.join(root, ".gitignore"), ".ai-agent-kit/\n");
   fs.writeFileSync(path.join(root, "app.mjs"), original);
   fs.writeFileSync(path.join(root, "check.mjs"), "import assert from 'node:assert/strict';import {first,second} from './app.mjs';assert.ok(first()>0);assert.ok(second()>0);assert.equal(Number.isInteger(first()),true);assert.equal(Number.isInteger(second()),true);\n");

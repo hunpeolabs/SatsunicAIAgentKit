@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { controlEvents, controlMutation } from "./managed-control.mjs";
 import { deliveryDigest, deliveryId, deliveryFile, readDeliveryFile, readDeliveryJson } from "./delivery-evidence.mjs";
 import { sameFilesystemPath } from "./paths.mjs";
@@ -14,10 +15,11 @@ const MAX_SCAFFOLD_FILES = 20_000;
 const MAX_SCAFFOLD_BYTES = 64 * 1024 * 1024;
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 
-function git(root, args, { optional = false } = {}) {
+function git(root, args, { optional = false, env: extraEnv = {}, input, maxBuffer = 8 * 1024 * 1024 } = {}) {
   const env = { ...process.env };
-  for (const key of Object.keys(env)) if (key.startsWith("GIT_")) delete env[key];
-  const result = spawnSync("git", ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", ...args], { cwd: root, env, encoding: "utf8", timeout: 120_000, maxBuffer: 8 * 1024 * 1024 });
+  for (const key of Object.keys(env)) if (/^GIT_/i.test(key)) delete env[key];
+  Object.assign(env, extraEnv);
+  const result = spawnSync("git", ["-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false", ...args], { cwd: root, env, input, encoding: "utf8", timeout: 120_000, maxBuffer });
   if (result.error || result.status !== 0) {
     if (optional) return null;
     throw new Error(`Chat workspace Git operation failed: ${(result.error?.message ?? result.stderr ?? "unknown failure").trim().slice(0, 1500)}`);
@@ -136,6 +138,86 @@ export function copyChatWorkspaceScaffold({ originRoot, executionRoot }) {
   return { scaffold_warnings: copyScaffoldFiles(scaffoldSnapshot(origin.root), execution.root) };
 }
 
+// Restoring LF after a CRLF checkout can leave Git's cached size reporting a
+// modification even when the canonical blob is unchanged. Invalidate only those
+// cached stats, retaining every existing staged blob, mode and visible flag.
+// A private alternate index behind Git's real lock prevents lost staged work;
+// no command reads source content through a project filter or stages new bytes.
+function refreshProtectedIndexStats(execution, paths) {
+  if (!paths.length) return;
+  const filterKeys = git(execution.root, ["config", "--null", "--name-only", "--list"]).split("\0").filter(key => /^filter\..*\.(clean|smudge|process|required)$/i.test(key));
+  const safeFilters = filterKeys.flatMap(key => ["-c", `${key}=${key.endsWith(".required") ? "false" : ""}`]);
+  const requestedIndex = path.resolve(execution.root, git(execution.root, [...safeFilters, "rev-parse", "--git-path", "index"]));
+  let commonAlias = path.dirname(requestedIndex);
+  while (!sameFilesystemPath(commonAlias, execution.common)) {
+    const parent = path.dirname(commonAlias);
+    if (parent === commonAlias) throw new Error("Protected verification Git index is outside its owning repository.");
+    commonAlias = parent;
+  }
+  if (fs.lstatSync(commonAlias).isSymbolicLink()) throw new Error("Unsafe protected verification Git index directory.");
+  noSymlinksWithin(commonAlias, requestedIndex);
+  const index = path.join(execution.common, path.relative(commonAlias, requestedIndex));
+  noSymlinksWithin(execution.common, index);
+  const readIndex = () => {
+    noSymlinksWithin(execution.common, index);
+    const fd = fs.openSync(index, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
+    try {
+      const stat = fs.fstatSync(fd), named = fs.lstatSync(index);
+      if (!stat.isFile() || stat.nlink !== 1 || named.isSymbolicLink() || named.dev !== stat.dev || named.ino !== stat.ino || stat.size > 64 * 1024 * 1024) throw new Error("Unsafe protected verification Git index.");
+      return { stat, bytes: fs.readFileSync(fd) };
+    } finally { fs.closeSync(fd); }
+  };
+  const lock = `${index}.lock`;
+  let owned, failure;
+  try {
+    const fd = fs.openSync(lock, "wx", 0o600);
+    owned = fs.fstatSync(fd);
+    let original;
+    try { original = readIndex(); fs.writeFileSync(fd, original.bytes); fs.fchmodSync(fd, original.stat.mode & 0o777); }
+    finally { fs.closeSync(fd); }
+    const options = { env: { GIT_INDEX_FILE: lock }, maxBuffer: 64 * 1024 * 1024 };
+    const entries = () => git(execution.root, [...safeFilters, "ls-files", "--stage", "-v", "-z"], options);
+    const staged = () => git(execution.root, [...safeFilters, "diff", "--cached", "--raw", "--no-ext-diff", "--no-textconv", "--no-renames", "--no-abbrev", "-z", "HEAD", "--"], options);
+    const before = entries(), stagedBefore = staged(), requested = new Set(paths);
+    const retained = before.split("\0").flatMap(entry => {
+      const match = /^H (100644|100755) ([a-f0-9]{40,64}) 0\t([\s\S]+)$/.exec(entry);
+      return match && requested.has(match[3]) ? [`${match[1]} ${match[2]}\t${match[3]}\0`] : [];
+    });
+    if (!retained.length) return;
+    git(execution.root, [...safeFilters, "update-index", "-z", "--index-info"], { ...options, input: retained.join("") });
+    const stat = fs.lstatSync(lock);
+    if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1 || stat.size > 64 * 1024 * 1024) throw new Error("Unsafe protected verification Git index lock.");
+    owned = stat;
+    if (entries() !== before || staged() !== stagedBefore) throw new Error("Protected verification index refresh changed staged work or index flags.");
+    const publishable = fs.openSync(lock, fs.constants.O_RDWR | (fs.constants.O_NOFOLLOW ?? 0));
+    try {
+      const current = fs.fstatSync(publishable);
+      if (current.dev !== owned.dev || current.ino !== owned.ino || current.nlink !== 1 || !current.isFile()) throw new Error("Protected verification index lock changed before publication.");
+      fs.fchmodSync(publishable, original.stat.mode & 0o777);
+      fs.fsyncSync(publishable);
+    } finally { fs.closeSync(publishable); }
+    for (let attempt = 0; ; attempt++) {
+      const current = readIndex(), named = fs.lstatSync(lock);
+      if (current.stat.dev !== original.stat.dev || current.stat.ino !== original.stat.ino || current.stat.mode !== original.stat.mode || !current.bytes.equals(original.bytes) || named.dev !== owned.dev || named.ino !== owned.ino || named.isSymbolicLink() || named.nlink !== 1) throw new Error("Protected verification index changed during stat refresh.");
+      try { fs.renameSync(lock, index); owned = null; break; }
+      catch (error) {
+        if (process.platform !== "win32" || !["EPERM", "EACCES", "EBUSY"].includes(error.code) || attempt >= 20) throw error;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+      }
+    }
+  } catch (error) { failure = error; throw error; }
+  finally {
+    if (owned) {
+      try {
+        const named = fs.lstatSync(lock);
+        if (named.dev === owned.dev && named.ino === owned.ino && named.isFile() && named.nlink === 1) fs.unlinkSync(lock);
+      } catch (error) {
+        if (error.code !== "ENOENT") throw failure ? new AggregateError([failure, error], "Protected verification index refresh failed and its owned lock could not be removed.") : error;
+      }
+    }
+  }
+}
+
 // Only restore checkout EOL conversion during owned isolation setup or preview
 // verification. Registered writable task workspaces never call this on resume.
 // The operator's exact pinned bytes remain authoritative; behavior changes,
@@ -148,7 +230,7 @@ export function restorePinnedVerificationEol({ originRoot, executionRoot }) {
   if (deliveryDigest(readDeliveryJson(origin.root, pinned.source)) !== deliveryDigest(pinned.policy)) throw new Error("Protected verification policy source differs from its trusted pin.");
   const entries = Object.entries(pinned.protected_sources ?? {});
   if (entries.length > 10000) throw new Error("Protected verification EOL inputs exceed the file budget.");
-  const repairs = []; let bytes = 0;
+  const repairs = [], verifiedPaths = []; let bytes = 0;
   const text = value => !value.includes(0) && Buffer.from(value.toString("utf8")).equals(value);
   const normalize = value => value.toString("utf8").replaceAll("\r\n", "\n");
   for (const [relative, expected] of entries) {
@@ -156,6 +238,7 @@ export function restorePinnedVerificationEol({ originRoot, executionRoot }) {
     if (!/^[a-f0-9]{64}$/.test(expected)) throw new Error("Protected verification input has no trusted source hash.");
     if (relative.split("/").some(part => SKIP_PARTS.has(part) || part === ".env" || part.startsWith(".env.")) || /(?:^|\/)auth\.json$/i.test(relative)) continue;
     const destination = readDeliveryFile(execution.root, relative, 16 * 1024 * 1024);
+    verifiedPaths.push(relative);
     if (destination.sha256 === expected) continue;
     const source = readDeliveryFile(origin.root, relative, 16 * 1024 * 1024);
     if (source.sha256 !== expected) throw new Error(`Protected verification source changed: ${relative}`);
@@ -199,6 +282,7 @@ export function restorePinnedVerificationEol({ originRoot, executionRoot }) {
       }
     } finally { try { fs.unlinkSync(temporary); } catch (error) { if (error.code !== "ENOENT") throw error; } }
   }
+  refreshProtectedIndexStats(execution, verifiedPaths);
   return { status: "RESTORED", restored_paths: repairs.map(repair => repair.relative) };
 }
 
@@ -233,6 +317,171 @@ export function validateChatWorkspace({ target, workspace }) {
 // Some workflows bind model files, approvals or external tools to an exact
 // checkout. Preserve those bindings until they support isolated execution.
 // A conservative fallback keeps the existing workflow and writer guard intact.
+function literalOriginReference(content, aliases) {
+  for (const alias of aliases.flatMap(value => [value, value.replaceAll("\\", "\\\\")])) {
+    let index = -1;
+    while ((index = content.indexOf(alias, index + 1)) !== -1) {
+      const before = content[index - 1], after = content[index + alias.length];
+      if ((!before || /[\s"'=([{,:]/.test(before)) && (!after || /[\\/\s"',;?)\]}]/.test(after))) return true;
+    }
+  }
+  return false;
+}
+function configurationJson(content, trailingCommas) {
+  // The selected native config formats allow comments; VS Code and Continue
+  // also allow trailing commas. Preserve quoted strings and URLs exactly.
+  const parts = []; let start = 0;
+  for (let index = 0; index < content.length; index++) {
+    if (content[index] === '"') {
+      for (index++; index < content.length; index++) {
+        if (content[index] === "\\") index++;
+        else if (content[index] === '"') break;
+      }
+      continue;
+    }
+    if (content[index] !== "/" || !["/", "*"].includes(content[index + 1])) continue;
+    parts.push(content.slice(start, index), " ");
+    if (content[index + 1] === "/") { while (index < content.length && !/[\r\n]/.test(content[index])) index++; }
+    else {
+      const end = content.indexOf("*/", index + 2);
+      if (end < 0) throw new Error("Unterminated VS Code configuration comment.");
+      index = end + 2;
+    }
+    start = index; index--;
+  }
+  parts.push(content.slice(start));
+  content = parts.join(""); start = 0; parts.length = 0;
+  if (!trailingCommas) return content;
+  for (let index = 0; index < content.length; index++) {
+    if (content[index] === '"') {
+      for (index++; index < content.length; index++) {
+        if (content[index] === "\\") index++;
+        else if (content[index] === '"') break;
+      }
+    } else if (content[index] === ",") {
+      let next = index + 1, before = index - 1;
+      while (/\s/.test(content[next] ?? "")) next++;
+      while (/\s/.test(content[before] ?? "")) before--;
+      if (before >= 0 && !["{", "[", ",", ":"].includes(content[before]) && ["}", "]"].includes(content[next])) { parts.push(content.slice(start, index)); start = index + 1; }
+    }
+  }
+  parts.push(content.slice(start)); return parts.join("");
+}
+function configurationStrings(content, relative) {
+  if (relative.endsWith(".toml")) {
+    const values = [];
+    // Inspect quoted strings only, without interpreting TOML tables or values.
+    // Both multiline instruction text and Windows basic-string escapes occur
+    // in ordinary Codex configuration.
+    for (let index = 0; index < content.length; index++) {
+      if (content[index] === "#") { while (index < content.length && content[index] !== "\n") index++; continue; }
+      const quote = content[index];
+      if (!["'", '"'].includes(quote)) continue;
+      const width = content.startsWith(quote.repeat(3), index) ? 3 : 1, start = index + width;
+      let end = start, suffix = "", closed = false;
+      for (; end < content.length; end++) {
+        if (quote === '"' && content[end] === "\\") { end++; continue; }
+        if (width === 1 && /[\r\n]/.test(content[end])) throw new Error("Unsupported unterminated configuration string.");
+        if (!content.startsWith(quote.repeat(width), end)) continue;
+        let count = width;
+        if (width === 3) {
+          while (content[end + count] === quote) count++;
+          if (count > 5) throw new Error("Unsupported configuration quotation.");
+          suffix = quote.repeat(count - width);
+        }
+        index = end + count - 1; closed = true; break;
+      }
+      if (!closed) throw new Error("Unsupported unterminated configuration string.");
+      if (values.length >= 20000) throw new Error("Configuration reference inspection exceeds its string budget.");
+      let value = content.slice(start, end) + suffix;
+      if (width === 3) value = value.replace(/^\r?\n/, "");
+      if (quote === '"') {
+        let decoded = "";
+        const escapes = { b: "\b", t: "\t", n: "\n", f: "\f", r: "\r", '"': '"', "\\": "\\" };
+        for (let offset = 0; offset < value.length; offset++) {
+          if (value[offset] !== "\\") { decoded += value[offset]; continue; }
+          const escape = value[++offset];
+          if (width === 3 && /[\r\n]/.test(escape ?? "")) { while (/\s/.test(value[offset + 1] ?? "")) offset++; continue; }
+          if (Object.hasOwn(escapes, escape)) { decoded += escapes[escape]; continue; }
+          const digits = escape === "u" ? 4 : escape === "U" ? 8 : 0, hex = value.slice(offset + 1, offset + digits + 1);
+          const point = Number.parseInt(hex, 16);
+          if (!digits || hex.length !== digits || !/^[a-f0-9]+$/i.test(hex) || point > 0x10ffff || (point >= 0xd800 && point <= 0xdfff)) throw new Error("Unsupported configuration string escape.");
+          decoded += String.fromCodePoint(point); offset += digits;
+        }
+        value = decoded;
+      }
+      values.push(value);
+    }
+    return values;
+  }
+  const jsonc = [".vscode/mcp.json", ".continue/config.json"].includes(relative);
+  const document = JSON.parse(jsonc || relative === ".gemini/settings.json" ? configurationJson(content, jsonc) : content);
+  if (!document || typeof document !== "object" || Array.isArray(document)) throw new Error("Unsupported configuration document.");
+  const values = [], pending = [{ value: document, depth: 0 }];
+  let visited = 0;
+  while (pending.length) {
+    const { value, depth } = pending.pop();
+    if (++visited > 20000 || depth > 64) throw new Error("Configuration reference inspection exceeds its structure budget.");
+    if (typeof value === "string") values.push(value);
+    else if (value && typeof value === "object") {
+      const children = Object.entries(value).flat();
+      if (visited + pending.length + children.length > 20000) throw new Error("Configuration reference inspection exceeds its structure budget.");
+      for (const child of children) pending.push({ value: child, depth: depth + 1 });
+    }
+  }
+  return values;
+}
+function configurationWords(value) {
+  // This only keeps quoted path words together; it does not evaluate a shell.
+  // Ambiguous quoting retains the original checkout through the caller's
+  // conservative UNINSPECTABLE_CONFIGURATION result.
+  const words = []; let word = "", quote = null, active = false;
+  const append = () => {
+    if (!active) return;
+    if (words.length >= 20000) throw new Error("Configuration command inspection exceeds its token budget.");
+    words.push(word); word = ""; active = false;
+  };
+  for (let index = 0; index < value.length; index++) {
+    const character = value[index];
+    if (character === "\\" && ["'", '"'].includes(value[index + 1])) throw new Error("Unsupported escaped configuration quotation.");
+    if (quote) {
+      if (character === quote) quote = null;
+      else word += character;
+    } else if (["'", '"'].includes(character) && (!active || word.endsWith("="))) { quote = character; active = true; }
+    else if (/[\s;|&()<>]/.test(character)) append();
+    else { word += character; active = true; }
+    if (word.length > 32768) throw new Error("Configuration command inspection exceeds its word budget.");
+  }
+  if (quote) throw new Error("Unsupported unterminated configuration quotation.");
+  append(); return words;
+}
+function filesystemOriginReference(value, root, inspection) {
+  const flag = value.match(/^(?:--[A-Za-z0-9_.-]+|[A-Za-z_][A-Za-z0-9_]*|\$env:[A-Za-z_][A-Za-z0-9_]*)=(.*)$/is);
+  value = flag ? flag[1] : value;
+  if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
+  if (/^file:/i.test(value)) {
+    if (value.length > 32768) throw new Error("Configuration file URL exceeds its path budget.");
+    const url = new URL(value);
+    if (url.hostname && url.hostname !== "localhost") throw new Error("Unsupported remote configuration file URL.");
+    value = fileURLToPath(url);
+  }
+  if (!path.isAbsolute(value)) return false;
+  if (value.length > 32768 || /[\x00-\x1f\x7f]/.test(value) || /^(?:\\\\|\/\/)/.test(value)) throw new Error("Unsupported absolute configuration reference.");
+  if (++inspection.references > 256) throw new Error("Configuration reference inspection exceeds its path budget.");
+  let candidate = path.resolve(value);
+  for (let depth = 0; depth < 64; depth++) {
+    if (inspection.cache.has(candidate)) return inspection.cache.get(candidate);
+    if (++inspection.steps > 4096) throw new Error("Configuration reference inspection exceeds its filesystem budget.");
+    try {
+      fs.lstatSync(candidate);
+      if (sameFilesystemPath(candidate, root)) { inspection.cache.set(candidate, true); return true; }
+    } catch (error) { if (!["ENOENT", "ENOTDIR"].includes(error.code)) throw error; }
+    const parent = path.dirname(candidate);
+    if (parent === candidate) { inspection.cache.set(candidate, false); return false; }
+    candidate = parent;
+  }
+  throw new Error("Configuration reference inspection exceeds its path depth budget.");
+}
 export function inspectChatWorkspaceCompatibility({ target, routing, task, id }) {
   const root = fs.realpathSync(path.resolve(target));
   const reasons = [];
@@ -244,7 +493,8 @@ export function inspectChatWorkspaceCompatibility({ target, routing, task, id })
   for (const relative of boundState) {
     if (fs.existsSync(path.join(root, relative)) || isLink(path.join(root, relative))) reasons.push(`BOUND_STATE:${relative}`);
   }
-  const aliases = [...new Set([path.resolve(target), root, ...(root.startsWith("/private/") ? [root.slice(8)] : [])])];
+  const aliases = [...new Set([path.resolve(target), root, fs.realpathSync.native(root), ...(root.startsWith("/private/") ? [root.slice(8)] : [])])];
+  const inspection = { references: 0, steps: 0, cache: new Map() };
   for (const relative of [".mcp.json", ".codex/config.toml", ".claude/settings.json", ".cursor/mcp.json", ".vscode/mcp.json", ".gemini/settings.json", ".continue/config.json", ".ai/verification.json", ".ai/config/workflow-routing.json"]) {
     const file = path.join(root, relative);
     try {
@@ -255,7 +505,14 @@ export function inspectChatWorkspaceCompatibility({ target, routing, task, id })
       const fd = fs.openSync(file, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
       let content;
       try { content = fs.readFileSync(fd, "utf8"); } finally { fs.closeSync(fd); }
-      if (aliases.some(alias => content.includes(alias) || content.includes(alias.replaceAll("\\", "\\\\")))) reasons.push(`ABSOLUTE_ORIGIN_CONFIGURATION:${relative}`);
+      if (literalOriginReference(content, aliases) || configurationStrings(content, relative).some(value => {
+        if (filesystemOriginReference(value, root, inspection)) return true;
+        // Retain embedded command references when their filesystem spelling
+        // differs from this invocation's native alias (including Windows 8.3).
+        if (!/(?:^|[\s"'=])(?:\/|[A-Za-z]:[\\/]|file:)/i.test(value)) return false;
+        for (const word of configurationWords(value)) if (filesystemOriginReference(word, root, inspection)) return true;
+        return false;
+      })) reasons.push(`ABSOLUTE_ORIGIN_CONFIGURATION:${relative}`);
     } catch { reasons.push(`UNINSPECTABLE_CONFIGURATION:${relative}`); }
   }
   return { isolated: reasons.length === 0, reasons };

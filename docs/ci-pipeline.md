@@ -61,13 +61,21 @@ repeated full-suite recovery tests were removed. The regression catalog still
 requires every test file to be mapped.
 
 The complete test suite can outlive one ordinary check's ten-minute limit.
-This repository's pinned policy therefore runs Node's two complementary file
-partitions in sequence: `npm run test -- --test-shard=1/2` and
-`npm run test -- --test-shard=2/2`. Each remains an unconditional required fast
-check with its own current-candidate receipt and the original 600-second limit.
-Both must pass. Node performs its normal test discovery; no filename list, name
+This repository's pinned policy therefore runs Node's four complementary file
+partitions in sequence: `npm run test -- --test-concurrency=2 --test-shard=N/4`
+for each `N` from 1 through 4. Each remains an
+unconditional required fast check with its own current-candidate receipt and the
+original 600-second limit.
+All four must pass. Node performs its normal test discovery; no filename list, name
 filter, retry or omitted partition changes coverage. The baseline `npm test` and
 `npm run check` scripts remain unchanged, including full platform test runs.
+Each partition admits at most two test files concurrently instead of deriving
+that setting from the runner's available CPU count. This bounds scheduling
+without changing discovery or assertion requirements. CI logs Node/libuv
+versions, available parallelism, logical CPU count and the exact pinned test
+commands so later timing failures can be assessed against the actual runner.
+The complete verification run retains its existing 25-minute deadline; extra
+partitions do not extend the total execution budget.
 
 The same repository policy governs local handoff checks. Its partition exception
 is confined to this kit's canonical CI assertion; automatic pipeline detection

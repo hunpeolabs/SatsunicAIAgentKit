@@ -74,7 +74,35 @@ function receiptLocation(root, sessionId, create = false) {
   const name = crypto.createHash("sha256").update(JSON.stringify({ root, sessionId })).digest("hex");
   return { root, file: path.join(directory, `${name}.json`) };
 }
-export function saveHostWorkResult(root, sessionId, argv, result) {
+function atomicHostFile(file, content, deps = {}) {
+  const temporary = `${file}.${crypto.randomUUID()}.tmp`;
+  let failed = false, primary;
+  try {
+    fs.writeFileSync(temporary, content, { flag: "wx", mode: 0o600 });
+    const rename = deps.renameSync ?? fs.renameSync;
+    const wait = deps.wait ?? (ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms));
+    // A Windows reader can briefly deny replacing its open destination. Keep
+    // the previous receipt/state intact, retry within one second, and never
+    // fall back to deleting the destination or writing through an open file.
+    for (let attempt = 0; ; attempt++) {
+      try { rename(temporary, file); break; }
+      catch (error) {
+        if ((deps.platform ?? process.platform) !== "win32" || !["EPERM", "EACCES", "EBUSY"].includes(error.code) || attempt >= 20) throw error;
+        wait(50);
+      }
+    }
+  } catch (error) { failed = true; primary = error; throw error; }
+  finally {
+    try { fs.unlinkSync(temporary); }
+    catch (error) {
+      if (error.code !== "ENOENT") {
+        if (failed) throw new AggregateError([primary, error], "Host work publication failed and its temporary file could not be removed", { cause: primary });
+        throw error;
+      }
+    }
+  }
+}
+export function saveHostWorkResult(root, sessionId, argv, result, deps = {}) {
   if (!validArgs(argv)) throw new Error("Unsupported host work operation");
   const location = receiptLocation(root, sessionId, true);
   const receipt = { root: location.root, sessionId, argv, issued_at: Date.now(), ...result };
@@ -101,9 +129,7 @@ export function saveHostWorkResult(root, sessionId, argv, result) {
     content = JSON.stringify(receipt);
     if (Buffer.byteLength(content) > 65536) throw new Error("Host work summary exceeds its byte budget");
   }
-  const temporary = `${location.file}.${crypto.randomUUID()}.tmp`;
-  fs.writeFileSync(temporary, content, { flag: "wx", mode: 0o600 });
-  fs.renameSync(temporary, location.file);
+  atomicHostFile(location.file, content, deps);
 }
 export function readHostWorkResult(root, sessionId, argv, now) {
   if (!sessionId || !validArgs(argv)) return null;
@@ -160,9 +186,7 @@ function atomicJobJson(file, value) {
   if (fs.existsSync(file)) ownedJson(file, JOB_RESULT_LIMIT);
   const content = JSON.stringify(value);
   if (Buffer.byteLength(content) > JOB_RESULT_LIMIT) throw new Error("Host coordination job output exceeded its bounded file budget");
-  const temporary = `${file}.${crypto.randomUUID()}.tmp`;
-  try { fs.writeFileSync(temporary, content, { flag: "wx", mode: 0o600 }); fs.renameSync(temporary, file); }
-  finally { try { fs.unlinkSync(temporary); } catch (error) { if (error.code !== "ENOENT") throw error; } }
+  atomicHostFile(file, content);
 }
 function jobLocation({ root, adapter, sessionId, argv }, create = false) {
   if (!backgroundHostWork(argv) || !["codex", "claude"].includes(adapter)) throw new Error("Unsupported background coordination operation");

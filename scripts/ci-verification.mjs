@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { createTask } from "../src/governed-runtime.mjs";
 import { installVerificationPolicy, runVerification } from "../src/verification.mjs";
 import { writeDeliveryJson } from "../src/delivery-evidence.mjs";
@@ -11,7 +12,10 @@ const root = process.cwd();
 const args = process.argv.slice(2);
 if (args.length && (args.length !== 2 || args[0] !== "--tier" || !["handoff", "release"].includes(args[1]))) throw new Error("Use --tier handoff|release");
 const tier = args[1] ?? "handoff";
-assertCanonicalCiPolicy(root);
+const policy = assertCanonicalCiPolicy(root);
+console.error(`[verification] ${JSON.stringify({ event: "execution_environment", node: process.version, uv: process.versions.uv,
+  platform: process.platform, architecture: process.arch, available_parallelism: os.availableParallelism(), logical_cpus: os.cpus().length,
+  test_checks: policy.checks.filter(check => check.id.startsWith("test-shard-")).map(({ id, args, timeout_ms }) => ({ id, args, timeout_ms })) })}`);
 const id = "CI-VERIFICATION";
 if (!fs.existsSync(path.join(root, `.ai-agent-kit/runtime/tasks/${id}.json`))) createTask({ target: root, id, goal: "Verify this repository candidate", acceptanceCriteria: ["Every canonical npm verification stage passes without candidate drift"], orchestrate: false });
 installVerificationPolicy({ target: root });

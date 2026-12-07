@@ -7,8 +7,9 @@ All notable changes to this project will be documented in this file.
 - Isolate concurrent writable chat tasks automatically, compare exact changes, and run combined checks with agent-led repair while retaining one branch and MR per task.
 - Preserve long-running chat ownership and delivery history, recover interrupted verification jobs, and retain root-bound workflows and existing approval boundaries. See [concurrent chats](docs/concurrent-chats.md).
 - Fix filesystem aliases, CRLF comparison, executable modes and exact pinned verification inputs across isolated chat worktrees; preserve existing session identities.
-- Read concurrent hook receipts safely across publication and atomic replacement without extending their freshness window or accepting unsafe files.
-- Split this repository's complete CI test obligation into two required partitions within the existing command limits, with both receipts required for harness evidence.
+- Read concurrent hook receipts safely across publication and atomic replacement, with bounded Windows sharing retries and preserved failure diagnostics.
+- Preserve Git-clean pinned inputs after CRLF checkout and retain workflows bound through filesystem aliases, without staging user changes or rewriting project configuration.
+- Split this repository's complete CI test obligation into four required partitions with bounded concurrency and the existing command/deadline limits; require all four receipts for harness evidence.
 - Add optional `--mendix-migrate` for agent-led rebuilds into independently chosen frontend, backend and database stacks.
 - Retain source evidence, scoped requirements, architecture decisions and feature checkpoints across interruptions.
 - Add cited semantic graphs, entrypoint traces, conservative exclusions and residual-unknown gates; require executed behavior coverage for every retained obligation/case.

@@ -16,6 +16,8 @@ import { readOutput, storeOutput } from "../src/context-output.mjs";
 import { readHostWorkResult } from "../src/host-work-bridge.mjs";
 
 const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const claudeSettings = JSON.parse(loadInstallationFiles({ include: file => file === ".claude/settings.json" }).get(".claude/settings.json"));
+const stopTimeoutMs = claudeSettings.hooks.Stop.flatMap(entry => entry.hooks).find(entry => entry.command.includes(" stop")).timeout * 1000;
 const app = `export function left() {\n  return 1;\n}\n\n// Keep independent function edits on separate hunks.\n// Both tasks still edit the same source file.\n// The harness checks Git's actual commit comparisons.\n\nexport function right() {\n  return 2;\n}\n`;
 const put = (root, relative, content) => {
   const file = path.join(root, relative);
@@ -30,6 +32,7 @@ function fixture(t) {
   git(root, "init", "-q", "-b", "dev");
   git(root, "config", "user.name", "Coordination fixture");
   git(root, "config", "user.email", "fixture@example.invalid");
+  git(root, "config", "core.autocrlf", "true");
   put(root, ".gitignore", ".ai-agent-kit/\nnode_modules/\n");
   put(root, "README.md", "Existing application: left and right calculate independent values.\n");
   put(root, "app.mjs", app);
@@ -63,8 +66,10 @@ function workAsync(root, sessionId, id) {
 }
 function begin(root, sessionId, adapter = "codex") { return startChatSession({ target: root, adapter, sessionId }); }
 function hook(root, sessionId, file, event = {}, extra = {}, args = []) {
-  const result = spawnSync(process.execPath, [path.join(root, ".ai/scripts", `${file}.mjs`), ...args], { cwd: root, env: environment(sessionId, extra), input: JSON.stringify({ cwd: root, session_id: sessionId, ...event }), encoding: "utf8", timeout: 30000 });
-  assert.equal(result.status, 0, result.stderr);
+  const startedAt = performance.now();
+  const timeout = file === "final_task_report" ? stopTimeoutMs : 30000;
+  const result = spawnSync(process.execPath, [path.join(root, ".ai/scripts", `${file}.mjs`), ...args], { cwd: root, env: environment(sessionId, extra), input: JSON.stringify({ cwd: root, session_id: sessionId, ...event }), encoding: "utf8", timeout });
+  assert.equal(result.status, 0, JSON.stringify({ file, timeout_ms: timeout, elapsed_ms: performance.now() - startedAt, status: result.status, signal: result.signal, error: result.error && { code: result.error.code, message: result.error.message }, stdout: result.stdout, stderr: result.stderr }));
   return JSON.parse(result.stdout);
 }
 function targetOf(root, sessionId) {
@@ -298,6 +303,7 @@ test("edit notices retire delivered peers and notify fresh resumed edits without
   work(root, "notice-a", "NOTICE-A"); work(root, "notice-b", "NOTICE-B");
   const left = inspectChatSession({ target: root, adapter: "codex", sessionId: "notice-a" });
   const right = inspectChatSession({ target: root, adapter: "codex", sessionId: "notice-b" });
+  const unchangedApps = [left, right].map(session => fs.readFileSync(path.join(session.execution_root, "app.mjs")));
   put(root, "staged-notes.txt", "preserve staged notes\n"); git(root, "add", "staged-notes.txt");
   put(root, "README.md", "preserve unstaged notes\n"); put(root, "untracked-notes.txt", "preserve untracked notes\n");
   const before = { status: git(root, "status", "--porcelain=v1"), staged: git(root, "diff", "--cached", "--binary"), unstaged: git(root, "diff", "--binary") };
@@ -316,8 +322,8 @@ test("edit notices retire delivered peers and notify fresh resumed edits without
   const pending = noteChatEdit({ target: root, session: right, event: { cwd: right.execution_root, tool_name: "Write", tool_input: { file_path: path.join(right.execution_root, "left.mjs") } } });
   assert.equal(typeof pending, "string", "pending MRs remain visible when the active task expands its edit scope");
   assert.deepEqual({ status: git(root, "status", "--porcelain=v1"), staged: git(root, "diff", "--cached", "--binary"), unstaged: git(root, "diff", "--binary") }, before);
-  assert.equal(fs.readFileSync(path.join(left.execution_root, "app.mjs"), "utf8"), app);
-  assert.equal(fs.readFileSync(path.join(right.execution_root, "app.mjs"), "utf8"), app);
+  assert.deepEqual(fs.readFileSync(path.join(left.execution_root, "app.mjs")), unchangedApps[0]);
+  assert.deepEqual(fs.readFileSync(path.join(right.execution_root, "app.mjs")), unchangedApps[1]);
 });
 
 test("C12: two read-only reviews bind concurrently in origin without acquiring write authority", t => {
@@ -381,6 +387,7 @@ test("C16: disjoint files and advisory-independent functions cannot bypass faili
   const root = fixture(t); begin(root, "writer-a"); begin(root, "writer-b");
   work(root, "writer-a", "TASK-A"); work(root, "writer-b", "TASK-B");
   const left = targetOf(root, "writer-a"), right = targetOf(root, "writer-b");
+  const untouchedRight = fs.readFileSync(path.join(left, "right.mjs")), untouchedLeft = fs.readFileSync(path.join(right, "left.mjs"));
   put(left, "left.mjs", "export function independentLeft() { return 10; }\n");
   put(right, "right.mjs", "export function independentRight() { return 20; }\n");
   const report = runChatStop({ target: root, adapter: "codex", event: { cwd: root, session_id: "writer-a" }, env: {} });
@@ -390,8 +397,8 @@ test("C16: disjoint files and advisory-independent functions cannot bypass faili
   assert.equal(report.coordination.results[0].sync.status, "CHECKS_FAILED");
   assert.equal(report.coordination.repair_required, true);
   assert.equal(report.coordination.human_required, false);
-  assert.equal(fs.readFileSync(path.join(left, "right.mjs"), "utf8"), "export function independentRight() { return 2; }\n");
-  assert.equal(fs.readFileSync(path.join(right, "left.mjs"), "utf8"), "export function independentLeft() { return 1; }\n");
+  assert.deepEqual(fs.readFileSync(path.join(left, "right.mjs")), untouchedRight);
+  assert.deepEqual(fs.readFileSync(path.join(right, "left.mjs")), untouchedLeft);
 });
 
 test("C17: direct binding cannot borrow another conversation's owned workspace or change its task identity", t => {
@@ -435,7 +442,7 @@ test("C19: exact owned cd intake is bridged, while foreign roots and shell expan
   const execution = targetOf(root, "writer-a");
   const command = `cd '${execution}' && node .ai/scripts/kit.mjs chats status`;
   const event = { cwd: root, tool_name: "Bash", tool_input: { command } };
-  assert.deepEqual(parseHostWorkInvocation({ event, originRoot: root, executionRoot: execution }), { argv: ["chats", "status"], root: execution });
+  assert.deepEqual(parseHostWorkInvocation({ event, originRoot: root, executionRoot: execution }), { argv: ["chats", "status"], root: fs.realpathSync.native(execution) });
   const output = hook(root, "writer-a", "governed_action_gateway", { ...event, hook_event_name: "PreToolUse" });
   assert.equal(output.hookSpecificOutput?.permissionDecision, undefined, JSON.stringify(output));
   assert.equal(readHostWorkResult(execution, "writer-a", ["chats", "status"]).code, 0);
@@ -472,6 +479,7 @@ test("C20: read-only chats can inspect coordination and code intelligence withou
 test("archived completed chat starts a new independent task after exact terminal delivery cleanup", t => {
   const root = fixture(t); begin(root, "returning-writer");
   const first = work(root, "returning-writer", "ARCHIVED-A").workspace;
+  const baselineApp = fs.readFileSync(path.join(first.execution_root, "app.mjs"));
   put(first.execution_root, "app.mjs", app.replace("return 1;", "return 10;"));
   git(first.execution_root, "add", "app.mjs"); git(first.execution_root, "commit", "-qm", "fixture: finish first task");
   const stopped = runChatStop({ target: root, adapter: "codex", event: { cwd: root, session_id: "returning-writer" }, env: {} });
@@ -498,7 +506,7 @@ test("archived completed chat starts a new independent task after exact terminal
   const second = work(root, "returning-writer", "ARCHIVED-B").workspace;
   assert.notEqual(second.execution_root, first.execution_root); assert.notEqual(second.branch, first.branch);
   assert.equal(inspectChatSession({ target: root, adapter: "codex", sessionId: "returning-writer" }).task_id, "ARCHIVED-B");
-  assert.equal(fs.readFileSync(path.join(second.execution_root, "app.mjs"), "utf8"), app, "the next task starts independently from the target branch");
+  assert.deepEqual(fs.readFileSync(path.join(second.execution_root, "app.mjs")), baselineApp, "the next task starts independently from the target branch with its native checkout bytes");
   assert.ok(controlEvents(root, "chat.binding").some(event => event.task_id === "ARCHIVED-A" && event.session_key === first.session_key));
   assert.equal(git(root, "status", "--porcelain=v1"), before); assert.equal(git(root, "diff", "--cached", "--binary"), staged); assert.equal(git(root, "diff", "--binary"), unstaged);
 });
@@ -599,7 +607,7 @@ test("retirement keeps resumed edits hidden by assume-unchanged or skip-worktree
 
 test("retirement keeps raw changes active without executing filters or inheriting foreign Git scope", t => {
   const root = fixture(t);
-  put(root, ".gitattributes", "app.mjs filter=retirement-fixture\n");
+  put(root, ".gitattributes", "app.mjs -text filter=retirement-fixture\n");
   git(root, "add", ".gitattributes"); git(root, "commit", "-qm", "fixture: configure filtered source path");
   const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
   const program = `require("node:fs").writeFileSync(".ai-agent-kit/retirement-filter-ran.txt","ran");process.stdout.write(${JSON.stringify(app)});`;

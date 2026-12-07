@@ -18,6 +18,7 @@ function fixture(t, maximum = 3) {
   const target = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "aak-chat-group-")));
   t.after(() => fs.rmSync(target, { recursive: true, force: true }));
   git(target, "init", "-q"); git(target, "config", "user.name", "Group fixture"); git(target, "config", "user.email", "group@example.invalid");
+  git(target, "config", "core.autocrlf", "true");
   fs.writeFileSync(path.join(target, ".gitignore"), ".ai-agent-kit/\n.ai/\n");
   fs.writeFileSync(path.join(target, "app.mjs"), code());
   fs.writeFileSync(path.join(target, "check.mjs"), `import {first,second,third} from './app.mjs'; if(first()+second()+third()>${maximum})process.exit(1);\n`);
@@ -62,7 +63,9 @@ test("full aggregate checks once, contains every task acceptance and preserves i
   assert.equal(controlEvents(options.target, "verification.run").length, 1);
   assert.equal(result.source_snapshots.length, 3);
   assert.equal(git(result.preview_root, "branch", "--show-current"), "");
-  assert.equal(fs.readFileSync(path.join(result.preview_root, "app.mjs"), "utf8"), code(1, 1, 1));
+  assert.equal(git(result.preview_root, "show", "HEAD:app.mjs"), code(1, 1, 1).trim(), "the exact merged Git tree contains every task's behavior under native checkout EOL policy");
+  assert.equal(git(result.preview_root, "status", "--porcelain=v1"), "", "the combined preview remains Git-clean after exact pinned-byte restoration");
+  assert.deepEqual(fs.readFileSync(path.join(result.preview_root, "check.mjs")), fs.readFileSync(path.join(options.target, "check.mjs")));
   const task = JSON.parse(fs.readFileSync(path.join(result.preview_root, `.ai-agent-kit/runtime/tasks/${result.verification_task_id}.json`), "utf8"));
   assert.deepEqual(task.acceptance_criteria, ["first equals 1", "second equals 1", "third equals 1"]);
   assert.deepEqual(sourceState(options), before);

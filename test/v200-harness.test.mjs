@@ -129,14 +129,14 @@ test("canonical kit test partitions are complementary required receipts with unc
   assert.equal(manifest.scripts.test, "node --test");
   assert.ok(detectNpmPipeline(root).checks.some(check => check.id === "test" && JSON.stringify(check.args) === JSON.stringify(["run", "test"])), "generic project detection keeps its original command");
   const partitions = policy.checks.filter(check => check.id.startsWith("test-shard-"));
-  assert.deepEqual(partitions.map(check => check.args), [["run", "test", "--", "--test-shard=1/2"], ["run", "test", "--", "--test-shard=2/2"]]);
+  assert.deepEqual(partitions.map(check => check.args), [1, 2, 3, 4].map(part => ["run", "test", "--", "--test-concurrency=2", `--test-shard=${part}/4`]));
   assert.ok(partitions.every(check => check.timeout_ms === 600000 && check.required && check.commit && check.tier === "fast"));
   writePolicy(root, policy); assert.doesNotThrow(() => assertCanonicalCiPolicy(root));
-  for (const patch of [{ required: false }, { commit: false }, { tier: "release" }, { timeout_ms: 600001 }, { args: ["run", "test", "--", "--test-shard=1/2"] }, { args: ["run", "test", "--", "--test-shard=2/3"] }, { args: ["run", "test", "--", "--test-shard=2/2", "--test-name-pattern=easy"] }, { triggers: { paths: ["never/**"] } }]) {
+  for (const patch of [{ required: false }, { commit: false }, { tier: "release" }, { timeout_ms: 600001 }, { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=1/4"] }, { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=2/3"] }, { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=2/2"] }, { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=2/4", "--test-name-pattern=easy"] }, ...[null, 1, 3].map(concurrency => ({ args: ["run", "test", "--", ...(concurrency == null ? [] : [`--test-concurrency=${concurrency}`]), "--test-shard=2/4"] })), { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=2/4", "--test-concurrency=3"] }, { triggers: { paths: ["never/**"] } }]) {
     const altered = structuredClone(policy); Object.assign(altered.checks.find(check => check.id === "test-shard-2"), patch);
     writePolicy(root, altered); assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/);
   }
-  for (const checks of [policy.checks.filter(check => check.id !== "test-shard-2"), [...policy.checks, partitions[0]], [...policy.checks, { ...partitions[0], id: "test", tier: "release" }], [...policy.checks, { ...partitions[0], id: "test-shard-3", tier: "release" }]]) {
+  for (const checks of [...partitions.map(partition => policy.checks.filter(check => check.id !== partition.id)), [...policy.checks, partitions[0]], [...policy.checks, { ...partitions[0], id: "test", tier: "release" }], [...policy.checks, { ...partitions[0], id: "test-shard-5", tier: "release" }]]) {
     writePolicy(root, { ...policy, checks }); assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/);
   }
   writePolicy(root, policy);
@@ -146,14 +146,14 @@ test("canonical kit test partitions are complementary required receipts with unc
   assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/, "the repository-specific partition exception cannot weaken generic project detection");
 });
 
-test("matrix test evidence requires both current partition receipts without legacy ambiguity", () => {
-  const partitions = [1, 2].map(part => ({ id: `test-shard-${part}`, status: "PASSED", required: true, receipt_hash: String(part).repeat(64) }));
+test("matrix test evidence requires all four current partition receipts without legacy ambiguity", () => {
+  const partitions = [1, 2, 3, 4].map(part => ({ id: `test-shard-${part}`, status: "PASSED", required: true, receipt_hash: String(part).repeat(64) }));
   const report = checks => harnessCheckEvidence({ checks }, "test");
   const passed = report(partitions);
   assert.equal(passed.status, "PASSED"); assert.equal(passed.receipt_hash, null);
-  assert.deepEqual(passed.check_ids, ["test-shard-1", "test-shard-2"]);
+  assert.deepEqual(passed.check_ids, ["test-shard-1", "test-shard-2", "test-shard-3", "test-shard-4"]);
   assert.deepEqual(passed.receipt_hashes, partitions.map(check => check.receipt_hash));
-  for (const checks of [partitions.slice(0, 1), [...partitions, partitions[0]], [...partitions, { ...partitions[0], id: "test" }], partitions.map(check => check.id === "test-shard-2" ? { ...check, status: "STALE" } : check), partitions.map(check => check.id === "test-shard-2" ? { ...check, receipt_hash: null } : check), partitions.map(check => check.id === "test-shard-2" ? { ...check, required: false } : check)]) assert.equal(report(checks).status, "BLOCKED");
+  for (const checks of [...partitions.map(partition => partitions.filter(check => check.id !== partition.id)), partitions.slice(0, 2), [...partitions, partitions[0]], [...partitions, { ...partitions[0], id: "test" }], [...partitions, { ...partitions[0], id: "test-shard-5" }], partitions.map(check => check.id === "test-shard-2" ? { ...check, status: "STALE" } : check), partitions.map(check => check.id === "test-shard-2" ? { ...check, receipt_hash: null } : check), partitions.map(check => check.id === "test-shard-2" ? { ...check, required: false } : check)]) assert.equal(report(checks).status, "BLOCKED");
   const legacy = { id: "test", status: "PASSED", receipt_hash: "a".repeat(64) };
   assert.deepEqual(report([legacy]), legacy, "existing unpartitioned matrix inputs remain compatible");
   assert.equal(harnessCheckEvidence({ checks: partitions }, "quality-node"), null);

@@ -148,23 +148,29 @@ test("packed smoke distinguishes suite budgets and reports actual subprocess fai
   for (const timeout of [0, -1, NaN, Infinity]) assert.throws(() => runSmokeCommand(process.execPath, [], source, { timeout }), /positive finite/);
 });
 
-test("Node test partitions execute every discovered file once and preserve assertion failures", t => {
+test("Node test partitions bound concurrent files, execute every discovered file once and preserve assertion failures", t => {
   const root = temporary(t), log = path.join(root, "executed.jsonl");
-  const files = ["one.test.mjs", "test/two.test.mjs", "test/nested/three.test.mjs", "src/four.test.mjs", "scripts/five.test.mjs"];
+  const files = ["one.test.mjs", "test/two.test.mjs", "test/nested/three.test.mjs", "src/four.test.mjs", "scripts/five.test.mjs", "six.test.mjs", "test/seven.test.mjs", "src/eight.test.mjs", "scripts/nine.test.mjs"];
   for (const file of files) {
     fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
-    fs.writeFileSync(path.join(root, file), `import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';test(${JSON.stringify(file)},()=>{assert.equal(2+3,5);fs.appendFileSync(${JSON.stringify(log)},JSON.stringify(${JSON.stringify(file)})+'\\n');});\n`);
+    fs.writeFileSync(path.join(root, file), `import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';const log=${JSON.stringify(log)},file=${JSON.stringify(file)},part=process.env.AAK_TEST_PART;const record=phase=>fs.appendFileSync(log,JSON.stringify({file,part,phase})+'\\n');test(file,async()=>{record('start');try{const deadline=Date.now()+5000;while(fs.readFileSync(log,'utf8').trim().split('\\n').map(JSON.parse).filter(event=>event.part===part&&event.phase==='start').length<2){assert.ok(Date.now()<deadline,'two scheduled test files must overlap');await new Promise(resolve=>setTimeout(resolve,10));}assert.equal(2+3,5);}finally{record('end');}});\n`);
   }
   const env = { ...process.env }; delete env.NODE_TEST_CONTEXT; // Start an independent discovery run, not an IPC child of this test file.
-  const run = part => spawnSync(process.execPath, ["--test", `--test-shard=${part}/2`], { cwd: root, env, encoding: "utf8", timeout: 10000 });
+  const run = part => spawnSync(process.execPath, ["--test", "--test-concurrency=2", `--test-shard=${part}/4`], { cwd: root, env: { ...env, AAK_TEST_PART: String(part) }, encoding: "utf8", timeout: 10000 });
   const read = () => fs.readFileSync(log, "utf8").trim().split("\n").map(line => JSON.parse(line));
   const first = run(1); assert.equal(first.status, 0, first.stderr + first.stdout);
-  const firstFiles = read(); assert.ok(firstFiles.length > 0 && firstFiles.length < files.length);
-  const second = run(2); assert.equal(second.status, 0, second.stderr + second.stdout);
-  const all = read(); assert.equal(all.length, files.length); assert.equal(new Set(all).size, files.length);
+  const firstFiles = read().filter(event => event.phase === "start"); assert.ok(firstFiles.length > 0 && firstFiles.length < files.length);
+  for (const part of [2, 3, 4]) { const next = run(part); assert.equal(next.status, 0, next.stderr + next.stdout); }
+  const events = read(), all = events.filter(event => event.phase === "start").map(event => event.file);
+  assert.equal(all.length, files.length); assert.equal(new Set(all).size, files.length);
   assert.deepEqual([...all].sort(), [...files].sort());
+  for (const part of ["1", "2", "3", "4"]) {
+    let active = 0, maximum = 0;
+    for (const event of events.filter(event => event.part === part)) { active += event.phase === "start" ? 1 : -1; maximum = Math.max(maximum, active); }
+    assert.equal(active, 0); assert.equal(maximum, 2, "the real scheduler overlaps files without exceeding its fixed limit");
+  }
   fs.writeFileSync(path.join(root, files[0]), "import test from 'node:test';import assert from 'node:assert/strict';test('required negative assertion',()=>assert.fail('preserved partition failure'));\n");
-  const negative = [run(1), run(2)];
+  const negative = [1, 2, 3, 4].map(run);
   assert.equal(negative.filter(result => result.status !== 0).length, 1, "a failure in either required partition remains a failed command");
   assert.match(negative.map(result => result.stdout + result.stderr).join("\n"), /preserved partition failure/);
 });

@@ -72,7 +72,63 @@ test("new owned checkouts retain the exact pinned verification bytes through aut
   for (const file of ["check.mjs", "package.json"]) assert.deepEqual(fs.readFileSync(path.join(workspace.execution_root, file)), fs.readFileSync(path.join(root, file)));
   assert.doesNotThrow(() => loadVerificationPolicy(workspace.execution_root));
   assert.equal(git(workspace.execution_root, "diff", "--name-only", "HEAD"), "");
+  assert.equal(git(workspace.execution_root, "status", "--porcelain=v1"), "", "trusted EOL restoration must remain clean for ordinary Git delivery and rebase");
+  fs.writeFileSync(path.join(workspace.execution_root, "check.mjs"), "process.exit(1);\n");
+  assert.match(git(workspace.execution_root, "status", "--porcelain=v1"), /M check\.mjs/, "stat invalidation cannot hide subsequent real check changes");
+  assert.throws(() => loadVerificationPolicy(workspace.execution_root), /changed|differ|drift|protected/i);
   assert.deepEqual({ staged: git(root, "diff", "--cached", "--binary"), status: git(root, "status", "--porcelain=v1"), app: fs.readFileSync(path.join(root, "app.mjs"), "utf8") }, before);
+});
+
+test("protected EOL stat refresh preserves staged work, raw dirty bytes, index flags and a foreign index lock", t => {
+  const root = pinnedEolFixture(t), workspace = prepare(root), execution = workspace.execution_root;
+  fs.writeFileSync(path.join(execution, "app.mjs"), "export const staged = true;\n"); git(execution, "add", "app.mjs");
+  fs.appendFileSync(path.join(execution, "app.mjs"), "// preserve unstaged work\n");
+  fs.writeFileSync(path.join(execution, "draft.txt"), "preserve untracked work\n");
+  fs.writeFileSync(path.join(execution, "intent.mjs"), "export const pending = true;\n"); git(execution, "add", "-N", "intent.mjs");
+  git(execution, "update-index", "--assume-unchanged", "package.json");
+  const snapshot = () => ({ entries: git(execution, "ls-files", "--stage", "-v"), staged: git(execution, "diff", "--cached", "--raw", "--no-abbrev"), diff: git(execution, "diff", "--binary"), app: fs.readFileSync(path.join(execution, "app.mjs")), intent: fs.readFileSync(path.join(execution, "intent.mjs")), draft: fs.readFileSync(path.join(execution, "draft.txt")) });
+  const before = snapshot(), index = path.resolve(execution, git(execution, "rev-parse", "--git-path", "index"));
+  const lock = `${index}.lock`; fs.writeFileSync(lock, "another Git operation owns this lock", { flag: "wx" });
+  assert.throws(() => restorePinnedVerificationEol({ originRoot: root, executionRoot: execution }), /EEXIST/);
+  assert.equal(fs.readFileSync(lock, "utf8"), "another Git operation owns this lock");
+  assert.deepEqual(snapshot(), before); fs.unlinkSync(lock);
+  const check = path.join(execution, "check.mjs"), pinned = fs.readFileSync(check);
+  fs.writeFileSync(check, pinned.toString("utf8").replaceAll("\n", "\r\n"));
+  assert.deepEqual(restorePinnedVerificationEol({ originRoot: root, executionRoot: execution }).restored_paths, ["check.mjs"]);
+  assert.deepEqual(snapshot(), before);
+  assert.deepEqual(fs.readFileSync(check), pinned);
+  assert.doesNotMatch(git(execution, "status", "--porcelain=v1"), /check\.mjs/);
+  assert.equal(fs.existsSync(lock), false);
+});
+
+test("protected EOL stat refresh rejects changing intent-to-add without publishing an index", t => {
+  const root = pinnedEolFixture(t), workspace = prepare(root), execution = workspace.execution_root;
+  git(execution, "rm", "--cached", "check.mjs"); git(execution, "add", "-N", "check.mjs");
+  const index = path.resolve(execution, git(execution, "rev-parse", "--git-path", "index"));
+  const before = fs.readFileSync(index), check = fs.readFileSync(path.join(execution, "check.mjs"));
+  assert.throws(() => restorePinnedVerificationEol({ originRoot: root, executionRoot: execution }), /changed staged work or index flags/);
+  assert.deepEqual(fs.readFileSync(index), before);
+  assert.deepEqual(fs.readFileSync(path.join(execution, "check.mjs")), check);
+  assert.equal(fs.existsSync(`${index}.lock`), false);
+});
+
+test("protected EOL stat refresh never invokes configured content filters", t => {
+  const root = pinnedEolFixture(t), workspace = prepare(root), execution = workspace.execution_root;
+  const program = path.join(execution, ".ai-agent-kit/filter.cjs"), marker = path.join(execution, ".ai-agent-kit/filter-ran");
+  fs.writeFileSync(program, "const fs=require('node:fs');fs.writeFileSync('.ai-agent-kit/filter-ran','ran');process.stdout.write(fs.readFileSync(0));\n");
+  fs.writeFileSync(path.join(execution, ".gitattributes"), "check.mjs filter=stat-fixture\napp.mjs filter=stat-fixture\n");
+  const dirtyApp = "export const userDirty = true;\n"; fs.writeFileSync(path.join(execution, "app.mjs"), dirtyApp);
+  git(root, "config", "filter.stat-fixture.clean", `"${process.execPath.replaceAll("\\", "/")}" "${program.replaceAll("\\", "/")}"`);
+  const index = path.resolve(execution, git(execution, "rev-parse", "--git-path", "index"));
+  const before = git(execution, "ls-files", "--stage", "-v");
+  const inherited = process.env.git_index_file; process.env.git_index_file = path.join(root, ".git/foreign-index");
+  try { restorePinnedVerificationEol({ originRoot: root, executionRoot: execution }); }
+  finally { if (inherited == null) delete process.env.git_index_file; else process.env.git_index_file = inherited; }
+  assert.equal(fs.existsSync(marker), false);
+  assert.equal(fs.existsSync(path.join(root, ".git/foreign-index")), false);
+  assert.equal(git(execution, "ls-files", "--stage", "-v"), before);
+  assert.equal(fs.readFileSync(path.join(execution, "app.mjs"), "utf8"), dirtyApp);
+  assert.equal(fs.existsSync(`${index}.lock`), false);
 });
 
 test("pinned EOL restoration preserves changed source and destination check behavior", t => {

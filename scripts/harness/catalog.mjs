@@ -8,7 +8,7 @@ export function loadHarnessMatrix() { return JSON.parse(fs.readFileSync(catalogF
 export function harnessCheckEvidence(decision, checkId) {
   const checks = decision.checks ?? [];
   if (checkId !== "test" || !checks.some(check => check.id.startsWith("test-shard-"))) return checks.find(check => check.id === checkId) ?? null;
-  const ids = ["test-shard-1", "test-shard-2"], partitions = checks.filter(check => check.id.startsWith("test-shard-"));
+  const ids = ["test-shard-1", "test-shard-2", "test-shard-3", "test-shard-4"], partitions = checks.filter(check => check.id.startsWith("test-shard-"));
   const complete = !checks.some(check => check.id === "test") && partitions.length === ids.length && ids.every(id => partitions.filter(check => check.id === id).length === 1);
   const evidence = ids.map(id => partitions.find(check => check.id === id));
   const passed = complete && evidence.every(check => check.required === true && check.status === "PASSED" && typeof check.receipt_hash === "string" && /^[a-f0-9]{64}$/.test(check.receipt_hash));

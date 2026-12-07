@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { spawn, spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadInstallationFiles } from '../src/assets.mjs';
 import { createTask } from '../src/governed-runtime.mjs';
 import { parseHostWorkInvocation, saveHostWorkResult, readHostWorkResult, runHostWorkJob } from '../src/host-work-bridge.mjs';
@@ -22,6 +22,7 @@ import { runManagedTask } from '../src/managed-runner.mjs';
 import { assertTaskWorkspaceTarget } from '../src/paths.mjs';
 import { inspectLanguageSupport } from '../src/language-support.mjs';
 import { startChatSession, bindChatTask, inspectChatSession, updateChatSession } from '../src/chat-session.mjs';
+import { inspectChatWorkspaceCompatibility } from '../src/chat-workspace.mjs';
 const put = (root, file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
 const runner = { run(command, args, options) {
   if (command !== 'git') return { code: 127, stdout: '', stderr: 'optional index unavailable' };
@@ -268,8 +269,8 @@ function assertRootBound(root, result, id = 'ROOT-BOUND') {
   assert.equal(result.workspace, undefined, 'root-bound workflows must not silently move into a plain Git worktree');
   assert.equal(result.coordination?.mode, 'ROOT_BOUND_TASK');
   assert.equal(result.coordination?.human_required, false);
-  assert.equal(result.routing.target, root);
-  assert.equal(result.routing.workspace_root, root);
+  assert.equal(fs.realpathSync.native(result.routing.target), fs.realpathSync.native(root));
+  assert.equal(fs.realpathSync.native(result.routing.workspace_root), fs.realpathSync.native(root));
   assert.equal(fs.existsSync(path.join(root, `.ai-agent-kit/runtime/tasks/${id}.json`)), true);
   assert.equal(fs.existsSync(path.join(root, '.ai-agent-kit/worktrees')), false);
   assert.equal(compatGit(root, ['worktree', 'list', '--porcelain']).split('\n').filter(line => line.startsWith('worktree ')).length, 1);
@@ -333,6 +334,101 @@ for (const entry of rootBoundCases) for (const transport of entry.transports ?? 
   if (entry.label.includes('metadata')) assert.equal(fs.readFileSync(path.join(root, entry.label.startsWith('native') ? '.ai-agent-kit/mendix/installation.json' : '.ai-agent-kit/mendix-migrate/installation.json'), 'utf8').includes('"schema":1'), true);
 });
 
+function configurationAlias(t, root) {
+  const alias = path.join(path.dirname(root), `aak CONFIG ALIAS ${path.basename(root)}`);
+  fs.symlinkSync(root, alias, process.platform === 'win32' ? 'junction' : 'dir');
+  t.after(() => fs.rmSync(alias, { recursive: true, force: true }));
+  assert.equal(fs.realpathSync.native(alias), fs.realpathSync.native(root));
+  return alias;
+}
+for (const transport of ['source', 'installed']) for (const kind of ['MCP argument', 'verification argument', 'quoted command flag', 'environment assignment', 'shell directory command', 'local file URL', 'path key']) test(`root-bound aliases: ${transport} preserves an owned ${kind}`, t => {
+  let config, expected;
+  const root = compatibilityFixture(t, owner => {
+    const alias = configurationAlias(t, owner);
+    put(owner, 'tools/check.mjs', 'process.exit(0);\n');
+    config = kind === 'verification argument' ? '.ai/verification.json' : '.mcp.json';
+    const argument = path.join(alias, 'tools/check.mjs');
+    const shell = kind === 'environment assignment' ? `PROJECT_ROOT="${alias}" node server.mjs` : `cd "${alias}"; node server.mjs`;
+    expected = JSON.stringify(kind === 'verification argument'
+      ? { schema_version: 1, review_required: false, checks: [{ id: 'alias-check', kind: 'test', command: process.execPath, args: [argument], parser: 'exit', required: true, commit: true, timeout_ms: 5000, tool_version: process.version }] }
+      : kind === 'path key' ? { directoryBindings: { [path.join(alias, 'tools')]: 'existing project tooling' } }
+      : { mcpServers: { project: kind === 'quoted command flag' ? { command: `node --cwd="${path.join(alias, 'tools')}" check.mjs` } : ['environment assignment', 'shell directory command'].includes(kind) ? { command: 'sh', args: ['-c', shell] } : { command: process.execPath, args: [kind === 'local file URL' ? pathToFileURL(argument).href : argument] } } });
+    put(owner, config, expected);
+  });
+  assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }).reasons, [`ABSOLUTE_ORIGIN_CONFIGURATION:${config}`]);
+  const result = compatibilityWork(root, ['--id', 'ROOT-BOUND', '--goal', 'Fix existing application output'], transport);
+  assertRootBound(root, result);
+  assert.equal(fs.readFileSync(path.join(root, config), 'utf8'), expected, 'native path resolution preserves the configured spelling and existing binding');
+});
+for (const transport of ['source', 'installed']) test(`root-bound aliases: ${transport} isolates a task with a foreign prefix-sibling configuration`, t => {
+  let foreign, original;
+  const root = compatibilityFixture(t, owner => {
+    foreign = `${owner}-foreign`;
+    t.after(() => fs.rmSync(foreign, { recursive: true, force: true }));
+    put(foreign, 'tools/server.mjs', 'process.stdin.resume();\n');
+    original = JSON.stringify({ mcpServers: { foreign: { command: process.execPath, args: [path.join(foreign, 'tools/server.mjs'), pathToFileURL(path.join(foreign, 'tools/server.mjs')).href] } }, directoryBindings: { [path.join(foreign, 'tools')]: 'foreign tooling' }, description: "A developer's notes about /usr/bin/node" });
+    put(owner, '.mcp.json', original);
+  });
+  assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: true, reasons: [] });
+  const result = compatibilityWork(root, ['--id', 'FOREIGN-CONFIG', '--goal', 'Fix existing application output'], transport);
+  assert.ok(result.workspace?.execution_root, 'foreign configuration does not bind this task to the origin checkout');
+  assert.notEqual(fs.realpathSync.native(result.workspace.execution_root), fs.realpathSync.native(root));
+  assert.equal(fs.readFileSync(path.join(root, '.mcp.json'), 'utf8'), original);
+  assert.equal(fs.readFileSync(path.join(foreign, 'tools/server.mjs'), 'utf8'), 'process.stdin.resume();\n');
+});
+test('root-bound aliases: unsupported or excessive references retain the original checkout conservatively', t => {
+  const root = compatibilityFixture(t), file = '.mcp.json';
+  for (const value of [
+    '{broken JSON',
+    JSON.stringify({ command: 'node --cwd="/unterminated command' }),
+    JSON.stringify({ command: 'file://remote-server/unsupported/configuration' }),
+    JSON.stringify({ args: Array.from({ length: 257 }, (_, index) => path.join(path.parse(root).root, `aak-foreign-reference-${index}`, 'server.mjs')) }),
+    JSON.stringify({ command: 'x'.repeat(2 * 1024 * 1024) })
+  ]) {
+    put(root, file, value);
+    assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: false, reasons: [`UNINSPECTABLE_CONFIGURATION:${file}`] });
+  }
+  put(root, '.mcp.json', JSON.stringify({ description: "A developer's ordinary configuration referencing /usr/bin/node" }));
+  assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: true, reasons: [] });
+});
+test('root-bound aliases: ordinary multiline TOML remains isolated while owned references retain their binding', t => {
+  const root = compatibilityFixture(t), alias = configurationAlias(t, root);
+  for (const quotation of ["'''", '"""']) {
+    put(root, '.codex/config.toml', `developer_instructions = ${quotation}\nA developer's notes about /usr/bin/node.\nKeep changes focused.\n${quotation}\n`);
+    assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: true, reasons: [] });
+    const argument = path.join(alias, 'tools');
+    const escaped = quotation === '"""' ? JSON.stringify(argument).slice(1, -1) : argument;
+    put(root, '.codex/config.toml', `developer_instructions = ${quotation}node --cwd="${escaped}" check.mjs${quotation}\n`);
+    assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: false, reasons: ['ABSOLUTE_ORIGIN_CONFIGURATION:.codex/config.toml'] });
+  }
+});
+test('root-bound aliases: PowerShell standard environment prefix capitalization preserves owned references', t => {
+  const root = compatibilityFixture(t), alias = configurationAlias(t, root);
+  put(root, '.mcp.json', JSON.stringify({ mcpServers: { project: { command: 'pwsh', args: ['-Command', `$Env:PROJECT_ROOT="${alias}"; node server.mjs`] } } }));
+  assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: false, reasons: ['ABSOLUTE_ORIGIN_CONFIGURATION:.mcp.json'] });
+});
+test('root-bound aliases: documented commented configuration keeps external tooling isolated and owned paths bound', t => {
+  const root = compatibilityFixture(t), alias = configurationAlias(t, root);
+  for (const file of ['.vscode/mcp.json', '.continue/config.json', '.gemini/settings.json']) {
+    const trailing = file === '.gemini/settings.json' ? '' : ',';
+    const document = args => `// Project tooling\n{ "servers": { "external": { "command": "npx", /* inline comment */ "args": [${JSON.stringify(args)}${trailing}], "url": "https://example.invalid/a//b", "note": "a \\"quoted\\" value"${trailing} }${trailing} }${trailing} }\n`;
+    put(root, file, document('external-tool'));
+    assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: true, reasons: [] }, file);
+    put(root, file, document(path.join(alias, 'tools/server.mjs')));
+    assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: false, reasons: [`ABSOLUTE_ORIGIN_CONFIGURATION:${file}`] });
+    for (const malformed of ['{,}', '{ "servers": [,] }', '{ "servers": {} /* missing comment end', '{ "servers": { "args": [1,,] } }']) {
+      put(root, file, malformed);
+      assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: false, reasons: [`UNINSPECTABLE_CONFIGURATION:${file}`] });
+    }
+    fs.unlinkSync(path.join(root, file));
+  }
+  put(root, '.gemini/settings.json', '// Comments are supported; trailing commas are not.\n{"servers":{},}');
+  assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: false, reasons: ['UNINSPECTABLE_CONFIGURATION:.gemini/settings.json'] });
+  fs.unlinkSync(path.join(root, '.gemini/settings.json'));
+  put(root, '.claude/settings.json', '// Claude requires strict JSON.\n{"servers":{}}');
+  assert.deepEqual(inspectChatWorkspaceCompatibility({ target: root }), { isolated: false, reasons: ['UNINSPECTABLE_CONFIGURATION:.claude/settings.json'] });
+});
+
 for (const transport of ['source', 'installed']) test(`root-bound compatibility: ${transport} preserves a product contract when a read-only task becomes writable`, t => {
   const root = compatibilityFixture(t);
   const initial = compatibilityWork(root, ['--id', 'PRODUCT-TASK', '--goal', 'Read-only review existing application; do not change files', '--intent', 'review'], 'source');
@@ -357,7 +453,7 @@ test('root-bound compatibility: an existing engineering task retains its origina
   const original = JSON.parse(fs.readFileSync(file, 'utf8'));
   const result = compatibilityWork(root, ['--id', 'LEGACY-TASK'], 'source');
   assert.equal(result.workspace, undefined);
-  assert.equal(result.routing.target, root);
+  assert.equal(fs.realpathSync.native(result.routing.target), fs.realpathSync.native(root));
   assert.equal(fs.existsSync(path.join(root, '.ai-agent-kit/worktrees')), false);
   assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).goal, original.goal);
 });
@@ -374,7 +470,7 @@ for (const transport of ['source', 'installed']) test(`session reuse compatibili
   assert.equal(second.workspace, undefined);
   assert.equal(second.coordination.mode, 'ROOT_BOUND_TASK');
   assert.equal(second.routing.workflow, 'product_discovery');
-  assert.equal(second.routing.target, root);
+  assert.equal(fs.realpathSync.native(second.routing.target), fs.realpathSync.native(root));
   const session = inspectChatSession({ target: root, adapter: 'codex', sessionId: 'compatibility-chat' });
   assert.equal(session.task_id, 'PRODUCT-B');
   assert.equal(session.workspace, undefined);
@@ -464,7 +560,8 @@ test('async bridge compatibility: unbound conversations cannot launch verificati
 test('async bridge compatibility: checks outlive the hook timeout and supervisor death without duplicate execution', async t => {
   const root = compatibilityFixture(t, owner => {
     const starts = path.join(owner, '.ai-agent-kit/check-starts.log');
-    put(owner, 'slow-check.mjs', `import fs from 'node:fs';fs.appendFileSync(${JSON.stringify(starts)},'started\\n');setTimeout(()=>{fs.appendFileSync(${JSON.stringify(starts)},'finished\\n');process.exit(0);},31000);\n`);
+    const pid = path.join(owner, '.ai-agent-kit/check-pid.json');
+    put(owner, 'slow-check.mjs', `import fs from 'node:fs';fs.writeFileSync(${JSON.stringify(pid)},JSON.stringify({pid:process.pid}));fs.appendFileSync(${JSON.stringify(starts)},'started\\n');setTimeout(()=>{fs.appendFileSync(${JSON.stringify(starts)},'finished\\n');process.exit(0);},31000);\n`);
     put(owner, '.ai/verification.json', JSON.stringify({ schema_version: 1, review_required: false, checks: [{ id: 'slow-regression', kind: 'test', command: process.execPath, args: ['slow-check.mjs'], parser: 'exit', required: true, commit: true, timeout_ms: 45000, tool_version: process.version }] }));
   });
   installVerificationPolicy({ target: root });
@@ -492,12 +589,22 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
   const jobs = path.join(common, 'ai-agent-kit/chat-work/jobs');
   const stateFile = () => fs.readdirSync(jobs).map(name => path.join(jobs, name, 'state.json')).find(file => JSON.parse(fs.readFileSync(file, 'utf8')).identity.argv[1] === 'sync');
   const stopOwned = () => {
-    if (!fs.existsSync(jobs)) return;
+    const stopped = [];
+    if (!fs.existsSync(jobs)) return stopped;
     for (const name of fs.readdirSync(jobs)) {
       const file = path.join(jobs, name, 'state.json'); if (!fs.existsSync(file)) continue;
       const state = JSON.parse(fs.readFileSync(file, 'utf8'));
-      for (const pid of [state.worker_pid, state.pid]) if (Number.isSafeInteger(pid)) { try { process.kill(process.platform === 'win32' ? pid : -pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; } }
+      if (state.status !== 'RUNNING') continue;
+      // Close the supervisor first so it cannot publish a result for the
+      // deliberately terminated executor. Windows also closes its child job.
+      for (const pid of [state.pid, state.worker_pid]) if (Number.isSafeInteger(pid)) { stopped.push(pid); try { process.kill(process.platform === 'win32' ? pid : -pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; } }
     }
+    return stopped;
+  };
+  const assertProcessesGone = async pids => {
+    const alive = pid => { try { process.kill(pid, 0); return true; } catch (error) { if (error.code !== 'ESRCH') throw error; return false; } };
+    for (let attempt = 0; pids.some(alive) && attempt < 100; attempt++) await new Promise(resolve => setTimeout(resolve, 50));
+    for (const pid of pids) assert.equal(alive(pid), false, `previous owned process ${pid} must be gone before retry`);
   };
   try {
     const began = Date.now();
@@ -513,10 +620,16 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     assert.equal(fs.readFileSync(marker, 'utf8'), 'started\n');
     const active = JSON.parse(fs.readFileSync(stateFile(), 'utf8'));
     assert.ok(active.worker_pid);
+    const checkPid = JSON.parse(fs.readFileSync(path.join(root, '.ai-agent-kit/check-pid.json'), 'utf8')).pid;
+    assert.ok(Number.isSafeInteger(checkPid));
     process.kill(active.pid, 'SIGKILL');
+    if (process.platform === 'win32') await assertProcessesGone([active.pid, active.worker_pid, checkPid]);
+    else { process.kill(active.worker_pid, 0); process.kill(checkPid, 0); }
     const orphanPoll = JSON.parse((await invoke()).lines.join('\n'));
     assert.equal(orphanPoll.status, 'RUNNING');
-    assert.equal(orphanPoll.job_id, running[0].job_id, 'a live check survives its supervisor without a duplicate launch');
+    if (process.platform === 'win32') assert.notEqual(orphanPoll.job_id, running[0].job_id, 'Windows retries only after the supervisor-owned child job has terminated');
+    else assert.equal(orphanPoll.job_id, running[0].job_id, 'a live check survives its supervisor without a duplicate launch');
+    const expectedJobId = orphanPoll.job_id;
     let ready;
     for (let attempt = 0; attempt < 60; attempt++) {
       const state = JSON.parse(fs.readFileSync(stateFile(), 'utf8'));
@@ -525,7 +638,7 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     }
     assert.equal(ready?.status, 'READY', JSON.stringify(ready));
     assert.ok(Date.now() - began >= 30000, 'real pinned verification ran beyond the native hook budget');
-    assert.equal(fs.readFileSync(marker, 'utf8'), 'started\nfinished\n', 'the pinned check executed once');
+    assert.equal(fs.readFileSync(marker, 'utf8'), process.platform === 'win32' ? 'started\nstarted\nfinished\n' : 'started\nfinished\n', 'only one live pinned check runs; Windows replaces its confirmed dead child once');
     // Even an unread old result remains retrievable once, as an observation.
     ready.completed_at = Date.now() - 60000;
     fs.writeFileSync(stateFile(), JSON.stringify(ready));
@@ -533,7 +646,7 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     const completedReceipt = await invoke();
     const completed = JSON.parse(completedReceipt.lines.join('\n'));
     assert.equal(completed.status, 'COMPLETED');
-    assert.equal(completed.job_id, running[0].job_id);
+    assert.equal(completed.job_id, expectedJobId);
     assert.equal(completed.observation_only, true); assert.equal(completed.source_revalidation_required, true);
     assert.equal(completed.merge_ready, undefined, 'historical completion never grants current merge readiness');
     const result = JSON.parse(fs.readFileSync(completed.result_path, 'utf8'));
@@ -541,8 +654,9 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     const fresh = JSON.parse((await invoke()).lines.join('\n'));
     assert.equal(fresh.status, 'RUNNING');
     assert.notEqual(fresh.job_id, completed.job_id, 'the next request evaluates a fresh generation');
-    stopOwned();
-    await new Promise(resolve => setTimeout(resolve, 200));
+    const stopped = stopOwned();
+    if (process.platform === 'win32') await assertProcessesGone(stopped);
+    else await new Promise(resolve => setTimeout(resolve, 200));
     const recovered = JSON.parse((await invoke()).lines.join('\n'));
     assert.equal(recovered.status, 'RUNNING');
     assert.notEqual(recovered.job_id, fresh.job_id, 'confirmed dead work is automatically restarted');

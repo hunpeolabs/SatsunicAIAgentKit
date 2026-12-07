@@ -244,6 +244,46 @@ npm run smoke:packed
   regression on local Node 20, 22 and 24. Lint, syntax and inventory passed.
   Runtime and generated runtime bytes remain unchanged from `8d141c7`; the
   native full matrix must qualify the final follow-up commit separately.
+- Run `47759847053` passed all three macOS full suites, including the repaired
+  Darwin fixture, and all six platform package smokes. Linux/Node 24 timed out
+  both test partitions at 600 seconds while their tails still showed passing
+  cases; its other 18 canonical checks passed. No assertion failure or actual
+  CPU-capacity measurement is present in that timeout log. An initial frozen
+  two-worker candidate passed all 20 local canonical checks, but its partitions
+  took 508.631 and 583.738 seconds, leaving only 16.262 seconds in the latter.
+  Four complementary built-in partitions now retain two-file concurrency and
+  require all four current receipts. Discovery, assertions, each 600-second
+  command limit and the complete 25-minute deadline remain unchanged. Capacity
+  diagnostics record the actual runner. Four partitions reduce per-command
+  exposure, not total work; their complete measured qualification is separate.
+- The same run's Windows/Node 22 full suite completed 1,096 tests in 2,534
+  seconds: 1,044 passed, 35 failed and 17 skipped. Two other Windows matrix jobs
+  were canceled afterward. The failures include real runtime portability gaps
+  as well as invalid fixture assumptions; they are not a GitHub service outage.
+- A real `core.autocrlf=true` fixture reproduced Git reporting exact restored
+  pinned LF bytes as dirty, although their canonical blob was unchanged. Owned
+  setup/preview recovery now invalidates only existing index-entry stat data
+  under Git's index lock. It requires identical staged blobs, modes, visible
+  flags and cached diffs before publication, preserving intent-to-add and
+  concurrent staged work. Origin indexes, configuration, attributes and normal
+  registered-task resumes are not modified.
+- Configuration inspection compares verified filesystem ancestry for absolute
+  paths, including aliases embedded in command arguments. Prefix lookalikes
+  remain independent. Ordinary multiline TOML and the hosts' supported JSONC
+  forms stay usable without rewriting their configuration; unsupported or
+  over-budget references retain the existing root instead of silently changing
+  execution context.
+- Receipt and coordination-state writers retain the old file while retrying
+  Windows sharing errors for at most one second. They never unlink the target;
+  exhausted publication and cleanup errors remain observable. Microsoft's
+  [file replacement guidance](https://learn.microsoft.com/en-us/windows/win32/fileio/moving-and-replacing-files)
+  describes the sharing constraints on open destination files.
+- Fixture portability repairs preserve their failure assertions: unsafe newline
+  names enter an immutable Git tree without requiring an invalid Windows file;
+  native path spellings and original checkout bytes are compared correctly;
+  installed Claude Stop uses its configured timeout; Windows supervisor death
+  requires proof that the old executor and check are gone before a replacement
+  generation is accepted. These repairs require final frozen and native checks.
 - Native Windows descendant process-tree cleanup remains outside this local
   qualification. POSIX group cleanup tests do not establish Windows Job Object
   semantics or safe cleanup after every parent/descendant failure pattern.

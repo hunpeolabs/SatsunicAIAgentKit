@@ -37,20 +37,74 @@ test("receipt TTL observes the completed read while explicit clock boundaries re
 
 for (const phase of ["before open", "after open"]) test(`receipt reader retries a genuine atomic writer ${phase}`, t => {
   const { root, file } = fixture(t), open = fs.openSync;
-  let reads = 0;
+  let reads = 0, blocked;
   fs.openSync = function(value, ...args) {
     if (value !== file) return open(value, ...args);
     reads++;
     if (reads === 1 && phase === "before open") saveHostWorkResult(root, "receipt-owner", argv, result("REPLACED"));
     const fd = open(value, ...args);
-    if (reads === 1 && phase === "after open") saveHostWorkResult(root, "receipt-owner", argv, result("REPLACED"));
+    if (reads === 1 && phase === "after open") {
+      try { saveHostWorkResult(root, "receipt-owner", argv, result("REPLACED")); }
+      catch (error) {
+        // This synchronous fixture keeps the descriptor open throughout the
+        // writer's bounded retries. Windows may deny replacement until close;
+        // both the original receipt and the later publication must stay valid.
+        if (process.platform !== "win32" || !["EPERM", "EACCES", "EBUSY"].includes(error.code)) throw error;
+        blocked = error;
+      }
+    }
     return fd;
   };
   let receipt;
   try { receipt = readHostWorkResult(root, "receipt-owner", argv); }
   finally { fs.openSync = open; }
-  assert.equal(receipt.lines[0], result("REPLACED").lines[0]);
-  assert.equal(reads, 2);
+  assert.equal(receipt.lines[0], result(blocked ? "INITIAL" : "REPLACED").lines[0]);
+  assert.equal(reads, blocked ? 1 : 2);
+  assert.deepEqual(fs.readdirSync(path.dirname(file)).filter(name => name.endsWith(".tmp")), []);
+  if (blocked) {
+    saveHostWorkResult(root, "receipt-owner", argv, result("AFTER_CLOSE"));
+    assert.equal(readHostWorkResult(root, "receipt-owner", argv).lines[0], result("AFTER_CLOSE").lines[0]);
+  }
+});
+
+test("receipt writers bound Windows sharing retries and preserve the previous receipt on failure", t => {
+  const { root, file } = fixture(t), rename = fs.renameSync;
+  const publish = (status, deps) => saveHostWorkResult(root, "receipt-owner", argv, result(status), deps);
+  const observe = () => JSON.parse(readHostWorkResult(root, "receipt-owner", argv).lines[0]).status;
+  const waits = []; let attempts = 0;
+  publish("AFTER_CONTENTION", { platform: "win32", wait: ms => waits.push(ms), renameSync: (...args) => {
+    if (++attempts < 3) throw Object.assign(new Error("reader holds destination"), { code: "EPERM" });
+    return rename(...args);
+  } });
+  assert.equal(attempts, 3); assert.deepEqual(waits, [50, 50]); assert.equal(observe(), "AFTER_CONTENTION");
+  for (const [platform, code, count] of [["win32", "EBUSY", 21], ["win32", "EIO", 1], ["linux", "EPERM", 1]]) {
+    attempts = 0; waits.length = 0;
+    const error = Object.assign(new Error("replacement denied"), { code });
+    assert.throws(() => publish("MUST_NOT_REPLACE", { platform, wait: ms => waits.push(ms), renameSync: () => { attempts++; throw error; } }), value => value === error);
+    assert.equal(attempts, count); assert.equal(waits.length, count - 1);
+    assert.equal(waits.reduce((sum, ms) => sum + ms, 0), (count - 1) * 50);
+    assert.equal(observe(), "AFTER_CONTENTION");
+    assert.deepEqual(fs.readdirSync(path.dirname(file)).filter(name => name.endsWith(".tmp")), []);
+  }
+});
+
+test("receipt publication retains both replacement and temporary-cleanup failures", t => {
+  const { root, file } = fixture(t), unlink = fs.unlinkSync;
+  const replacement = Object.assign(new Error("replacement denied"), { code: "EBUSY" });
+  const cleanup = Object.assign(new Error("temporary cleanup denied"), { code: "EACCES" });
+  let retained;
+  fs.unlinkSync = function(value, ...args) {
+    if (value.startsWith(`${file}.`) && value.endsWith(".tmp")) { retained = value; throw cleanup; }
+    return unlink(value, ...args);
+  };
+  try {
+    assert.throws(() => saveHostWorkResult(root, "receipt-owner", argv, result("MUST_NOT_REPLACE"), {
+      platform: "win32", wait: () => {}, renameSync: () => { throw replacement; }
+    }), error => error instanceof AggregateError && error.cause === replacement && error.errors[0] === replacement && error.errors[1] === cleanup);
+  } finally { fs.unlinkSync = unlink; }
+  assert.equal(readHostWorkResult(root, "receipt-owner", argv).lines[0], result("INITIAL").lines[0]);
+  assert.ok(retained && fs.existsSync(retained));
+  unlink(retained);
 });
 
 test("receipt replacement retries stop after three changing regular files", t => {

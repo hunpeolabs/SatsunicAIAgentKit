@@ -309,3 +309,36 @@ npm run smoke:packed
   owner-exit state so a later output failure cannot be overwritten as success.
   This is a test synchronization repair; runtime behavior and job budgets are
   unchanged and require qualification on the final native matrix.
+- Run `47786909811` at `002ab05` passed all 22 canonical checks on Linux/Node
+  20 and 22. Linux/Node 24 failed its aggregate 1,500-second deadline, rather
+  than an assertion or an individual 600-second command limit. Its first three
+  required test partitions passed in 350.227, 530.362 and 420.774 seconds; the
+  fourth received only 188.378 seconds before the remaining budget expired.
+  The runner reported four available/logical CPUs and the pinned two workers.
+  The diagnostic cannot claim the unexecuted checks passed.
+- The CI-only follow-up gives canonical handoff 40 minutes and aligns its Linux
+  job and harness handoff wrapper at 45 minutes. It preserves all four required
+  receipts, discovery, assertions, two workers, individual limits and execution
+  order. Reference wrappers remain at 30 minutes. Shared bounded constants,
+  execution metadata and job-specific containment guards prevent a shorter
+  outer limit from silently replacing the aggregate deadline. This adds measured
+  headroom, not a guarantee that every check can consume its individual maximum;
+  expiry still blocks incomplete work. Generic verification/model policies and
+  user authority are unchanged. The final candidate needs its own qualification.
+- The same run's macOS/Node 24 full suite passed the delayed-readiness observer
+  but failed another fixture's final cleanup with `kill EPERM`. Its finalizer
+  signaled recorded worker/supervisor groups again and could replace an earlier
+  body failure. The log therefore does not establish whether the descendant's
+  startup or exit assertions completed. Windows suites were canceled by the
+  platform matrix before reaching the async lifecycle cases, so those canceled
+  logs do not qualify the Windows replacement branch.
+- The workflow fixtures now retain a ledger per owned generation and process
+  target. Only `ESRCH` proves exit; transient `EPERM` remains pending within the
+  bounded wait, persistent denial fails, and retired identities receive no more
+  probes or signals. Cleanup deduplicates state snapshots and preserves both an
+  assertion failure and a cleanup failure. The descendant-specific cases prepare
+  their immutable preview before job admission, then observe the exact recorded
+  12-second deadline with diagnostics instead of unrelated startup polls. Their
+  real 1.5-second timeout, live-child proof, strict exit proof and no-duplicate
+  assertions remain. The preceding 31-second case still exercises cold preview
+  creation. None of these fixture changes modifies runtime cleanup authority.

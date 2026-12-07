@@ -24,6 +24,125 @@ import { inspectLanguageSupport } from '../src/language-support.mjs';
 import { startChatSession, bindChatTask, inspectChatSession, updateChatSession } from '../src/chat-session.mjs';
 import { inspectChatWorkspaceCompatibility } from '../src/chat-workspace.mjs';
 const put = (root, file, text) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), text); };
+// Keep fixture ownership across repeated state snapshots without allowing an
+// already-retired numeric process group to receive another signal.
+function ownedFixtureProcesses({ signal = (pid, value) => process.kill(pid, value), pause = ms => new Promise(resolve => setTimeout(resolve, ms)), attempts = 100, intervalMs = process.platform === 'win32' ? 50 : 20 } = {}) {
+  const records = new Map();
+  const track = (owner, pid, { group = process.platform !== 'win32', cleanup = true } = {}) => {
+    if (!Number.isSafeInteger(pid) || pid < 1) return null;
+    assert.ok(typeof owner === 'string' && owner.length > 0, 'fixture process ownership needs an exact generation or spawn identity');
+    const key = `${owner}:${group ? 'group' : 'process'}:${pid}`;
+    if (!records.has(key)) records.set(key, { owner, pid, target: group ? -pid : pid, cleanup, gone: false, terminationAttempted: false });
+    else if (cleanup) records.get(key).cleanup = true;
+    return records.get(key);
+  };
+  const observe = record => {
+    assert.ok(record, 'fixture process identifier must be valid');
+    if (record.gone) return 'GONE';
+    try { signal(record.target, 0); return 'ALIVE'; }
+    catch (error) {
+      if (error.code === 'ESRCH') { record.gone = true; return 'GONE'; }
+      // Darwin may deny a zombie-only group while its parent reaps it.
+      // Permission denial remains pending; it never proves disappearance.
+      if (error.code === 'EPERM') return 'PENDING';
+      throw error;
+    }
+  };
+  const waitExited = async (record, { attempts: probeAttempts = attempts, intervalMs: pauseMs = intervalMs } = {}) => {
+    for (let attempt = 0; attempt < probeAttempts; attempt++) {
+      if (observe(record) === 'GONE') return;
+      await pause(pauseMs);
+    }
+    assert.fail(`Owned fixture ${record.target < 0 ? 'group' : 'process'} ${record.pid} (${record.owner}) did not exit within its bounded cleanup wait; ESRCH was not observed.`);
+  };
+  const requestTermination = record => {
+    if (!record || record.gone || record.terminationAttempted || observe(record) === 'GONE') return;
+    record.terminationAttempted = true;
+    try { signal(record.target, 'SIGKILL'); }
+    catch (error) {
+      if (error.code === 'ESRCH') record.gone = true;
+      else if (error.code !== 'EPERM') throw error;
+    }
+  };
+  const stop = async (selected = [...records.values()].filter(record => record.cleanup)) => {
+    const unique = [...new Set(selected.filter(Boolean))], errors = [];
+    for (const record of unique) try { requestTermination(record); } catch (error) { errors.push(error); }
+    for (const record of unique) try { await waitExited(record); } catch (error) { errors.push(error); }
+    if (errors.length === 1) throw errors[0];
+    if (errors.length) throw new AggregateError(errors, 'Owned fixture process cleanup failed.');
+  };
+  return {
+    track, observe, waitExited, requestTermination, stop,
+    state(state) { return state ? [state.pid, state.worker_pid].map(pid => track(state.nonce, pid)).filter(Boolean) : []; },
+    async finish(primaryError, collect = () => {}) {
+      const errors = [];
+      try { collect(); } catch (error) { errors.push(error); }
+      try { await stop(); } catch (error) { errors.push(error); }
+      if (!errors.length) return;
+      const cleanupError = errors.length === 1 ? errors[0] : new AggregateError(errors, 'Owned fixture state collection and process cleanup failed.');
+      if (primaryError) throw new AggregateError([primaryError, cleanupError], 'Fixture assertion and owned process cleanup both failed.', { cause: primaryError });
+      throw cleanupError;
+    }
+  };
+}
+
+test('fixture process cleanup waits through transient EPERM, deduplicates owners and never re-signals retired groups', async () => {
+  const calls = [], exits = new Map();
+  const cleanup = ownedFixtureProcesses({ pause: async () => {}, signal(pid, value) {
+    calls.push([pid, value]);
+    const remaining = exits.get(pid);
+    if (value === 'SIGKILL') { exits.set(pid, 1); return; }
+    if (remaining === 1) { exits.set(pid, 0); throw Object.assign(new Error('Unreaped group'), { code: 'EPERM' }); }
+    if (remaining === 0) throw Object.assign(new Error('Absent group'), { code: 'ESRCH' });
+  } });
+  const first = cleanup.state({ nonce: 'first-generation', pid: 101, worker_pid: 102 });
+  assert.deepEqual(cleanup.state({ nonce: 'first-generation', pid: 101, worker_pid: 102 }), first);
+  await cleanup.stop(); await cleanup.stop();
+  assert.equal(calls.filter(([, value]) => value === 'SIGKILL').length, 2, 'each distinct owner group receives one signal despite duplicate states and repeated cleanup');
+  const beforeRetiredProbe = calls.length;
+  for (const record of first) assert.equal(cleanup.observe(record), 'GONE');
+  assert.equal(calls.length, beforeRetiredProbe, 'proven-absent groups are never probed or signaled again');
+  exits.delete(first[0].target);
+  const replacement = cleanup.track('new-generation', 101);
+  assert.notEqual(replacement, first[0], 'legitimate numeric reuse belongs to a new exact generation');
+  await cleanup.stop([replacement]);
+  assert.equal(calls.filter(([pid, value]) => pid === first[0].target && value === 'SIGKILL').length, 2, 'only the new owned generation may signal the reused identifier');
+});
+
+test('fixture process cleanup rejects persistent EPERM and preserves primary plus cleanup errors', async () => {
+  let probes = 0, signals = 0;
+  const cleanup = ownedFixtureProcesses({ pause: async () => {}, signal(_pid, value) {
+    if (value === 'SIGKILL') signals++; else probes++;
+    throw Object.assign(new Error('Permission remains denied'), { code: 'EPERM' });
+  } });
+  const record = cleanup.track('persistent-permission', 201);
+  await assert.rejects(cleanup.waitExited(record), /ESRCH was not observed/);
+  assert.equal(probes, 100); assert.equal(signals, 0, 'body exit observation cannot turn EPERM into absence or signal a process');
+  const primary = new Error('Original fixture assertion');
+  await assert.rejects(cleanup.finish(primary), error => error instanceof AggregateError && error.cause === primary && error.errors[0] === primary && /ESRCH was not observed/.test(error.errors[1].message));
+  assert.equal(signals, 1);
+  await assert.rejects(cleanup.finish(), /ESRCH was not observed/);
+  assert.equal(signals, 1, 'a failed signal is never repeated while permission-denied exit remains pending');
+});
+
+test('fixture process cleanup proves a real owned group exited after one signal and transient EPERM', { skip: process.platform === 'win32' }, async () => {
+  const worker = spawn(process.execPath, ['-e', 'setInterval(()=>{},1000)'], { detached: true, stdio: 'ignore' });
+  await new Promise((resolve, reject) => { worker.once('spawn', resolve); worker.once('error', reject); });
+  let terminationSignals = 0, transientInjected = false, primaryError;
+  const cleanup = ownedFixtureProcesses({ signal(pid, value) {
+    if (value === 'SIGKILL') terminationSignals++;
+    else if (terminationSignals && !transientInjected) { transientInjected = true; throw Object.assign(new Error('Pending group reaping'), { code: 'EPERM' }); }
+    return process.kill(pid, value);
+  } });
+  cleanup.track(`owned-spawn:${worker.pid}`, worker.pid);
+  try {
+    await cleanup.stop();
+    assert.equal(terminationSignals, 1); assert.equal(transientInjected, true);
+    assert.throws(() => process.kill(-worker.pid, 0), error => error.code === 'ESRCH');
+    await cleanup.stop(); assert.equal(terminationSignals, 1);
+  } catch (error) { primaryError = error; throw error; }
+  finally { await cleanup.finish(primaryError); }
+});
 const runner = { run(command, args, options) {
   if (command !== 'git') return { code: 127, stdout: '', stderr: 'optional index unavailable' };
   const r = spawnSync(command, args, { cwd: options.cwd, encoding: 'utf8' }); return { code: r.status, stdout: r.stdout, stderr: r.stderr };
@@ -588,24 +707,23 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
   });
   const common = compatGit(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']);
   const jobs = path.join(common, 'ai-agent-kit/chat-work/jobs');
+  const processes = ownedFixtureProcesses();
   const stateFile = () => fs.readdirSync(jobs).map(name => path.join(jobs, name, 'state.json')).find(file => JSON.parse(fs.readFileSync(file, 'utf8')).identity.argv[1] === 'sync');
-  const stopOwned = () => {
+  const collectOwned = () => {
     const stopped = [];
     if (!fs.existsSync(jobs)) return stopped;
     for (const name of fs.readdirSync(jobs)) {
       const file = path.join(jobs, name, 'state.json'); if (!fs.existsSync(file)) continue;
       const state = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (state.status !== 'RUNNING') continue;
       // Close the supervisor first so it cannot publish a result for the
       // deliberately terminated executor. Windows also closes its child job.
-      for (const pid of [state.pid, state.worker_pid]) if (Number.isSafeInteger(pid)) { stopped.push(pid); try { process.kill(process.platform === 'win32' ? pid : -pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; } }
+      stopped.push(...processes.state(state));
     }
     return stopped;
   };
-  const assertProcessesGone = async pids => {
-    const alive = pid => { try { process.kill(pid, 0); return true; } catch (error) { if (error.code !== 'ESRCH') throw error; return false; } };
-    for (let attempt = 0; pids.some(alive) && attempt < 100; attempt++) await new Promise(resolve => setTimeout(resolve, 50));
-    for (const pid of pids) assert.equal(alive(pid), false, `previous owned process ${pid} must be gone before retry`);
+  const stopOwned = async () => processes.stop(collectOwned());
+  const assertProcessesGone = async (pids, owner) => {
+    for (const pid of pids) await processes.waitExited(processes.track(owner, pid, { group: false, cleanup: false }), { attempts: 100, intervalMs: 50 });
   };
   const marker = path.join(root, '.ai-agent-kit/check-starts.log'), pidFile = path.join(root, '.ai-agent-kit/check-pid.json');
   const spawnRecords = () => fs.readFileSync(path.join(root, '.ai-agent-kit/check-spawns.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
@@ -622,7 +740,7 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     const request = read(requestFile);
     const live = pid => {
       if (!Number.isSafeInteger(pid) || pid < 1) return false;
-      try { process.kill(pid, 0); return true; } catch (error) { if (error.code === 'ESRCH') return false; if (error.code === 'EPERM') return true; throw error; }
+      return processes.observe(processes.track(nonce, pid, { group: false, cleanup: false })) !== 'GONE';
     };
     const fail = (reason, state) => {
       let spawns; try { spawns = spawnRecords(); } catch (error) { spawns = { error: error.code ?? error.message }; }
@@ -633,6 +751,7 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     const current = () => {
       const state = read(file);
       if (state.nonce !== nonce || state.key !== request.key || state.requested_at !== request.requested_at) fail('the observed job changed generation without another invocation', state);
+      processes.state(state);
       return state;
     };
     const wait = async (stage, condition, terminalAllowed = false) => {
@@ -664,14 +783,13 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
       ready: () => wait('successful verification completion', state => state.status === 'READY' && state.code === 0),
       exited: () => wait('owned verification process exit', state => {
         if (live(state.pid) || live(state.worker_pid)) return false;
-        if (process.platform !== 'win32' && Number.isSafeInteger(state.worker_pid)) {
-          try { process.kill(-state.worker_pid, 0); return false; } catch (error) { if (error.code === 'EPERM') return false; if (error.code !== 'ESRCH') throw error; }
-        }
+        for (const record of processes.state(state)) if (processes.observe(record) !== 'GONE') return false;
         if (state.status !== 'READY' || state.code !== 0) fail('the final supervisor state did not preserve successful completion', state);
         return true;
       }, true)
     };
   };
+  let primaryError;
   try {
     const began = Date.now();
     const initial = await Promise.all([invoke(), invoke()]);
@@ -689,9 +807,10 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     assert.ok(Number.isSafeInteger(checkPid));
     const expectedSpawns = [started.check];
     assert.deepEqual(spawnRecords(), expectedSpawns, 'the first generation starts exactly one actual pinned check, before any delayed marker');
-    process.kill(active.pid, 'SIGKILL');
-    if (process.platform === 'win32') await assertProcessesGone([active.pid, active.worker_pid, checkPid]);
-    else { process.kill(active.worker_pid, 0); process.kill(checkPid, 0); }
+    const supervisor = processes.track(active.nonce, active.pid, { group: false });
+    processes.requestTermination(supervisor);
+    if (process.platform === 'win32') await assertProcessesGone([active.pid, active.worker_pid, checkPid], active.nonce);
+    else { await processes.waitExited(supervisor); process.kill(active.worker_pid, 0); process.kill(checkPid, 0); }
     const orphanPoll = JSON.parse((await invoke()).lines.join('\n'));
     assert.equal(orphanPoll.status, 'RUNNING');
     if (process.platform === 'win32') assert.notEqual(orphanPoll.job_id, running[0].job_id, 'Windows retries only after the supervisor-owned child job has terminated');
@@ -730,13 +849,14 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     const fresh = JSON.parse((await invoke()).lines.join('\n'));
     assert.equal(fresh.status, 'RUNNING');
     assert.notEqual(fresh.job_id, completed.job_id, 'the next request evaluates a fresh generation');
-    const stopped = stopOwned();
-    if (process.platform === 'win32') await assertProcessesGone(stopped);
-    else await new Promise(resolve => setTimeout(resolve, 200));
+    await stopOwned();
     const recovered = JSON.parse((await invoke()).lines.join('\n'));
     assert.equal(recovered.status, 'RUNNING');
     assert.notEqual(recovered.job_id, fresh.job_id, 'confirmed dead work is automatically restarted');
-  } finally { stopOwned(); await new Promise(resolve => setTimeout(resolve, 100)); }
+  } catch (error) { primaryError = error; throw error; }
+  finally {
+    await processes.finish(primaryError, collectOwned);
+  }
 });
 
 test('async bridge compatibility: a surviving check group prevents retry after both job owners die', { skip: process.platform === 'win32' }, async t => {
@@ -756,26 +876,22 @@ test('async bridge compatibility: a surviving check group prevents retry after b
   const jobs = path.join(compatGit(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']), 'ai-agent-kit/chat-work/jobs');
   const marker = path.join(root, '.ai-agent-kit/orphan-check-starts.log');
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-  let active;
+  const processes = ownedFixtureProcesses();
+  let active, primaryError;
   try {
     const first = JSON.parse((await runHostWorkJob(request)).lines[0]);
     const file = path.join(jobs, fs.readdirSync(jobs)[0], 'state.json');
     for (let attempt = 0; !fs.existsSync(marker) && attempt < 150; attempt++) await sleep(100);
     active = JSON.parse(fs.readFileSync(file, 'utf8'));
+    processes.state(active);
     assert.ok(fs.existsSync(marker), `the pinned check starts: ${JSON.stringify(active)}`);
     const checkPid = Number(fs.readFileSync(marker, 'utf8').trim());
     assert.ok(Number.isSafeInteger(active.worker_pid));
-    process.kill(active.pid, 'SIGKILL');
+    processes.requestTermination(processes.track(active.nonce, active.pid, { group: false }));
     await sleep(100);
-    process.kill(active.worker_pid, 'SIGKILL');
+    processes.requestTermination(processes.track(active.nonce, active.worker_pid, { group: false }));
     // The group leader and supervisor are gone; their check process remains.
-    for (let attempt = 0; attempt < 50; attempt++) {
-      let ownersAlive = false;
-      for (const pid of [active.pid, active.worker_pid]) try { process.kill(pid, 0); ownersAlive = true; } catch (error) { if (error.code !== 'ESRCH') throw error; }
-      if (!ownersAlive) break;
-      await sleep(50);
-    }
-    for (const pid of [active.pid, active.worker_pid]) assert.throws(() => process.kill(pid, 0), error => error.code === 'ESRCH');
+    for (const pid of [active.pid, active.worker_pid]) await processes.waitExited(processes.track(active.nonce, pid, { group: false }), { attempts: 50, intervalMs: 50 });
     process.kill(checkPid, 0); process.kill(-active.worker_pid, 0);
     const competingSync = syncChatChanges({ target: left, left: leftWorkspace, right: rightWorkspace });
     assert.equal(competingSync.status, 'RUNNING', 'another coordination invocation cannot steal the orphan check group preview lock');
@@ -786,16 +902,16 @@ test('async bridge compatibility: a surviving check group prevents retry after b
     }
     assert.equal(fs.readFileSync(marker, 'utf8'), `${checkPid}\n`, 'polling never launches a second pinned check while the original group survives');
     assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).nonce, active.nonce);
-  } finally {
+  } catch (error) { primaryError = error; throw error; }
+  finally {
     // Kill only this fixture's recorded detached groups, including surviving
     // checks whose group leaders have already exited.
-    if (fs.existsSync(jobs)) for (const name of fs.readdirSync(jobs)) {
-      const file = path.join(jobs, name, 'state.json');
-      if (!fs.existsSync(file)) continue;
-      const state = JSON.parse(fs.readFileSync(file, 'utf8'));
-      for (const pid of [state.worker_pid, state.pid]) if (Number.isSafeInteger(pid)) try { process.kill(-pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
-    }
-    await sleep(100);
+    await processes.finish(primaryError, () => {
+      if (fs.existsSync(jobs)) for (const name of fs.readdirSync(jobs)) {
+        const file = path.join(jobs, name, 'state.json');
+        if (fs.existsSync(file)) processes.state(JSON.parse(fs.readFileSync(file, 'utf8')));
+      }
+    });
   }
 });
 
@@ -879,16 +995,22 @@ test('async bridge compatibility: an expired recorded job never kills an unmarke
   const workspace = compatibilityWork(root, ['--id', 'UNMARKED-GROUP', '--goal', 'Fix existing output'], 'source').workspace;
   const request = { root: workspace.execution_root, adapter: 'codex', sessionId: 'compatibility-chat', argv: ['chats', 'coordinate', '--id', 'UNMARKED-GROUP'] };
   const jobs = path.join(compatGit(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']), 'ai-agent-kit/chat-work/jobs');
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-  let original, unrelated;
+  const processes = ownedFixtureProcesses();
+  let original, unrelated, primaryError;
   try {
     const initial = JSON.parse((await runHostWorkJob(request)).lines[0]);
     const file = path.join(jobs, fs.readdirSync(jobs)[0], 'state.json');
     original = JSON.parse(fs.readFileSync(file, 'utf8'));
-    for (const pid of [original.worker_pid, original.pid]) if (Number.isSafeInteger(pid)) try { process.kill(-pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
-    await sleep(100);
+    processes.state(original);
+    await processes.stop();
+    const stoppedState = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(stoppedState.nonce, original.nonce, 'cleanup cannot cross the old job generation');
+    processes.state(stoppedState);
+    await processes.stop();
     const env = { ...process.env }; delete env.AAK_HOST_COORDINATION_JOB_NONCE;
     unrelated = spawn(process.execPath, ['-e', 'setTimeout(()=>{},30000)'], { env, detached: true, stdio: 'ignore' }); unrelated.unref();
+    await new Promise((resolve, reject) => { unrelated.once('spawn', resolve); unrelated.once('error', reject); });
+    processes.track(`unrelated-owned-spawn:${root}`, unrelated.pid);
     const requestedAt = Date.now() - 2000;
     const requestFile = path.join(path.dirname(file), `${original.nonce}.request.json`);
     const expired = JSON.parse(fs.readFileSync(requestFile, 'utf8'));
@@ -904,10 +1026,8 @@ test('async bridge compatibility: an expired recorded job never kills an unmarke
     assert.equal(again.job_id, initial.job_id); assert.equal(again.reason_code, 'GROUP_OWNERSHIP_UNVERIFIED');
     process.kill(unrelated.pid, 0);
     assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).group_cleanup_requested_at, undefined, 'unmarked or uninspectable groups are never killed on the strength of an old PID');
-  } finally {
-    for (const pid of [unrelated?.pid, original?.worker_pid, original?.pid]) if (Number.isSafeInteger(pid)) try { process.kill(-pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
-    await sleep(100);
-  }
+  } catch (error) { primaryError = error; throw error; }
+  finally { await processes.finish(primaryError); }
 });
 
 for (const orphanSupervisor of [false, true]) test(`async bridge compatibility: inherited check children are cleaned ${orphanSupervisor ? 'after orphan deadline without concurrent retry' : 'after the executor returns'}`, { skip: process.platform === 'win32' }, async t => {
@@ -930,26 +1050,59 @@ for (const orphanSupervisor of [false, true]) test(`async bridge compatibility: 
   const jobs = path.join(compatGit(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']), 'ai-agent-kit/chat-work/jobs');
   const starts = path.join(root, '.ai-agent-kit/descendant-check-starts.log'), childPidFile = path.join(root, '.ai-agent-kit/descendant-check.pid');
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-  const exists = pid => { try { process.kill(pid, 0); return true; } catch (error) { if (error.code === 'ESRCH') return false; throw error; } };
-  let active, file;
+  const processes = ownedFixtureProcesses();
+  let active, file, primaryError;
   try {
+    // The cold-preview path is covered by the preceding real 31-second check.
+    // This fixture isolates descendant cleanup inside the unchanged 12s job.
+    const prepared = syncChatChanges({ target: root, left: leftWorkspace, right: rightWorkspace, prepareOnly: true });
+    assert.equal(prepared.status, 'PREPARED', JSON.stringify(prepared));
+    assert.equal(prepared.local_checks.status, 'NOT_RUN'); assert.deepEqual(prepared.local_checks.checks, []);
     const initial = JSON.parse((await runHostWorkJob(request)).lines[0]);
     file = path.join(jobs, fs.readdirSync(jobs)[0], 'state.json');
-    for (let attempt = 0; !fs.existsSync(childPidFile) && attempt < 150; attempt++) await sleep(50);
-    active = JSON.parse(fs.readFileSync(file, 'utf8'));
-    assert.ok(fs.existsSync(childPidFile), `the inherited pinned child starts: ${JSON.stringify(active)}`);
-    const childPid = Number(fs.readFileSync(childPidFile, 'utf8'));
-    assert.equal(exists(childPid), true);
-    if (orphanSupervisor) process.kill(active.pid, 'SIGKILL');
-    let ready;
-    for (let attempt = 0; attempt < 100; attempt++) {
-      ready = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (ready.status === 'READY') break;
-      await sleep(100);
-    }
-    assert.equal(ready.status, 'READY', JSON.stringify(ready));
+    const nonce = initial.job_id.split(':')[1], directory = path.dirname(file);
+    const read = name => {
+      try {
+        const stat = fs.statSync(name);
+        if (!stat.isFile() || stat.size > 2 * 1024 * 1024) return { error: 'unexpected fixture observation size or type' };
+        return JSON.parse(fs.readFileSync(name, 'utf8'));
+      } catch (error) { return { error: error.code ?? error.message }; }
+    };
+    const recordedRequest = read(path.join(directory, `${nonce}.request.json`));
+    const diagnostics = reason => JSON.stringify({ reason, expected_nonce: nonce, state: read(file), request: recordedRequest, result: read(path.join(directory, `${nonce}.result.json`)), log: read(path.join(directory, `${nonce}.log.json`)), child_pid: read(childPidFile), starts: fs.existsSync(starts) ? fs.readFileSync(starts, 'utf8') : null }, null, 2);
+    const fail = reason => assert.fail(diagnostics(reason));
+    if (!/^[a-f0-9-]{36}$/.test(nonce) || recordedRequest.nonce !== nonce || recordedRequest.key !== path.basename(directory) || recordedRequest.timeout_ms !== 12000 || !Number.isSafeInteger(recordedRequest.requested_at) || recordedRequest.requested_at > Date.now() || recordedRequest.identity?.adapter !== request.adapter || recordedRequest.identity?.sessionId !== request.sessionId || JSON.stringify(recordedRequest.identity?.argv) !== JSON.stringify(request.argv) || fs.realpathSync.native(recordedRequest.identity.root) !== fs.realpathSync.native(request.root)) fail('unexpected exact recorded descendant job request');
+    const deadline = recordedRequest.requested_at + recordedRequest.timeout_ms;
+    const wait = async (stage, condition, terminalAllowed = false) => {
+      for (;;) {
+        const state = read(file);
+        if (state.nonce !== nonce || state.key !== recordedRequest.key || state.requested_at !== recordedRequest.requested_at) fail(`job changed generation before ${stage}`);
+        processes.state(state);
+        if (Date.now() >= deadline) fail(`exact 12-second job deadline elapsed before ${stage}`);
+        if (condition(state)) return state;
+        if (!terminalAllowed && state.status !== 'RUNNING') fail(`job became terminal before ${stage}`);
+        const owners = [state.pid, state.worker_pid].filter(pid => Number.isSafeInteger(pid)).map(pid => processes.track(nonce, pid, { group: false, cleanup: false }));
+        if (!terminalAllowed && owners.length && owners.every(record => processes.observe(record) === 'GONE')) fail(`both job owners died before ${stage}`);
+        await sleep(Math.min(100, Math.max(1, deadline - Date.now())));
+      }
+    };
+    let child;
+    active = await wait('the actual inherited child startup', state => {
+      if (state.status !== 'RUNNING') return false;
+      const childPid = read(childPidFile);
+      if (!Number.isSafeInteger(childPid) || childPid < 1) return false;
+      child = processes.track(nonce, childPid, { group: false, cleanup: false });
+      return processes.observe(child) === 'ALIVE';
+    });
     if (orphanSupervisor) {
-      assert.equal(exists(childPid), true, 'the timeout kills its direct command, leaving an inherited child for group recovery');
+      const supervisor = processes.track(nonce, active.pid, { group: false });
+      processes.requestTermination(supervisor);
+      try { await processes.waitExited(supervisor); }
+      catch (error) { throw new AggregateError([error, new Error(diagnostics('the intentionally terminated supervisor did not reach strict ESRCH'))], 'Orphan fixture supervisor termination failed.'); }
+    }
+    await wait('the exact job READY result', state => state.status === 'READY', true);
+    if (orphanSupervisor) {
+      assert.equal(processes.observe(child), 'ALIVE', diagnostics('the timeout must leave an actual inherited child for group recovery'));
       const completed = JSON.parse((await runHostWorkJob(request)).lines[0]);
       assert.equal(completed.status, 'COMPLETED'); assert.equal(completed.job_id, initial.job_id);
       const waiting = JSON.parse((await runHostWorkJob(request)).lines[0]);
@@ -958,24 +1111,26 @@ for (const orphanSupervisor of [false, true]) test(`async bridge compatibility: 
       assert.equal(competing.status, 'RUNNING', 'a competing sync retains the timed-out executor group preview lock');
       assert.equal(fs.readFileSync(starts, 'utf8'), 'started\n');
       let cleanup;
-      for (let attempt = 0; attempt < 40; attempt++) {
+      const cleanupDeadline = deadline + 2000;
+      while (Date.now() < cleanupDeadline) {
         cleanup = JSON.parse((await runHostWorkJob(request)).lines[0]);
         if (cleanup.result_summary?.reported_status === 'TIME_BUDGET_EXHAUSTED') break;
-        await sleep(200);
+        await sleep(Math.min(200, Math.max(1, cleanupDeadline - Date.now())));
       }
-      assert.equal(cleanup.result_summary?.reported_status, 'TIME_BUDGET_EXHAUSTED');
+      assert.equal(cleanup?.result_summary?.reported_status, 'TIME_BUDGET_EXHAUSTED', diagnostics('bounded orphan polling did not report the exact expired job budget'));
       assert.equal(cleanup.observation_only, true); assert.equal(cleanup.source_revalidation_required, true);
     }
-    for (let attempt = 0; exists(childPid) && attempt < 100; attempt++) await sleep(20);
-    assert.equal(exists(childPid), false, 'the existing supervisor or bounded orphan poll cleans the inherited process group');
+    try { await processes.waitExited(child); }
+    catch (error) { throw new AggregateError([error, new Error(diagnostics('the inherited child did not reach strict ESRCH after runtime group cleanup'))], 'Descendant cleanup assertion failed.'); }
     assert.equal(fs.readFileSync(starts, 'utf8'), 'started\n', 'cleanup does not execute the check again');
     const recorded = JSON.parse(fs.readFileSync(file, 'utf8'));
     const budget = JSON.parse(fs.readFileSync(path.join(path.dirname(file), `${recorded.nonce}.request.json`), 'utf8'));
     assert.equal(budget.timeout_ms, 12000, 'cleanup uses the validated project wall budget');
-  } finally {
-    const states = [active];
-    if (file && fs.existsSync(file)) states.push(JSON.parse(fs.readFileSync(file, 'utf8')));
-    for (const state of states.filter(Boolean)) for (const pid of [state.worker_pid, state.pid]) if (Number.isSafeInteger(pid)) try { process.kill(-pid, 'SIGKILL'); } catch (error) { if (error.code !== 'ESRCH') throw error; }
-    await sleep(100);
+  } catch (error) { primaryError = error; throw error; }
+  finally {
+    await processes.finish(primaryError, () => {
+      processes.state(active);
+      if (file && fs.existsSync(file)) processes.state(JSON.parse(fs.readFileSync(file, 'utf8')));
+    });
   }
 });

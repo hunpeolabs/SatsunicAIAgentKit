@@ -2,7 +2,7 @@
 
 The source of truth for coverage obligations is
 [`scripts/harness/matrix.json`](../scripts/harness/matrix.json). It currently maps
-all 71 JavaScript test files and defines 59 rows overall.
+all 72 JavaScript test files and defines 59 rows overall.
 It is a coverage inventory, not a claim of exhaustive correctness or an approval
 store. New test files, missing files, duplicate ownership, omitted registered hosts
 and omitted declared platform cells fail `harness:inventory`, a required CI stage.

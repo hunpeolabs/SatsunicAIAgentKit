@@ -87,13 +87,13 @@ async function setupUnlocked(options, deps) {
   if (!options.repository && !ignore.split(/\r?\n/).includes(".ai-agent-kit/mendix/")) files.set(".gitignore", `${ignore.trimEnd()}\n\n# AI Agent Kit Mendix: machine-local runtime and recovery copies\n.ai-agent-kit/mendix/\n`);
   progress(5, "Installing scoped Mendix guidance and a persistent local runtime...");
   const owned = new Map();
-  for (const name of ["project.mjs", "tools.mjs", "bridge.mjs", "changes.mjs", "read-context.mjs", "diagnostics.mjs", "intent.mjs", "toolchain.json"]) owned.set(`.ai-agent-kit/mendix/runtime/${name}`, fs.readFileSync(path.join(RUNTIME_DIRECTORY, name), "utf8"));
+  for (const name of ["project.mjs", "tools.mjs", "install-io.mjs", "bridge.mjs", "changes.mjs", "read-context.mjs", "diagnostics.mjs", "intent.mjs", "toolchain.json"]) owned.set(`.ai-agent-kit/mendix/runtime/${name}`, fs.readFileSync(path.join(RUNTIME_DIRECTORY, name), "utf8"));
   for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const rel of resources) {
     const text = fs.readFileSync(path.join(ASSET_ROOT, skill, rel), "utf8");
     for (const dir of [".ai/skills-src", ...selectedSkillRoots(adapters)]) owned.set(`${dir}/${skill}/${rel}`, text);
   }
   for (const name of MENDIX_RULES) owned.set(`.ai/rules/${name}`, fs.readFileSync(path.join(ASSET_ROOT, name), "utf8"));
-  const runtimeBundle = persistRuntimeBundle(root);
+  const runtimeBundle = persistRuntimeBundle(root, undefined, { io });
   verifyRuntimeBundle(root, runtimeBundle);
   const runtimeImport = `../runtimes/${runtimeBundle.id}/src/`;
   const binding = fs.readFileSync(path.join(RUNTIME_DIRECTORY, "binding-template.mjs"), "utf8")

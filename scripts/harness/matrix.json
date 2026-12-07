@@ -82,6 +82,7 @@
       "check_id": "test",
       "files": [
         "test/mendix.test.mjs",
+        "test/mendix-install-recovery.test.mjs",
         "test/mendix-workflow.test.mjs",
         "test/mendix-migrate.test.mjs",
         "test/mendix-migration-analysis.test.mjs",

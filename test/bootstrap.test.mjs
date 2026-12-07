@@ -983,6 +983,68 @@ test("failure rolls back generated AI configuration and preserves diagnostics", 
   assert.equal(fs.existsSync(path.join(root, ".ai-agent-kit", "transactions")), true);
 });
 
+test("Mendix download failures retain structured cause and preserve the existing installation", async t => {
+  const root = fs.realpathSync(makeRepo("mendix-download-report")), transactionId = "20261207T000001Z-download";
+  t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+  fs.writeFileSync(path.join(root, "App.mpr"), "original model");
+  await runBootstrap(root, { options: { agents: "codex" } });
+  const paths = ["App.mpr", "AGENTS.md", ".codex/config.toml", ".ai-agent-kit/installation.json"], before = snapshotFiles(root, paths);
+  const logs = []; let requests = 0;
+  await assert.rejects(bootstrap({ target: root, agents: "codex", mendix: true, nonInteractive: true, yes: true }, {
+    runner: createMockRunner(), transactionId, io: { log: value => logs.push(value) }, mendix: {
+      cacheRoot: path.join(root, "tool-cache"), wait: async () => {},
+      fetcher: async () => { requests++; throw new DOMException("The operation was aborted due to timeout", "TimeoutError"); },
+      execute() { assert.fail("unverified binary must not execute"); }
+    }
+  }), /mxcli download failed/);
+  assert.equal(requests, 3); assert.deepEqual(snapshotFiles(root, paths), before);
+  const report = JSON.parse(fs.readFileSync(path.join(root, ".ai-agent-kit/transactions", transactionId, "report.json")));
+  assert.equal(report.failure.code, "MENDIX_DOWNLOAD_FAILED"); assert.equal(report.failure.cause.name, "TimeoutError");
+  assert.equal(report.failure.details.attempts, 3); assert.equal(report.failure.details.operation, "mxcli-download");
+  assert.deepEqual(report.conflicts, []); assert.equal(report.resolutionFile, undefined);
+  assert.match(logs.join("\n"), /retry the same installation command/); assert.doesNotMatch(logs.join("\n"), /resolve the saved conflict evidence/);
+});
+
+test("Mendix runtime rename failures report filesystem cause without inventing merge conflicts", async t => {
+  const root = fs.realpathSync(makeRepo("mendix-rename-report")), transactionId = "20261207T000002Z-rename";
+  t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+  fs.writeFileSync(path.join(root, "App.mpr"), "original model");
+  await runBootstrap(root, { options: { agents: "codex" } });
+  const paths = ["App.mpr", "AGENTS.md", ".codex/config.toml", ".ai-agent-kit/installation.json"], before = snapshotFiles(root, paths), logs = [];
+  const rename = fs.renameSync;
+  t.mock.method(fs, "renameSync", (from, to) => {
+    if (path.basename(from).startsWith(".stage-") && path.dirname(from) === path.join(root, ".ai-agent-kit/mendix/runtimes")) throw Object.assign(new Error("EPERM: operation not permitted, rename"), { code: "EPERM", syscall: "rename", path: from, dest: to });
+    return rename(from, to);
+  });
+  await assert.rejects(bootstrap({ target: root, agents: "codex", mendix: true, nonInteractive: true, yes: true }, {
+    runner: createMockRunner(), transactionId, io: { log: value => logs.push(value) }, mendix: {
+      provisionMxcli: async () => ({ path: "fixture-mxcli", version: "v0.35.0" }),
+      provisionValidator: async () => ({ status: "UNAVAILABLE", writeReady: false }),
+      execute: async (_file, args) => ({ code: 0, stderr: "", stdout: args.includes("STATUS") ? "Mendix Version: 9.24.30.51827\nMPR Format: v1\n" : "[]" })
+    }
+  }), /runtime activation failed/);
+  assert.deepEqual(snapshotFiles(root, paths), before);
+  const report = JSON.parse(fs.readFileSync(path.join(root, ".ai-agent-kit/transactions", transactionId, "report.json")));
+  assert.equal(report.failure.code, "MENDIX_RUNTIME_ACTIVATION_FAILED"); assert.equal(report.failure.cause.code, "EPERM"); assert.equal(report.failure.cause.syscall, "rename");
+  assert.equal(report.failure.details.operation, "runtime-activation"); assert.match(report.failure.details.dest, /runtimes/);
+  assert.deepEqual(report.conflicts, []); assert.doesNotMatch(logs.join("\n"), /resolve the saved conflict evidence/);
+  assert.equal(fs.existsSync(path.join(root, ".ai-agent-kit/mendix/installation.json")), false);
+  t.mock.restoreAll();
+});
+
+test("bootstrap still emits conflict-resolution instructions when actual merge evidence exists", async t => {
+  const root = makeRepo("real-conflict-report"), transactionId = "20261207T000003Z-conflict", logs = [];
+  t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+  const file = path.join(root, ".ai/core/mission.md"); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, "Owner's custom mission.\n");
+  await assert.rejects(bootstrap({ target: root, agents: "codex", nonInteractive: true, yes: true }, {
+    runner: createMockRunner(), transactionId, io: { log: value => logs.push(value) }
+  }), /Bootstrap validation failed/);
+  const report = JSON.parse(fs.readFileSync(path.join(root, ".ai-agent-kit/transactions", transactionId, "report.json")));
+  assert.ok(report.mergeConflicts.length); assert.ok(fs.existsSync(path.join(root, report.resolutionFile)));
+  assert.match(logs.join("\n"), /resolve the saved conflict evidence/);
+  assert.equal(fs.readFileSync(file, "utf8"), "Owner's custom mission.\n");
+});
+
 test("runner blocks forbidden Git and remote API operations", () => {
   assert.throws(() => assertAllowedCommand("git", ["add", "."]), /Forbidden Git operation/);
   assert.throws(() => assertAllowedCommand("git", ["commit", "-m", "x"]), /Forbidden Git operation/);

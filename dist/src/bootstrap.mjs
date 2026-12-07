@@ -388,12 +388,19 @@ No source-control history or branches were changed.`);
     return { status: alreadyCurrent ? "already-current" : "success", root, detection, transaction, toolStatus: finalToolStatus };
   } catch (error) {
     if (!options.dryRun) {
-      transaction.failure = { step, message: error.message };
+      transaction.failure = { step, message: error.message, code: error.code, details: error.details, cleanup: error.cleanup };
+      if (error.cause) transaction.failure.cause = {
+        name: error.cause.name, message: error.cause.message, code: error.cause.code ?? error.cause.cause?.code,
+        syscall: error.cause.syscall, path: error.cause.path, dest: error.cause.dest
+      };
       rollback(root, transaction);
       saveMergeConflicts(root, transaction);
       writeTransactionReport(transaction);
     }
-    io.log(`[${step}/7] FAILED — ${error.message}\nInstallation file changes rolled back. Keep the existing kit; do not delete it. Ask your agent to resolve the saved conflict evidence and retry the upgrade.${transaction.resolutionFile ? `\nResolution file: ${transaction.resolutionFile}` : ""}\nReport: ${path.join(transaction.txRoot, "report.json")}`);
+    const recovery = transaction.resolutionFile
+      ? `Ask your agent to resolve the saved conflict evidence and retry the upgrade.\nResolution file: ${transaction.resolutionFile}`
+      : "Review the reported failure and retry the same installation command.";
+    io.log(`[${step}/7] FAILED — ${error.message}\nInstallation file changes rolled back. Keep the existing kit; do not delete it. ${recovery}\nReport: ${path.join(transaction.txRoot, "report.json")}`);
     throw error;
   }
 }

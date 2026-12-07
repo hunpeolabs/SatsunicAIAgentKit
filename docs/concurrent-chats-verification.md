@@ -342,3 +342,12 @@ npm run smoke:packed
   real 1.5-second timeout, live-child proof, strict exit proof and no-duplicate
   assertions remain. The preceding 31-second case still exercises cold preview
   creation. None of these fixture changes modifies runtime cleanup authority.
+- Run `47796631801` at `b740089` completed all 1,125 macOS/Node 24 tests:
+  1,099 passed, 25 were platform skips, and one publication-fixture test failed.
+  All ten selected cleanup/async cases passed, including both descendant cases.
+  The failing fixture copied the workflow contract without its new budget
+  module; a local reproduction confirmed `ERR_MODULE_NOT_FOUND` before any
+  publication assertion ran. The follow-up copies the complete dependency,
+  reports subprocess diagnostics, and requires every weakened-publication
+  mutation to fail through an assertion. It changes no publication authority
+  or runtime behavior. The final commit still requires its own native matrix.

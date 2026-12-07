@@ -41,6 +41,17 @@ export function assertWorkflowContract(root) {
   const platformJob = verify.match(/(?:^|\n)  platform:\n([\s\S]*?)(?=\n  [a-z][a-z0-9-]*:\n|$)/)?.[1] ?? "";
   const platformTimeout = platformJob.match(/^    timeout-minutes: (.+)$/m)?.[1];
   assert.equal(platformTimeout, "${{ needs.plan.outputs.full == 'true' && " + CI_PLATFORM_FULL_TIMEOUT_MINUTES + " || " + CI_PLATFORM_FOCUSED_TIMEOUT_MINUTES + " }}", "The platform job must retain its exact full and focused outer budgets.");
+  const platformSteps = platformJob.split("\n      - ").slice(1);
+  const namedStep = name => platformSteps.findIndex(step => step.startsWith(`name: ${name}\n`));
+  const preflightIndex = namedStep("Native lifecycle preflight"), smokeIndex = namedStep("Test packaged installation before the long test suite"), fullIndex = namedStep("Full platform suite for release qualification");
+  const preflightCommand = "node --test --test-name-pattern='fixture process cleanup|bridge filesystem aliases admit|coordination CLI compatibility' test/workflow-integration-review.test.mjs";
+  assert.equal(platformSteps.filter(step => step.startsWith("name: Native lifecycle preflight\n")).length, 1, "The platform job must own exactly one native lifecycle preflight.");
+  assert.equal(platformSteps[preflightIndex].trimEnd(), ["name: Native lifecycle preflight", "        if: needs.plan.outputs.full == 'true'", "        timeout-minutes: 5", `        run: ${preflightCommand}`].join("\n"), "Native lifecycle preflight must retain its exact families, file, full-only condition and five-minute limit without bypasses.");
+  const installIndex = platformSteps.findIndex(step => step.split("\n")[0] === "run: npm ci --no-audit --no-fund"), capacityIndex = namedStep("Record native platform execution environment");
+  assert.ok(installIndex >= 0 && capacityIndex > installIndex && preflightIndex > capacityIndex && smokeIndex > preflightIndex && fullIndex > smokeIndex, "Native lifecycle preflight must follow installation/capacity telemetry and precede packed smoke and the full platform suite.");
+  assert.match(platformSteps[smokeIndex], /^        run: npm run smoke:packed$/m, "Native lifecycle preflight must retain packed smoke.");
+  assert.match(platformSteps[fullIndex], /^        if: needs.plan.outputs.full == 'true'\n        run: npm test$/m, "Native lifecycle preflight must retain the unchanged full-only npm test command.");
+  assert.doesNotMatch(platformJob, /--test-force-exit/, "Native lifecycle checks must observe real process exit.");
   assert.match(verify, /Baseline verification script changed/);
   assert.match(verify, /node scripts\/freeze-release-candidate.mjs/);
   assert.match(verify, /assertFrozenArchive/);

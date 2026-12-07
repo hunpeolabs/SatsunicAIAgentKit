@@ -116,6 +116,25 @@ the archive gates remain unchanged. The shared CI constants and job-specific
 contract reject missing, shorter or longer full limits and altered focused
 limits; they do not change generic verification or model execution policy.
 
+Full native platform jobs also run a five-minute lifecycle preflight after
+dependency installation and capacity telemetry, before packed smoke:
+
+```sh
+node --test --test-name-pattern='fixture process cleanup|bridge filesystem aliases admit|coordination CLI compatibility' test/workflow-integration-review.test.mjs
+```
+
+Two Windows runs exposed fixture process cleanup failures only after roughly
+62 and 74 minutes of setup, smoke and source tests. The preflight gives these
+three lifecycle families early native feedback. It remains inside the existing
+90-minute full-job budget and does not run in the 25-minute focused job. Packed
+smoke and the subsequent unfiltered `npm test` still run unchanged; the complete
+suite retains these lifecycle tests as well. The workflow contract requires the
+exact selection, file, full-only condition, five-minute step limit and ordering
+within the platform job. Source-backed tests also require a real test name in
+each family, so renaming away a family cannot turn the preflight into an empty
+successful selection. No retry or forced process exit converts a failure into a
+pass.
+
 The reusable gate requires every expected job result, including explicitly
 planned skips, and rejects missing, failed, cancelled or unexpectedly skipped
 jobs. PR/merge-queue runs expose the target-specific gate described above; main pushes

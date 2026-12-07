@@ -101,6 +101,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Record native platform execution environment
         run: node -e "const os=require('node:os');console.log(JSON.stringify({event:'platform_execution_environment',node:process.version,uv:process.versions.uv,platform:os.platform(),release:os.release(),architecture:os.arch(),available_parallelism:os.availableParallelism(),logical_cpus:os.cpus().length}))"
+      - name: Native lifecycle preflight
+        if: needs.plan.outputs.full == 'true'
+        timeout-minutes: 5
+        run: node --test --test-name-pattern='fixture process cleanup|bridge filesystem aliases admit|coordination CLI compatibility' test/workflow-integration-review.test.mjs
       - name: Test packaged installation before the long test suite
         run: npm run smoke:packed
       - name: Full platform suite for release qualification

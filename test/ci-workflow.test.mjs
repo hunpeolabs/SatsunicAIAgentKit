@@ -175,6 +175,46 @@ test("native platform capacity is logged with builtins before packed smoke and t
   assert.doesNotMatch(platform, /--test-concurrency|--test-shard|continue-on-error/);
 });
 
+test("native lifecycle preflight cannot lose families, full-only gating or its own platform ordering", t => {
+  const root = temporary(t); fs.cpSync(path.join(source, ".github/workflows"), path.join(root, ".github/workflows"), { recursive: true });
+  const file = path.join(root, ".github/workflows/verify.yml"), original = fs.readFileSync(file, "utf8");
+  const platform = original.split("\n  platform:\n")[1].split("\n  references:\n")[0];
+  const preflight = platform.match(/      - name: Native lifecycle preflight\n[\s\S]*?(?=\n      - |$)/)?.[0];
+  assert.ok(preflight); assert.doesNotThrow(() => assertWorkflowContract(root));
+  const moved = platform.replace(preflight + "\n", "").replace("        run: npm run smoke:packed", "        run: npm run smoke:packed\n" + preflight);
+  const borrowed = original.replace(platform, platform.replace(preflight + "\n", "")).replace("      - name: Run every canonical handoff check once on this runtime", preflight + "\n      - name: Run every canonical handoff check once on this runtime");
+  const mutations = [
+    ["removed", original.replace(preflight + "\n", "")],
+    ["wrong file", original.replace(preflight, preflight.replace("test/workflow-integration-review.test.mjs", "test/ci-workflow.test.mjs"))],
+    ...["fixture process cleanup|", "|bridge filesystem aliases admit", "|coordination CLI compatibility"].map(family => ["omitted " + family, original.replace(preflight, preflight.replace(family, ""))]),
+    ["wrong condition", original.replace(preflight, preflight.replace("full == 'true'", "full != 'true'"))],
+    ["missing condition", original.replace(preflight, preflight.replace("        if: needs.plan.outputs.full == 'true'\n", ""))],
+    ...["", "        timeout-minutes: 4", "        timeout-minutes: 6"].map(timeout => ["wrong timeout " + timeout, original.replace(preflight, preflight.replace("        timeout-minutes: 5", timeout))]),
+    ["after smoke", original.replace(platform, moved)],
+    ["borrowed from validate", borrowed],
+    ["ignored failure", original.replace(preflight, preflight + "\n        continue-on-error: true")],
+    ["retried command", original.replace(preflight, preflight.replace("run: node --test", "run: node --test || node --test"))],
+    ["forced exit", original.replace(preflight, preflight.replace("node --test ", "node --test --test-force-exit "))],
+    ["filtered full suite", original.replace("        run: npm test\n", "        run: npm test -- --test-name-pattern=fixture\n")]
+  ];
+  for (const [name, changed] of mutations) {
+    assert.notEqual(changed, original, name); fs.writeFileSync(file, changed);
+    assert.throws(() => assertWorkflowContract(root), error => { assert.equal(error.name, "AssertionError", name); return true; }, name);
+  }
+});
+
+test("native lifecycle preflight selects real test names in all three families", () => {
+  const verify = fs.readFileSync(path.join(source, ".github/workflows/verify.yml"), "utf8"), platform = verify.split("\n  platform:\n")[1].split("\n  references:\n")[0];
+  const command = platform.match(/^        run: node --test --test-name-pattern='([^']+)' (test\/workflow-integration-review\.test\.mjs)$/m);
+  assert.ok(command, "the quoted pattern remains one literal argument in Bash and PowerShell");
+  const families = command[1].split("|");
+  assert.deepEqual(families, ["fixture process cleanup", "bridge filesystem aliases admit", "coordination CLI compatibility"]);
+  const actual = fs.readFileSync(path.join(source, command[2]), "utf8");
+  const names = [...actual.matchAll(/\btest\(\s*(['"])([^'"\n]+)\1/g)].map(match => match[2]);
+  for (const family of families) assert.ok(names.some(name => new RegExp(family).test(name)), `preflight must select a real ${family} test`);
+  assert.ok(names.some(name => !new RegExp(command[1]).test(name)), "preflight selection remains distinct from full test discovery");
+});
+
 test("packed-smoke module import accepts paths with spaces and URL metacharacters", t => {
   const root = temporary(t), file = path.join(root, "quality # percent %.mjs"); fs.writeFileSync(file, "export const value = 42;");
   // Execute the same file-URL conversion in a real subprocess. The Windows CI

@@ -37,6 +37,59 @@ function fixture(t, maximum = 35, review = false, check = {}) {
 function sourceState(options) {
   return { refs: git(options.target, "show-ref"), worktrees: [options.left, options.right].map(workspace => ({ head: git(workspace.execution_root, "rev-parse", "HEAD"), diff: git(workspace.execution_root, "diff", "--binary", "HEAD"), staged: git(workspace.execution_root, "diff", "--cached", "--binary"), file: fs.readFileSync(path.join(workspace.execution_root, "app.mjs"), "utf8") })) };
 }
+async function assertGroupExited(pid, probe = (value, signal) => process.kill(value, signal)) {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    try { probe(-pid, 0); }
+    catch (error) {
+      if (error.code === "ESRCH") return;
+      // Darwin can report EPERM for an unreaped zombie-only group. It still
+      // exists; wait for reaping without treating a permission error as gone.
+      if (error.code !== "EPERM") throw error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+  assert.fail("The fixture process group did not exit within its bounded cleanup wait.");
+}
+
+test("owned group cleanup waits through transient EPERM and rejects persistent EPERM", { skip: process.platform === "win32" }, async () => {
+  for (const persistent of [false, true]) {
+    const worker = spawn(process.execPath, ["-e", "setInterval(()=>{},1000)"], { detached: true, stdio: "ignore" });
+    await new Promise((resolve, reject) => { worker.once("spawn", resolve); worker.once("error", reject); });
+    let groupGone = false, terminationSent = false, probes = 0, signals = 0, primaryError;
+    const signalGroup = signal => {
+      try { return process.kill(-worker.pid, signal); }
+      catch (error) { if (error.code === "ESRCH") groupGone = true; throw error; }
+    };
+    try {
+      signalGroup(0);
+      if (!persistent) { signalGroup("SIGKILL"); terminationSent = true; signals++; }
+      const observe = (pid, signal) => {
+        assert.equal(pid, -worker.pid); assert.equal(signal, 0); probes++;
+        if (persistent || probes === 1) throw Object.assign(new Error("Group still exists but is not signalable"), { code: "EPERM" });
+        return signalGroup(signal);
+      };
+      if (persistent) {
+        await assert.rejects(assertGroupExited(worker.pid, observe), /did not exit within its bounded cleanup wait/);
+        process.kill(worker.pid, 0);
+        assert.equal(probes, 100); assert.equal(signals, 0, "permission-denied observations never signal or classify a live group as gone");
+      } else {
+        await assertGroupExited(worker.pid, observe);
+        assert.ok(probes >= 2); assert.equal(signals, 1, "a transient permission error never causes a second termination signal");
+      }
+    } catch (error) {
+      primaryError = error;
+      throw error;
+    } finally {
+      try {
+        if (!groupGone && !terminationSent) try { signalGroup("SIGKILL"); } catch (error) { if (error.code !== "ESRCH") throw error; }
+        if (!groupGone) await assertGroupExited(worker.pid, (_pid, signal) => signalGroup(signal));
+      } catch (error) {
+        if (primaryError) throw new AggregateError([primaryError, error], "Owned group assertion and cleanup both failed.");
+        throw error;
+      }
+    }
+  }
+});
 
 test("compatible same-file changes receive real combined checks in an owned detached preview", t => {
   const options = fixture(t, 35, true), before = sourceState(options);
@@ -257,7 +310,11 @@ for (const storageFailure of [true, false]) test(`grouped preview ownership surv
   const script = `import{syncChatChanges}from ${JSON.stringify(moduleUrl)};console.log(JSON.stringify(syncChatChanges(${JSON.stringify(options)})));`;
   const worker = spawn(process.execPath, ["--input-type=module", "-e", script], { cwd: options.target, detached: true, stdio: ["ignore", "pipe", "pipe"] });
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-  let groupGone = false;
+  let groupGone = false, terminationSent = false, primaryError;
+  const signalGroup = signal => {
+    try { return process.kill(-worker.pid, signal); }
+    catch (error) { if (error.code === "ESRCH") groupGone = true; throw error; }
+  };
   try {
     const result = await new Promise((resolve, reject) => {
       let stdout = "", stderr = "";
@@ -271,7 +328,7 @@ for (const storageFailure of [true, false]) test(`grouped preview ownership surv
       assert.equal(result.local_checks.checks[0].status, "NOT_RUN", "the exception occurred before a TOOL_ERROR receipt could be published");
     }
     const childPid = Number(fs.readFileSync(path.join(result.preview_root, ".ai-agent-kit/group-child.pid"), "utf8"));
-    process.kill(childPid, 0); process.kill(-worker.pid, 0);
+    process.kill(childPid, 0); signalGroup(0);
     assert.throws(() => process.kill(worker.pid, 0), error => error.code === "ESRCH", "the verification group leader has exited");
     const common = git(options.target, "rev-parse", "--path-format=absolute", "--git-common-dir");
     const lockFile = path.join(common, "ai-agent-kit/chat-sync", `${result.preview_fingerprint}.json.lock`);
@@ -280,12 +337,9 @@ for (const storageFailure of [true, false]) test(`grouped preview ownership surv
     assert.equal(syncChatChanges(options).status, "RUNNING", "competing coordination cannot steal the live descendant group preview");
     assert.equal(fs.readFileSync(lockFile, "utf8"), lock);
     assert.equal(fs.readFileSync(path.join(result.preview_root, ".ai-agent-kit/group-check-starts.log"), "utf8"), "started\n");
-    process.kill(-worker.pid, "SIGKILL");
-    for (let attempt = 0; attempt < 100; attempt++) {
-      try { process.kill(-worker.pid, 0); } catch (error) { if (error.code === "ESRCH") break; throw error; }
-      await sleep(20);
-    }
-    assert.throws(() => process.kill(-worker.pid, 0), error => error.code === "ESRCH");
+    signalGroup("SIGKILL");
+    terminationSent = true;
+    await assertGroupExited(worker.pid, (_pid, signal) => signalGroup(signal));
     groupGone = true;
     const recovered = syncChatChanges({ ...options, ...(storageFailure ? { prepareOnly: true } : {}) });
     assert.equal(recovered.status, storageFailure ? "PREPARED" : "SYNCED", JSON.stringify(recovered.local_checks));
@@ -294,10 +348,18 @@ for (const storageFailure of [true, false]) test(`grouped preview ownership surv
       assert.equal(controlEvents(options.target, "verification.run").filter(event => event.task_id === result.verification_task_id).length, 1);
     }
     assert.equal(fs.readFileSync(path.join(result.preview_root, ".ai-agent-kit/group-check-starts.log"), "utf8"), "started\n", "lock recovery does not execute another check");
+  } catch (error) {
+    primaryError = error;
+    throw error;
   } finally {
     // An observed-dead numeric group may be reused. Never signal it again;
-    // permission failures while cleaning an unconfirmed group remain errors.
-    if (!groupGone) try { process.kill(-worker.pid, "SIGKILL"); } catch (error) { if (error.code !== "ESRCH") throw error; }
+    // a successful termination request also needs no repeat while reaping.
+    if (!groupGone && !terminationSent) try { signalGroup("SIGKILL"); } catch (error) {
+      if (error.code !== "ESRCH") {
+        if (primaryError) throw new AggregateError([primaryError, error], "Grouped preview assertion and cleanup both failed.");
+        throw error;
+      }
+    }
     await sleep(100);
   }
 });

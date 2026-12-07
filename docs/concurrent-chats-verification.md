@@ -225,6 +225,25 @@ npm run smoke:packed
 - The repair inventory maps 71 test files to the same 59 obligations. Receipt
   race regressions also passed on local Node 20, 22 and 24; these local runtime
   checks do not substitute for native Linux or Windows execution.
+- Run `47754721048` at repair commit `8d141c7` passed all three Linux canonical
+  jobs, six installed-package smokes, three frozen-archive smokes, reference
+  workloads and both native SVN jobs. macOS/Node 22's full suite passed;
+  macOS/Node 24's full suite had one cleanup failure among 1,095 tests, with
+  1,069 passed and 25 skipped. Four matrix cancellations and two downstream
+  gate failures followed; those are not six additional source failures.
+- A native Darwin reproduction confirmed that a zombie-only group can report
+  `EPERM` before reaping, then `ESRCH` afterward. Apple's pinned
+  [XNU implementation](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_sig.c#L1607-L1621)
+  explains this behavior. The fixture now waits within its existing bound after
+  one successful termination, accepts only `ESRCH` as disappearance, and retains
+  both body and cleanup failures. Runtime ownership remains conservative on
+  `EPERM`. The old cleanup masked the original assertion, so that CI log alone
+  cannot establish its exact first failing line.
+- The test-only follow-up passed all 16 chat-sync cases, four simultaneous
+  successful-group fixture copies, and the transient/persistent `EPERM`
+  regression on local Node 20, 22 and 24. Lint, syntax and inventory passed.
+  Runtime and generated runtime bytes remain unchanged from `8d141c7`; the
+  native full matrix must qualify the final follow-up commit separately.
 - Native Windows descendant process-tree cleanup remains outside this local
   qualification. POSIX group cleanup tests do not establish Windows Job Object
   semantics or safe cleanup after every parent/descendant failure pattern.

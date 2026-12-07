@@ -3,6 +3,24 @@
   "description": "Source-maintained coverage obligations. No claimed pass without executed evidence; this inventory is not an approval store.",
   "rows": [
     {
+      "id": "concurrent-chat-coordination",
+      "area": "Concurrent chat isolation, overlapping edits, automatic combined checks and separate MR delivery",
+      "level": "LOCAL_BEHAVIOR",
+      "check_id": "test",
+      "files": [
+        "test/chat-coordination.test.mjs",
+        "test/chat-coordination-report.test.mjs",
+        "test/control-retention.test.mjs",
+        "test/chat-workspace.test.mjs",
+        "test/chat-change-analysis.test.mjs",
+        "test/chat-sync.test.mjs",
+        "test/chat-group-sync.test.mjs",
+        "test/chat-workspace-handoff.test.mjs",
+        "test/chat-delivery.test.mjs"
+      ],
+      "expectation": "Real Git and installed hook scenarios must preserve origin WIP, isolate task branches and verification, detect same-file/function and contract risks without default human prompts, compare fresh exact snapshots, run combined checks, recover interrupted checkers, reject wrong-root/task/symlink/stale operations, and retain two separately authorized MR outcomes. Advisory symbol scans and scripted hooks do not certify full semantic independence or every native host."
+    },
+    {
       "id": "language-verification-setup",
       "area": "Language detection, selective setup, keyboard selection and verification composition",
       "level": "LOCAL_BEHAVIOR",

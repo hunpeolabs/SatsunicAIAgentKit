@@ -155,7 +155,7 @@ export function runDeliveryCheck(options) {
   const cwd = matchingDefinition ? checkDirectory(root, definition) : root;
   const tool = executableIdentity(command, cwd);
   const started = new Date().toISOString();
-  const result = spawnCommandSync(command, args, { cwd, encoding: "utf8", timeout, maxBuffer: 4 * 1024 * 1024, shell: false, env: { ...process.env, ...options.environment, ...(matchingDefinition ? mendixCheckEnvironment(root, definition, inputHash) : {}) } });
+  const result = spawnCommandSync(command, args, { cwd, encoding: "utf8", timeout, killSignal: "SIGKILL", maxBuffer: 4 * 1024 * 1024, shell: false, env: { ...process.env, ...options.environment, ...(matchingDefinition ? mendixCheckEnvironment(root, definition, inputHash) : {}) } });
   let unchanged = deliveryDigest(tool) === deliveryDigest(executableIdentity(command, cwd));
   try { unchanged = unchanged && deliveryInput(root, id) === inputHash; } catch { unchanged = false; /* Deleted or unreadable requirements invalidate the execution receipt. */ }
   let measurements = [];

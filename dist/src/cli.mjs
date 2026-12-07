@@ -10,6 +10,9 @@ import { installDetectedPipeline } from "./pipeline-policy.mjs";
 import { recoveryAction, inspectRecovery } from "./recovery.mjs";
 import { managedCommit } from "./managed-commit.mjs";
 import { chatSessionFromEnvironment, assertChatTaskAccess, bindChatTask } from "./chat-session.mjs";
+import { prepareChatWorkspace, inspectChatWorkspaces, relocateChatTask, inspectChatWorkspaceCompatibility } from "./chat-workspace.mjs";
+import { analyzeChatChanges, planChatMergeRequests } from "./chat-change-analysis.mjs";
+import { syncChatChanges } from "./chat-sync.mjs";
 import { verificationSelection, installVerificationPolicy, migrateVerificationPolicy, proposeVerificationPolicy, runVerification, verificationDecision } from "./verification.mjs";
 import { bootstrap } from "./bootstrap.mjs";
 import { ADAPTER_IDS, resolveAdapterIds } from "./adapters.mjs";
@@ -39,7 +42,7 @@ import { applyUpdate, planUpdate, renderUpdatePlan } from "./update.mjs";
 import { compileContext, inspectContextPack } from "./context-compiler.mjs";
 import { OUTPUT_ACTIONS, parseOutputArgs, runOutputCommand } from "./context-commands.mjs";
 import { listProductFlows, startProductFlow, recordProductDocument, bindProductContract, approveProductPlan, checkProduct, inspectProductFlow, renderProductFlow, productAgentHandoff, recordProductRelease, recordProductSanity, writeProductView } from "./product-flow.mjs";
-import { readDeliveryJson, deliveryFile } from "./delivery-evidence.mjs";
+import { readDeliveryJson, writeDeliveryJson, deliveryFile } from "./delivery-evidence.mjs";
 import {
   authorizeMcpRequest,
   authorizeMcpStart,
@@ -220,6 +223,8 @@ Usage:
   ai-agent-kit bootstrap [options]
   ai-agent-kit work --id <task-id> --goal "<request>" [--acceptance "<behavior>"] [--run|--route-only]
   ai-agent-kit work --id <task-id> --hint "resume" [--run]
+  ai-agent-kit chats status|compare|sync|mrs [--left TASK_A --right TASK_B]
+  ai-agent-kit chats delivery --id TASK [--base BRANCH]
   ai-agent-kit discover "<product opportunity>" [--id <task-id>]
   ai-agent-kit status --id <task-id> [--watch] [--format text|json]
   ai-agent-kit start "<product goal>" [--id <task-id>] [--target <path>]
@@ -1253,19 +1258,46 @@ async function runWork(argv, io, deps) {
   const options = parseWorkArgs(argv);
   const initial = routeTask({ ...options, hint: options.hint ?? options.goal, persist: false });
   if (options.routeOnly) { io.log(JSON.stringify(initial, null, 2)); return initial.status === "READY" ? 0 : 1; }
-  const root = path.resolve(options.stateTarget ?? initial.workspace_root ?? options.target ?? process.cwd());
-  const session = chatSessionFromEnvironment(root);
-  assertChatTaskAccess({ target: root, id: options.id, session });
+  const origin = path.resolve(options.stateTarget ?? initial.workspace_root ?? options.target ?? process.cwd());
+  const session = chatSessionFromEnvironment(origin);
+  assertChatTaskAccess({ target: origin, id: options.id, session });
+  let workspace = session?.task_id === options.id ? session.workspace : null;
+  let root = workspace?.execution_root ?? origin;
   const taskFile = `.ai-agent-kit/runtime/tasks/${options.id}.json`;
+  const originalTask = fs.existsSync(deliveryFile(origin, taskFile)) ? readDeliveryJson(origin, taskFile) : null;
+  if (workspace && ["product_discovery", "mendix_migrate"].includes(initial.workflow)) {
+    const result = { status: "ROOT_BOUND_HANDOFF_REQUIRED", task_id: options.id, requested_workflow: initial.workflow, human_required: false, root: session.root, workspace, preserved_task: { task_id: options.id, execution_root: workspace.execution_root, branch: workspace.branch }, next_action: `Preserve task ${options.id}, its current routing, branch and all work in ${workspace.execution_root}. This conversation retains its active task. A separate host-registered conversation can start the requested ${initial.workflow} workflow as a new task in the original checkout ${session.root}, retaining its existing specialized state and approvals. Alternatively, complete ${options.id} through its normal verification before starting a new task in this conversation. Keep the current task's authority and recovery state intact; no task or conversation switch has occurred.` };
+    if (options.format === "json") io.log(JSON.stringify(result, null, 2));
+    else io.log(`${result.status}\n${result.next_action}`);
+    return 1;
+  }
+  const compatibility = !workspace && session && !initial.constraints?.read_only ? inspectChatWorkspaceCompatibility({ target: origin, routing: initial, task: originalTask, id: options.id }) : { isolated: true, reasons: [] };
+  const committed = spawnSync("git", ["rev-parse", "--verify", "HEAD"], { cwd: origin, encoding: "utf8", timeout: 5000 }).status === 0;
+  // Existing tasks and unborn repositories retain their original recovery state.
+  // New writable tasks use separate branches before their first source edit.
+  if (session && !workspace && compatibility.isolated && !initial.constraints?.read_only && (!originalTask || session.read_only && session.task_id === options.id) && committed) {
+    workspace = prepareChatWorkspace({ target: session.root, id: options.id, sessionKey: session.session_key });
+    root = workspace.execution_root;
+    if (session.read_only && session.task_id === options.id && fs.existsSync(deliveryFile(origin, taskFile)) && !fs.existsSync(deliveryFile(root, taskFile))) writeDeliveryJson(root, taskFile, relocateChatTask({ task: readDeliveryJson(origin, taskFile), originRoot: origin, executionRoot: root }));
+  }
+  const routedOptions = { ...options, stateTarget: root };
+  if (workspace) {
+    const selectedTarget = options.target ?? (options.subsystem ? initial.workspace_root : initial.target) ?? origin;
+    const sourceRoot = path.resolve(origin) === path.resolve(root) ? root : origin;
+    const remapped = relocateChatTask({ task: { workflow_routing: { target: selectedTarget, workspace_root: initial.workspace_root ?? sourceRoot } }, originRoot: sourceRoot, executionRoot: root });
+    routedOptions.target = remapped.workflow_routing.target;
+    routedOptions.cwd = root;
+    delete routedOptions.workspace;
+  }
   // Validated task paths prevent untrusted identifiers from reaching the filesystem.
   const exists = fs.existsSync(deliveryFile(root, taskFile));
   if (!exists) {
     if (!options.goal && !options.hint) throw new Error("A new task needs --goal; existing tasks reuse their goal on resume.");
     createTask({ target: root, id: options.id, goal: options.goal ?? options.hint, acceptanceCriteria: options.acceptanceCriteria, orchestrate: false });
   }
-  const routing = routeTask({ ...options, stateTarget: root, hint: options.hint ?? options.goal });
-  if (session) bindChatTask({ target: root, id: options.id, session });
-  let result = { verification_boundary: inspectVerificationBoundary(root), status: routing.status, task_id: options.id, routing, execution: "ACTIVE_HOST_HANDOFF", next_action: routing.language_support.next_action ?? "Continue the scoped task in the active host. No additional coding worker is required." };
+  const routing = routeTask({ ...routedOptions, hint: options.hint ?? options.goal });
+  if (session) bindChatTask({ target: origin, id: options.id, session, workspace });
+  let result = { verification_boundary: inspectVerificationBoundary(root), status: routing.status, task_id: options.id, routing, ...(workspace ? { workspace, coordination: { mode: "ISOLATED_TASK", human_required: false, next_action: `Use absolute file paths and command workdir ${root} for this task. Before delivery run chats compare to check other task changes; keep one branch and MR per task.` } } : !compatibility.isolated ? { coordination: { mode: "ROOT_BOUND_TASK", reasons: compatibility.reasons, human_required: false, next_action: "Continue in the original checkout with its existing workflow, approval state and writer guard. External bindings must support isolation before parallel writes can use separate worktrees." } } : {}), execution: "ACTIVE_HOST_HANDOFF", next_action: routing.language_support.next_action ?? "Continue the scoped task in the active host. No additional coding worker is required." };
   if (routing.status === "READY" && options.run) {
     if (["REFRESH_REQUIRED", "INSPECTION_FAILED"].includes(routing.language_support.status)) result = { ...result, status: "BLOCKED", next_action: routing.language_support.next_action };
     else if (routing.constraints?.read_only) result = { ...result, status: "BLOCKED", next_action: "This task is read-only. Review in the active host; a writable worker requires an explicit scope change." };
@@ -1273,7 +1305,7 @@ async function runWork(argv, io, deps) {
     else result = { ...result, ...(await runManagedTask({ target: root, id: options.id, onProgress: event => process.stderr.write(`[verification] ${JSON.stringify(event)}\n`), ...deps.managedRunner })), execution: "FOREGROUND_WORKER" };
   }
   if (options.format === "json") io.log(JSON.stringify(result, null, 2));
-  else io.log(`${options.id}: ${result.status}\nRoute: ${routing.workflow} (${routing.project_state}, ${routing.task_intent})\nTarget: ${routing.target ?? "unresolved"}\n${routing.confirmation.question ?? result.blockers?.join("; ") ?? result.next_action}\nLanguage support: ${routing.language_support.status}${routing.language_support.profiles?.length ? ` (${routing.language_support.profiles.join(", ")})` : ""}.\nVerification setup: ${result.verification_boundary.status}. ${result.verification_boundary.next_action}`);
+  else io.log(`${options.id}: ${result.status}\nRoute: ${routing.workflow} (${routing.project_state}, ${routing.task_intent})\nTarget: ${routing.target ?? "unresolved"}\n${workspace ? `Task branch: ${workspace.branch}\nExecution workspace: ${root}\nUse this directory for every edit, command and verification. Other tasks keep separate branches and MRs.\n` : !compatibility.isolated ? `${result.coordination.next_action}\n` : ""}${routing.confirmation.question ?? result.blockers?.join("; ") ?? result.next_action}\nLanguage support: ${routing.language_support.status}${routing.language_support.profiles?.length ? ` (${routing.language_support.profiles.join(", ")})` : ""}.\nVerification setup: ${result.verification_boundary.status}. ${result.verification_boundary.next_action}`);
   return ["READY", "PASSED"].includes(result.status) ? 0 : 1;
 }
 
@@ -1281,11 +1313,52 @@ export async function main(argv = process.argv.slice(2), io = console, deps = {}
   // Trusted PreToolUse performs only task intake outside Codex's protected
   // Git sandbox. The tool process reads its exact, short-lived result and never
   // writes that control store or acquires additional native permissions.
-  if (argv[0] === "work" && process.env.CODEX_THREAD_ID && process.env.AAK_HOST_WORK_BRIDGE !== "1") {
+  if (["work", "chats"].includes(argv[0]) && process.env.CODEX_THREAD_ID && process.env.AAK_HOST_WORK_BRIDGE !== "1") {
     const receipt = readHostWorkResult(process.cwd(), process.env.CODEX_THREAD_ID, argv);
     if (receipt) { for (const line of receipt.lines) io.log(line); return receipt.code; }
   }
   const command = argv[0];
+  if (command === "chats") {
+    const action = argv[1]; const options = { target: process.cwd() };
+    for (let index = 2; index < argv.length; index += 2) {
+      if (!["--target", "--left", "--right", "--id", "--base"].includes(argv[index]) || !argv[index + 1]) throw new Error("chats accepts --target, --left, --right, --id and --base");
+      options[argv[index].slice(2)] = argv[index + 1];
+    }
+    if (action === "delivery") {
+      const { prepareChatDelivery } = await import("./chat-delivery.mjs");
+      const result = prepareChatDelivery({ ...options, deadline: deps.chatDeadline });
+      io.log(JSON.stringify(result, null, 2)); return result.status === "LOCAL_READY" ? 0 : 1;
+    }
+    const workspaces = inspectChatWorkspaces({ target: options.target });
+    if (action === "status") { io.log(JSON.stringify({ workspaces, human_required: false }, null, 2)); return 0; }
+    if (action === "coordinate") {
+      const workspace = workspaces.find(entry => entry.task_id === options.id);
+      if (!workspace) throw new Error("Coordination requires an owned chat task ID");
+      const session = chatSessionFromEnvironment(options.target);
+      if (session) {
+        const { controlEvents } = await import("./managed-control.mjs");
+        const binding = controlEvents(options.target, "chat.binding").some(event => event.root === workspace.origin_root && event.task_id === options.id && event.session_key === session.session_key);
+        const prior = controlEvents(options.target, "chat.session").filter(event => event.task_id === options.id && event.session_key === session.session_key && event.execution_root === workspace.execution_root).at(-1);
+        const ownCompleted = workspace.session_key === session.session_key && binding && prior?.status === "COMPLETE";
+        if (!ownCompleted) assertChatTaskAccess({ target: options.target, id: options.id, session });
+      }
+      const { coordinateChatTask } = await import("./chat-coordination.mjs");
+      const { validateChatWorkspace } = await import("./chat-workspace.mjs");
+      const owned = validateChatWorkspace({ target: options.target, workspace });
+      const result = coordinateChatTask({ session: { root: owned.origin_root, execution_root: owned.execution_root, session_key: owned.session_key, task_id: owned.task_id, workspace: owned }, deadline: deps.chatDeadline });
+      const { persistChatCoordinationReport } = await import("./chat-coordination-report.mjs");
+      const details = persistChatCoordinationReport({ target: owned.execution_root, id: owned.task_id, report: result });
+      const attention = result.results.filter(entry => entry.status === "INSPECTION_REQUIRED" || entry.sync && entry.sync.status !== "SYNCED");
+      io.log(JSON.stringify({ status: result.status, merge_ready: result.merge_ready, human_required: false, next_action: result.next_action, peers_count: result.results.length, attention: attention.slice(0, 20).map(entry => ({ task_id: entry.peer_task_id, status: entry.sync?.status ?? entry.status })), ...(result.aggregate ? { aggregate: { status: result.aggregate.status, workspaces_count: result.aggregate.workspaces_count, preview_root: result.aggregate.preview_root } } : {}), ...details }, null, 2)); return result.merge_ready ? 0 : 1;
+    }
+    if (!["compare", "mrs", "sync"].includes(action)) throw new Error("Use chats status, compare, sync, coordinate, delivery or mrs");
+    const entries = Array.isArray(workspaces) ? workspaces : workspaces.workspaces;
+    const find = id => { const match = entries.find(entry => (entry.task_id ?? entry.id) === id); if (!match) throw new Error(`Unknown chat task: ${id}`); return match; };
+    if (!options.left || !options.right || options.left === options.right) throw new Error("Compare two different task IDs");
+    const input = { target: options.target, left: find(options.left), right: find(options.right), deadline: deps.chatDeadline };
+    const result = action === "compare" ? analyzeChatChanges(input) : action === "sync" ? syncChatChanges(input) : planChatMergeRequests(input);
+    io.log(JSON.stringify(result, null, 2)); return 0;
+  }
   if (command === "migrate") {
     const { runMigrationCli } = await import("./mendix-migrate/cli.mjs");
     return runMigrationCli(argv.slice(1), io, deps.mendixMigrate);

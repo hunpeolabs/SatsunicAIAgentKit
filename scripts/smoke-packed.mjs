@@ -42,6 +42,7 @@ try {
   for (const file of ["dist/src/mendix/read-context.mjs", "dist/src/mendix/intent.mjs", "dist/src/mendix/diagnostics.mjs", "dist/src/mendix/setup.mjs", "dist/src/mendix/bridge.mjs", "dist/src/mendix/binding-template.mjs", "dist/src/mendix/toolchain.json", "assets/mendix/mendix-development/SKILL.md"]) assert.ok(packedPaths.includes(file), `Missing opt-in asset: ${file}`);
   for (const file of ["dist/src/language-pipelines.mjs", "dist/src/language-support.mjs", "dist/src/language-picker.mjs", "docs/language-support.md", "assets/enterprise-ai-agent-os/.ai/guides/language-verification.md", "assets/enterprise-ai-agent-os/.ai/scripts/check_mendix_model.mjs", ...["rust", "c-cpp", "dart", "swift", "mendix"].map(name => `assets/enterprise-ai-agent-os/.ai/quality-profiles/${name}.yaml`)]) assert.ok(packedPaths.includes(file), `Missing language support asset: ${file}`);
   for (const file of ["dist/src/quality-gates.mjs", "dist/src/quality-source.mjs", "dist/src/quality-python.py", "assets/enterprise-ai-agent-os/.ai/guides/reuse-configuration.md"]) assert.ok(packedPaths.includes(file), `Missing quality asset: ${file}`);
+  for (const file of ["chat-workspace.mjs", "chat-change-analysis.mjs", "chat-sync.mjs", "chat-group-sync.mjs", "chat-coordination.mjs", "chat-coordination-report.mjs", "chat-tool-routing.mjs", "chat-delivery.mjs", "host-work-job.mjs"]) assert.ok(packedPaths.includes(`dist/src/${file}`), `Missing concurrent chat runtime: ${file}`);
   const tarball = path.join(temporaryRoot, packResult[0].filename);
   for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const rel of resources) assert.ok(packedPaths.includes(`assets/mendix/${skill}/${rel}`), `Missing Mendix guidance: ${skill}/${rel}`);
   for (const name of MENDIX_RULES) assert.ok(packedPaths.includes(`assets/mendix/${name}`), `Missing Mendix rule: ${name}`);
@@ -82,6 +83,60 @@ try {
   assert.equal(outputText, log);
   assert.equal(contextCall(["resume"]).verification.status, "BLOCKED");
   assert.ok(contextCall(["stats"]).retrieval_calls >= 3);
+
+  // Verify concurrent ownership from the installed tarball itself. All module
+  // imports run in short-lived children so native SQLite remains unloadable on
+  // Windows before the later package reinstall and cleanup.
+  const concurrent = path.join(temporaryRoot, "packed concurrent app"); fs.mkdirSync(concurrent);
+  execute("git", ["init", "-q", "-b", "dev"], concurrent);
+  execute("git", ["config", "user.name", "Packed smoke"], concurrent);
+  execute("git", ["config", "user.email", "smoke@example.invalid"], concurrent);
+  const arithmetic = "export function add(a, b) {\n  return a + b;\n}\n\n// Independent arithmetic operations share one source file.\n// Separate task commits must retain their own changes.\n// Combined verification checks both omitted and signed inputs.\n\nexport function multiply(a, b) {\n  return a * b;\n}\n";
+  fs.writeFileSync(path.join(concurrent, ".gitignore"), ".ai-agent-kit/\n");
+  fs.writeFileSync(path.join(concurrent, "README.md"), "Existing arithmetic application.\n");
+  fs.writeFileSync(path.join(concurrent, "app.mjs"), arithmetic);
+  fs.writeFileSync(path.join(concurrent, "check.mjs"), "import assert from 'node:assert/strict';import fs from 'node:fs';import {add,multiply} from './app.mjs';assert.equal(add(2,3),5);assert.equal(add(-2,2),0);assert.equal(add(),0);assert.equal(multiply(2,3),6);assert.equal(multiply(-2,3),-6);assert.equal(multiply(3),3);fs.appendFileSync('.ai-agent-kit/check-runs.log',JSON.stringify({cwd:process.cwd(),sum:add(),product:multiply(3)})+'\\n');\n");
+  fs.mkdirSync(path.join(concurrent, ".ai"));
+  fs.writeFileSync(path.join(concurrent, ".ai/verification.json"), JSON.stringify({ schema_version: 1, review_required: false, checks: [{ id: "arithmetic", kind: "test", command: process.execPath, args: ["check.mjs"], parser: "exit", required: true, commit: true, timeout_ms: 10000, tool_version: process.version }] }));
+  execute("git", ["add", "."], concurrent); execute("git", ["commit", "-qm", "test(smoke): pin concurrent arithmetic fixture"], concurrent);
+  const verificationModule = path.join(packedCliRoot, "node_modules/@hunpeolabs/ai-agent-kit/dist/src/verification.mjs");
+  execute(process.execPath, ["--input-type=module", "-e", `import {startChatSession} from ${JSON.stringify(pathToFileURL(chatModule).href)};import {installVerificationPolicy} from ${JSON.stringify(pathToFileURL(verificationModule).href)};const target=process.cwd();installVerificationPolicy({target});for(const sessionId of ['packed-chat-a','packed-chat-b'])startChatSession({target,adapter:'codex',sessionId});`], concurrent);
+  fs.writeFileSync(path.join(concurrent, "staged.txt"), "Preserve staged origin work.\n"); execute("git", ["add", "staged.txt"], concurrent);
+  fs.appendFileSync(path.join(concurrent, "README.md"), "Preserve unstaged origin notes.\n");
+  const originStatus = execute("git", ["status", "--porcelain=v1"], concurrent).stdout;
+  const originStaged = execute("git", ["diff", "--cached", "--binary"], concurrent).stdout;
+  const originUnstaged = execute("git", ["diff", "--binary"], concurrent).stdout;
+  const chatEnv = sessionId => ({ AAK_HOST_ADAPTER: "codex", AAK_HOST_SESSION_ID: sessionId, CODEX_THREAD_ID: "", AAK_HOST_WORK_BRIDGE: "1" });
+  const startPackedWork = (id, sessionId) => JSON.parse(executePacked(["work", "--target", concurrent, "--id", id, "--goal", "Fix existing arithmetic behavior", "--acceptance", "Preserve signed inputs and handle omitted operands", "--format", "json"], concurrent, { env: chatEnv(sessionId) }).stdout);
+  const firstChat = startPackedWork("PACKED-CHAT-A", "packed-chat-a"), secondChat = startPackedWork("PACKED-CHAT-B", "packed-chat-b");
+  const left = firstChat.workspace.execution_root, right = secondChat.workspace.execution_root;
+  assert.notEqual(left, right); assert.notEqual(left, concurrent); assert.notEqual(right, concurrent);
+  assert.notEqual(firstChat.workspace.branch, secondChat.workspace.branch);
+  fs.writeFileSync(path.join(left, "app.mjs"), arithmetic.replace("return a + b;", "return (a ?? 0) + (b ?? 0);"));
+  fs.writeFileSync(path.join(right, "app.mjs"), arithmetic.replace("return a * b;", "return a * (b ?? 1);"));
+  for (const [root, message] of [[left, "fix(smoke): handle omitted addition inputs"], [right, "fix(smoke): handle omitted multiplication input"]]) { execute("git", ["add", "app.mjs"], root); execute("git", ["commit", "-qm", message], root); }
+  const compareArgs = ["--left", "PACKED-CHAT-A", "--right", "PACKED-CHAT-B"];
+  const comparison = JSON.parse(executePacked(["chats", "compare", ...compareArgs], concurrent, { env: chatEnv("packed-chat-a") }).stdout);
+  assert.equal(comparison.status, "INDEPENDENT"); assert.equal(comparison.merge.status, "CLEAN");
+  const combined = JSON.parse(executePacked(["chats", "sync", ...compareArgs], concurrent, { env: chatEnv("packed-chat-a") }).stdout);
+  assert.equal(combined.status, "SYNCED", JSON.stringify(combined.local_checks));
+  assert.ok(combined.local_checks.checks.some(check => check.id === "arithmetic" && check.status === "PASSED"));
+  const checked = JSON.parse(fs.readFileSync(path.join(combined.preview_root, ".ai-agent-kit/check-runs.log"), "utf8").trim());
+  assert.equal(fs.realpathSync(checked.cwd), fs.realpathSync(combined.preview_root)); assert.equal(checked.sum, 0); assert.equal(checked.product, 3);
+  const mergeRequests = JSON.parse(executePacked(["chats", "mrs", ...compareArgs], concurrent, { env: chatEnv("packed-chat-a") }).stdout).merge_requests;
+  assert.equal(mergeRequests.length, 2); assert.deepEqual(mergeRequests.map(mr => mr.branch), [firstChat.workspace.branch, secondChat.workspace.branch]);
+  assert.ok(mergeRequests.every(mr => mr.own_changes_only));
+  const firstDiff = execute("git", ["diff", `${firstChat.workspace.base_commit}...${firstChat.workspace.branch}`, "--", "app.mjs"], concurrent).stdout;
+  const secondDiff = execute("git", ["diff", `${secondChat.workspace.base_commit}...${secondChat.workspace.branch}`, "--", "app.mjs"], concurrent).stdout;
+  assert.match(firstDiff, /\+  return \(a \?\? 0\) \+ \(b \?\? 0\);/); assert.doesNotMatch(firstDiff, /\+  return a \* \(b \?\? 1\);/);
+  assert.match(secondDiff, /\+  return a \* \(b \?\? 1\);/); assert.doesNotMatch(secondDiff, /\+  return \(a \?\? 0\) \+ \(b \?\? 0\);/);
+  assert.equal(execute("git", ["status", "--porcelain=v1"], concurrent).stdout, originStatus);
+  assert.equal(execute("git", ["diff", "--cached", "--binary"], concurrent).stdout, originStaged);
+  assert.equal(execute("git", ["diff", "--binary"], concurrent).stdout, originUnstaged);
+  assert.equal(fs.readFileSync(path.join(concurrent, "app.mjs"), "utf8"), arithmetic);
+  assert.equal(execute("git", ["remote"], concurrent).stdout.trim(), "");
+  fs.rmSync(concurrent, { recursive: true, force: true });
+  console.log("packed concurrent chats passed: isolated branches, preserved WIP, real combined checks and two own MR diffs");
   const fixture = path.join(temporaryRoot, "fixture");
   fs.mkdirSync(fixture);
   execute("git", ["init"], fixture);

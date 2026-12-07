@@ -40,6 +40,10 @@ Native completion checks require active, trusted host hooks and a protected
 verifier. Passing checks does not authorize a commit, push, or release.
 [How verification works →](docs/verification.md)
 
+**Multiple chats in one project:** new writable tasks get their own branch and
+workspace. The kit compares overlapping changes and checks compatible combined
+results while keeping each task's MR separate. [Concurrent chat behavior and limits →](docs/concurrent-chats.md)
+
 ## Less repeated work, measured
 
 [![Measured check executions: direct verifier 6, evidence reuse 2.](docs/assets/benchmarks/check-reuse-2026-12-06.png)](docs/assets/benchmarks/check-reuse-2026-12-06.svg)

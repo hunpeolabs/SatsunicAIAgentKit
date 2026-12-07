@@ -7,8 +7,8 @@ import { hash } from "./project.mjs";
 const digest = receipt => hash(JSON.stringify({ ...receipt, status: "PREVIEWED" }));
 export function authorize(root, context, paths = []) {
   const session = inspectChatSession({ target: root, adapter: context.adapter, sessionId: context.sessionId });
-  if (!session || session.root !== root || session.task_id !== context.taskId || session.status !== "ACTIVE") throw new Error("The Mendix change is not bound to this active host task.");
-  assertChatTaskAccess({ target: root, id: context.taskId, session });
+  if (!session || (session.execution_root ?? session.root) !== root || session.task_id !== context.taskId || session.status !== "ACTIVE") throw new Error("The Mendix change is not bound to this active host task.");
+  assertChatTaskAccess({ target: root, id: context.taskId, session, forMutation: true });
   for (const path of paths) {
     const decision = simulateAction({ target: root, id: context.taskId, tool: "edit", path });
     if (decision.decision !== "allow") throw new Error(`Mendix change is outside the current task authority: ${path} (${decision.reason_code}).`);

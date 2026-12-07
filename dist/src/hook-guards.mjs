@@ -96,6 +96,7 @@ export function readOnlyTool(event, adapter = "claude") {
     } catch { /* A custom or unavailable server retains normal tool gates. */ }
   }
   if (["Read", "Glob", "Grep", "WebSearch", "WebFetch", "update_plan"].includes(event.tool_name)) return { readOnly: true };
+  if (["mcp__codegraph__codegraph_explore", "mcp__cocoindex_code__search"].includes(event.tool_name)) return { readOnly: true };
   const safePrefix = "git --no-pager --no-optional-locks -c core.fsmonitor=false -c status.submoduleSummary=false status --ignore-submodules=all";
   if (event.tool_name === "Bash" && ["", " --short", " --porcelain", " --porcelain=v1"].some(suffix => event.tool_input?.command === safePrefix + suffix)) return { readOnly: true };
   if (event.tool_name === "Bash" && ["git status", "git status --short", "git status --porcelain", "git status --porcelain=v1"].includes(event.tool_input?.command)) {

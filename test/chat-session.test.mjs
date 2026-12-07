@@ -85,10 +85,11 @@ for (const adapter of ["codex", "claude"]) {
     assert.equal(controlEvents(root, "verification.completed").length, 1);
   });
 }
-test("S03: two chats cannot bind the same task or run two writers in one workspace", t => {
+test("S03: task intake is concurrent; task theft and shared legacy writers are rejected", t => {
   const root = fixture(t), a = task(root, session(root)), b = session(root, "codex", "chat-2");
   assert.throws(() => bindChatTask({ target: root, id: "FIX", session: b }), /another conversation/);
-  assert.throws(() => assertChatTaskAccess({ target: root, id: "NEW", session: b }), /owns this workspace/);
+  assert.doesNotThrow(() => assertChatTaskAccess({ target: root, id: "NEW", session: b }));
+  assert.throws(() => assertChatTaskAccess({ target: root, id: "NEW", session: b, forMutation: true }), /work router/);
   assert.equal(stop(root, b).status, "NO_TASK");
   assert.equal(inspectChatSession({ target: root, adapter: "codex", sessionId: a.session_id }).task_id, "FIX");
 });

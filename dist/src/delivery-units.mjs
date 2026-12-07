@@ -134,7 +134,7 @@ export function githubDeliveryProvider({ target, repository: repo }) {
     identity: "github-cli",
     reconcile(unit) { actualRemote(target, repo); const values = JSON.parse(gh(["pr", "list", "--repo", repo, "--state", "all", "--head", unit.branch, "--json", "number,url,state,isDraft,body,headRefOid,baseRefName"])); const matching = values.filter((pr) => pr.body?.includes(`<!-- aak-unit:${unit.task_id}/${unit.id} -->`)); if (matching.length > 1) throw new Error("Multiple PRs for stable unit identity; reconcile manually"); return matching[0] ?? null; },
     remoteHead(unit) { actualRemote(target, repo); return git(target, ["ls-remote", "--heads", "origin", `refs/heads/${unit.branch}`]).split(/\s/)[0] || null; },
-    push(unit) { actualRemote(target, repo); git(target, ["push", "origin", `refs/heads/${unit.branch}:refs/heads/${unit.branch}`]); },
+    push(unit) { if (!/^[a-f0-9]{40,64}$/.test(unit.head_commit ?? "")) throw new Error("Delivery push requires the exact verified commit"); actualRemote(target, repo); git(target, ["push", "origin", `${unit.head_commit}:refs/heads/${unit.branch}`]); },
     createDraft(unit, body) {
       actualRemote(target, repo);
       const relativeFile = `.ai-agent-kit/runtime/delivery/${unit.task_id}-${unit.id}-${crypto.randomUUID()}.md`; const file = deliveryFile(target, relativeFile);
@@ -177,6 +177,15 @@ export function inspectDeliveryUnits(options = {}) {
 export async function deliverUnit(options = {}) {
   const target = path.resolve(options.target ?? process.cwd()); const taskId = deliveryId(options.taskId ?? options.id); const unitId = deliveryId(options.unitId);
   const unit = unitFacts(target, unitAt(target, taskId, unitId));
+  if (unit.verification_report.status !== "PASSED") return { status: "BLOCKED", unit, blockers: unit.verification_report.blockers ?? [], next_action: "Run current required task verification and independent review before remote delivery.", remote_mutated: false, human_required: false };
+  if (unit.chat_workspace) {
+    let coordination;
+    try { coordination = (await import("./chat-delivery.mjs")).checkChatDeliveryCoordination({ target, unit }); }
+    catch (error) { return { status: "BLOCKED", unit, blockers: [error.message], next_action: "Inspect and repair the recorded chat task workspace automatically before retrying delivery.", remote_mutated: false, human_required: false }; }
+    if (!coordination?.merge_ready) return { status: "BLOCKED", unit, coordination, blockers: [coordination?.status ?? "Chat coordination unavailable"], next_action: coordination?.next_action ?? "Refresh chat synchronization and combined checks before delivery.", remote_mutated: false, human_required: false };
+    const refreshed = unitFacts(target, unitAt(target, taskId, unitId));
+    if (refreshed.head_commit !== unit.head_commit || refreshed.verification_report.status !== "PASSED" || refreshed.verification_report.input_hash !== unit.verification_report.input_hash) return { status: "BLOCKED", unit: refreshed, blockers: ["Task candidate changed during chat coordination"], next_action: "Reverify the current task candidate and synchronize again before remote delivery.", remote_mutated: false, human_required: false };
+  }
   const authorization = authority(target, taskId, unitId);
   const body = deliveryPrBody(unit, unit.verification_report);
   if (!authorization) return { status: "LOCAL_READY", unit, pr_body: body, remaining_action: "Authorize push/draft-pr for this task, repository and unit before remote delivery.", remote_mutated: false };

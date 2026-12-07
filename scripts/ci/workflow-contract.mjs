@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { CI_VERIFICATION_TIMEOUT_MS, CI_HANDOFF_WRAPPER_TIMEOUT_MS, assertCiVerificationBudget } from "./verification-budget.mjs";
+import { CI_VERIFICATION_TIMEOUT_MS, CI_HANDOFF_WRAPPER_TIMEOUT_MS, CI_PLATFORM_FULL_TIMEOUT_MINUTES, CI_PLATFORM_FOCUSED_TIMEOUT_MINUTES, assertCiVerificationBudget } from "./verification-budget.mjs";
 
 // Deliberately narrow, auditable workflow contract. actionlint separately checks
 // YAML and Actions expression semantics; this guards our repository's invariants.
@@ -38,6 +38,9 @@ export function assertWorkflowContract(root) {
   const validateTimeout = Number(validateJob.match(/^    timeout-minutes: ([0-9]+)\s*$/m)?.[1]) * 60 * 1000;
   assertCiVerificationBudget({ aggregateTimeoutMs: CI_VERIFICATION_TIMEOUT_MS, outerTimeoutMs: validateTimeout });
   assert.equal(validateTimeout, CI_HANDOFF_WRAPPER_TIMEOUT_MS, "The validate job must retain the canonical outer verification budget.");
+  const platformJob = verify.match(/(?:^|\n)  platform:\n([\s\S]*?)(?=\n  [a-z][a-z0-9-]*:\n|$)/)?.[1] ?? "";
+  const platformTimeout = platformJob.match(/^    timeout-minutes: (.+)$/m)?.[1];
+  assert.equal(platformTimeout, "${{ needs.plan.outputs.full == 'true' && " + CI_PLATFORM_FULL_TIMEOUT_MINUTES + " || " + CI_PLATFORM_FOCUSED_TIMEOUT_MINUTES + " }}", "The platform job must retain its exact full and focused outer budgets.");
   assert.match(verify, /Baseline verification script changed/);
   assert.match(verify, /node scripts\/freeze-release-candidate.mjs/);
   assert.match(verify, /assertFrozenArchive/);

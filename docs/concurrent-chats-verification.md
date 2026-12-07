@@ -351,3 +351,31 @@ npm run smoke:packed
   reports subprocess diagnostics, and requires every weakened-publication
   mutation to fail through an assertion. It changes no publication authority
   or runtime behavior. The final commit still requires its own native matrix.
+- Run `47799802335` at `74cc4de` passed all three Linux canonical jobs, all
+  three macOS full suites, all six platform packed smokes, all three frozen
+  archive smokes, references and SVN. Each Windows platform job was canceled
+  at its 60-minute outer limit. Packed smoke consumed 11.2–13.4 minutes, leaving
+  only 45–49 minutes for the still unfinished source suites. Their logs contain
+  no assertion failure or completed workflow async-lifecycle result, so those
+  branches remain unqualified. The last completed `product-flow` test does not
+  establish a hang: an earlier eight-minute, eighteen-second output gap was
+  followed by further passing output, and Git warning activity continued in
+  the canceled run.
+- Across 287 matching tests longer than one second in an earlier Windows run,
+  median current/earlier duration ratios were about 1.6 on each runtime. The
+  same-Node-22 comparison used Node 22.23.5, npm 10.9.9 and image
+  `20261129.381.1`; hardware capacity was not logged. Scaling the earlier
+  completed 40.093-minute suite by its 1.617 ratio suggests about 65 minutes
+  for the full suite, or roughly 77–78 minutes including packed smoke and setup.
+  This is an extrapolation from matched tests, not a completed current suite
+  or proof that host contention caused the slowdown.
+- The follow-up changes only full platform containment from 60 to 90 minutes;
+  focused development remains at 25 minutes. Shared CI constants and the exact
+  platform-job guard reject missing, old, shorter, longer or altered-focused
+  limits without borrowing another job's budget. An inline builtin diagnostic
+  logs Node/libuv, OS, architecture, available parallelism and logical CPUs
+  before smoke. `npm test`, its default scheduling, individual check budgets,
+  all six packed smokes, archive gates and runtime/model authority remain
+  unchanged. Ninety minutes is bounded measured headroom, not proof that the
+  Windows suites or their lifecycle branches complete; the final head still
+  requires its own native qualification.

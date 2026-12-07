@@ -102,7 +102,19 @@ healthy Windows runs at the aggregate three-minute mark. Failures report exit
 status, signal, timeout/error code, elapsed time, stdout and stderr. Budgets remain
 bounded by the surrounding canonical check or Actions job; no test is skipped or
 retried into success. Platform jobs allow 25 minutes for development smoke and
-60 minutes for release coverage, which also includes the full Windows suite.
+90 minutes for release coverage, which also includes the full Windows suite.
+The release limit contains both stages: a real 60-minute job expired after
+11.2–13.4 minutes of packed smoke and 45–49 minutes of unfinished source tests.
+Matched test timings were about 1.6 times an earlier Windows run. Applying that
+ratio to its completed 40-minute source suite suggests roughly 65 minutes for
+the suite and about 77–78 minutes including smoke and setup. This is an
+extrapolation, not an observed completion time. Ninety minutes supplies bounded
+headroom; expiry still fails incomplete coverage. Platform jobs log Node/libuv,
+OS, architecture, available parallelism and logical CPU count before smoke.
+The full `npm test` command, its default scheduling, all six platform smokes and
+the archive gates remain unchanged. The shared CI constants and job-specific
+contract reject missing, shorter or longer full limits and altered focused
+limits; they do not change generic verification or model execution policy.
 
 The reusable gate requires every expected job result, including explicitly
 planned skips, and rejects missing, failed, cancelled or unexpectedly skipped

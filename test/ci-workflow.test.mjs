@@ -8,7 +8,7 @@ import { verificationPlan, assertJobResults, changedFiles } from "../scripts/ci/
 import { releaseIntent, compareStableVersions, assertVersionUnpublished } from "../scripts/ci/release-intent.mjs";
 import { assertWorkflowContract } from "../scripts/ci/workflow-contract.mjs";
 import { runSmokeCommand, SMOKE_COMMAND_TIMEOUT_MS, NPM_UPDATE_SUITE_TIMEOUT_MS } from "../scripts/harness/smoke-command.mjs";
-import { CI_VERIFICATION_TIMEOUT_MS, CI_HANDOFF_WRAPPER_TIMEOUT_MS, assertCiVerificationBudget } from "../scripts/ci/verification-budget.mjs";
+import { CI_VERIFICATION_TIMEOUT_MS, CI_HANDOFF_WRAPPER_TIMEOUT_MS, CI_PLATFORM_FULL_TIMEOUT_MINUTES, CI_PLATFORM_FOCUSED_TIMEOUT_MINUTES, assertCiVerificationBudget } from "../scripts/ci/verification-budget.mjs";
 
 const source = path.resolve(import.meta.dirname, "..");
 function temporary(t) {
@@ -140,6 +140,39 @@ test("CI aggregate budget stays bounded inside its exact validate job and handof
   assert.match(harness, /"handoff", \{\}, CI_HANDOFF_WRAPPER_TIMEOUT_MS\)/);
   assert.match(harness, /timeout = 30 \* 60 \* 1000/);
   assert.ok(CI_HANDOFF_WRAPPER_TIMEOUT_MS > CI_VERIFICATION_TIMEOUT_MS);
+});
+
+test("platform outer budgets remain exact inside their own job and retain focused coverage", t => {
+  const root = temporary(t); fs.cpSync(path.join(source, ".github/workflows"), path.join(root, ".github/workflows"), { recursive: true });
+  const file = path.join(root, ".github/workflows/verify.yml"), original = fs.readFileSync(file, "utf8");
+  const platform = original.split("\n  platform:\n")[1].split("\n  references:\n")[0];
+  const timeout = "    timeout-minutes: ${{ needs.plan.outputs.full == 'true' && 90 || 25 }}";
+  assert.equal(CI_PLATFORM_FULL_TIMEOUT_MINUTES, 90);
+  assert.equal(CI_PLATFORM_FOCUSED_TIMEOUT_MINUTES, 25);
+  assert.ok(platform.includes(timeout));
+  assert.doesNotThrow(() => assertWorkflowContract(root));
+  assert.match(original.split("\n  validate:\n")[1].split("\n  platform:\n")[0], /timeout-minutes: 45/);
+  for (const replacement of ["", ...[[60, 25], [75, 25], [120, 25], [90, 20], [90, 30], [90, 60], [25, 90]].map(([full, focused]) => `    timeout-minutes: \${{ needs.plan.outputs.full == 'true' && ${full} || ${focused} }}`)]) {
+    fs.writeFileSync(file, original.replace(platform, platform.replace(timeout, replacement)));
+    assert.throws(() => assertWorkflowContract(root), /platform job must retain its exact full and focused outer budgets/, `platform timeout ${replacement || "missing"} cannot borrow the validate job's budget`);
+  }
+});
+
+test("native platform capacity is logged with builtins before packed smoke and the unchanged full suite", () => {
+  const verify = fs.readFileSync(path.join(source, ".github/workflows/verify.yml"), "utf8");
+  const platform = verify.split("\n  platform:\n")[1].split("\n  references:\n")[0];
+  const inline = platform.match(/^        run: node -e "(.+)"$/m)?.[1];
+  assert.ok(inline, "platform diagnostics use an inline builtin command without another copied dependency");
+  const command = spawnSync(process.execPath, ["-e", inline], { encoding: "utf8", timeout: 5000 });
+  assert.equal(command.status, 0, command.stderr);
+  const environment = JSON.parse(command.stdout);
+  assert.deepEqual(environment, { event: "platform_execution_environment", node: process.version, uv: process.versions.uv, platform: os.platform(), release: os.release(), architecture: os.arch(), available_parallelism: os.availableParallelism(), logical_cpus: os.cpus().length });
+  assert.ok(platform.indexOf("Record native platform execution environment") < platform.indexOf("run: npm run smoke:packed"));
+  assert.ok(platform.indexOf("run: npm run smoke:packed") < platform.indexOf("run: npm test"));
+  assert.match(platform, /node-version: \$\{\{ fromJSON\(needs.plan.outputs.platforms\) \}\}/);
+  assert.match(platform, /os: \[macos-latest, windows-2022\]/);
+  assert.match(platform, /if: needs.plan.outputs.full == 'true'\n        run: npm test/);
+  assert.doesNotMatch(platform, /--test-concurrency|--test-shard|continue-on-error/);
 });
 
 test("packed-smoke module import accepts paths with spaces and URL metacharacters", t => {

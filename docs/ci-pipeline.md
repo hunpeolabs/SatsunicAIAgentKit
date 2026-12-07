@@ -80,7 +80,7 @@ partitions do not extend the total execution budget.
 The same repository policy governs local handoff checks. Its partition exception
 is confined to this kit's canonical CI assertion; automatic pipeline detection
 for other projects retains their original commands. Matrix rows keep the logical
-`test` obligation and report both required receipt hashes. Missing, duplicate,
+`test` obligation and report all four required receipt hashes. Missing, duplicate,
 failed or stale partition evidence cannot make that obligation pass. Existing
 pinned stores still require the normal reviewed policy migration; CI pins the
 policy in a fresh checkout.

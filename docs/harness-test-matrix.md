@@ -67,9 +67,9 @@ cases must be reviewed in the underlying suite output. Standalone reference
 results are diagnostic and cannot substitute for release-scope trusted receipts.
 
 Local rows with `check_id: "test"` represent the complete test obligation. For
-this repository's partitioned policy, each row records both `test-shard-1` and
-`test-shard-2` receipt hashes and statuses. Both current required receipts must
-pass; one successful partition, stale evidence, duplicate IDs or a mixture of
+this repository's partitioned policy, each row records `test-shard-1` through
+`test-shard-4` receipt hashes and statuses. All four current required receipts
+must pass; missing partitions, stale evidence, duplicate IDs or a mixture of
 legacy and partitioned receipts remains blocked. Unpartitioned project inputs
 retain their existing single-check mapping.
 

@@ -287,3 +287,25 @@ npm run smoke:packed
 - Native Windows descendant process-tree cleanup remains outside this local
   qualification. POSIX group cleanup tests do not establish Windows Job Object
   semantics or safe cleanup after every parent/descendant failure pattern.
+- Run `47775863977` at `427f7f2` passed all three Linux canonical jobs (22
+  required checks each), all three macOS full suites, six platform package
+  smokes and all three frozen-archive smokes. Windows/Node 22 passed 1,103
+  tests with 17 platform skips and one failure; all earlier Windows failure
+  clusters passed. Its remaining failure occurred before supervisor termination:
+  the fixture read a missing check-start marker after an arbitrary ten-second
+  wait. A `RUNNING` receipt includes preparation and does not promise that the
+  check body has started. That log contains no saved job-state diagnosis, so it
+  cannot distinguish slow preparation from an early runtime prerequisite error.
+  Two Windows cancellations and two downstream gate failures were consequences
+  of this one failure, not additional independent defects.
+- The follow-up fixture observes the exact recorded generation through its
+  existing policy-derived deadline. Premature terminal states and dead owners
+  fail with request, state, result and log diagnostics. A controlled eleven-second
+  readiness delay runs within the original 31-second check lifetime, exercising
+  the old ten-second assumption without extending its 45-second command budget.
+  Immediate append-only spawn records retain the no-duplicate assertion even
+  before readiness. Windows replacement still requires confirmed old process
+  death, a new nonce and a live replacement check. Completion uses the final
+  owner-exit state so a later output failure cannot be overwritten as success.
+  This is a test synchronization repair; runtime behavior and job budgets are
+  unchanged and require qualification on the final native matrix.

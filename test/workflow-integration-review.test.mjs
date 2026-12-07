@@ -561,7 +561,8 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
   const root = compatibilityFixture(t, owner => {
     const starts = path.join(owner, '.ai-agent-kit/check-starts.log');
     const pid = path.join(owner, '.ai-agent-kit/check-pid.json');
-    put(owner, 'slow-check.mjs', `import fs from 'node:fs';fs.writeFileSync(${JSON.stringify(pid)},JSON.stringify({pid:process.pid}));fs.appendFileSync(${JSON.stringify(starts)},'started\\n');setTimeout(()=>{fs.appendFileSync(${JSON.stringify(starts)},'finished\\n');process.exit(0);},31000);\n`);
+    const spawns = path.join(owner, '.ai-agent-kit/check-spawns.jsonl');
+    put(owner, 'slow-check.mjs', `import fs from 'node:fs';const spawned_at=Date.now();const record={pid:process.pid,nonce:process.env.AAK_HOST_COORDINATION_JOB_NONCE,spawned_at};fs.appendFileSync(${JSON.stringify(spawns)},JSON.stringify(record)+'\\n');fs.writeFileSync(${JSON.stringify(pid)},JSON.stringify(record));setTimeout(()=>fs.appendFileSync(${JSON.stringify(starts)},'started\\n'),Math.max(0,11000-(Date.now()-spawned_at)));setTimeout(()=>{fs.appendFileSync(${JSON.stringify(starts)},'finished\\n');process.exit(0);},Math.max(0,31000-(Date.now()-spawned_at)));\n`);
     put(owner, '.ai/verification.json', JSON.stringify({ schema_version: 1, review_required: false, checks: [{ id: 'slow-regression', kind: 'test', command: process.execPath, args: ['slow-check.mjs'], parser: 'exit', required: true, commit: true, timeout_ms: 45000, tool_version: process.version }] }));
   });
   installVerificationPolicy({ target: root });
@@ -606,6 +607,71 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     for (let attempt = 0; pids.some(alive) && attempt < 100; attempt++) await new Promise(resolve => setTimeout(resolve, 50));
     for (const pid of pids) assert.equal(alive(pid), false, `previous owned process ${pid} must be gone before retry`);
   };
+  const marker = path.join(root, '.ai-agent-kit/check-starts.log'), pidFile = path.join(root, '.ai-agent-kit/check-pid.json');
+  const spawnRecords = () => fs.readFileSync(path.join(root, '.ai-agent-kit/check-spawns.jsonl'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
+  const observeGeneration = nonce => {
+    const file = stateFile(), directory = path.dirname(file);
+    const requestFile = path.join(directory, `${nonce}.request.json`), resultFile = path.join(directory, `${nonce}.result.json`), logFile = path.join(directory, `${nonce}.log.json`);
+    const read = name => {
+      try {
+        const stat = fs.statSync(name);
+        if (!stat.isFile() || stat.size > 2 * 1024 * 1024) return { error: 'unexpected fixture observation size or type' };
+        return JSON.parse(fs.readFileSync(name, 'utf8'));
+      } catch (error) { return { error: error.code ?? error.message }; }
+    };
+    const request = read(requestFile);
+    const live = pid => {
+      if (!Number.isSafeInteger(pid) || pid < 1) return false;
+      try { process.kill(pid, 0); return true; } catch (error) { if (error.code === 'ESRCH') return false; if (error.code === 'EPERM') return true; throw error; }
+    };
+    const fail = (reason, state) => {
+      let spawns; try { spawns = spawnRecords(); } catch (error) { spawns = { error: error.code ?? error.message }; }
+      assert.fail(JSON.stringify({ reason, expected_nonce: nonce, state, request, result: read(resultFile), log: read(logFile), check_process: read(pidFile), spawn_records: spawns, marker: fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8') : null, process_liveness: { supervisor: live(state?.pid), executor: live(state?.worker_pid) } }, null, 2));
+    };
+    if (!/^[a-f0-9-]{36}$/.test(nonce) || request.schema_version !== 1 || request.nonce !== nonce || request.key !== path.basename(directory) || request.identity?.adapter !== 'codex' || request.identity?.sessionId !== 'compatibility-chat' || JSON.stringify(request.identity?.argv) !== JSON.stringify(argv) || !Number.isSafeInteger(request.requested_at) || request.requested_at > Date.now() || request.timeout_ms !== 165000 || fs.realpathSync.native(request.identity.root) !== fs.realpathSync.native(left)) fail('unexpected recorded verification request or fixture budget', read(file));
+    const deadline = request.requested_at + request.timeout_ms;
+    const current = () => {
+      const state = read(file);
+      if (state.nonce !== nonce || state.key !== request.key || state.requested_at !== request.requested_at) fail('the observed job changed generation without another invocation', state);
+      return state;
+    };
+    const wait = async (stage, condition, terminalAllowed = false) => {
+      for (;;) {
+        const state = current();
+        if (Date.now() >= deadline) fail(`recorded job deadline elapsed before ${stage}`, state);
+        if (!terminalAllowed && state.status === 'RUNNING' && !live(state.pid) && !live(state.worker_pid)) fail(`both job owners died before ${stage}`, state);
+        if (condition(state)) return state;
+        if (!terminalAllowed && state.status !== 'RUNNING') fail(`job became terminal before ${stage}`, state);
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+    };
+    return {
+      async started(expectedMarker) {
+        const state = await wait('the pinned check start marker', observed => {
+          if (observed.status !== 'RUNNING') return false;
+          const value = fs.existsSync(marker) ? fs.readFileSync(marker, 'utf8') : '';
+          if (value !== expectedMarker) {
+            if (!expectedMarker.startsWith(value)) fail('unexpected pinned check execution count before startup', observed);
+            return false;
+          }
+          const check = read(pidFile);
+          if (check.nonce !== nonce || !Number.isSafeInteger(check.pid) || !Number.isSafeInteger(check.spawned_at) || !live(check.pid)) fail('the start marker does not belong to this live check generation', observed);
+          if (Date.now() - check.spawned_at < 10000) fail('the controlled check marker did not exercise readiness beyond ten seconds', observed);
+          return true;
+        });
+        return { state, check: read(pidFile) };
+      },
+      ready: () => wait('successful verification completion', state => state.status === 'READY' && state.code === 0),
+      exited: () => wait('owned verification process exit', state => {
+        if (live(state.pid) || live(state.worker_pid)) return false;
+        if (process.platform !== 'win32' && Number.isSafeInteger(state.worker_pid)) {
+          try { process.kill(-state.worker_pid, 0); return false; } catch (error) { if (error.code === 'EPERM') return false; if (error.code !== 'ESRCH') throw error; }
+        }
+        if (state.status !== 'READY' || state.code !== 0) fail('the final supervisor state did not preserve successful completion', state);
+        return true;
+      }, true)
+    };
+  };
   try {
     const began = Date.now();
     const initial = await Promise.all([invoke(), invoke()]);
@@ -615,13 +681,14 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     assert.equal(running[0].job_id, running[1].job_id, 'concurrent first hooks share one owned verification job');
     const native = spawnSync(process.execPath, [path.join(left, '.ai/scripts/kit.mjs'), ...argv], { cwd: left, env, encoding: 'utf8', timeout: 5000 });
     assert.equal(native.status, 0, native.stderr); assert.equal(JSON.parse(native.stdout).status, 'RUNNING');
-    const marker = path.join(root, '.ai-agent-kit/check-starts.log');
-    for (let attempt = 0; !fs.existsSync(marker) && attempt < 100; attempt++) await new Promise(resolve => setTimeout(resolve, 100));
-    assert.equal(fs.readFileSync(marker, 'utf8'), 'started\n');
-    const active = JSON.parse(fs.readFileSync(stateFile(), 'utf8'));
+    let observation = observeGeneration(running[0].job_id.split(':')[1]);
+    const started = await observation.started('started\n');
+    const active = started.state;
     assert.ok(active.worker_pid);
-    const checkPid = JSON.parse(fs.readFileSync(path.join(root, '.ai-agent-kit/check-pid.json'), 'utf8')).pid;
+    const checkPid = started.check.pid;
     assert.ok(Number.isSafeInteger(checkPid));
+    const expectedSpawns = [started.check];
+    assert.deepEqual(spawnRecords(), expectedSpawns, 'the first generation starts exactly one actual pinned check, before any delayed marker');
     process.kill(active.pid, 'SIGKILL');
     if (process.platform === 'win32') await assertProcessesGone([active.pid, active.worker_pid, checkPid]);
     else { process.kill(active.worker_pid, 0); process.kill(checkPid, 0); }
@@ -630,15 +697,24 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     if (process.platform === 'win32') assert.notEqual(orphanPoll.job_id, running[0].job_id, 'Windows retries only after the supervisor-owned child job has terminated');
     else assert.equal(orphanPoll.job_id, running[0].job_id, 'a live check survives its supervisor without a duplicate launch');
     const expectedJobId = orphanPoll.job_id;
-    let ready;
-    for (let attempt = 0; attempt < 60; attempt++) {
-      const state = JSON.parse(fs.readFileSync(stateFile(), 'utf8'));
-      if (state.status === 'READY' || state.status === 'OUTPUT_UNAVAILABLE') { ready = state; break; }
-      await new Promise(resolve => setTimeout(resolve, 700));
+    if (process.platform === 'win32') {
+      observation = observeGeneration(expectedJobId.split(':')[1]);
+      const replacement = await observation.started('started\nstarted\n');
+      assert.notEqual(replacement.check.nonce, started.check.nonce, 'the replacement check belongs to the exact new generation after prior process death');
+      assert.ok(replacement.check.spawned_at > started.check.spawned_at);
+      expectedSpawns.push(replacement.check);
+      assert.deepEqual(spawnRecords(), expectedSpawns, 'Windows starts exactly one replacement check after its confirmed dead first generation');
     }
+    let ready = await observation.ready();
     assert.equal(ready?.status, 'READY', JSON.stringify(ready));
     assert.ok(Date.now() - began >= 30000, 'real pinned verification ran beyond the native hook budget');
     assert.equal(fs.readFileSync(marker, 'utf8'), process.platform === 'win32' ? 'started\nstarted\nfinished\n' : 'started\nfinished\n', 'only one live pinned check runs; Windows replaces its confirmed dead child once');
+    assert.deepEqual(spawnRecords(), expectedSpawns, 'a duplicate check cannot hide by dying before its delayed readiness marker');
+    // READY can precede the supervisor's final state publication and exit.
+    // Observe their actual exit before editing the receipt or asking for a
+    // fresh generation; an unread result never authorizes overlapping work.
+    ready = await observation.exited();
+    assert.equal(ready.status, 'READY', JSON.stringify(ready)); assert.equal(ready.code, 0, JSON.stringify(ready));
     // Even an unread old result remains retrievable once, as an observation.
     ready.completed_at = Date.now() - 60000;
     fs.writeFileSync(stateFile(), JSON.stringify(ready));

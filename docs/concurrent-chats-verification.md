@@ -400,3 +400,28 @@ npm run smoke:packed
   are fixture lifecycle repairs; runtime observation semantics, process
   authority and CI budgets remain unchanged. Local native checks do not replace
   qualification of this final change on Windows.
+- Run `47840246943` at `ca45976` completed the Windows/Node 20 source suite:
+  1,110 passed, 18 were platform skips and one of 1,129 tests failed. Both
+  repaired compatibility fixtures and the main replacement case passed. The
+  new forced-termination regression reached strict numeric `ESRCH`, then
+  immediately failed its own working-directory removal with `EBUSY`. It had
+  not awaited the owned `ChildProcess` resource boundary. The log does not
+  identify the exact remaining lock holder. Node distinguishes
+  [`close` from process exit](https://nodejs.org/api/child_process.html#event-close),
+  and Microsoft's
+  [termination contract](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess)
+  describes asynchronous termination, pending I/O and retained process handles.
+- The held-child fixture now captures close/error events immediately at spawn,
+  caches early events without an unhandled rejected promise, and starts a
+  bounded five-second resource wait only when observed. An early error remains
+  pending until close; a missing-close deadline retains that error too. Natural
+  and forced paths retain strict numeric exit proof and additionally require actual close
+  and disconnected IPC before removal. Natural exit must report zero; forced
+  termination requires one owned signal attempt and platform-aware exit evidence
+  that rejects the worker's watchdog exit. Final cleanup
+  preserves primary and close failures together. Controlled-emitter tests keep
+  cleanup pending after numeric absence and an `exit` event until `close`, and
+  check a missing-close deadline, early errors and primary-error preservation.
+  The filesystem removal remains a real assertion without retries or ignored
+  errors. This closes a fixture resource-lifecycle gap, not a demonstrated
+  runtime coordination defect; the final Windows qualification remains required.

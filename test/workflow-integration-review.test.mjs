@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { spawn, spawnSync } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadInstallationFiles } from '../src/assets.mjs';
 import { createTask } from '../src/governed-runtime.mjs';
@@ -143,10 +144,95 @@ test('fixture process cleanup proves a real owned group exited after one signal 
   } catch (error) { primaryError = error; throw error; }
   finally { await cleanup.finish(primaryError); }
 });
+const COMPLETION_WORKER_WATCHDOG_EXIT = 71;
+function assertForcedCompletionClose(closed, platform = process.platform) {
+  const signaled = closed.code === null && closed.signal === 'SIGKILL';
+  const windowsTermination = platform === 'win32' && Number.isInteger(closed.code) && closed.code > 0 && closed.code !== COMPLETION_WORKER_WATCHDOG_EXIT && closed.signal === null;
+  assert.ok(signaled || windowsTermination, `forced termination must be observed: ${JSON.stringify(closed)}`);
+}
+function childCloseBarrier(child, { timeoutMs = 5000, schedule = setTimeout, cancel = clearTimeout } = {}) {
+  let closed, failure;
+  const waiting = new Set();
+  const outcome = () => closed ? (failure ? { error: failure } : closed) : undefined;
+  const notify = () => {
+    if (!closed) return;
+    for (const waiter of waiting) { cancel(waiter.timer); waiter.resolve(outcome()); }
+    waiting.clear();
+  };
+  // Cache events at spawn time. Waiting starts its own bounded timer, and an
+  // early error is data until observed rather than an unhandled rejection.
+  child.on('error', error => { failure ??= error; notify(); });
+  child.once('close', (code, signal) => { closed = { code, signal }; notify(); });
+  return {
+    async wait() {
+      const result = outcome() ?? await new Promise((resolve, reject) => {
+        const waiter = { resolve };
+        waiter.timer = schedule(() => {
+          waiting.delete(waiter);
+          const timeout = new Error('Owned child resources did not close within the bounded five-second wait.');
+          reject(failure ? new AggregateError([failure, timeout], 'Owned child error and resource close deadline both failed.', { cause: failure }) : timeout);
+        }, timeoutMs);
+        waiting.add(waiter);
+      });
+      if (result.error) throw result.error;
+      return result;
+    }
+  };
+}
+async function waitForOwnedChildExit(cleanup, owner, resources) {
+  await cleanup.waitExited(owner);
+  return resources.wait();
+}
+async function finishCompletionWorker(held, cleanup, primaryError, validateClose = () => {}) {
+  const errors = []; let closed;
+  try { await cleanup.finish(primaryError); } catch (error) { errors.push(error); }
+  try { closed = await held.resources.wait(); validateClose(closed); } catch (error) { errors.push(error); }
+  if (errors.length === 1 && errors[0] instanceof AggregateError && errors[0].cause === primaryError) throw errors[0];
+  if (primaryError && errors.length) throw new AggregateError([primaryError, ...errors], 'Fixture assertion and child resource cleanup both failed.', { cause: primaryError });
+  if (errors.length === 1) throw errors[0];
+  if (errors.length) throw new AggregateError(errors, 'Owned process and child resource cleanup failed.');
+  return closed;
+}
+
+test('fixture process cleanup waits for close after numeric absence and exit are already observed', async () => {
+  const child = new EventEmitter(), resources = childCloseBarrier(child);
+  const cleanup = ownedFixtureProcesses({ signal() { throw Object.assign(new Error('Absent'), { code: 'ESRCH' }); } });
+  const owner = cleanup.track('controlled-closed-child', 301);
+  let settled = false;
+  const completed = waitForOwnedChildExit(cleanup, owner, resources).then(result => { settled = true; return result; });
+  await Promise.resolve(); child.emit('exit', 0, null); await Promise.resolve();
+  assert.equal(cleanup.observe(owner), 'GONE'); assert.equal(settled, false, 'numeric exit and exit events cannot replace resource close');
+  child.emit('close', 0, null);
+  assert.deepEqual(await completed, { code: 0, signal: null });
+  assert.deepEqual(await resources.wait(), { code: 0, signal: null }, 'an already captured close cannot be missed by a later waiter');
+});
+
+test('fixture process cleanup bounds missing close and preserves primary plus early child errors', async () => {
+  let expire;
+  const resources = childCloseBarrier(new EventEmitter(), { schedule(callback) { expire = callback; return 1; }, cancel() {} });
+  const missing = resources.wait();
+  const rejection = assert.rejects(missing, /resources did not close/); expire(); await rejection;
+  const child = new EventEmitter(), failed = childCloseBarrier(child), primary = new Error('original fixture assertion'), closeError = new Error('early child error');
+  child.emit('error', closeError);
+  let settled = false;
+  const pending = failed.wait().then(() => { settled = true; return null; }, error => { settled = true; return error; });
+  await Promise.resolve(); assert.equal(settled, false, 'an early error cannot authorize cleanup before actual close');
+  child.emit('close', -1, null); assert.equal(await pending, closeError);
+  await assert.rejects(finishCompletionWorker({ resources: failed }, ownedFixtureProcesses(), primary), error => error instanceof AggregateError && error.cause === primary && error.errors[0] === primary && error.errors[1] === closeError);
+  const unclosed = new EventEmitter(), unclosedError = new Error('child error without close');
+  const deadline = childCloseBarrier(unclosed, { schedule(callback) { expire = callback; return 2; }, cancel() {} });
+  unclosed.emit('error', unclosedError);
+  const timedOut = assert.rejects(deadline.wait(), error => error instanceof AggregateError && error.cause === unclosedError && error.errors[0] === unclosedError && /resources did not close/.test(error.errors[1].message));
+  expire(); await timedOut;
+  assert.doesNotThrow(() => assertForcedCompletionClose({ code: 1, signal: null }, 'win32'));
+  for (const code of [0, COMPLETION_WORKER_WATCHDOG_EXIT]) assert.throws(() => assertForcedCompletionClose({ code, signal: null }, 'win32'), /forced termination/);
+});
+
 function completionVisibleWorker(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aak-completed-worker-')), owner = `completion-worker:${root}`;
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const child = spawn(process.execPath, ['-e', "const report=status=>process.send({status,pid:process.pid,cwd:process.cwd(),owner:process.env.AAK_FIXTURE_OWNER});process.on('message',message=>{if(message==='probe')report('HELD');if(message==='release')process.exit(0);});report('COMPLETED');setTimeout(()=>process.exit(71),30000);"], { cwd: root, env: { ...process.env, AAK_FIXTURE_OWNER: owner }, detached: process.platform !== 'win32', stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
+  const child = spawn(process.execPath, ['-e', `const report=status=>process.send({status,pid:process.pid,cwd:process.cwd(),owner:process.env.AAK_FIXTURE_OWNER});process.on('message',message=>{if(message==='probe')report('HELD');if(message==='release')process.exit(0);});report('COMPLETED');setTimeout(()=>process.exit(${COMPLETION_WORKER_WATCHDOG_EXIT}),30000);`], { cwd: root, env: { ...process.env, AAK_FIXTURE_OWNER: owner }, detached: process.platform !== 'win32', stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
+  const resources = childCloseBarrier(child);
   const messages = []; child.on('message', message => messages.push(message));
   const receive = status => {
     const existing = messages.find(message => message.status === status);
@@ -160,7 +246,7 @@ function completionVisibleWorker(t) {
       child.on('message', message); child.once('error', error); child.once('exit', exit);
     });
   };
-  return { root, owner, child, receive };
+  return { root, owner, child, receive, resources };
 }
 
 test('fixture process cleanup observes actual exit after completion while a worker still owns its cwd', async t => {
@@ -172,21 +258,23 @@ test('fixture process cleanup observes actual exit after completion while a work
     const completed = await held.receive('COMPLETED');
     assert.equal(completed.owner, held.owner); assert.equal(completed.pid, held.child.pid);
     assert.equal(fs.realpathSync.native(completed.cwd), fs.realpathSync.native(held.root));
-    let settled = false, waitError;
-    exitObservation = cleanup.waitExited(owner).then(() => { settled = true; }, error => { settled = true; waitError = error; });
+    let settled = false, waitError, closed;
+    exitObservation = waitForOwnedChildExit(cleanup, owner, held.resources).then(result => { settled = true; closed = result; }, error => { settled = true; waitError = error; });
     held.child.send('probe'); await held.receive('HELD');
     assert.equal(settled, false, 'a completed observation cannot authorize deletion while its owner is still alive');
     assert.equal(cleanup.observe(owner), 'ALIVE');
     held.child.send('release'); await exitObservation; if (waitError) throw waitError;
     assert.equal(cleanup.observe(owner), 'GONE'); assert.equal(signals, 0, 'successful completion waits for natural exit');
+    assert.deepEqual(closed, { code: 0, signal: null }); assert.equal(held.child.connected, false);
     fs.rmSync(held.root, { recursive: true, force: true }); assert.equal(fs.existsSync(held.root), false);
   } catch (error) { primaryError = error; throw error; }
-  finally { await cleanup.finish(primaryError); if (exitObservation) await exitObservation; }
+  finally { await finishCompletionWorker(held, cleanup, primaryError); if (exitObservation) await exitObservation; }
 });
 
 test('fixture process cleanup preserves a primary failure while stopping a completion-visible worker', async t => {
   const held = completionVisibleWorker(t), primary = new Error('original compatibility assertion');
-  const cleanup = ownedFixtureProcesses();
+  let signals = 0;
+  const cleanup = ownedFixtureProcesses({ signal(pid, value) { if (value === 'SIGKILL') signals++; return process.kill(pid, value); } });
   const owner = cleanup.track(held.owner, held.child.pid);
   await assert.rejects((async () => {
     let primaryError;
@@ -194,7 +282,12 @@ test('fixture process cleanup preserves a primary failure while stopping a compl
       await held.receive('COMPLETED'); assert.equal(cleanup.observe(owner), 'ALIVE');
       throw primary;
     } catch (error) { primaryError = error; throw error; }
-    finally { await cleanup.finish(primaryError); }
+    finally {
+      await finishCompletionWorker(held, cleanup, primaryError, closed => {
+        assertForcedCompletionClose(closed); assert.equal(signals, 1, 'forced cleanup requests exactly one owned termination');
+        assert.equal(held.child.connected, false);
+      });
+    }
   })(), error => error === primary);
   assert.equal(cleanup.observe(owner), 'GONE', 'failed assertions retire their owned cwd holder before fixture removal');
   fs.rmSync(held.root, { recursive: true, force: true }); assert.equal(fs.existsSync(held.root), false);

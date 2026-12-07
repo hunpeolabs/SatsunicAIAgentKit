@@ -379,3 +379,24 @@ npm run smoke:packed
   unchanged. Ninety minutes is bounded measured headroom, not proof that the
   Windows suites or their lifecycle branches complete; the final head still
   requires its own native qualification.
+- Run `47812060757` at `1ab02a1` completed the Windows/Node 24 source suite:
+  1,108 passed, 18 were platform skips and one fixture after-hook failed among
+  1,127 tests. The main delayed-readiness, supervisor-death and replacement
+  case passed. The alias background-job fixture instead reached its temporary
+  directory removal with `EPERM`; Windows/Node 20 independently reported
+  `EBUSY` removing the same fixture's owned worktree before matrix cancellation.
+  These errors do not establish a runtime coordination failure. The fixture
+  accepted `COMPLETED` without observing owner exit, although that result is
+  intentionally available before executor and supervisor termination.
+- The two affected compatibility fixtures now retain the exact full job key,
+  nonce, saved request identity and process ledger. Successful bodies require
+  natural strict `ESRCH` before directory teardown, or before the installed
+  receipt test rewrites its synthetic unavailable-output state. Failure paths
+  clean only their recorded owners and preserve primary and cleanup errors.
+  No filesystem error is ignored or retried into success. An IPC-controlled
+  real worker exposes completion while still holding its working directory;
+  a handshake proves the exit observer remains pending until release. A second
+  real-worker case checks cleanup after a preserved assertion failure. These
+  are fixture lifecycle repairs; runtime observation semantics, process
+  authority and CI budgets remain unchanged. Local native checks do not replace
+  qualification of this final change on Windows.

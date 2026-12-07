@@ -143,6 +143,62 @@ test('fixture process cleanup proves a real owned group exited after one signal 
   } catch (error) { primaryError = error; throw error; }
   finally { await cleanup.finish(primaryError); }
 });
+function completionVisibleWorker(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'aak-completed-worker-')), owner = `completion-worker:${root}`;
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const child = spawn(process.execPath, ['-e', "const report=status=>process.send({status,pid:process.pid,cwd:process.cwd(),owner:process.env.AAK_FIXTURE_OWNER});process.on('message',message=>{if(message==='probe')report('HELD');if(message==='release')process.exit(0);});report('COMPLETED');setTimeout(()=>process.exit(71),30000);"], { cwd: root, env: { ...process.env, AAK_FIXTURE_OWNER: owner }, detached: process.platform !== 'win32', stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
+  const messages = []; child.on('message', message => messages.push(message));
+  const receive = status => {
+    const existing = messages.find(message => message.status === status);
+    if (existing) return Promise.resolve(existing);
+    return new Promise((resolve, reject) => {
+      const clear = () => { clearTimeout(timer); child.off('message', message); child.off('error', error); child.off('exit', exit); };
+      const message = value => { if (value.status === status) { clear(); resolve(value); } };
+      const error = value => { clear(); reject(value); };
+      const exit = (code, signal) => error(new Error(`Owned completion worker exited before ${status}: ${code}/${signal}`));
+      const timer = setTimeout(() => error(new Error(`Owned completion worker did not acknowledge ${status} within ten seconds`)), 10000);
+      child.on('message', message); child.once('error', error); child.once('exit', exit);
+    });
+  };
+  return { root, owner, child, receive };
+}
+
+test('fixture process cleanup observes actual exit after completion while a worker still owns its cwd', async t => {
+  const held = completionVisibleWorker(t);
+  let signals = 0, primaryError, exitObservation;
+  const cleanup = ownedFixtureProcesses({ signal(pid, value) { if (value === 'SIGKILL') signals++; return process.kill(pid, value); } });
+  const owner = cleanup.track(held.owner, held.child.pid);
+  try {
+    const completed = await held.receive('COMPLETED');
+    assert.equal(completed.owner, held.owner); assert.equal(completed.pid, held.child.pid);
+    assert.equal(fs.realpathSync.native(completed.cwd), fs.realpathSync.native(held.root));
+    let settled = false, waitError;
+    exitObservation = cleanup.waitExited(owner).then(() => { settled = true; }, error => { settled = true; waitError = error; });
+    held.child.send('probe'); await held.receive('HELD');
+    assert.equal(settled, false, 'a completed observation cannot authorize deletion while its owner is still alive');
+    assert.equal(cleanup.observe(owner), 'ALIVE');
+    held.child.send('release'); await exitObservation; if (waitError) throw waitError;
+    assert.equal(cleanup.observe(owner), 'GONE'); assert.equal(signals, 0, 'successful completion waits for natural exit');
+    fs.rmSync(held.root, { recursive: true, force: true }); assert.equal(fs.existsSync(held.root), false);
+  } catch (error) { primaryError = error; throw error; }
+  finally { await cleanup.finish(primaryError); if (exitObservation) await exitObservation; }
+});
+
+test('fixture process cleanup preserves a primary failure while stopping a completion-visible worker', async t => {
+  const held = completionVisibleWorker(t), primary = new Error('original compatibility assertion');
+  const cleanup = ownedFixtureProcesses();
+  const owner = cleanup.track(held.owner, held.child.pid);
+  await assert.rejects((async () => {
+    let primaryError;
+    try {
+      await held.receive('COMPLETED'); assert.equal(cleanup.observe(owner), 'ALIVE');
+      throw primary;
+    } catch (error) { primaryError = error; throw error; }
+    finally { await cleanup.finish(primaryError); }
+  })(), error => error === primary);
+  assert.equal(cleanup.observe(owner), 'GONE', 'failed assertions retire their owned cwd holder before fixture removal');
+  fs.rmSync(held.root, { recursive: true, force: true }); assert.equal(fs.existsSync(held.root), false);
+});
 const runner = { run(command, args, options) {
   if (command !== 'git') return { code: 127, stdout: '', stderr: 'optional index unavailable' };
   const r = spawnSync(command, args, { cwd: options.cwd, encoding: 'utf8' }); return { code: r.status, stdout: r.stdout, stderr: r.stderr };
@@ -384,6 +440,52 @@ function compatibilityWork(root, args, transport, sessionId = 'compatibility-cha
   assert.equal(result.status, 0, result.stderr + result.stdout);
   return JSON.parse(result.stdout);
 }
+function compatibilityJobLifecycle(root, request) {
+  const processes = ownedFixtureProcesses();
+  const common = compatGit(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']);
+  const jobs = path.join(common, 'ai-agent-kit/chat-work/jobs');
+  let jobId, generation;
+  const sameRequest = identity => identity?.adapter === request.adapter && identity.sessionId === request.sessionId && JSON.stringify(identity.argv) === JSON.stringify(request.argv) && fs.realpathSync.native(identity.root) === fs.realpathSync.native(request.root);
+  const collect = () => {
+    if (!fs.existsSync(jobs)) { assert.equal(jobId, undefined, 'an observed fixture job cannot disappear before cleanup'); return; }
+    const matches = fs.readdirSync(jobs).map(key => {
+      const directory = path.join(jobs, key), file = path.join(directory, 'state.json');
+      return fs.existsSync(file) ? { key, directory, state: JSON.parse(fs.readFileSync(file, 'utf8')) } : null;
+    }).filter(value => value && sameRequest(value.state.identity));
+    assert.ok(matches.length <= 1, 'fixture cleanup requires one exact owned job');
+    if (!matches.length) { assert.equal(jobId, undefined, 'the observed fixture generation must remain available'); return; }
+    const { key, directory, state } = matches[0];
+    assert.match(key, /^[a-f0-9]{64}$/); assert.equal(state.key, key); assert.match(state.nonce, /^[a-f0-9-]{36}$/);
+    const recorded = JSON.parse(fs.readFileSync(path.join(directory, `${state.nonce}.request.json`), 'utf8'));
+    assert.equal(recorded.schema_version, 1); assert.equal(recorded.key, key); assert.equal(recorded.nonce, state.nonce);
+    assert.ok(sameRequest(recorded.identity)); assert.equal(recorded.requested_at, state.requested_at);
+    assert.ok(Number.isSafeInteger(recorded.requested_at) && Number.isSafeInteger(recorded.timeout_ms) && recorded.timeout_ms >= 1000 && recorded.timeout_ms <= 4 * 60 * 60 * 1000);
+    const currentGeneration = `${key}:${state.nonce}`, currentId = `${key.slice(0, 16)}:${state.nonce}`;
+    if (generation) assert.equal(currentGeneration, generation, 'cleanup retains the full internal generation identity');
+    else generation = currentGeneration;
+    if (jobId) assert.equal(currentId, jobId, 'cleanup cannot cross the observed job generation');
+    else jobId = currentId;
+    return { state, owners: processes.state(state) };
+  };
+  return {
+    observe(report) {
+      if (jobId) assert.equal(report.job_id, jobId);
+      else jobId = report.job_id;
+      assert.match(jobId, /^[a-f0-9]{16}:[a-f0-9-]{36}$/); collect(); return report;
+    },
+    async waitForExit() {
+      const snapshot = collect(); assert.ok(snapshot, 'the completed fixture must retain its owned job');
+      assert.ok(['READY', 'CONSUMED'].includes(snapshot.state.status)); assert.equal(snapshot.state.code, 0);
+      assert.ok(Number.isSafeInteger(snapshot.state.pid) && snapshot.state.pid > 0 && Number.isSafeInteger(snapshot.state.worker_pid) && snapshot.state.worker_pid > 0);
+      for (const owner of snapshot.owners) await processes.waitExited(owner);
+      const final = collect();
+      assert.ok(final.owners.every(owner => processes.observe(owner) === 'GONE'), 'the exact final owners must exit before fixture removal');
+      assert.ok(['READY', 'CONSUMED'].includes(final.state.status)); assert.equal(final.state.code, 0);
+      return final.state;
+    },
+    finish: primaryError => processes.finish(primaryError, collect)
+  };
+}
 function assertRootBound(root, result, id = 'ROOT-BOUND') {
   assert.equal(result.workspace, undefined, 'root-bound workflows must not silently move into a plain Git worktree');
   assert.equal(result.coordination?.mode, 'ROOT_BOUND_TASK');
@@ -422,18 +524,24 @@ test('bridge filesystem aliases admit one owned background generation and retain
   const created = compatibilityWork(root, ['--id', 'ALIAS-JOB', '--goal', 'Fix existing application output'], 'source');
   const execution = created.workspace.execution_root;
   const request = { root: execution.toUpperCase(), adapter: 'codex', sessionId: 'compatibility-chat', argv: ['chats', 'coordinate', '--id', 'ALIAS-JOB'] };
-  const first = JSON.parse((await runHostWorkJob(request)).lines[0]);
-  assert.equal(first.status, 'RUNNING');
-  let observed = first;
-  for (let attempt = 0; observed.status === 'RUNNING' && attempt < 100; attempt++) {
-    await new Promise(resolve => setTimeout(resolve, 50));
-    observed = JSON.parse((await runHostWorkJob({ ...request, root: execution })).lines[0]);
-  }
-  assert.equal(observed.status, 'COMPLETED', JSON.stringify(observed)); assert.equal(observed.job_id, first.job_id);
-  const saved = JSON.parse(fs.readFileSync(observed.result_path, 'utf8'));
-  assert.equal(saved.code, 0); assert.equal(JSON.parse(saved.lines[0]).merge_ready, true);
-  assert.equal(fs.readdirSync(path.join(root, '.git/ai-agent-kit/chat-work/jobs')).length, 1);
-  await assert.rejects(runHostWorkJob({ ...request, sessionId: 'unregistered-chat' }), /registered, resumed task workspace/);
+  const lifecycle = compatibilityJobLifecycle(root, request);
+  let primaryError;
+  try {
+    const first = lifecycle.observe(JSON.parse((await runHostWorkJob(request)).lines[0]));
+    assert.equal(first.status, 'RUNNING');
+    let observed = first;
+    for (let attempt = 0; observed.status === 'RUNNING' && attempt < 100; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 50));
+      observed = lifecycle.observe(JSON.parse((await runHostWorkJob({ ...request, root: execution })).lines[0]));
+    }
+    assert.equal(observed.status, 'COMPLETED', JSON.stringify(observed)); assert.equal(observed.job_id, first.job_id);
+    const saved = JSON.parse(fs.readFileSync(observed.result_path, 'utf8'));
+    assert.equal(saved.code, 0); assert.equal(JSON.parse(saved.lines[0]).merge_ready, true);
+    assert.equal(fs.readdirSync(path.join(root, '.git/ai-agent-kit/chat-work/jobs')).length, 1);
+    await assert.rejects(runHostWorkJob({ ...request, sessionId: 'unregistered-chat' }), /registered, resumed task workspace/);
+    await lifecycle.waitForExit();
+  } catch (error) { primaryError = error; throw error; }
+  finally { await lifecycle.finish(primaryError); }
 });
 
 const rootBoundCases = [
@@ -623,44 +731,49 @@ test('coordination CLI compatibility: installed changed-task intake returns comp
     assert.equal(hook.hookSpecificOutput?.permissionDecision, undefined, JSON.stringify(hook));
     return readHostWorkResult(execution, 'compatibility-chat', argv);
   };
-  let receipt = invoke();
-  assert.equal(receipt?.code, 0, JSON.stringify(receipt));
-  assert.equal(JSON.parse(receipt.lines.join('\n')).status, 'RUNNING');
-  for (let attempt = 0; JSON.parse(receipt.lines.join('\n')).status === 'RUNNING' && attempt < 100; attempt++) { await new Promise(resolve => setTimeout(resolve, 100)); receipt = invoke(); }
-  const observation = JSON.parse(receipt.lines.join('\n'));
-  assert.equal(observation.status, 'COMPLETED');
-  assert.equal(observation.observation_only, true);
-  assert.equal(observation.source_revalidation_required, true);
-  assert.equal(observation.merge_ready, undefined);
-  const saved = JSON.parse(fs.readFileSync(observation.result_path, 'utf8'));
-  const compact = JSON.parse(saved.lines.join('\n'));
-  assert.equal(compact.status, 'CURRENT');
-  assert.equal(compact.merge_ready, true);
-  assert.equal(compact.human_required, false);
-  assert.equal(compact.peers_count, 0);
-  assert.ok(Buffer.byteLength(receipt.lines.join('\n')) < 8192, 'native intake stays compact');
-  assert.equal(compact.details_path, path.join(execution, '.ai-agent-kit/runtime/chat-coordination/COORDINATE.json'));
-  const details = JSON.parse(fs.readFileSync(compact.details_path, 'utf8'));
-  assert.equal(details.merge_ready, true);
-  assert.deepEqual(details.results, []);
-  const eventsBefore = controlEvents(root, 'chat.coordination').length;
-  const native = spawnSync(process.execPath, [path.join(execution, '.ai/scripts/kit.mjs'), ...argv], { cwd: execution, env, encoding: 'utf8', timeout: 30000 });
-  assert.equal(native.status, 0, native.stderr + native.stdout);
-  assert.equal(native.stdout.trim(), receipt.lines.join('\n').trim());
-  assert.equal(controlEvents(root, 'chat.coordination').length, eventsBefore, 'native CLI consumes the trusted receipt without rerunning coordination');
-  assert.equal(fs.readFileSync(path.join(execution, 'app.py'), 'utf8'), 'print("changed owned application")\n');
-  assert.equal(fs.readFileSync(path.join(root, 'app.py'), 'utf8'), 'print("existing application")\n');
-  const stateFile = path.join(path.dirname(observation.result_path), 'state.json');
-  const state = JSON.parse(fs.readFileSync(stateFile, 'utf8'));
-  fs.writeFileSync(stateFile, JSON.stringify({ ...state, status: 'OUTPUT_UNAVAILABLE', code: 1, summary: { reported_status: 'OUTPUT_UNAVAILABLE' } }));
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const unavailable = invoke();
-    assert.equal(unavailable.code, 1);
-    const report = JSON.parse(unavailable.lines.join('\n'));
-    assert.equal(report.status, 'OUTPUT_UNAVAILABLE');
-    assert.equal(report.job_id, observation.job_id);
-  }
-  assert.equal(controlEvents(root, 'chat.coordination').length, eventsBefore, 'output recovery never automatically repeats the completed operation');
+  const lifecycle = compatibilityJobLifecycle(root, { root: execution, adapter: 'codex', sessionId: 'compatibility-chat', argv });
+  let primaryError;
+  try {
+    let receipt = invoke();
+    assert.equal(receipt?.code, 0, JSON.stringify(receipt));
+    assert.equal(lifecycle.observe(JSON.parse(receipt.lines.join('\n'))).status, 'RUNNING');
+    for (let attempt = 0; JSON.parse(receipt.lines.join('\n')).status === 'RUNNING' && attempt < 100; attempt++) { await new Promise(resolve => setTimeout(resolve, 100)); receipt = invoke(); }
+    const observation = lifecycle.observe(JSON.parse(receipt.lines.join('\n')));
+    assert.equal(observation.status, 'COMPLETED');
+    assert.equal(observation.observation_only, true);
+    assert.equal(observation.source_revalidation_required, true);
+    assert.equal(observation.merge_ready, undefined);
+    const saved = JSON.parse(fs.readFileSync(observation.result_path, 'utf8'));
+    const compact = JSON.parse(saved.lines.join('\n'));
+    assert.equal(compact.status, 'CURRENT');
+    assert.equal(compact.merge_ready, true);
+    assert.equal(compact.human_required, false);
+    assert.equal(compact.peers_count, 0);
+    assert.ok(Buffer.byteLength(receipt.lines.join('\n')) < 8192, 'native intake stays compact');
+    assert.equal(compact.details_path, path.join(execution, '.ai-agent-kit/runtime/chat-coordination/COORDINATE.json'));
+    const details = JSON.parse(fs.readFileSync(compact.details_path, 'utf8'));
+    assert.equal(details.merge_ready, true);
+    assert.deepEqual(details.results, []);
+    const eventsBefore = controlEvents(root, 'chat.coordination').length;
+    const native = spawnSync(process.execPath, [path.join(execution, '.ai/scripts/kit.mjs'), ...argv], { cwd: execution, env, encoding: 'utf8', timeout: 30000 });
+    assert.equal(native.status, 0, native.stderr + native.stdout);
+    assert.equal(native.stdout.trim(), receipt.lines.join('\n').trim());
+    assert.equal(controlEvents(root, 'chat.coordination').length, eventsBefore, 'native CLI consumes the trusted receipt without rerunning coordination');
+    assert.equal(fs.readFileSync(path.join(execution, 'app.py'), 'utf8'), 'print("changed owned application")\n');
+    assert.equal(fs.readFileSync(path.join(root, 'app.py'), 'utf8'), 'print("existing application")\n');
+    const stateFile = path.join(path.dirname(observation.result_path), 'state.json');
+    const state = await lifecycle.waitForExit();
+    fs.writeFileSync(stateFile, JSON.stringify({ ...state, status: 'OUTPUT_UNAVAILABLE', code: 1, summary: { reported_status: 'OUTPUT_UNAVAILABLE' } }));
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const unavailable = invoke();
+      assert.equal(unavailable.code, 1);
+      const report = JSON.parse(unavailable.lines.join('\n'));
+      assert.equal(report.status, 'OUTPUT_UNAVAILABLE');
+      assert.equal(report.job_id, observation.job_id);
+    }
+    assert.equal(controlEvents(root, 'chat.coordination').length, eventsBefore, 'output recovery never automatically repeats the completed operation');
+  } catch (error) { primaryError = error; throw error; }
+  finally { await lifecycle.finish(primaryError); }
 });
 
 test('async bridge compatibility: unbound conversations cannot launch verification jobs for another task', t => {

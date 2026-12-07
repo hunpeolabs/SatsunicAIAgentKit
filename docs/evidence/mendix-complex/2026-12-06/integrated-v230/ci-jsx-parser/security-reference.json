@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "adapter_sha256": "70835af8edbd9bb9777cfe0e189da22660a136c0507f5f1695d1c0ca8c66199f",
+  "status": "PASSED",
+  "adapter": "scoped-node-security-v1",
+  "target": "/private/tmp/ai-agent-kit-mendix-workflow-20261205",
+  "evidence_level": "LOCAL_EXECUTED",
+  "tools": {
+    "node": "v24.1.0",
+    "eslint": "9.39.1",
+    "security_rules": "3.0.1",
+    "enabled_rules": [
+      "security/detect-eval-with-expression",
+      "security/detect-new-buffer",
+      "security/detect-pseudoRandomBytes",
+      "no-implied-eval"
+    ],
+    "secret_rules": "aak-recognizable-secrets-v1"
+  },
+  "findings": [],
+  "seeded_regressions": [
+    {
+      "seed": "evaluated user-controlled expression",
+      "detected": true,
+      "tool": "eslint-plugin-security"
+    },
+    {
+      "seed": "recognizable fake GitHub credential",
+      "detected": true,
+      "tool": "aak-recognizable-secrets-v1",
+      "data": "synthetic, never a live credential"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/private/tmp/aak-ci-121-security-audit/npm-audit.json",
+      "sha256": "4f5e5e1f7d6c8889af71d39d94004f180d69eaf2253730fc2f51daaa30fd8e0c"
+    }
+  ],
+  "limitations": [
+    "Scoped JavaScript rules and recognizable secret patterns; not comprehensive SAST or secrets assurance.",
+    "npm audit sends dependency metadata to the configured registry; run --audit only with that scoped external authority.",
+    "Container/IaC scanners, Java SAST and Maven vulnerability scanning remain separate unavailable obligations."
+  ],
+  "scanned_files": 710,
+  "local_status": "PASSED",
+  "advisory_status": "PASSED",
+  "advisory_snapshot": {
+    "retrieved_at": "2026-12-06T05:53:57.749Z",
+    "registry": "npm configured registry",
+    "audit_format_version": 2,
+    "database_version": null,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "exceptions": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "assertions": 13,
+  "failures": 0,
+  "qualification": "SYNTHETIC_MODULE_GUARD_NOT_APP_MIGRATION",
+  "node": "v24.1.0",
+  "moduleRoot": "/private/tmp/aak-semantic-pack-review-v2-20261206/consumer-r2/node_modules/@hunpeolabs/ai-agent-kit/dist/src"
+}

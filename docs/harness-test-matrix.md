@@ -2,7 +2,7 @@
 
 The source of truth for coverage obligations is
 [`scripts/harness/matrix.json`](../scripts/harness/matrix.json). It currently maps
-all 47 JavaScript test files and defines 54 rows overall.
+all 72 JavaScript test files and defines 59 rows overall.
 It is a coverage inventory, not a claim of exhaustive correctness or an approval
 store. New test files, missing files, duplicate ownership, omitted registered hosts
 and omitted declared platform cells fail `harness:inventory`, a required CI stage.
@@ -65,6 +65,13 @@ A changing candidate invalidates passed rows. Unknown/unexecuted platform and
 host cells remain NOT_RUN. Suite-level success is not per-line coverage; skipped
 cases must be reviewed in the underlying suite output. Standalone reference
 results are diagnostic and cannot substitute for release-scope trusted receipts.
+
+Local rows with `check_id: "test"` represent the complete test obligation. For
+this repository's partitioned policy, each row records `test-shard-1` through
+`test-shard-4` receipt hashes and statuses. All four current required receipts
+must pass; missing partitions, stale evidence, duplicate IDs or a mixture of
+legacy and partitioned receipts remains blocked. Unpartitioned project inputs
+retain their existing single-check mapping.
 
 Use a clean isolated candidate checkout for a new policy baseline. Do not delete
 an existing trusted store or repin changed policy to suppress a migration blocker.

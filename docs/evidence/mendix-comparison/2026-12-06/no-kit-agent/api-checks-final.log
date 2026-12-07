@@ -1,0 +1,11 @@
+test_01_member_validation_and_commit_hook (__main__.Journeys.test_01_member_validation_and_commit_hook) ... ok
+test_02_configuration_is_retained (__main__.Journeys.test_02_configuration_is_retained) ... ok
+test_03_graph_crud_and_delete_retains_dependents (__main__.Journeys.test_03_graph_crud_and_delete_retains_dependents) ... ok
+test_04_nullable_plain_saves_and_unreachable_validation (__main__.Journeys.test_04_nullable_plain_saves_and_unreachable_validation) ... ok
+test_05_movie_import_http_mapping_duplicate_noresults_failure (__main__.Journeys.test_05_movie_import_http_mapping_duplicate_noresults_failure) ... ok
+test_06_search_pagination_sort_bulk (__main__.Journeys.test_06_search_pagination_sort_bulk) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.593s
+
+OK

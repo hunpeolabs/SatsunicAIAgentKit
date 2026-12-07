@@ -1,0 +1,48 @@
+WARNING: This is a vibe-coded PoC, alpha quality, use with caution.
+Configuration "Default" sets no constant values; using each constant's default.
+Parsing test files...
+  Found 10 test(s) in 1 file(s)
+Generating test endpoint and test microflows...
+Injecting test endpoint into project...
+Connected to: /tmp/migration-baseline/KitQualification.mpr (Mendix 11.13.0)
+Created module: MxTest
+Created java action: MxTest.RegisterTestEndpoint
+Created microflow: MxTest.RegisterEndpoint
+Connected to: /tmp/migration-baseline/KitQualification.mpr (Mendix 11.13.0)
+10 info notes not shown — run `mxcli check /tmp/mxtest-flows-3680353703.mdl` to see them (or pass --verbose)
+Created microflow: MxTest.Test_test_1
+Created microflow: MxTest.Test_test_2
+Created microflow: MxTest.Test_test_3
+Created microflow: MxTest.Test_test_4
+Created microflow: MxTest.Test_test_5
+Created microflow: MxTest.Test_test_6
+Created microflow: MxTest.Test_test_7
+Created microflow: MxTest.Test_test_8
+Created microflow: MxTest.Test_test_9
+Created microflow: MxTest.Test_test_10
+  After-startup set to MxTest.RegisterEndpoint (registers the endpoint; runs no tests; this project has no after-startup microflow of its own)
+Starting local runtime (no Docker)...
+  MxBuild 11.13.0 already cached at /root/.mxcli/mxbuild/11.13.0/modeler/mxbuild
+  Removed the previous run's file database "kitqualification_test"; the runtime creates it empty
+Building project (mxbuild --serve)...
+Runtime started; app serving at http://127.0.0.1:8081/
+Running 10 test(s) over the test endpoint...
+Cleaning up...
+  project restored
+
+Test Results: business
+============================================================
+  PASS  Exact order total (20ms, 1 assertion)
+  PASS  Zero quantity (3ms, 1 assertion)
+  PASS  Owner can access (3ms, 1 assertion)
+  PASS  Coworker cannot access (1ms, 1 assertion)
+  PASS  Manager access within tenant (2ms, 1 assertion)
+  PASS  Manager cannot cross tenant (3ms, 1 assertion)
+  PASS  Owner submits valid draft (62ms, 1 assertion)
+  PASS  Coworker cannot submit (5ms, 1 assertion)
+  PASS  Manager approves submitted order (11ms, 1 assertion)
+  PASS  Employee cannot review (3ms, 1 assertion)
+------------------------------------------------------------
+Total: 10  Passed: 10  Failed: 0  Skipped: 0  Time: 135ms
+All tests passed.
+JUnit XML written to: /results/source-business-r3.xml

@@ -1,0 +1,124 @@
+{
+  "recordedAt": "2026-12-06T04:07:38.281106+00:00",
+  "target": "/private/tmp/aak-complex-video-target-20261206",
+  "snapshot": "/private/tmp/aak-complex-video-evidence-20261206/repaired-candidate-v2",
+  "snapshotManifest": "repaired-candidate-v2-manifest.json",
+  "snapshotSha256": "5780e8a0c2f7f803ec934862a03eca04f132df9540966b2b0adb8b9ae07647fa",
+  "initialSnapshot": "initial-candidate",
+  "initialFrozenAt": "2026-12-06T03:36:11.959332+00:00",
+  "finalFrozenAt": "2026-12-06T04:06:44.640424+00:00",
+  "elapsedToInitialSeconds": 726.18,
+  "elapsedToFinalSeconds": 2558.86,
+  "source": {
+    "selectedRawSource": "/private/tmp/aak-complex-migration-20261206/dirty-source",
+    "ownedReaderCopy": "/private/tmp/aak-complex-video-source-reader-20261206",
+    "source": {
+      "root": "/private/tmp/aak-complex-video-source-reader-20261206",
+      "project": "Lackluster_Video_Ch12.mpr",
+      "version": "8.18.1.13528",
+      "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786"
+    },
+    "mprSha256": "e6abbc004a0d7649af4bb4967a9f7821f0d0b609a6e61583fe0cd4d3af172bea",
+    "originalFiles": 393,
+    "selectedDirtyFiles": 401,
+    "addedFiles": 8,
+    "mxcli": {
+      "path": "/private/tmp/aak-mendix-real-cache/v0.35.0/darwin-arm64/mxcli",
+      "sha256": "a0c8f4716cee3821bbce014cf99f41d393d92fe98cd680c7d74db09498d61fd0",
+      "version": "0.35.0",
+      "matchesInstalledVerifiedTool": true
+    },
+    "rawReadOperations": [
+      "show modules",
+      "structure",
+      "describe --all module <each-module>",
+      "describe appsecurity Security",
+      "describe settings Settings",
+      "describe navigation Responsive",
+      "refs <entrypoints/actions>",
+      "bson dump --type page|microflow --object <business-element>"
+    ],
+    "rawBsonSupplement": "Read-only SQLite Unit contents decoded to inspect exact association delete behaviors, attribute defaults and page controls; raw outputs retained",
+    "sourceModelWrites": false,
+    "updatedAt": "2026-12-06T03:59:04.895034+00:00"
+  },
+  "sourceStability": {
+    "original": {
+      "checkedFiles": 393,
+      "changed": [],
+      "allRecordedFilesStable": true
+    },
+    "dirty": {
+      "checkedFiles": 401,
+      "changed": [],
+      "allRecordedFilesStable": true
+    }
+  },
+  "localFinal": {
+    "status": "PASSED",
+    "assertions": 134,
+    "failures": 0,
+    "skipped": 0,
+    "categories": [
+      "authorization",
+      "behavior",
+      "browser",
+      "build",
+      "database",
+      "independence"
+    ],
+    "sourceStable": true,
+    "targetStable": true,
+    "evidence": "verify-atomic-receipt.json"
+  },
+  "parentReportedInitial": {
+    "apiPostgres": {
+      "scenarios": 58,
+      "passed": 56,
+      "failed": 2
+    },
+    "browser": {
+      "scenarios": 14,
+      "passed": 12,
+      "failed": 2
+    },
+    "frozenDenominator": 74,
+    "note": "Not independently read by implementation agent; remaining source-boundary qualification and final rate reported separately by parent"
+  },
+  "parentReportedFinal": {
+    "status": "PENDING_INDEPENDENT_ASSESSMENT"
+  },
+  "ownPosthocInitial": {
+    "draftPhoneCases": 2,
+    "passed": 0,
+    "failed": 2,
+    "executedAssertionsBeforeFailures": 5,
+    "evidence": "initial-draft-posthoc.json"
+  },
+  "defects": "bug-log.json",
+  "intentionalChanges": [
+    "Pre-parent phone draft staging and atomic parent/child commit/cancel replaces observed source orphan intermediate lifecycle"
+  ],
+  "limits": [
+    "No invented host task link: generic managed source/target completion NOT_RUN",
+    "No original UI visual parity claim",
+    "MovieDB local contract/failure stub; no live provider/API-key claim",
+    "Source Security Off retained; no production authentication/deployment/security qualification",
+    "Independence guard covers Python HTTP sockets; PostgreSQL remains required dependency",
+    "No arbitrary Mendix construct compatibility claim"
+  ],
+  "packed": {
+    "package": "@hunpeolabs/ai-agent-kit",
+    "version": "2.2.0",
+    "cli": "/private/tmp/aak-migration-release-install-20261206/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+    "cliSha256": "bd91915d02efe3961eb320cd2ff16f1895b7a8ea6782bf3d33ea3c3329c8bf72",
+    "tarball": "/private/tmp/aak-migration-release-2.2.0-20261206/hunpeolabs-ai-agent-kit-2.2.0.tgz",
+    "tarballSha256": "37fe69d1f0e062954f608f495e142a0a52e3678c137218712d952372a77f4ab7",
+    "receipt": "verify-atomic-receipt.json",
+    "sourceStable": true,
+    "targetStable": true,
+    "candidate": "5d23a04fbd8bafa67266810642f2566b7a911395b81c19481129bad44fba54ac",
+    "contract": "8f23ef4b5a94abe957b0f3dcb9c1da1f6adcc490d51ad16926a1eb597845ee69",
+    "assertions": 134
+  }
+}

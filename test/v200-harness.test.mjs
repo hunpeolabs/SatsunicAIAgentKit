@@ -5,7 +5,7 @@ import path from "node:path";
 import { spawnSync, execFileSync } from "node:child_process";
 import { spawnCommandSync } from "../src/command.mjs";
 import test from "node:test";
-import { loadHarnessMatrix, validateHarnessMatrix } from "../scripts/harness/catalog.mjs";
+import { loadHarnessMatrix, validateHarnessMatrix, harnessCheckEvidence } from "../scripts/harness/catalog.mjs";
 import { assertWorkflowContract } from "../scripts/ci/workflow-contract.mjs";
 import { assertCanonicalCiPolicy } from "../scripts/harness/ci-policy.mjs";
 import { detectNpmPipeline } from "../src/pipeline-policy.mjs";
@@ -121,6 +121,44 @@ test("CI requires v2 handoff checks independently of the unchanged baseline comm
   }
 });
 
+test("canonical kit test partitions are complementary required receipts with unchanged command limits", t => {
+  const root = fixture(t);
+  const manifest = JSON.parse(fs.readFileSync(path.join(source, "package.json")));
+  const policy = JSON.parse(fs.readFileSync(path.join(source, ".ai/verification.json")));
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify(manifest));
+  assert.equal(manifest.scripts.test, "node --test");
+  assert.ok(detectNpmPipeline(root).checks.some(check => check.id === "test" && JSON.stringify(check.args) === JSON.stringify(["run", "test"])), "generic project detection keeps its original command");
+  const partitions = policy.checks.filter(check => check.id.startsWith("test-shard-"));
+  assert.deepEqual(partitions.map(check => check.args), [1, 2, 3, 4].map(part => ["run", "test", "--", "--test-concurrency=2", `--test-shard=${part}/4`]));
+  assert.ok(partitions.every(check => check.timeout_ms === 600000 && check.required && check.commit && check.tier === "fast"));
+  writePolicy(root, policy); assert.doesNotThrow(() => assertCanonicalCiPolicy(root));
+  for (const patch of [{ required: false }, { commit: false }, { tier: "release" }, { timeout_ms: 600001 }, { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=1/4"] }, { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=2/3"] }, { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=2/2"] }, { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=2/4", "--test-name-pattern=easy"] }, ...[null, 1, 3].map(concurrency => ({ args: ["run", "test", "--", ...(concurrency == null ? [] : [`--test-concurrency=${concurrency}`]), "--test-shard=2/4"] })), { args: ["run", "test", "--", "--test-concurrency=2", "--test-shard=2/4", "--test-concurrency=3"] }, { triggers: { paths: ["never/**"] } }]) {
+    const altered = structuredClone(policy); Object.assign(altered.checks.find(check => check.id === "test-shard-2"), patch);
+    writePolicy(root, altered); assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/);
+  }
+  for (const checks of [...partitions.map(partition => policy.checks.filter(check => check.id !== partition.id)), [...policy.checks, partitions[0]], [...policy.checks, { ...partitions[0], id: "test", tier: "release" }], [...policy.checks, { ...partitions[0], id: "test-shard-5", tier: "release" }]]) {
+    writePolicy(root, { ...policy, checks }); assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/);
+  }
+  writePolicy(root, policy);
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ ...manifest, scripts: { ...manifest.scripts, test: "node --test test/easy.test.mjs" } }));
+  assert.throws(() => assertCanonicalCiPolicy(root), /unchanged complete npm test/);
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ ...manifest, name: "other-project" }));
+  assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/, "the repository-specific partition exception cannot weaken generic project detection");
+});
+
+test("matrix test evidence requires all four current partition receipts without legacy ambiguity", () => {
+  const partitions = [1, 2, 3, 4].map(part => ({ id: `test-shard-${part}`, status: "PASSED", required: true, receipt_hash: String(part).repeat(64) }));
+  const report = checks => harnessCheckEvidence({ checks }, "test");
+  const passed = report(partitions);
+  assert.equal(passed.status, "PASSED"); assert.equal(passed.receipt_hash, null);
+  assert.deepEqual(passed.check_ids, ["test-shard-1", "test-shard-2", "test-shard-3", "test-shard-4"]);
+  assert.deepEqual(passed.receipt_hashes, partitions.map(check => check.receipt_hash));
+  for (const checks of [...partitions.map(partition => partitions.filter(check => check.id !== partition.id)), partitions.slice(0, 2), [...partitions, partitions[0]], [...partitions, { ...partitions[0], id: "test" }], [...partitions, { ...partitions[0], id: "test-shard-5" }], partitions.map(check => check.id === "test-shard-2" ? { ...check, status: "STALE" } : check), partitions.map(check => check.id === "test-shard-2" ? { ...check, receipt_hash: null } : check), partitions.map(check => check.id === "test-shard-2" ? { ...check, required: false } : check)]) assert.equal(report(checks).status, "BLOCKED");
+  const legacy = { id: "test", status: "PASSED", receipt_hash: "a".repeat(64) };
+  assert.deepEqual(report([legacy]), legacy, "existing unpartitioned matrix inputs remain compatible");
+  assert.equal(harnessCheckEvidence({ checks: partitions }, "quality-node"), null);
+});
+
 test("public release gate rejects missing authority even if a hand-authored matrix says passed", t => {
   const root = fixture(t);
   fs.mkdirSync(path.join(root, ".ai-agent-kit/harness"), { recursive: true });
@@ -142,6 +180,8 @@ test("main publication consumes the tested artifact without repeating validation
 test("actual local security finding remains failed when advisory lookup is unavailable", t => {
   const root = fixture(t);
   fs.writeFileSync(path.join(root, "unsafe.mjs"), "export function unsafe(source) { return eval(source); }\n");
+  fs.writeFileSync(path.join(root, "page.js"), "export default function Page() { return <main>Safe</main>; }\n");
+  fs.writeFileSync(path.join(root, "unsafe.jsx"), "export default function Page({ source }) { return <main>{eval(source)}</main>; }\n");
   const output = path.join(root, ".ai-agent-kit/security");
   const result = spawnSync(process.execPath, [path.join(source, "scripts/reference/security.mjs"), "--target", root], { cwd: root, encoding: "utf8", env: { ...process.env, AAK_REFERENCE_OUTPUT: output }, timeout: 30000 });
   assert.equal(result.status, 1);
@@ -154,6 +194,9 @@ test("actual local security finding remains failed when advisory lookup is unava
   assert.equal(report.advisory_status, "UNAVAILABLE");
   assert.equal(report.status, "FAILED");
   assert.ok(report.findings.some(finding => finding.rule === "security/detect-eval-with-expression"));
+  assert.ok(report.findings.some(finding => finding.path === "unsafe.jsx" && finding.rule === "security/detect-eval-with-expression"));
+  assert.ok(!report.findings.some(finding => finding.rule === "parse"), JSON.stringify(report.findings));
+  assert.ok(!report.findings.some(finding => finding.path === "page.js"));
 });
 
 test("frozen archive rejects drift and substituted bytes even with a recomputed manifest hash", t => {

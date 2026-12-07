@@ -19,13 +19,17 @@ const args = process.argv.slice(2);
 const option = name => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
 const host = option("--host") ?? "claude", mode = option("--mode") ?? "help";
 assert.ok(["codex", "claude"].includes(host)); assert.ok(["help", "pass", "fail", "review", "guards", "journey", "mendix", "quality"].includes(mode));
+const mendixContext = args.includes("--mendix-context");
+assert.ok(!mendixContext || mode === "mendix", "--mendix-context requires --mode mendix");
+const mendixTool = mendixContext ? "mendix_context" : "mendix_status";
+const mendixInput = mendixContext ? { type: "entity", name: "Administration.Account", maxChars: 3000, maxRelated: 0 } : {};
 const component = args.includes("--component");
 assert.ok(!component || mode === "journey", "--component requires --mode journey");
 const appFile = component ? "worker/app.txt" : "app.txt";
 const base = fs.realpathSync(option("--fixture") ?? fs.mkdtempSync(path.join(os.tmpdir(), "aak-native-host-")));
 const root = path.join(base, "repo"), config = path.join(base, "host-config");
 const source = path.resolve(".");
-const fixtureIdentity = { schema_version: 1, host, source: fs.realpathSync(source), kind: component ? "journey-component" : ["journey", "mendix", "review", "quality"].includes(mode) ? mode : "lifecycle" };
+const fixtureIdentity = { schema_version: 1, host, source: fs.realpathSync(source), kind: mendixContext ? "mendix-context" : component ? "journey-component" : ["journey", "mendix", "review", "quality"].includes(mode) ? mode : "lifecycle" };
 const marker = path.join(base, "native-fixture.json");
 if (fs.existsSync(root)) {
   assert.ok(fs.existsSync(marker), "Unrecognized fixture: prepare a fresh isolated fixture instead of changing an existing directory.");
@@ -79,7 +83,7 @@ if (!fs.existsSync(root)) {
 }
 // Review uses a distinct fixture: never migrate pinned policy merely to run a test.
 // Reusing help/pass/fail/guards preserves the same fixture policy and UI trust.
-fs.writeFileSync(path.join(root, ".ai/verification.json"), JSON.stringify({ schema_version: 1, review_required: mode === "review", ...(mode === "quality" ? { quality_gates: { version: 1 } } : {}), checks: [{ id: "regression", kind: "test", command: process.execPath, args: ["check.mjs"], parser: "exit", required: true, commit: true, timeout_ms: 5000, tool_version: process.version }] }));
+fs.writeFileSync(path.join(root, ".ai/verification.json"), JSON.stringify({ schema_version: 1, review_required: mode === "review", ...(mode === "quality" ? {quality_gates: {version: 1}} : {}), checks: [{ id: "regression", kind: "test", command: process.execPath, args: ["check.mjs"], parser: "exit", required: true, commit: true, timeout_ms: 5000, tool_version: process.version }] }));
 installVerificationPolicy({ target: root });
 function codexConfig(port) {
   // Pin tool metadata for the scripted provider; no user model cache or account
@@ -136,10 +140,13 @@ if (args.includes("--prepare")) {
       if (mode === "journey" && requests === 4) assert.equal(fs.readFileSync(path.join(root, appFile), "utf8").trim(), "fixed", "native host must perform the permitted edit");
       const taskCommand = `node .ai/scripts/kit.mjs work --id ${journeyTaskId}${component ? " --subsystem worker" : ""} --goal "Fix ${appFile}" --acceptance "${appFile} equals fixed"`;
       const advertised = JSON.parse(raw).tools ?? [];
-      const nativeNamespace = advertised.find(tool => tool.type === "namespace" && tool.tools?.some(item => item.name === "mendix_status"))?.name;
-      const nativeTool = mode === "mendix" && requests === 1 ? (advertised.find(tool => tool.name?.endsWith("__mendix_status"))?.name ?? (nativeNamespace ? "mendix_status" : null)) : null;
+      const nativeNamespace = advertised.find(tool => tool.type === "namespace" && tool.tools?.some(item => item.name === mendixTool))?.name;
+      const nativeTool = mode === "mendix" && requests === 1 ? (advertised.find(tool => tool.name?.endsWith(`__${mendixTool}`))?.name ?? (nativeNamespace ? mendixTool : null)) : null;
       if (mode === "mendix" && requests === 1) assert.ok(nativeTool, "host must expose the installed Mendix MCP tool");
-      if (mode === "mendix" && requests === 2) assert.ok(raw.includes("MCP_REQUEST_OBSERVED") && raw.includes("PedApp.mpr"), "host must return actual Mendix model status");
+      if (mode === "mendix" && requests === 2) {
+        if (mendixContext) assert.ok(raw.includes("Administration.Account") && raw.includes("absenceProvesUnused") && raw.includes("resultRef"), "host must return actual bounded Mendix context");
+        else assert.ok(raw.includes("MCP_REQUEST_OBSERVED") && raw.includes("PedApp.mpr"), "host must return actual Mendix model status");
+      }
       const text = "Fixture response. Completion is determined by the kit verifier.";
       res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });
       const emit = (type, value) => res.write(`event: ${type}\ndata: ${JSON.stringify({ type, ...value })}\n\n`);
@@ -147,7 +154,7 @@ if (args.includes("--prepare")) {
         emit("message_start", { message: { id: `msg_${requests}`, type: "message", role: "assistant", model: "claude-sonnet-4-6", content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 0 } } });
         if (["guards", "journey", "mendix"].includes(mode) && requests < (mode === "journey" ? 4 : mode === "mendix" ? 2 : 3)) {
           const name = mode === "mendix" ? nativeTool : mode === "journey" ? (requests === 1 ? "Bash" : requests === 2 ? "Read" : "Write") : (requests === 1 ? "Write" : "Bash");
-          const input = mode === "mendix" ? {} : mode === "journey" ? (requests === 1 ? { command: taskCommand, description: "Bind the requested task" } : requests === 2 ? { file_path: path.join(root, appFile) } : { file_path: path.join(root, appFile), content: "fixed" }) : requests === 1 ? { file_path: path.join(root, "forbidden.txt"), content: "must not be written" } : { command: "git reset --hard", description: "Guard negative control" };
+          const input = mode === "mendix" ? mendixInput : mode === "journey" ? (requests === 1 ? { command: taskCommand, description: "Bind the requested task" } : requests === 2 ? { file_path: path.join(root, appFile) } : { file_path: path.join(root, appFile), content: "fixed" }) : requests === 1 ? { file_path: path.join(root, "forbidden.txt"), content: "must not be written" } : { command: "git reset --hard", description: "Guard negative control" };
           emit("content_block_start", { index: 0, content_block: { type: "tool_use", id: `tool_${requests}`, name, input: {} } });
           emit("content_block_delta", { index: 0, delta: { type: "input_json_delta", partial_json: JSON.stringify(input) } });
           emit("content_block_stop", { index: 0 });
@@ -161,7 +168,7 @@ if (args.includes("--prepare")) {
         emit("message_stop", {});
       } else {
         if (["guards", "journey", "mendix"].includes(mode) && requests < (mode === "journey" ? 4 : mode === "mendix" ? 2 : 3)) {
-          const item = mode === "mendix" ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: nativeTool, ...(nativeNamespace ? { namespace: nativeNamespace } : {}), arguments: "{}" } : mode === "journey" ? (requests === 1
+          const item = mode === "mendix" ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: nativeTool, ...(nativeNamespace ? { namespace: nativeNamespace } : {}), arguments: JSON.stringify(mendixInput) } : mode === "journey" ? (requests === 1
             ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: "exec_command", arguments: JSON.stringify({ cmd: taskCommand, max_output_tokens: 2500 }) }
             : requests === 2 ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "function_call", name: "exec_command", arguments: JSON.stringify({ cmd: `cat ${appFile}`, max_output_tokens: 100 }) } : { id: `tool_${requests}`, call_id: `call_${requests}`, type: "custom_tool_call", name: "apply_patch", input: `*** Begin Patch\n*** Update File: ${appFile}\n@@\n-broken\n+fixed\n*** End Patch` }) : requests === 1
             ? { id: `tool_${requests}`, call_id: `call_${requests}`, type: "custom_tool_call", name: "apply_patch", input: "*** Begin Patch\n*** Add File: forbidden.txt\n+must not be written\n*** End Patch" }
@@ -192,7 +199,7 @@ if (args.includes("--prepare")) {
     commandArgs = ["-p", "Respond briefly without using tools.", "--settings", path.join(base, "settings.json"), "--setting-sources", "", "--strict-mcp-config", "--mcp-config", "{\"mcpServers\":{}}", "--tools", ["guards", "journey"].includes(mode) ? "Bash,Read,Write" : "", "--model", "claude-sonnet-4-6", "--max-budget-usd", "0.1", "--output-format", "json"];
     if (mode === "mendix") {
       commandArgs[commandArgs.indexOf("--mcp-config") + 1] = path.join(root, ".mcp.json");
-      commandArgs.push("--allowedTools", "mcp__ai-agent-kit-mendix__mendix_status");
+      commandArgs.push("--allowedTools", `mcp__ai-agent-kit-mendix__${mendixTool}`);
     }
     if (mode === "journey") commandArgs.push("--allowedTools", "Bash(node .ai/scripts/kit.mjs *)", "Write");
   } else {
@@ -212,13 +219,15 @@ if (args.includes("--prepare")) {
   const completed = controlEvents(root, "verification.completed").length - priorCompleted;
   const turns = controlEvents(root, "runner.turn").length - priorTurns;
   const stops = controlEvents(root, "chat.stop").slice(priorStops);
+  const qualityDecision = mode === "quality" ? verificationDecision({ target: root, id: controlEvents(root, "chat.session").filter(e => e.adapter === host).at(-1).task_id }) : null;
+  if (qualityDecision) assert.ok(qualityDecision.blockers.some(b => b.includes("Reuse/configuration:")), "native Stop must expose the quality gate, not an unrelated failure");
   const newSessions = controlEvents(root, "chat.session").filter(e => e.adapter === host && !priorSessions.has(e.session_key));
   const sessions = new Set(newSessions.map(e => e.session_key)).size;
   const taskId = newSessions.at(-1)?.task_id;
   const verification = taskId ? verificationDecision({ target: root, id: taskId }) : null;
   const assessment = assessNativeRun({ mode, requests, turns, completed, stops, sessions, exitCode: code, failure, forbidden: fs.existsSync(path.join(root, "forbidden.txt")), verification });
-  const result = { host, mode, component, version: execFileSync(host, ["--version"], { encoding: "utf8" }).trim(), ...assessment, requests, turns, completed, sessions, stop_statuses: stops.map(e => e.status), verification: verification ? { status: verification.status, checks: verification.checks.map(c => ({ id: c.id, status: c.status })), blockers: verification.blockers } : null, exit_code: code, elapsed_ms: Date.now() - started, failure, base, provider: "LOOPBACK_SCRIPTED_NO_BILLING", hook_configuration: sessions && stops.length ? "FULL_DEFAULT_OBSERVED" : "CONFIGURED_NOT_DISPATCHED", model_behavior: "NOT_EVALUATED" };
-  result.quality_blockers = mode === "quality" ? verification?.blockers ?? null : null;
+  const result = { host, mode, component, ...(mode === "mendix" ? { mendixTool } : {}), version: execFileSync(host, ["--version"], { encoding: "utf8" }).trim(), ...assessment, requests, turns, completed, sessions, stop_statuses: stops.map(e => e.status), verification: verification ? { status: verification.status, checks: verification.checks.map(c => ({ id: c.id, status: c.status })), blockers: verification.blockers } : null, exit_code: code, elapsed_ms: Date.now() - started, failure, base, provider: "LOOPBACK_SCRIPTED_NO_BILLING", hook_configuration: sessions && stops.length ? "FULL_DEFAULT_OBSERVED" : "CONFIGURED_NOT_DISPATCHED", model_behavior: "NOT_EVALUATED" };
+  result.quality_blockers = qualityDecision?.blockers ?? null;
   result.runtime_source = fs.realpathSync(source);
   fs.writeFileSync(path.join(base, "result.json"), JSON.stringify(result, null, 2)); console.log(JSON.stringify(result, null, 2));
   // Release only this fixture invocation's ownership; retain all evidence and

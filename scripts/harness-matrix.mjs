@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { loadHarnessMatrix, validateHarnessMatrix } from "./harness/catalog.mjs";
+import { loadHarnessMatrix, validateHarnessMatrix, harnessCheckEvidence } from "./harness/catalog.mjs";
 import { deliveryCandidate, deliveryDigest, writeDeliveryJson } from "../src/delivery-evidence.mjs";
 import { verificationDecision } from "../src/verification.mjs";
 import { releaseReadiness } from "./release-readiness.mjs";
+import { CI_HANDOFF_WRAPPER_TIMEOUT_MS } from "./ci/verification-budget.mjs";
 
 const root = process.cwd(), args = process.argv.slice(2);
 if (args.some(arg => !["--inventory", "--run", "--references"].includes(arg)) || args.includes("--references") && !args.includes("--run")) throw new Error("Usage: node scripts/harness-matrix.mjs [--inventory | --run [--references]]");
@@ -29,12 +30,12 @@ if (args.includes("--inventory")) {
     return { status: result.status === 0 && !result.error ? "PASSED" : result.error?.code === "ENOENT" ? "UNAVAILABLE" : "FAILED", exit_code: result.status, signal: result.signal, error: result.error?.message ?? null, log: logPath };
   };
   if (args.includes("--run")) {
-    commandStatus = execute(process.execPath, ["scripts/ci-verification.mjs", "--tier", "handoff"], "handoff");
+    commandStatus = execute(process.execPath, ["scripts/ci-verification.mjs", "--tier", "handoff"], "handoff", {}, CI_HANDOFF_WRAPPER_TIMEOUT_MS);
     const decision = verificationDecision({ target: root, id: "CI-VERIFICATION", checksOnly: true });
     for (const row of rows.filter(row => row.level === "LOCAL_BEHAVIOR" || row.id === "reference-node")) {
-      const check = decision.checks.find(check => check.id === row.check_id);
+      const check = harnessCheckEvidence(decision, row.check_id);
       row.status = check?.status ?? "NOT_RUN";
-      row.evidence = { receipt_hash: check?.receipt_hash ?? null, log: commandStatus.log, scope: "SUITE_EXECUTION_NOT_LINE_COVERAGE" };
+      row.evidence = { receipt_hash: check?.receipt_hash ?? null, ...(check?.partitions ? { check_ids: check.check_ids, receipt_hashes: check.receipt_hashes, partitions: check.partitions } : {}), log: commandStatus.log, scope: "SUITE_EXECUTION_NOT_LINE_COVERAGE" };
     }
     if (args.includes("--references")) for (const row of rows.filter(row => row.level === "REFERENCE_EXECUTION" && row.id !== "reference-node")) {
       const name = row.id.replace("reference-", ""), directory = path.join(root, output, name);

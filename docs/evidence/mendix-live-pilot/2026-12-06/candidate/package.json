@@ -1,0 +1,19 @@
+{
+  "name": "lackluster-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 -p 3971",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 -p 3971",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

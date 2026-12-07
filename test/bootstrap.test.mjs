@@ -5,7 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
-import { ADAPTER_IDS } from "../src/adapters.mjs";
+import { ADAPTER_IDS, selectedSkillRoots } from "../src/adapters.mjs";
+import { generatedSkillContent } from "../src/skill-resource.mjs";
 import { loadScaffoldFiles } from "../src/assets.mjs";
 import {
   findInstalledDependency,
@@ -553,6 +554,33 @@ test("bootstrap rejects symlinked canonical skill resources", { skip: process.pl
   assert.equal(fs.existsSync(path.join(root, ".agents", "skills", "humanize-writing", "references", "external.md")), false);
 });
 
+test("bootstrap distributes logging and project structure guidance to every selected adapter", async (t) => {
+  const guidance = [
+    { skill: "logging-and-error-handling", rule: "logging-and-error-handling", reference: "situations.md" },
+    { skill: "organize-project-structure", rule: "project-structure", reference: "placement-decisions.md" }
+  ];
+  const scaffold = path.resolve("assets/enterprise-ai-agent-os");
+  for (const adapter of ADAPTER_IDS) {
+    await t.test(adapter, async () => {
+      const root = makeRepo(`engineering-guidance-${adapter}`);
+      t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+      await runBootstrap(root, { options: { agents: adapter } });
+      for (const { skill, rule, reference } of guidance) {
+        const rulePath = `.ai/rules/${rule}.md`;
+        assert.equal(fs.readFileSync(path.join(root, rulePath), "utf8"), fs.readFileSync(path.join(scaffold, rulePath), "utf8"));
+        for (const resource of ["SKILL.md", `references/${reference}`]) {
+          const source = `.ai/skills-src/${skill}/${resource}`;
+          const expected = fs.readFileSync(path.join(scaffold, source), "utf8");
+          assert.equal(fs.readFileSync(path.join(root, source), "utf8"), expected);
+          for (const destination of selectedSkillRoots([adapter])) {
+            assert.equal(fs.readFileSync(path.join(root, destination, skill, resource), "utf8"), generatedSkillContent(source, expected));
+          }
+        }
+      }
+    });
+  }
+});
+
 test("bootstrap installs host-loadable skill frontmatter and executable resources", async () => {
   const root = makeRepo("native-skill-formats");
   await runBootstrap(root, { options: { agents: "codex" } });
@@ -953,6 +981,68 @@ test("failure rolls back generated AI configuration and preserves diagnostics", 
   assert.equal(fs.readFileSync(path.join(root, "AGENTS.md"), "utf8"), "# Human file\n");
   assert.equal(fs.existsSync(path.join(root, ".ai", "README.md")), false);
   assert.equal(fs.existsSync(path.join(root, ".ai-agent-kit", "transactions")), true);
+});
+
+test("Mendix download failures retain structured cause and preserve the existing installation", async t => {
+  const root = fs.realpathSync(makeRepo("mendix-download-report")), transactionId = "20261207T000001Z-download";
+  t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+  fs.writeFileSync(path.join(root, "App.mpr"), "original model");
+  await runBootstrap(root, { options: { agents: "codex" } });
+  const paths = ["App.mpr", "AGENTS.md", ".codex/config.toml", ".ai-agent-kit/installation.json"], before = snapshotFiles(root, paths);
+  const logs = []; let requests = 0;
+  await assert.rejects(bootstrap({ target: root, agents: "codex", mendix: true, nonInteractive: true, yes: true }, {
+    runner: createMockRunner(), transactionId, io: { log: value => logs.push(value) }, mendix: {
+      cacheRoot: path.join(root, "tool-cache"), wait: async () => {},
+      fetcher: async () => { requests++; throw new DOMException("The operation was aborted due to timeout", "TimeoutError"); },
+      execute() { assert.fail("unverified binary must not execute"); }
+    }
+  }), /mxcli download failed/);
+  assert.equal(requests, 3); assert.deepEqual(snapshotFiles(root, paths), before);
+  const report = JSON.parse(fs.readFileSync(path.join(root, ".ai-agent-kit/transactions", transactionId, "report.json")));
+  assert.equal(report.failure.code, "MENDIX_DOWNLOAD_FAILED"); assert.equal(report.failure.cause.name, "TimeoutError");
+  assert.equal(report.failure.details.attempts, 3); assert.equal(report.failure.details.operation, "mxcli-download");
+  assert.deepEqual(report.conflicts, []); assert.equal(report.resolutionFile, undefined);
+  assert.match(logs.join("\n"), /retry the same installation command/); assert.doesNotMatch(logs.join("\n"), /resolve the saved conflict evidence/);
+});
+
+test("Mendix runtime rename failures report filesystem cause without inventing merge conflicts", async t => {
+  const root = fs.realpathSync(makeRepo("mendix-rename-report")), transactionId = "20261207T000002Z-rename";
+  t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+  fs.writeFileSync(path.join(root, "App.mpr"), "original model");
+  await runBootstrap(root, { options: { agents: "codex" } });
+  const paths = ["App.mpr", "AGENTS.md", ".codex/config.toml", ".ai-agent-kit/installation.json"], before = snapshotFiles(root, paths), logs = [];
+  const rename = fs.renameSync;
+  t.mock.method(fs, "renameSync", (from, to) => {
+    if (path.basename(from).startsWith(".stage-") && path.dirname(from) === path.join(root, ".ai-agent-kit/mendix/runtimes")) throw Object.assign(new Error("EPERM: operation not permitted, rename"), { code: "EPERM", syscall: "rename", path: from, dest: to });
+    return rename(from, to);
+  });
+  await assert.rejects(bootstrap({ target: root, agents: "codex", mendix: true, nonInteractive: true, yes: true }, {
+    runner: createMockRunner(), transactionId, io: { log: value => logs.push(value) }, mendix: {
+      provisionMxcli: async () => ({ path: "fixture-mxcli", version: "v0.35.0" }),
+      provisionValidator: async () => ({ status: "UNAVAILABLE", writeReady: false }),
+      execute: async (_file, args) => ({ code: 0, stderr: "", stdout: args.includes("STATUS") ? "Mendix Version: 9.24.30.51827\nMPR Format: v1\n" : "[]" })
+    }
+  }), /runtime activation failed/);
+  assert.deepEqual(snapshotFiles(root, paths), before);
+  const report = JSON.parse(fs.readFileSync(path.join(root, ".ai-agent-kit/transactions", transactionId, "report.json")));
+  assert.equal(report.failure.code, "MENDIX_RUNTIME_ACTIVATION_FAILED"); assert.equal(report.failure.cause.code, "EPERM"); assert.equal(report.failure.cause.syscall, "rename");
+  assert.equal(report.failure.details.operation, "runtime-activation"); assert.match(report.failure.details.dest, /runtimes/);
+  assert.deepEqual(report.conflicts, []); assert.doesNotMatch(logs.join("\n"), /resolve the saved conflict evidence/);
+  assert.equal(fs.existsSync(path.join(root, ".ai-agent-kit/mendix/installation.json")), false);
+  t.mock.restoreAll();
+});
+
+test("bootstrap still emits conflict-resolution instructions when actual merge evidence exists", async t => {
+  const root = makeRepo("real-conflict-report"), transactionId = "20261207T000003Z-conflict", logs = [];
+  t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+  const file = path.join(root, ".ai/core/mission.md"); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, "Owner's custom mission.\n");
+  await assert.rejects(bootstrap({ target: root, agents: "codex", nonInteractive: true, yes: true }, {
+    runner: createMockRunner(), transactionId, io: { log: value => logs.push(value) }
+  }), /Bootstrap validation failed/);
+  const report = JSON.parse(fs.readFileSync(path.join(root, ".ai-agent-kit/transactions", transactionId, "report.json")));
+  assert.ok(report.mergeConflicts.length); assert.ok(fs.existsSync(path.join(root, report.resolutionFile)));
+  assert.match(logs.join("\n"), /resolve the saved conflict evidence/);
+  assert.equal(fs.readFileSync(file, "utf8"), "Owner's custom mission.\n");
 });
 
 test("runner blocks forbidden Git and remote API operations", () => {

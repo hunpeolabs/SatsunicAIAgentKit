@@ -1,0 +1,26 @@
+{
+  "mdl": "mdl 1;\ncreate or modify microflow Orders.Validate (\n  $Order: Orders.Order\n)\nreturns Boolean as $Valid\nbegin\n  return $Order/Quantity > 0 and $Order/Price >= 0;\nend;\n",
+  "resultRef": "98fc781935f9f22a3c206907aa346408e13988b00d9ce240b67dd24b26bb9019",
+  "offset": 0,
+  "totalChars": 166,
+  "hasMore": false,
+  "nextOffset": null,
+  "offsetUnit": "utf16",
+  "warnings": "",
+  "coverage": {
+    "status": "PARTIAL",
+    "source": "mxcli catalog and describe",
+    "absenceProvesUnused": false,
+    "limitations": [
+      "Dynamic references and unsupported model constructs may be absent.",
+      "An MDL description is not a lossless representation of every stored model property."
+    ]
+  },
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/e6af5977f2244f86c419a690165d742012c1bb13671cf7761d300854e3ea486e.json"
+}

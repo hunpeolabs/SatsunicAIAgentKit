@@ -1,0 +1,274 @@
+[
+  {
+    "original": "grader/api-grade.log",
+    "stored": "grader/api-grade.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 1018,
+    "originalSha256": "5c84ad1d1974fe28e18354963785c8dc675fae8458965aef128c2ca9f10b39fa",
+    "storedSha256": "8dda9f1af8fdd95bb63308e4b1a0e5ff375a8ccc72eb4d183cb66b900cdf2565"
+  },
+  {
+    "original": "grader/backend-runtime.log",
+    "stored": "grader/backend-runtime.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 2824,
+    "originalSha256": "56b612bb2f7e440d8ecf253fbed778f5a51fe2dce606cc35c8a65e04dc823c65",
+    "storedSha256": "133772de1c256667bc0853ecc86c5dc72ef01b64c22c5dbb4d406ca6b600ee82"
+  },
+  {
+    "original": "grader/bootstrap-r2.log",
+    "stored": "grader/bootstrap-r2.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 995,
+    "originalSha256": "42fd1d2b143ad7b48e1da2efa9c3a2cf5076e151d8bb72c8e3d3a79706908bc2",
+    "storedSha256": "1bfa4926723af347812f332aae06863d3a173bf612e79c1a601dae7b468bb487"
+  },
+  {
+    "original": "grader/bootstrap-r3.log",
+    "stored": "grader/bootstrap-r3.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 334,
+    "originalSha256": "2d056fdd1a9cf67fd2580902b698e24c541267f55b9139964de0ceeb95da398b",
+    "storedSha256": "3100b67ab737ac8307b0c268122359063cdf0e1f520552553ed969dc42a1ec41"
+  },
+  {
+    "original": "grader/bootstrap-r4.log",
+    "stored": "grader/bootstrap-r4.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 7458,
+    "originalSha256": "017419d177c1a3ec76fb7d0b94b3fa5fd62bf10de563c6aafdc12972e6f419f5",
+    "storedSha256": "db6f46235de907d55caca5c68dba094bef9424b3e6c3ae4f9f845d138bbd661b"
+  },
+  {
+    "original": "grader/bootstrap-r5.log",
+    "stored": "grader/bootstrap-r5.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 3426,
+    "originalSha256": "ace1b46c03962f845d83574e703a633685540437a8440a544dd4f25f988b4582",
+    "storedSha256": "bf3c2aec5edf7b7d313bf86b190c2119593f58bfa4dc98d707f4d52be52bd231"
+  },
+  {
+    "original": "grader/bootstrap.log",
+    "stored": "grader/bootstrap.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 786,
+    "originalSha256": "1d988e5614dac4ca85bbd2343d31fdc7ebb25c8ff06ea9a6b90622d83580f2e4",
+    "storedSha256": "9a5cbd798ee0f0a3ecb27d9eb27d29599ba7c503da5950269ee670faa7cc14a8"
+  },
+  {
+    "original": "grader/browser-attempt-1/browser-backend.log",
+    "stored": "grader/browser-attempt-1/browser-backend.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 1394,
+    "originalSha256": "f6516e49d17ab67bb4dfdc28c0c1a4d22d0a89c3b6c4cc16bb77f0396b490a08",
+    "storedSha256": "6daf4e7925cd5fd202719c16e9b8f169fab8e84d7a5e51eaaad19936fcacdc7f"
+  },
+  {
+    "original": "grader/browser-attempt-1/browser-grade.log",
+    "stored": "grader/browser-attempt-1/browser-grade.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 422,
+    "originalSha256": "d55fdc8d8041de78acd394613ba30c58840d5dfedf38a0ec1a39e489d6f4ee82",
+    "storedSha256": "70bdc9cd1523a079dc415e081bdf21edffee41dc387dd76ebab5e3e348d83d52"
+  },
+  {
+    "original": "grader/browser-attempt-1/browser-ui.log",
+    "stored": "grader/browser-attempt-1/browser-ui.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 229,
+    "originalSha256": "7ed9e39a2362fac8c2f1d3c1f5c2a0a4458a6cee84a62c8eba89d6315ae08c50",
+    "storedSha256": "5497a81d92454932c286fd88d2d649b5c219b7f76e5837859a9dd59aafec2294"
+  },
+  {
+    "original": "grader/browser-attempt-2/browser-backend.log",
+    "stored": "grader/browser-attempt-2/browser-backend.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 2796,
+    "originalSha256": "6d05d3d7b44d229a71e7b7760d397efb3158202f98b295dccbc14893c2ce0131",
+    "storedSha256": "dfc5b6bc5974d60a17b711f23701661baa07d520a36e2df2b4a5cdb2128408ce"
+  },
+  {
+    "original": "grader/browser-attempt-2/browser-grade-r2.log",
+    "stored": "grader/browser-attempt-2/browser-grade-r2.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 222,
+    "originalSha256": "b63f74942d86fcc1edce9906f956ececbf5e361f1a603da45eedfeeb369ee979",
+    "storedSha256": "60398e4ed4032aee160b20825f5c5e7b59c35c2410c798394e4ee6fc58f95a53"
+  },
+  {
+    "original": "grader/browser-attempt-2/browser-grade.log",
+    "stored": "grader/browser-attempt-2/browser-grade.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 422,
+    "originalSha256": "d55fdc8d8041de78acd394613ba30c58840d5dfedf38a0ec1a39e489d6f4ee82",
+    "storedSha256": "70bdc9cd1523a079dc415e081bdf21edffee41dc387dd76ebab5e3e348d83d52"
+  },
+  {
+    "original": "grader/browser-attempt-2/browser-ui.log",
+    "stored": "grader/browser-attempt-2/browser-ui.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 229,
+    "originalSha256": "7ed9e39a2362fac8c2f1d3c1f5c2a0a4458a6cee84a62c8eba89d6315ae08c50",
+    "storedSha256": "5497a81d92454932c286fd88d2d649b5c219b7f76e5837859a9dd59aafec2294"
+  },
+  {
+    "original": "grader/browser-attempt-3/browser-backend.log",
+    "stored": "grader/browser-attempt-3/browser-backend.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 4258,
+    "originalSha256": "e17e1bd13045dbbeeec864cd4571dfbb41dd673813aae16416294dd392019242",
+    "storedSha256": "b8a388ba7ccae022796c0311fc3cff7ff1b839fd267591566dade595aab89dc7"
+  },
+  {
+    "original": "grader/browser-attempt-3/browser-grade-r2.log",
+    "stored": "grader/browser-attempt-3/browser-grade-r2.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 222,
+    "originalSha256": "b63f74942d86fcc1edce9906f956ececbf5e361f1a603da45eedfeeb369ee979",
+    "storedSha256": "60398e4ed4032aee160b20825f5c5e7b59c35c2410c798394e4ee6fc58f95a53"
+  },
+  {
+    "original": "grader/browser-attempt-3/browser-grade-r3.log",
+    "stored": "grader/browser-attempt-3/browser-grade-r3.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 215,
+    "originalSha256": "4eb3ab94de585f449908a0dd62f0a9141a73effb3261f997c3c61b81caa00aaa",
+    "storedSha256": "a56146c638c1bbfff6d30c73fab098d6649ccabb2fb65ff1b86ca05f5914caed"
+  },
+  {
+    "original": "grader/browser-attempt-3/browser-grade.log",
+    "stored": "grader/browser-attempt-3/browser-grade.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 422,
+    "originalSha256": "d55fdc8d8041de78acd394613ba30c58840d5dfedf38a0ec1a39e489d6f4ee82",
+    "storedSha256": "70bdc9cd1523a079dc415e081bdf21edffee41dc387dd76ebab5e3e348d83d52"
+  },
+  {
+    "original": "grader/browser-attempt-3/browser-ui.log",
+    "stored": "grader/browser-attempt-3/browser-ui.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 229,
+    "originalSha256": "7ed9e39a2362fac8c2f1d3c1f5c2a0a4458a6cee84a62c8eba89d6315ae08c50",
+    "storedSha256": "5497a81d92454932c286fd88d2d649b5c219b7f76e5837859a9dd59aafec2294"
+  },
+  {
+    "original": "grader/browser-backend.log",
+    "stored": "grader/browser-backend.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 6341,
+    "originalSha256": "acd3fe5887b28a147ace08f13ddbb9d2cf3801a96b97125e0a7698eb1d615702",
+    "storedSha256": "f550ca6166af2bf110fc88f29b1627460fcda2cfd050a34d0924c322f1e5701e"
+  },
+  {
+    "original": "grader/browser-grade-r2.log",
+    "stored": "grader/browser-grade-r2.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 222,
+    "originalSha256": "b63f74942d86fcc1edce9906f956ececbf5e361f1a603da45eedfeeb369ee979",
+    "storedSha256": "60398e4ed4032aee160b20825f5c5e7b59c35c2410c798394e4ee6fc58f95a53"
+  },
+  {
+    "original": "grader/browser-grade-r3.log",
+    "stored": "grader/browser-grade-r3.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 215,
+    "originalSha256": "4eb3ab94de585f449908a0dd62f0a9141a73effb3261f997c3c61b81caa00aaa",
+    "storedSha256": "a56146c638c1bbfff6d30c73fab098d6649ccabb2fb65ff1b86ca05f5914caed"
+  },
+  {
+    "original": "grader/browser-grade-r4.log",
+    "stored": "grader/browser-grade-r4.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 95,
+    "originalSha256": "50ff9171e671b186c8ac40091d85d8b9be83bf7065f32901560985ed09e1b6f9",
+    "storedSha256": "f0065795e9ce3ae4c8702ca0616a03e3567eb25c310dfa7a16c67844895ad3b2"
+  },
+  {
+    "original": "grader/browser-grade.log",
+    "stored": "grader/browser-grade.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 422,
+    "originalSha256": "d55fdc8d8041de78acd394613ba30c58840d5dfedf38a0ec1a39e489d6f4ee82",
+    "storedSha256": "70bdc9cd1523a079dc415e081bdf21edffee41dc387dd76ebab5e3e348d83d52"
+  },
+  {
+    "original": "grader/browser-ui.log",
+    "stored": "grader/browser-ui.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 229,
+    "originalSha256": "7ed9e39a2362fac8c2f1d3c1f5c2a0a4458a6cee84a62c8eba89d6315ae08c50",
+    "storedSha256": "5497a81d92454932c286fd88d2d649b5c219b7f76e5837859a9dd59aafec2294"
+  },
+  {
+    "original": "grader/consumer-build-r2.log",
+    "stored": "grader/consumer-build-r2.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 534,
+    "originalSha256": "3e9e11a134e87e8da5d0755439369d3d5794f76301838bed84d5dab048b58460",
+    "storedSha256": "be42f7551ee8957d5fe5ac9d1027adcef356966703f83472f49e974026f86f34"
+  },
+  {
+    "original": "grader/consumer-build-symlink-attempt.log",
+    "stored": "grader/consumer-build-symlink-attempt.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 2215,
+    "originalSha256": "b4d95faa7d60588bb0a6fe65d18abf1a88dfb6484afb3c108b8468a439686628",
+    "storedSha256": "f0f92a83f6926605f1569eee7cc8b4fc475fc9f59a2cfd4e3e4d649c4ca8e2c5"
+  },
+  {
+    "original": "worker-regressions.log",
+    "stored": "worker-regressions.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 1334,
+    "originalSha256": "02f464edc56dbb76ee86326aced03747af2b82c84cc75ae56d53c7ac53f58dc5",
+    "storedSha256": "00d3ed9668eecc3fab195b31f2616fd9c8a923474a103c99dbec5a190d7ee42e"
+  },
+  {
+    "original": "writer/kit-after.json",
+    "stored": "writer/kit-after.json.gz",
+    "encoding": "gzip",
+    "originalBytes": 3927680,
+    "originalSha256": "33c03c0fd685ae07c7054f02ab92b389fbf697ff936c0a6d82b589aa2b3a2cc1",
+    "storedSha256": "94010bd8461d9f948044f66ccbcb226cb9fb8e2c8f48b06c4f7c7af968fca0ab"
+  },
+  {
+    "original": "writer/kit-before.json",
+    "stored": "writer/kit-before.json.gz",
+    "encoding": "gzip",
+    "originalBytes": 3927680,
+    "originalSha256": "33c03c0fd685ae07c7054f02ab92b389fbf697ff936c0a6d82b589aa2b3a2cc1",
+    "storedSha256": "94010bd8461d9f948044f66ccbcb226cb9fb8e2c8f48b06c4f7c7af968fca0ab"
+  },
+  {
+    "original": "writer/source-after.json",
+    "stored": "writer/source-after.json.gz",
+    "encoding": "gzip",
+    "originalBytes": 1222858,
+    "originalSha256": "45d7e5f141b02cbcce270fe71497662665961732c34d65aecd4c1688058d78ac",
+    "storedSha256": "0700f58fd79057fa285ab4012837ee85be66a936ed7a7e2ec24dc1c2f30de508"
+  },
+  {
+    "original": "writer/source-before.json",
+    "stored": "writer/source-before.json.gz",
+    "encoding": "gzip",
+    "originalBytes": 1222858,
+    "originalSha256": "45d7e5f141b02cbcce270fe71497662665961732c34d65aecd4c1688058d78ac",
+    "storedSha256": "0700f58fd79057fa285ab4012837ee85be66a936ed7a7e2ec24dc1c2f30de508"
+  },
+  {
+    "original": "writer/stderr.log",
+    "stored": "writer/stderr.log.gz",
+    "encoding": "gzip",
+    "originalBytes": 4853,
+    "originalSha256": "6ae4a3892057d34a56868ca6760b1bd203605dcb0a38ddde6754e1811477e9d5",
+    "storedSha256": "05aa56c802d7ff992c4594d58dfd471e05dc8095c842c74c597baff5923fa91e"
+  },
+  {
+    "original": "writer/target-freeze.json",
+    "stored": "writer/target-freeze.json.gz",
+    "encoding": "gzip",
+    "originalBytes": 9175,
+    "originalSha256": "da49a168c9f1ed4825a5196fd6fbf7837e2ed864e2a03a03cffaaf67b07ed9ef",
+    "storedSha256": "4f51a9521966ff4a32a742a29e7e7d8a377345e14eb142b192b72385468119e3"
+  }
+]

@@ -1,0 +1,494 @@
+mdl 1;
+create or modify module VideoRentals;
+create or modify module role VideoRentals.Admin;
+create or modify module role VideoRentals.Customer;
+
+create or modify enumeration VideoRentals.ENUM_MemberRating (
+  Platinum 'Platinum',
+  Gold 'Gold',
+  Silver 'Silver',
+  Sketchy 'Sketchy'
+) folder 'Enums';
+
+create or modify enumeration VideoRentals.ENUM_PhoneNumberType (
+  Home 'Home',
+  Work 'Work',
+  Cell 'Cell'
+) folder 'Enums';
+
+create or modify constant VideoRentals.EmailValidation_RegEx (
+  Type: String,
+  DefaultValue: '(?:[a-z0-9!#$%&''*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&''*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])'
+);
+
+/**
+ * Entity to hold the member object, a member is a person who can rent videos from the video rental store. 
+ */
+@Position(370, 150)
+create or modify persistent entity VideoRentals.Member (
+  /** The member's unique identifier */
+  MemberId: AutoNumber default 1,
+  /** The member's first name. */
+  FirstName: String(200),
+  /** The member's last name. */
+  LastName: String(200),
+  /** The member's full name */
+  FullName: String(200),
+  /** A boolean to show whether the member is active or not. */
+  Active: Boolean default true,
+  Email: String(200),
+  Rating: Enumeration(VideoRentals.ENUM_MemberRating),
+  Birthday: DateTime not localized,
+  Owner: AutoOwner,
+  ChangedBy: AutoChangedBy,
+  CreatedDate: AutoCreatedDate,
+  ChangedDate: AutoChangedDate
+)
+index (MemberId)
+on before commit call VideoRentals.BCo_Member_SetFullName($currentObject) raise error;
+
+@Position(700, 150)
+create or modify persistent entity VideoRentals.PhoneNumber (
+  PhoneNumber: String(200),
+  PhoneNumberType: Enumeration(VideoRentals.ENUM_PhoneNumberType)
+);
+
+@anchor(from: (0, 0), to: (100, 0))
+create or modify association VideoRentals.PhoneNumber_Member
+from VideoRentals.PhoneNumber to VideoRentals.Member;
+
+create or modify rule VideoRentals.VAL_String_IsNotEmpty (
+  @position(100, 45)
+  $String: String
+)
+returns Boolean
+begin
+  @start(100, 200)
+  @position(235, 200)
+  return $String != empty and trim($String) != '';
+end;
+
+create or modify microflow VideoRentals.Act_Member_Save (
+  @position(-920, -65)
+  $Member: VideoRentals.Member
+)
+folder 'Microflows'
+begin
+  @start(-920, 70)
+  @position(-790, 70)
+  @curve(from: (30, 0), to: (-15, 0))
+  $isValid = call microflow VideoRentals.Val_Member(Member = $Member) on error begin
+    @position(-790, 185)
+    @anchor(from: bottom)
+    @curve(from: (0, 30), to: (0, -15))
+    log warning node 'MemberSave' 'An error was encountered during Val_Member while attempting to validate Member {1}' with ({1} = toString($Member/MemberId)) with stacktrace;
+    @position(-790, 265)
+    @anchor(to: top)
+    return;
+  end error;
+  @position(-650, 70)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-30, 0)), false: (from: (0, 15), to: (0, -15)))
+  @caption 'Check if "$IsValid" is true'
+  if $isValid = true then
+    @position(-475, 70)
+    @curve(from: (30, 0), to: (-30, 0))
+    commit $Member refresh;
+    @position(-285, 70)
+    @curve(from: (30, 0), to: (-15, 0))
+    close page;
+    @position(-145, 70)
+    return;
+  else
+    @position(-650, 180)
+    @anchor(to: top)
+    return;
+  end if;
+end;
+
+grant execute on microflow VideoRentals.Act_Member_Save to VideoRentals.Admin;
+
+create or modify microflow VideoRentals.Act_PhoneNumber_Create (
+  @position(215, 0)
+  $Member: VideoRentals.Member
+)
+folder 'Microflows'
+begin
+  @start(75, 200)
+  @position(215, 200)
+  @curve(from: (30, 0), to: (-30, 0))
+  $NewPhoneNumber = create VideoRentals.PhoneNumber (PhoneNumber_Member = $Member);
+  @position(405, 200)
+  @curve(from: (30, 0), to: (-15, 0))
+  show page VideoRentals.PhoneNumber_NewEdit;
+  @position(700, 200)
+  return;
+end;
+
+grant execute on microflow VideoRentals.Act_PhoneNumber_Create to VideoRentals.Admin;
+
+create or modify microflow VideoRentals.Act_PhoneNumber_Save (
+  @position(-275, -105)
+  $PhoneNumber: VideoRentals.PhoneNumber
+)
+folder 'Microflows'
+begin
+  @annotation(text: 'This is a custom microflow which will validate the phone number object then either commit it or give validation feedback to the end user. Upon successful commit, the current window will close and the user will be returned to the previous screen.', position: (140, -65), size: (660, 70))
+  @start(-275, 95)
+  @position(-130, 95)
+  @size(170, 60)
+  $IsValid = call microflow VideoRentals.Val_PhoneNumber(PhoneNumber = $PhoneNumber);
+  @position(50, 95)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-30, 0)), false: (from: (0, 15), to: (0, -15)))
+  @caption 'IsValid?'
+  if $IsValid then
+    @position(225, 95)
+    @curve(from: (30, 0), to: (-30, 0))
+    commit $PhoneNumber refresh;
+    @position(380, 95)
+    @curve(from: (30, 0), to: (-15, 0))
+    close page;
+    @position(475, 95)
+    return;
+  else
+    @position(50, 210)
+    @anchor(to: top)
+    return;
+  end if;
+end;
+
+create or modify microflow VideoRentals.BCo_Member_SetFullName (
+  @position(65, 0)
+  $Member: VideoRentals.Member
+)
+returns Boolean
+folder 'Microflows'
+begin
+  @start(65, 200)
+  @position(205, 200)
+  @curve(from: (30, 0), to: (-15, 0))
+  change $Member (FullName = $Member/FirstName+' '+$Member/LastName);
+  @position(395, 200)
+  return true;
+end;
+
+create or modify microflow VideoRentals.Val_Member (
+  @position(-625, -20)
+  $Member: VideoRentals.Member
+)
+returns Boolean
+folder 'Microflows'
+begin
+  @start(-625, 90)
+  @position(-480, 90)
+  @curve(from: (30, 0), to: (-15, 0))
+  declare $isValid Boolean = true;
+  @position(-305, 90)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+  @merge(-145, 90, 20, 20)
+  @caption 'first name exists?'
+  if VideoRentals.VAL_String_IsNotEmpty(String = $Member/FirstName) then
+  else
+    @position(-305, 220)
+    @anchor(from: bottom, to: top)
+    @curve(from: (0, 30), to: (0, -30))
+    validation feedback $Member/FirstName message '*Required';
+    @position(-305, 350)
+    @anchor(to: top)
+    @curve(from: (30, 0), to: (0, 15))
+    set $isValid = false;
+  end if;
+  @position(-20, 90)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+  @merge(140, 90, 20, 20)
+  @caption 'last name exists?'
+  if VideoRentals.VAL_String_IsNotEmpty(String = $Member/LastName) then
+  else
+    @position(-20, 220)
+    @anchor(from: bottom, to: top)
+    @curve(from: (0, 30), to: (0, -30))
+    validation feedback $Member/LastName message '*Required';
+    @position(-20, 350)
+    @anchor(to: top)
+    @curve(from: (30, 0), to: (0, 15))
+    set $isValid = false;
+  end if;
+  @position(250, 90)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+  @merge(570, 90, 20, 20)
+  @caption 'email exists?'
+  if VideoRentals.VAL_String_IsNotEmpty(String = $Member/Email) then
+    @position(450, 90)
+    @anchor(true: (from: right), false: (from: bottom))
+    @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+    @merge(570, 90, 20, 20)
+    @caption 'email valid?'
+    if isMatch($Member/Email,@VideoRentals.EmailValidation_RegEx) then
+    else
+      @position(450, 220)
+      @anchor(from: bottom, to: top)
+      @curve(from: (0, 30), to: (0, -15))
+      validation feedback $Member/Email message '*Valid Email Required';
+      join shared1;
+    end if;
+  else
+    @position(250, 220)
+    @anchor(from: bottom, to: top)
+    @curve(from: (0, 30), to: (-15, 0))
+    validation feedback $Member/Email message '*Required';
+    join shared1;
+  end if;
+  join shared2;
+  @position(450, 350)
+  @size(90, 60)
+  @anchor(from: bottom)
+  merge shared1;
+  @position(450, 480)
+  @anchor(to: top)
+  @curve(from: (30, 0), to: (0, 15))
+  set $isValid = false;
+  join shared2;
+  @position(570, 90)
+  @size(20, 20)
+  merge shared2;
+  @position(695, 90)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+  @merge(820, 90, 20, 20)
+  @caption 'Rating exists?'
+  if $Member/Rating != empty then
+  else
+    @position(695, 220)
+    @anchor(from: bottom, to: top)
+    @curve(from: (0, 30), to: (0, -30))
+    validation feedback $Member/Rating message '*Required';
+    @position(695, 350)
+    @anchor(to: top)
+    @curve(from: (30, 0), to: (0, 15))
+    set $isValid = false;
+  end if;
+  @position(945, 90)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-30, 0)), false: (from: (0, 15), to: (0, -30)))
+  @merge(1585, 90, 20, 20)
+  @caption 'Birthday exists?'
+  if $Member/Birthday != empty then
+    @position(1120, 90)
+    @curve(from: (30, 0), to: (-30, 0))
+    retrieve $Configuration from Configuration.Configuration
+    first;
+    @position(1300, 90)
+    @curve(from: (30, 0), to: (-15, 0))
+    $YearsSinceBirthday = call java action CommunityCommons.YearsBetween(dateTime = $Member/Birthday, compareDate = [%CurrentDateTime%]);
+    @position(1460, 90)
+    @anchor(true: (from: right), false: (from: bottom))
+    @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+    @merge(1585, 90, 20, 20)
+    @caption '>= age limit?'
+    if $YearsSinceBirthday >= $Configuration/MemberMinimumAge then
+    else
+      @position(1460, 220)
+      @anchor(from: bottom, to: top)
+      @curve(from: (0, 30), to: (0, -15))
+      validation feedback $Member/Birthday message '*Member does not meet minimum age requirement';
+      join shared3;
+    end if;
+  else
+    @position(945, 220)
+    @anchor(from: bottom, to: top)
+    @curve(from: (0, 30), to: (-15, 0))
+    validation feedback $Member/Birthday message '*Required';
+    join shared3;
+  end if;
+  join shared4;
+  @position(1460, 350)
+  @size(90, 60)
+  @anchor(from: bottom)
+  merge shared3;
+  @position(1460, 480)
+  @anchor(to: top)
+  @curve(from: (30, 0), to: (0, 15))
+  set $isValid = false;
+  join shared4;
+  @position(1585, 90)
+  @size(20, 20)
+  merge shared4;
+  @position(1670, 90)
+  return $isValid;
+end;
+
+create or modify microflow VideoRentals.Val_PhoneNumber (
+  @position(-195, -135)
+  $PhoneNumber: VideoRentals.PhoneNumber
+)
+returns Boolean
+folder 'Microflows'
+begin
+  @start(-275, 95)
+  @position(-135, 95)
+  @curve(from: (30, 0), to: (-15, 0))
+  declare $IsValid Boolean = true;
+  @position(55, 95)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+  @merge(230, 95, 90, 60)
+  @caption 'Phone Number Exists?'
+  @annotation(id: n1, text: 'Checks if Phone Number and PhoneNumber type are not null.', position: (230, -30), size: (230, 50))
+  if $PhoneNumber/PhoneNumber!=empty 
+and 
+$PhoneNumber/PhoneNumber!='' then
+  else
+    @position(55, 210)
+    @anchor(from: bottom, to: top)
+    @curve(from: (0, 30), to: (0, -30))
+    validation feedback $PhoneNumber/PhoneNumber message '*Required';
+    @position(55, 340)
+    @anchor(to: top)
+    @curve(from: (30, 0), to: (0, 15))
+    set $IsValid = false;
+  end if;
+  @position(405, 95)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+  @merge(580, 95, 90, 60)
+  @caption 'Phone Number Type Selected'
+  @annotation(id: n1)
+  if $PhoneNumber/PhoneNumberType!=empty then
+  else
+    @position(405, 210)
+    @anchor(from: bottom, to: top)
+    @curve(from: (0, 30), to: (0, -30))
+    validation feedback $PhoneNumber/PhoneNumberType message '*Required';
+    @position(405, 340)
+    @anchor(to: top)
+    @curve(from: (30, 0), to: (0, 15))
+    set $IsValid = false;
+  end if;
+  @position(705, 95)
+  return $IsValid;
+end;
+
+create or modify page VideoRentals.Member_NewEdit folder 'Pages' (
+  Title: 'Edit Member',
+  Layout: Atlas_UI_Resources.PopupLayout,
+  PopupWidth: 0,
+  PopupHeight: 0,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: AutoFill) {
+        dataview dataView6 (FormOrientation: Vertical, ReadOnlyStyle: Control) {
+          textbox textBox1 (Label: 'Member id', Attribute: MemberId, Editable: Never)
+          textbox textBox2 (Label: 'First name', Attribute: FirstName)
+          textbox textBox3 (Label: 'Last name', Attribute: LastName)
+          textbox textBox5 (Label: 'Email', Attribute: Email)
+          -- Forms$DropDown (dropDown1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+          datepicker datePicker1 (Label: 'Birthday', Attribute: Birthday)
+          textbox textBox4 (Label: 'Full name', Attribute: FullName)
+          radiobuttons radioButtons1 (Label: 'Active', Attribute: Active)
+          -- Forms$DataGrid (grid1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+          --   its columns, search fields and buttons are addressable by name: alter page … drop <name> | set (Caption: '…') on <name>
+          --   DataSource: $currentObject/VideoRentals.PhoneNumber_Member
+          --   button actionButton3 (GridActionButton, Action: call microflow VideoRentals.Act_PhoneNumber_Create with (DisabledDuringExecution: false))
+          --   column column3 (DataGridColumn, Caption: 'Phone number type', Attribute: PhoneNumberType)
+          --   column column2 (DataGridColumn, Caption: 'Phone number', Attribute: PhoneNumber)
+          footer {
+            actionbutton actionButton1 (
+              Caption: 'Save',
+              Action: call microflow VideoRentals.Act_Member_Save with (DisabledDuringExecution: false),
+              ButtonStyle: Success
+            )
+            actionbutton actionButton2 (Caption: 'Cancel', Action: cancel changes close page)
+          }
+        }
+      }
+    }
+  }
+};
+
+grant view on page VideoRentals.Member_NewEdit to VideoRentals.Admin;
+
+create or modify page VideoRentals.Member_Overview folder 'Pages' (
+  Title: 'Page Title',
+  Layout: Atlas_UI_Resources.Atlas_Default,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: 12, TabletWidth: 12, PhoneWidth: 12) {
+        container container2 (Class: 'heroheader heroheader1 text-center') {
+          layoutgrid layoutGrid2 {
+            row {
+              column (DesktopWidth: 12, TabletWidth: 12, PhoneWidth: 12) {
+                staticimage image2 (
+                  Image: 'Atlas_UI_Resources.Native_Content.illustration_users',
+                  Width: 74,
+                  WidthUnit: pixels,
+                  Height: 65,
+                  HeightUnit: pixels,
+                  Responsive: false,
+                  Class: 'heroheader-img',
+                  DesignProperties: ('Spacing bottom': 'Small')
+                )
+                dynamictext text3 (Content: 'Members', RenderMode: H3, Class: 'heroheader-title')
+                dynamictext text4 (
+                  Content: 'These are all the members of the video rental store.',
+                  RenderMode: Paragraph,
+                  Class: 'heroheader-subtitle'
+                )
+              }
+            }
+          }
+        }
+        -- Forms$DataGrid (grid1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+        --   its columns, search fields and buttons are addressable by name: alter page … drop <name> | set (Caption: '…') on <name>
+        --   button searchButton1 (GridSearchButton, Caption: 'Search')
+        --   button newButton1 (GridNewButton, Caption: 'New')
+        --   button actionButton1 (GridActionButton, Caption: 'Edit', Action: show page VideoRentals.Member_NewEdit with (DisabledDuringExecution: false))
+        --   button actionButton2 (GridActionButton, Caption: 'Delete', Action: delete with (DisabledDuringExecution: false))
+        --   column column2 (DataGridColumn, Caption: 'Member id', Attribute: MemberId)
+        --   column column3 (DataGridColumn, Caption: 'First name', Attribute: FirstName)
+        --   column column4 (DataGridColumn, Caption: 'Last name', Attribute: LastName)
+        --   column column5 (DataGridColumn, Caption: 'Full name', Attribute: FullName)
+        --   column column6 (DataGridColumn, Caption: 'Active', Attribute: Active)
+        --   searchfield searchField1 (ComparisonSearchField, Caption: 'Member id', Attribute: MemberId, Type: Normal)
+        --   searchfield searchField2 (ComparisonSearchField, Caption: 'First name', Attribute: FirstName, Type: Normal)
+        --   searchfield searchField3 (ComparisonSearchField, Caption: 'Last name', Attribute: LastName, Type: Normal)
+        --   searchfield searchField4 (ComparisonSearchField, Caption: 'Full name', Attribute: FullName, Type: Normal)
+        --   searchfield searchField5 (DropDownSearchField, Caption: 'Active', Attribute: Active, Type: Normal)
+      }
+    }
+  }
+};
+
+grant view on page VideoRentals.Member_Overview to VideoRentals.Admin;
+
+create or modify page VideoRentals.PhoneNumber_NewEdit folder 'Pages' (
+  Title: 'Edit Phone Number',
+  Layout: Atlas_UI_Resources.PopupLayout,
+  PopupWidth: 0,
+  PopupHeight: 0,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: 7) {
+        dataview dataView6 (FormOrientation: Vertical, ReadOnlyStyle: Control) {
+          textbox textBox1 (Label: 'Phone number', Attribute: PhoneNumber)
+          radiobuttons radioButtons1 (Label: 'Phone number type', Attribute: PhoneNumberType)
+          -- Forms$ReferenceSelector (referenceSelector1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+          footer {
+            actionbutton actionButton1 (Caption: 'Save', Action: save changes close page, ButtonStyle: Success)
+            actionbutton actionButton2 (Caption: 'Cancel', Action: cancel changes close page)
+          }
+        }
+      }
+    }
+  }
+};
+

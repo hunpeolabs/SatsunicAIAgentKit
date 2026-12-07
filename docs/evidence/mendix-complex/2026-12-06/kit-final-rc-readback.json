@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "tarballSha256": "23015fd806acc655f0531c5b168f35b64f4fb0c0dd6f4ff4db5b782366b7c8b2",
+  "installedFiles": [
+    {
+      "file": "src/mendix-migrate/analysis.mjs",
+      "sha256": "e678ebabda81b7a25b4580dd4430d5c726d422b732888ac5718c538dd862bff1",
+      "sameAsCurrentSource": true
+    },
+    {
+      "file": "src/mendix-migrate/workflow.mjs",
+      "sha256": "0e7b85f571cebc75a066a18eca501917067bbe247732bb77b509fb7bc3b83e3f",
+      "sameAsCurrentSource": true
+    },
+    {
+      "file": "src/mendix-migrate/state.mjs",
+      "sha256": "8a741376c06373579d4a6a6962da51f238f72a2f01b785537d5b84c33faabe9d",
+      "sameAsCurrentSource": true
+    },
+    {
+      "file": "src/mendix-migrate/cli.mjs",
+      "sha256": "2992dc54b567ef86c2c23b647bb3b9ded1bc5623d34be7711c6bf9e9ac6f143f",
+      "sameAsCurrentSource": true
+    },
+    {
+      "file": "src/mendix-migrate/setup.mjs",
+      "sha256": "dd886ded360906416785ff071ca0fd4f80602fc003cd16ed483f67a6a2dd0080",
+      "sameAsCurrentSource": true
+    },
+    {
+      "file": "assets/mendix-migrate/mendix-migrate/SKILL.md",
+      "sha256": "6639ad96c3d7fdc76185ba083e4fd573418cd056c0a5243e56662869a7f333b3",
+      "sameAsCurrentSource": true
+    },
+    {
+      "file": "assets/mendix-migrate/mendix-migrate/references/analysis.md",
+      "sha256": "71bca76872e737c245e1f57c9a15ffc3ea7972e573de6694324ec6bc791328b6",
+      "sameAsCurrentSource": true
+    },
+    {
+      "file": "assets/mendix-migrate/mendix-migrate/references/rebuild.md",
+      "sha256": "954788691d35970919c2fb89ec2415239a0446129b7164d32d59636d68b9ba33",
+      "sameAsCurrentSource": true
+    },
+    {
+      "file": "assets/mendix-migrate/mendix-migrate/references/verification.md",
+      "sha256": "112f7f6b592fcc4cd89050dc277dd7b2b4e4a351997881db60d316f9f9a6ecef",
+      "sameAsCurrentSource": true
+    }
+  ],
+  "actualPersistentHelper": "/private/tmp/aak-complex-upgraded-source-20261206/.ai-agent-kit/mendix-migrate/cli.mjs",
+  "verification": {
+    "status": "PASSED",
+    "assertions": 239,
+    "checks": 9,
+    "obligations": 16,
+    "requiredCases": 29,
+    "missingCases": [],
+    "sourceStable": true,
+    "targetStable": true,
+    "candidate": "b4ec9b1033ad64a51fd2d82cd94d6c654abca67da149722daba79face68ec78d",
+    "contract": "6b4b7c4ef15cac86203ee1858d88c4c0442ba9e74d43179bf24cb9aceac2801b"
+  },
+  "qualification": "Requalification of already agent-built V5 application code plus2case adapter files; not a second independent generation;239 assertions include repeated45browser assertions for case-scoped behavior and browser categories",
+  "hostManagedCompletion": "NOT_RUN"
+}

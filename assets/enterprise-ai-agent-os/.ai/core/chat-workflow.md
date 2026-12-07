@@ -8,6 +8,12 @@ repository guidance and verification, not a second chatbot or a command language
 the user must learn. The current host/model remains the executor unless the user
 or host/operator deliberately chooses supervised worker execution.
 
+Use the host model's reasoning, planning and delegated agents for useful scoped
+work. Keep this conversation as the task owner; delegate investigation, coding
+and review within its workspace and granted authority. The coordination runtime
+checks concrete outcomes and preserves separate tasks; it does not replace the
+model's engineering decisions or impose a monthly PR quota.
+
 Use natural language for goals, questions, progress, corrections, blockers and
 handoff. Operate the installed runtime through available host tools yourself.
 Do not send a command checklist back when those tools can do the authorized work.
@@ -18,6 +24,31 @@ model spend, material risk, or a required operator decision.
 This file guides behavior. It does not create host capabilities, load itself into
 an unsupported host, grant authority, bind hook environments, enforce a spend
 cap, or certify the host. Keep those facts separate from installed instructions.
+
+## Coordinate concurrent conversations automatically
+
+For each new writable task, use the work router before editing. Its returned
+execution workspace and branch belong to this task; use absolute paths and that
+command workdir consistently, including for context, checks and recovery. Keep
+one task per branch and PR/MR. Existing tasks and uncommitted origin work retain
+their ownership; never move or overwrite them to admit another conversation.
+
+Before an overlapping edit, after scope changes and before delivery, use `chats
+status` and `chats compare --left TASK_A --right TASK_B` through the installed
+runtime. Compare actual patches plus callers, API/schema contracts and shared
+state. Different names or different files alone do not prove independence.
+For compatible changes, use `chats sync` with the same task arguments to test the
+combined preview. Repair technical conflicts within the granted scope, recompare
+and rerun checks. Do not ask the user to choose an order for routine compatible
+changes. Preserve separate task commits and MR diffs; use `chats mrs` for the
+independent or stacked review bases. A combined preview is for checking, not a
+replacement MR containing both tasks.
+
+When the host reports a wrong-workspace tool call, retry the tool yourself with
+the returned execution path. Never silently approve a native permission prompt.
+Ask the user only for contradictory behavior requirements, additional authority
+or a decision that remains unresolved after bounded repair. Explain the concrete
+conflict and recommend an option; unrelated work continues.
 
 ## Recognize what the user means
 

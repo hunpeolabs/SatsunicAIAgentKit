@@ -3,11 +3,12 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { inside, STATE } from "./project.mjs";
 import { selectedSkillRoots } from "../adapters.mjs";
+import { MENDIX_SKILLS, MENDIX_RULES } from "./guidance.mjs";
 
 const JOURNAL = ".ai-agent-kit/mendix/setup-journal.json";
-const allowed = new Set([STATE, ".mcp.json", ".codex/config.toml", ".gitignore", ".ai/rules/mendix-model-safety.md"]);
-for (const root of [".ai/skills-src", ...selectedSkillRoots(["codex", "claude"])]) for (const name of ["SKILL.md", "references/safe-changes.md", "references/verification.md"]) allowed.add(`${root}/mendix-development/${name}`);
-for (const name of ["project.mjs", "tools.mjs", "bridge.mjs", "changes.mjs", "toolchain.json", "binding.mjs"]) allowed.add(`.ai-agent-kit/mendix/runtime/${name}`);
+const allowed = new Set([STATE, ".mcp.json", ".codex/config.toml", ".gitignore", ...MENDIX_RULES.map(name => `.ai/rules/${name}`)]);
+for (const root of [".ai/skills-src", ...selectedSkillRoots(["codex", "claude"])]) for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const name of resources) allowed.add(`${root}/${skill}/${name}`);
+for (const name of ["project.mjs", "tools.mjs", "install-io.mjs", "bridge.mjs", "changes.mjs", "read-context.mjs", "diagnostics.mjs", "intent.mjs", "toolchain.json", "binding.mjs"]) allowed.add(`.ai-agent-kit/mendix/runtime/${name}`);
 function read(root, rel) {
   const file = inside(root, rel);
   if (!fs.existsSync(file)) return null;

@@ -1,0 +1,37 @@
+mdl 1;
+-- Project ID: d952a09b-5b50-4786-bcb5-e4c61a5aa708 (read-only; Business Events uses it as the app id, and a copy of the model shares it)
+
+alter settings runtime (
+  AfterStartupMicroflow: 'Configuration.ASU_CreateConfiguration',
+  HashAlgorithm: 'BCrypt',
+  RoundingMode: 'HalfUp',
+  AllowUserMultipleSessions: true,
+  EnableDataStorageOptimisticLocking: false,
+  FirstDayOfWeek: 'Default',
+  ScheduledEventTimeZoneCode: 'Etc/UTC'
+);
+
+create or modify configuration 'Default' (
+  DatabaseType: 'Hsqldb',
+  DatabaseUrl: '',
+  DatabaseName: 'default',
+  DatabaseUserName: '',
+  HttpPortNumber: 8081,
+  ServerPortNumber: 8091,
+  ApplicationRootUrl: 'http://localhost:8081/'
+);
+
+alter settings LANGUAGE add or modify 'en_US' (
+  CheckCompleteness: false,
+  CustomDateFormat: '',
+  CustomTimeFormat: '',
+  CustomDateTimeFormat: ''
+);
+alter settings LANGUAGE (
+  DefaultLanguageCode: 'en_US'
+);
+
+alter settings workflows (
+  UserEntity: 'System.User'
+);
+

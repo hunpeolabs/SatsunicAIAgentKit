@@ -13,13 +13,14 @@ const DB_PATH = ".ai-agent-kit/runtime/context-output/output.sqlite3";
 const hash = text => crypto.createHash("sha256").update(text).digest("hex");
 
 export function outputScope(options, env = process.env) {
-  const root = fs.realpathSync(path.resolve(options.target ?? process.cwd()));
+  let root = fs.realpathSync(path.resolve(options.target ?? process.cwd()));
   const id = deliveryId(options.id);
   const explicit = options.sessionId != null;
   const session = explicit
     ? inspectChatSession({ target: root, adapter: options.adapter, sessionId: options.sessionId })
     : chatSessionFromEnvironment(root, env);
-  if (!session || session.root !== root || session.task_id !== id || options.adapter && session.adapter !== options.adapter) throw new Error("Context output requires this host session's bound task.");
+  if (!session || ![session.root, session.execution_root].includes(root) || session.task_id !== id || options.adapter && session.adapter !== options.adapter) throw new Error("Context output requires this host session's bound task.");
+  root = session.execution_root ?? root;
   const task = readDeliveryJson(root, `.ai-agent-kit/runtime/tasks/${id}.json`);
   if (task.id !== id) throw new Error("Context task identity mismatch.");
   return { root, id, session, task, key: hash(JSON.stringify([root, session.adapter, session.session_id, id])) };

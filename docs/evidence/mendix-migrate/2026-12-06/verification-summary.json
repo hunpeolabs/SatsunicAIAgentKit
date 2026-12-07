@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "version": "2.2.0",
+  "status": "LOCAL_RELEASE_CANDIDATE",
+  "featureQualification": "PASSED_SCOPED_ORDERS",
+  "branch": "hunpeolabs/npm-update-20261204",
+  "baseHead": "450a85133bbbd2fe187a06030e9e712f3b2b2619",
+  "packageSHA256": "37fe69d1f0e062954f608f495e142a0a52e3678c137218712d952372a77f4ab7",
+  "combinedSuite": {
+    "total": 794,
+    "passed": 770,
+    "failed": 0,
+    "skipped": 24,
+    "skippedScope": "Native SVN unavailable; not migration qualification"
+  },
+  "pipeline": {
+    "lint": "PASSED",
+    "syntax": "PASSED",
+    "capabilities": "PASSED",
+    "evaluations": "PASSED",
+    "adapterConformance": "PASSED",
+    "releaseEvidence": "PASSED",
+    "supplyChain": "PASSED",
+    "build": "PASSED",
+    "packedSmoke": "PASSED_NETWORK_RETRY",
+    "checkCommandExit": "Initial source test version fixture failed then fixed; corrected frozen check suite passed, command stopped at sandbox DNS in smoke; only smoke rerun with network exit0. Source unchanged."
+  },
+  "proofs": {
+    "mendixRuntime": {
+      "tests": 10,
+      "failed": 0
+    },
+    "nextGoPostgres": {
+      "assertions": 87,
+      "categories": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independentReactPythonSqlite": {
+      "packedAssertions": 112,
+      "categories": 6,
+      "failed": 0,
+      "skipped": 0,
+      "priorRuns": 2
+    },
+    "postgresRestart": {
+      "assertions": 7,
+      "failed": 0
+    },
+    "archiveReadback": {
+      "assertions": 16,
+      "failed": 0,
+      "repackIdentical": true
+    },
+    "freshReader": {
+      "assertions": 6,
+      "readerOnly": true,
+      "writeReady": false,
+      "sourceUnchanged": true
+    },
+    "routingContext": {
+      "assertions": 4,
+      "routing": "PASSED",
+      "requiredGuidanceInclusion": "PASSED",
+      "contextStatus": "DEGRADED_MISSING_INTELLIGENCE",
+      "nativeHostDispatch": "NOT_RUN"
+    },
+    "indexSmoke": "PASSED"
+  },
+  "sourceModelUnchanged": true,
+  "sourceAndTestIdentity": "Unchanged shared/frozen captured code, tests, CI/policy inputs after documented test-only version fixture correction",
+  "cleanup": "Disposable API, frontend and PostgreSQL stopped; artifacts retained",
+  "limitations": [
+    "Source Security Off, empty entity rules and missing Orders navigation: source-derived behavior, no observed original UI/security parity",
+    "No production source data cutover or identity qualification",
+    "Two fixture stacks do not qualify arbitrary Mendix versions, widgets, Java actions or all target stacks",
+    "Generic managed completion and signed review for new target apps NOT_RUN",
+    "Native migration host trust/SessionStart dispatch NOT_RUN",
+    "Remote CI, commit, push and publication NOT_RUN"
+  ]
+}

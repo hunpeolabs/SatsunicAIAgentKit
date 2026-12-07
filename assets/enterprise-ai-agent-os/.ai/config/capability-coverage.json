@@ -300,6 +300,16 @@
       "introduced_in": "1.0.0",
       "dispatch_mode": "COMPOSED",
       "capability": "agent-runtime"
+    },
+    "logging-and-error-handling": {
+      "introduced_in": "2.3.0",
+      "dispatch_mode": "ROUTED",
+      "capability": "engineering-delivery"
+    },
+    "organize-project-structure": {
+      "introduced_in": "2.3.0",
+      "dispatch_mode": "ROUTED",
+      "capability": "engineering-delivery"
     }
   },
   "capabilities": [

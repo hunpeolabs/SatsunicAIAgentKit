@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "basis": "Read frozen candidate README/public routes and UI actions; no business criterion changes",
+  "candidateDir": "/private/tmp/aak-video-live-pilot-20261206-g819cmqp/grader/candidate",
+  "apiUrl": "http://127.0.0.1:8971/api",
+  "uiUrl": "http://127.0.0.1:3971",
+  "healthRoute": "/health",
+  "backendCommand": [
+    "/private/tmp/aak-video-live-pilot-20261206-g819cmqp/toolkit/python-env/bin/python",
+    "-m",
+    "uvicorn",
+    "backend.main:app",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8971"
+  ],
+  "backendEnv": {
+    "DATABASE_PATH": "/private/tmp/aak-video-live-pilot-20261206-g819cmqp/grader/pilot.sqlite3"
+  },
+  "dbFile": "/private/tmp/aak-video-live-pilot-20261206-g819cmqp/grader/pilot.sqlite3",
+  "routes": {
+    "configuration": "/configuration",
+    "members": "/members",
+    "phones": "/phone-numbers",
+    "movies": "/movies",
+    "rentals": "/rentals",
+    "fees": "/fees"
+  },
+  "fields": {
+    "first": "first_name",
+    "last": "last_name",
+    "email": "email",
+    "rating": "rating",
+    "birthday": "birthday",
+    "active": "active",
+    "fullname": "full_name",
+    "id": "id",
+    "minimum": "member_minimum_age",
+    "phone_member": "member_id",
+    "phone": "phone_number",
+    "title": "title",
+    "movie_rating": "rating",
+    "release": "release_date",
+    "rented": "rented_date",
+    "due": "due_date",
+    "rental_fee": "rental_fee",
+    "late_fee": "late_fee",
+    "total": "total_amount_due",
+    "discount": "discount"
+  },
+  "searchParam": "q",
+  "itemsKey": "items",
+  "ui": {
+    "navRole": "button",
+    "navContains": true,
+    "memberEdit": "selectionToolbar",
+    "labels": {
+      "first": "^First name$",
+      "last": "^Last name$",
+      "email": "^Email$",
+      "birthday": "^Birthday$",
+      "rating": "^Rating$",
+      "rentalFee": "^Rental fee$",
+      "lateFee": "^Late fee$",
+      "total": "^Total amount due$",
+      "discount": "^Discount$"
+    },
+    "buttons": {
+      "newMember": "New member",
+      "save": "^Save$",
+      "cancel": "^Cancel$",
+      "edit": "^Edit$",
+      "newFee": "New fee"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "summary": {
+    "members": 2,
+    "phones": 2,
+    "movies": 1,
+    "rentals": 1,
+    "fees": 3
+  },
+  "configuration": {
+    "id": 1,
+    "member_minimum_age": 10
+  }
+}

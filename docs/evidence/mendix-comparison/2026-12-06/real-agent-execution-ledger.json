@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "executionClass": "REAL_AGENT_AUTHORED_END_TO_END",
+  "source": "Packt Video Mendix8 dirty401 variant",
+  "sourceArchiveSha256": "3051608b0dde1da5688ca0a1ed65712414b9c1966d0495e23995c0d42ad34585",
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "FastAPI/Python",
+    "database": "actual PostgreSQL14.18"
+  },
+  "agents": [
+    {
+      "condition": "mendix-migrate",
+      "agent": "migration_forward_test",
+      "independentSourceOnlyBuild": true,
+      "firstRunnablePassed": 68,
+      "finalPassed": 74,
+      "denominator": 74,
+      "retainedProductFiles": 18,
+      "evidence": "../../mendix-complex/2026-12-06/forward-agent",
+      "parentSourceRuntimeAvailableToAgentBeforeFirstFreeze": false
+    },
+    {
+      "condition": "without-kit",
+      "agent": "mendix_no_kit_control",
+      "independentSourceOnlyBuild": true,
+      "kitAndPriorTargetAccess": "FORBIDDEN",
+      "evaluatorAndGroundTruthAccess": "FORBIDDEN",
+      "firstRunnablePassed": 72,
+      "finalPassed": 74,
+      "denominator": 74,
+      "firstRetainedProductFiles": 22,
+      "finalRetainedProductFiles": 23,
+      "evidence": "no-kit-agent",
+      "firstCaptureToFreezeSeconds": 734.140512,
+      "firstEarliestObservedToFreezeSeconds": 753.67
+    }
+  ],
+  "evaluation": "Real browser HTTP/API actualPostgreSQL and source-off checks. External MovieDB uses local HTTP fixture; no model response is scripted for reconstruction.",
+  "modelIdentity": "Not exposed by the retained delegation interface; no matched model/version claim",
+  "billedTokens": "NOT_MEASURED",
+  "cost": "NOT_MEASURED",
+  "activeAgentTime": "NOT_MEASURED",
+  "timeComparison": "Not valid across these sequential historical runs and different feedback/repair histories",
+  "causalAdvantage": "NOT_ESTABLISHED"
+}

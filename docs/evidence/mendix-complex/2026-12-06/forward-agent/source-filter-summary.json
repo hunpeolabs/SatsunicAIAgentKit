@@ -1,0 +1,107 @@
+[
+  {
+    "page": "VideoRentals.Member_Overview",
+    "attribute": "VideoRentals.Member.MemberId",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "VideoRentals.Member_Overview",
+    "attribute": "VideoRentals.Member.FirstName",
+    "operator": "Contains",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "VideoRentals.Member_Overview",
+    "attribute": "VideoRentals.Member.LastName",
+    "operator": "Contains",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "VideoRentals.Member_Overview",
+    "attribute": "VideoRentals.Member.FullName",
+    "operator": "Contains",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "VideoRentals.Member_Overview",
+    "attribute": "VideoRentals.Member.Active",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Inventory.Movie_Overview",
+    "attribute": "Inventory.Movie.Title",
+    "operator": "Contains",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Inventory.Movie_Overview",
+    "attribute": "Inventory.Movie.Description",
+    "operator": "Contains",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Inventory.Movie_Overview",
+    "attribute": "Inventory.Movie.Rating",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Inventory.Movie_Overview",
+    "attribute": "Inventory.Movie.ReleaseDate",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Inventory.Rental_Overview",
+    "attribute": "Inventory.Rental.RentedDate",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Inventory.Rental_Overview",
+    "attribute": "Inventory.Rental.DueDate",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Payment.Fee_Overview",
+    "attribute": "Payment.Fee.RentalFee",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Payment.Fee_Overview",
+    "attribute": "Payment.Fee.LateFee",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Payment.Fee_Overview",
+    "attribute": "Payment.Fee.TotalAmountDue",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  },
+  {
+    "page": "Payment.Fee_Overview",
+    "attribute": "Payment.Fee.Discount",
+    "operator": "Equal",
+    "default": "",
+    "type": "Normal"
+  }
+]

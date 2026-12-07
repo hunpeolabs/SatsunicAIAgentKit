@@ -1,0 +1,16 @@
+--- FAIL: TestSourceAccessParity (0.00s)
+    main_test.go:61: source access parity failed
+FAIL
+FAIL	orders-rebuilt	0.420s
+FAIL
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+
+1 !== 0
+
+    at check (file:///private/tmp/aak-mendix-migrate-proof-20261206/target/tests/check.mjs:8:67)
+    at command (file:///private/tmp/aak-mendix-migrate-proof-20261206/target/tests/check.mjs:9:295)
+    at file:///private/tmp/aak-mendix-migrate-proof-20261206/target/tests/check.mjs:17:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:327:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:663:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:99:5)

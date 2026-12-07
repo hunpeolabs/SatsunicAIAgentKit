@@ -1,0 +1,16 @@
+node:internal/modules/run_main:105
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Error: Session is not available
+    at e.getConfig (http://127.0.0.1:8890/mxclientsystem/mxui/mxui.js?639321252662053080:79:378915)
+    at e.isGuest (http://127.0.0.1:8890/mxclientsystem/mxui/mxui.js?639321252662053080:79:379256)
+    at eval (eval at predicate (eval at evaluate (:290:30)), <anonymous>:1:38)
+    at predicate (eval at evaluate (:290:30), <anonymous>:7:23)
+    at next (eval at evaluate (:290:30), <anonymous>:29:29)
+    at eval (eval at evaluate (:290:30), <anonymous>:42:9)
+    at UtilityScript.evaluate (<anonymous>:292:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /private/tmp/aak-complex-migration-20261206/evaluator/runners/source_api_probe.mjs:1:229
+
+Node.js v24.1.0

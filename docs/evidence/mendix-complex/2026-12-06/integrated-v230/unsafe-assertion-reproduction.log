@@ -1,0 +1,26 @@
+✖ migration rejects assertion counts outside the exact integer range (496.094417ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 717.268167
+
+✖ failing tests:
+
+test at test/mendix-migrate.test.mjs:312:1
+✖ migration rejects assertion counts outside the exact integer range (496.094417ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'PASSED'
+      at TestContext.<anonymous> (file:///private/tmp/ai-agent-kit-mendix-workflow-20261205/test/mendix-migrate.test.mjs:317:10)
+      at async Test.run (node:internal/test_runner/test:1069:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:332:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'PASSED',
+    expected: 'PASSED',
+    operator: 'notStrictEqual'
+  }

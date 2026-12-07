@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "NOT_READY",
+  "source": {
+    "root": "/private/tmp/aak-mendix-migrate-proof-20261206/source",
+    "project": "KitQualification.mpr",
+    "version": "11.13.0",
+    "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209"
+  },
+  "currentSourceRevision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "target": "/private/tmp/aak-mendix-migrate-proof-20261206/target",
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "Go",
+    "database": "PostgreSQL"
+  },
+  "features": [
+    {
+      "id": "create",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/main.go",
+        "backend/schema.sql",
+        "frontend/app/page.js"
+      ]
+    },
+    {
+      "id": "total",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/main.go",
+        "backend/schema.sql",
+        "frontend/app/page.js"
+      ]
+    },
+    {
+      "id": "access",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "submit",
+      "status": "PENDING",
+      "files": []
+    },
+    {
+      "id": "review",
+      "status": "PENDING",
+      "files": []
+    }
+  ],
+  "blockers": [
+    "FEATURES_INCOMPLETE",
+    "VERIFICATION_REQUIRED"
+  ],
+  "verification": null,
+  "next": "Run all source-derived acceptance checks",
+  "permissions": "UNCHANGED",
+  "evidenceClass": "LOCAL_EXECUTION"
+}
+

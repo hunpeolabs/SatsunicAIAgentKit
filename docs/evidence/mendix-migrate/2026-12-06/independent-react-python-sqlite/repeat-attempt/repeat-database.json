@@ -1,0 +1,22 @@
+{
+  "id": "repeat-database",
+  "category": "database",
+  "command": [
+    "python3",
+    "tests/check.py",
+    "database",
+    "coverage/mendix-migrate/repeat-database.json"
+  ],
+  "features": [
+    "order-intake",
+    "total-submit",
+    "tenant-access",
+    "manager-review",
+    "orders-ui"
+  ],
+  "timeoutMs": 120000,
+  "resultFile": "coverage/mendix-migrate/repeat-database.json",
+  "code": 0,
+  "stdout": "{\"schema\": 1, \"assertions\": 8, \"failures\": 0, \"skipped\": 0}\n",
+  "stderr": ""
+}

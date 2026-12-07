@@ -1,0 +1,8 @@
+{
+  "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "path": "archive/old-schema.sql",
+  "sha256": "aec75328c767bb646210e1133b59063a43c70f6421c9c13a23936b33a0166c4a",
+  "content": "-- Historical abandoned experiment, never loaded by project\nCREATE TABLE obsolete_points (member_id bigint, points integer);\n",
+  "truncated": false,
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/c0dbe32fe6b9e4ef74f5185d75c5bbe1464c59eacd69f2753fd4b1be3ff0bd98.json"
+}

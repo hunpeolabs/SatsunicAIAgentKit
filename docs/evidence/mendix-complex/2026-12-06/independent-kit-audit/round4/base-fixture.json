@@ -1,0 +1,11 @@
+{
+  "source": {
+    "root": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round4/source",
+    "project": "Fixture.mpr",
+    "version": "synthetic",
+    "revision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02"
+  },
+  "target": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round4/fixtures/1-base",
+  "evidence": ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json",
+  "qualification": "Synthetic state, fake MPR placeholder; no source runtime or bootstrap claim"
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/private/tmp/aak-complex-migration-20261206/upgrade-run/run_upgrade.py", line 64, in <module>
+    result=invoke('verify',{'checks':checks},'case-bound-verification')
+  File "/private/tmp/aak-complex-migration-20261206/upgrade-run/run_upgrade.py", line 10, in invoke
+    if r.returncode:raise RuntimeError((action,r.returncode,r.stderr))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ('verify', 1, 'Mendix tool timed out; no automatic mutation retry was attempted.\n')

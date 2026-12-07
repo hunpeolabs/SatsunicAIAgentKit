@@ -1,0 +1,71 @@
+mdl 1;
+create or modify module Payment;
+
+@Position(250, 180)
+create or modify persistent entity Payment.Fee (
+  RentalFee: Decimal default 0,
+  LateFee: Decimal default 0,
+  TotalAmountDue: Decimal default 0,
+  Discount: Decimal default 0
+);
+
+create or modify association Payment.Fee_Member
+from Payment.Fee to VideoRentals.Member;
+
+create or modify association Payment.Fee_Rental
+from Payment.Fee to Inventory.Rental;
+
+create or modify page Payment.Fee_NewEdit folder 'OverviewPages' (
+  Title: 'Edit Fee',
+  Layout: Atlas_UI_Resources.PopupLayout,
+  PopupWidth: 0,
+  PopupHeight: 0,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: 12, TabletWidth: 12, PhoneWidth: 12) {
+        dataview dataView1 (ReadOnlyStyle: Control) {
+          textbox textBox1 (Label: 'Rental fee', Attribute: RentalFee)
+          textbox textBox2 (Label: 'Late fee', Attribute: LateFee)
+          textbox textBox3 (Label: 'Total amount due', Attribute: TotalAmountDue)
+          textbox textBox4 (Label: 'Discount', Attribute: Discount)
+          -- Forms$ReferenceSelector (referenceSelector1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+          footer {
+            actionbutton actionButton1 (Caption: 'Save', Action: save changes close page, ButtonStyle: Success)
+            actionbutton actionButton2 (Caption: 'Cancel', Action: cancel changes close page)
+          }
+        }
+      }
+    }
+  }
+};
+
+create or modify page Payment.Fee_Overview folder 'OverviewPages' (
+  Title: 'Fee Overview',
+  Layout: Atlas_UI_Resources.Atlas_TopBar,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: AutoFill) {
+        dynamictext text1 (Content: 'Fee', RenderMode: H2)
+        -- Forms$DataGrid (grid1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+        --   its columns, search fields and buttons are addressable by name: alter page … drop <name> | set (Caption: '…') on <name>
+        --   button searchButton1 (GridSearchButton, Caption: 'Search')
+        --   button newButton1 (GridNewButton, Caption: 'New')
+        --   button actionButton2 (GridActionButton, Caption: 'Edit', Action: show page Payment.Fee_NewEdit)
+        --   button actionButton1 (GridActionButton, Caption: 'Delete', Action: delete)
+        --   column column2 (DataGridColumn, Caption: 'Rental fee', Attribute: RentalFee)
+        --   column column3 (DataGridColumn, Caption: 'Late fee', Attribute: LateFee)
+        --   column column4 (DataGridColumn, Caption: 'Total amount due', Attribute: TotalAmountDue)
+        --   column column1 (DataGridColumn, Caption: 'Discount', Attribute: Discount)
+        --   searchfield searchField2 (ComparisonSearchField, Caption: 'Rental fee', Attribute: RentalFee, Type: Normal)
+        --   searchfield searchField3 (ComparisonSearchField, Caption: 'Late fee', Attribute: LateFee, Type: Normal)
+        --   searchfield searchField4 (ComparisonSearchField, Caption: 'Total amount due', Attribute: TotalAmountDue, Type: Normal)
+        --   searchfield searchField1 (ComparisonSearchField, Caption: 'Discount', Attribute: Discount, Type: Normal)
+      }
+    }
+  }
+};
+

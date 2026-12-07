@@ -1,0 +1,4 @@
+{
+  "scope": "Evaluator artifact recovery, no target/source change",
+  "detail": "A final independence rerun reused the initial JSON output path. Initial execution stdout remained intact (PASSED9), so the corrected initial attempt references that retained original log. The old reference-bearing attempt is retained and intentionally no longer valid against overwritten JSON. Final JSON saved separately; future runners use distinct output paths."
+}

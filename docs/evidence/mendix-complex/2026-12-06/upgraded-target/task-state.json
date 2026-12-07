@@ -1,0 +1,1618 @@
+{
+  "schema": 1,
+  "id": "b95ce4d7-69ea-4509-bd12-74c0b0d041e1",
+  "source": {
+    "root": "/private/tmp/aak-complex-upgraded-source-20261206",
+    "project": "Lackluster_Video_Ch12.mpr",
+    "version": "8.18.1.13528",
+    "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786"
+  },
+  "target": "/private/tmp/aak-complex-upgraded-target-20261206",
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "Python/FastAPI",
+    "database": "PostgreSQL"
+  },
+  "request": "Requalify the public video app using the upgraded installed semantic graph, custom-source evidence, and per-case closure. This is a verification upgrade of an already agent-built target, not a second independent generation.",
+  "analysisRequired": true,
+  "features": [
+    {
+      "id": "members",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "phones",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "configuration",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "movies",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "rentals",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "fees",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "movie-import",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "navigation",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs",
+        "app/style.css",
+        "app/icon.svg"
+      ]
+    }
+  ],
+  "created": "2026-12-06T04:41:40.588Z",
+  "next": "Run actual case-bound checks from the new installed package",
+  "history": [
+    {
+      "kind": "analyze",
+      "at": "2026-12-06T04:41:41.995Z",
+      "inputHash": "7cb3c547b3472b2d3cbaed7c17d5ec9fde6087d8ee230edcf33a920b7f132b52"
+    },
+    {
+      "kind": "specification",
+      "at": "2026-12-06T04:41:42.357Z",
+      "inputHash": "926dd662bc375849c4e5c6c4b87da80f67d3118321a63bd6f3c0c597acb9b746"
+    },
+    {
+      "kind": "design",
+      "at": "2026-12-06T04:41:42.522Z",
+      "inputHash": "abcbabcf944d182666b35bd1642a139d5c6de1cb9a37c9afa94756056a6ad4a4"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T04:41:42.676Z",
+      "inputHash": "23ce9e070e79505b0dc7b986b689dd73b857407757a31034ad91fe981a668c49"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T04:41:42.828Z",
+      "inputHash": "fa6fe5c4e60ec981dbd5a5cb59d4c5b8ca2ef6ae10b7a2924dc90438dcc9b6ce"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T04:41:42.982Z",
+      "inputHash": "a8075850c44cb0235d665b4b4d33f0c4bbdbfbaa66fd178ac2280787bc4a2f43"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T04:41:43.138Z",
+      "inputHash": "7cada4de437267cfbb84e0ce0e078a8366c582d853ac5e86732323708413de57"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T04:41:43.290Z",
+      "inputHash": "6cb3d16cb4347a0932179904f5a02939f192c0fbefac3d6c6dd17ccc8e2790d6"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T04:41:43.442Z",
+      "inputHash": "4bdcc54f784e8fb4f182fc268bbce69f46d6c573bf45e7a3559c7527e3bebeb0"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T04:41:43.591Z",
+      "inputHash": "8ff5a7465184ec265400907d41724b768862107a37fddbedbd4a30d88a1f0338"
+    },
+    {
+      "kind": "checkpoint",
+      "at": "2026-12-06T04:41:43.740Z",
+      "inputHash": "27da3d60c9d9bfc4dacaa04955ac1c7cffe3baa15564f037d42b9dbe3da2b7a6"
+    }
+  ],
+  "analysis": {
+    "schema": 1,
+    "sourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+    "coverage": {
+      "inventory": {
+        "status": "COMPLETE",
+        "reason": "Reviewed public educational benchmark scope: all10module inventories, business page/flow/domain reads, raw startup/security/navigation/events and Java action refs; grouped graph is a planning projection, not an automatically complete metamodel parse. No jobs/queues or dynamic loaders found in this app. Raw source runtime evidence remains independently retained, not authenticated by this declaration.",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/7281b60e2ab5d619800ba2e2048fcd8f51c0eb8e8b8c9403d33b57f9ee22a812.json",
+          ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+          ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+          ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+        ]
+      },
+      "entrypoints": {
+        "status": "COMPLETE",
+        "reason": "Reviewed public educational benchmark scope: all10module inventories, business page/flow/domain reads, raw startup/security/navigation/events and Java action refs; grouped graph is a planning projection, not an automatically complete metamodel parse. No jobs/queues or dynamic loaders found in this app. Raw source runtime evidence remains independently retained, not authenticated by this declaration.",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/7281b60e2ab5d619800ba2e2048fcd8f51c0eb8e8b8c9403d33b57f9ee22a812.json",
+          ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+          ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+          ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+        ]
+      },
+      "references": {
+        "status": "COMPLETE",
+        "reason": "Reviewed public educational benchmark scope: all10module inventories, business page/flow/domain reads, raw startup/security/navigation/events and Java action refs; grouped graph is a planning projection, not an automatically complete metamodel parse. No jobs/queues or dynamic loaders found in this app. Raw source runtime evidence remains independently retained, not authenticated by this declaration.",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/7281b60e2ab5d619800ba2e2048fcd8f51c0eb8e8b8c9403d33b57f9ee22a812.json",
+          ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+          ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+          ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+        ]
+      },
+      "dynamic": {
+        "status": "COMPLETE",
+        "reason": "Reviewed public educational benchmark scope: all10module inventories, business page/flow/domain reads, raw startup/security/navigation/events and Java action refs; grouped graph is a planning projection, not an automatically complete metamodel parse. No jobs/queues or dynamic loaders found in this app. Raw source runtime evidence remains independently retained, not authenticated by this declaration.",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/7281b60e2ab5d619800ba2e2048fcd8f51c0eb8e8b8c9403d33b57f9ee22a812.json",
+          ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+          ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+          ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+        ]
+      }
+    },
+    "nodes": [
+      {
+        "id": "capability.members",
+        "kind": "capability-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Grouped effective business navigation/operation; source analysis available in retained feature reads",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ],
+        "obligations": [
+          {
+            "id": "capability.members",
+            "summary": "Validated member create/edit/delete and before-commit full name",
+            "features": [
+              "members"
+            ],
+            "cases": [
+              "member-required-feedback",
+              "member-age-boundary",
+              "member-edit-and-names",
+              "member-validation"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "capability.phones",
+        "kind": "capability-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Grouped effective business navigation/operation; source analysis available in retained feature reads",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/ec3426f7a232973ea4752d2a0106cc8994d0fdfca1978c170247dd9b066567a7.json",
+          ".ai-agent-kit/mendix-migrate/reads/98378b0dc198808207235c2a2cefa237ab6c55aa1f5c8ba206d22c429e48003d.json",
+          ".ai-agent-kit/mendix-migrate/reads/d33a3a80c65e890125f7d98bee4d55f5396f5386ca1a875140214e970c9a284e.json"
+        ],
+        "obligations": [
+          {
+            "id": "capability.phones",
+            "summary": "Associated member phone creation/edit and actual direct page save",
+            "features": [
+              "phones"
+            ],
+            "cases": [
+              "phone-source-direct-save-and-edit",
+              "new-member-draft-phone-validation-retry",
+              "new-member-draft-phone-database-atomicity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "capability.configuration",
+        "kind": "capability-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Grouped effective business navigation/operation; source analysis available in retained feature reads",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+          ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+          ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+        ],
+        "obligations": [
+          {
+            "id": "capability.configuration",
+            "summary": "Startup and editable minimum-age configuration",
+            "features": [
+              "configuration"
+            ],
+            "cases": [
+              "configuration-default-and-save"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "capability.movies",
+        "kind": "capability-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Grouped effective business navigation/operation; source analysis available in retained feature reads",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6cec7f919a63177fa74e69b6793d96254db5dc67dbd689fc3057ecb8358c9dd4.json",
+          ".ai-agent-kit/mendix-migrate/reads/1df8ba6e61c3c59f163ee75ee3f087df8cd4bb57f06abec3250e221179e479b6.json",
+          ".ai-agent-kit/mendix-migrate/reads/06c5fa2779fc8a35fd1aac9a1ddf9edec2b75f23bb69df7613cd45a7b409c940.json"
+        ],
+        "obligations": [
+          {
+            "id": "capability.movies",
+            "summary": "Manual movie inventory CRUD, search and bulk selection",
+            "features": [
+              "movies"
+            ],
+            "cases": [
+              "movie-crud-defaults-search",
+              "source-attribute-search-controls",
+              "source-contains-literal-wildcards-and-case"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "capability.rentals",
+        "kind": "capability-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Grouped effective business navigation/operation; source analysis available in retained feature reads",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/e415887dcc282a72ef43fc780209fd1932164774ef42dbf67e772de9fa7e8950.json",
+          ".ai-agent-kit/mendix-migrate/reads/d1474395bac062ef03ea49360d0f4627c1ac442b4071c2bc0915a43ec73c8504.json",
+          ".ai-agent-kit/mendix-migrate/reads/c27f3c3ab385d472e9b2e35cd6c745d7df2e66e5eeb2df1b0d1dc0ec9652db15.json"
+        ],
+        "obligations": [
+          {
+            "id": "capability.rentals",
+            "summary": "Rental dates and movie/member associations",
+            "features": [
+              "rentals"
+            ],
+            "cases": [
+              "rentals-fees-associations-delete"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "capability.fees",
+        "kind": "capability-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Grouped effective business navigation/operation; source analysis available in retained feature reads",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6bbccd65a46ccb21149dd6bb04be9d0b36d4bb275df0bfb82452bb905e23cdc4.json",
+          ".ai-agent-kit/mendix-migrate/reads/253f8708e05fc5ded3a601b9602c63b03960093da579153850a474c1b3bc8cd5.json",
+          ".ai-agent-kit/mendix-migrate/reads/b0f0c0994c538708653d746900ba4dbe5ab102a1f5b6b1a268a03130576c87ae.json"
+        ],
+        "obligations": [
+          {
+            "id": "capability.fees",
+            "summary": "Manual fee values and associations",
+            "features": [
+              "fees"
+            ],
+            "cases": [
+              "rentals-fees-associations-delete"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "capability.movie-import",
+        "kind": "capability-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Grouped effective business navigation/operation; source analysis available in retained feature reads",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/ddfa221b02f33ac0546126363bfcf274667d97c13d13c24ca3819ad7fb4d5bc3.json",
+          ".ai-agent-kit/mendix-migrate/reads/1df8ba6e61c3c59f163ee75ee3f087df8cd4bb57f06abec3250e221179e479b6.json"
+        ],
+        "obligations": [
+          {
+            "id": "capability.movie-import",
+            "summary": "MovieDB query, mapping, duplicate handling and errors",
+            "features": [
+              "movie-import"
+            ],
+            "cases": [
+              "moviedb-import-mapping-dedup",
+              "moviedb-duplicate-batch",
+              "moviedb-empty-errors-atomicity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "capability.navigation",
+        "kind": "capability-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Grouped effective business navigation/operation; source analysis available in retained feature reads",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/88e9778db93d8e0bed7edce3aa8eea56fc015426324750e1480828a1b0c5f36c.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ],
+        "obligations": [
+          {
+            "id": "capability.navigation",
+            "summary": "Full actual home and responsive business navigation",
+            "features": [
+              "navigation"
+            ],
+            "cases": [
+              "page identity",
+              "home renders",
+              "mobile title retains readable column width",
+              "horizontal scroll reaches Edit",
+              "horizontal scroll reaches Delete"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Configuration.ASU_CreateConfiguration",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Application AfterStartup setting; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+          ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+          ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+        ],
+        "obligations": [
+          {
+            "id": "component.Configuration.ASU_CreateConfiguration",
+            "summary": "Application AfterStartup setting",
+            "features": [
+              "configuration"
+            ],
+            "cases": [
+              "configuration-default-and-save"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "VideoRentals.BCo_Member_SetFullName",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Member before-commit event; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ],
+        "obligations": [
+          {
+            "id": "component.VideoRentals.BCo_Member_SetFullName",
+            "summary": "Member before-commit event",
+            "features": [
+              "members"
+            ],
+            "cases": [
+              "member-edit-and-names"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CommunityCommons.YearsBetween",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "KEEP",
+        "reason": "Reachable via member age validation; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ],
+        "obligations": [
+          {
+            "id": "component.CommunityCommons.YearsBetween",
+            "summary": "Reachable via member age validation",
+            "features": [
+              "members"
+            ],
+            "cases": [
+              "member-age-boundary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "VideoRentals.VAL_String_IsNotEmpty",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "KEEP",
+        "reason": "Reachable rule invoked from validation/import; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ],
+        "obligations": [
+          {
+            "id": "component.VideoRentals.VAL_String_IsNotEmpty",
+            "summary": "Reachable rule invoked from validation/import",
+            "features": [
+              "members"
+            ],
+            "cases": [
+              "member-required-feedback"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TheMovieDB.ImM_Movie",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "KEEP",
+        "reason": "Reachable integration mapping; preserve behavior using DTOs; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/ddfa221b02f33ac0546126363bfcf274667d97c13d13c24ca3819ad7fb4d5bc3.json",
+          ".ai-agent-kit/mendix-migrate/reads/1df8ba6e61c3c59f163ee75ee3f087df8cd4bb57f06abec3250e221179e479b6.json"
+        ],
+        "obligations": [
+          {
+            "id": "component.TheMovieDB.ImM_Movie",
+            "summary": "Reachable integration mapping; preserve behavior using DTOs",
+            "features": [
+              "movie-import"
+            ],
+            "cases": [
+              "moviedb-import-mapping-dedup"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "VideoRentals.Member",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "KEEP",
+        "reason": "Member CRUD navigation; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ],
+        "obligations": [
+          {
+            "id": "component.VideoRentals.Member",
+            "summary": "Member CRUD navigation",
+            "features": [
+              "members"
+            ],
+            "cases": [
+              "member-required-feedback"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Inventory.Rental",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "KEEP",
+        "reason": "Rental CRUD navigation; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/e415887dcc282a72ef43fc780209fd1932164774ef42dbf67e772de9fa7e8950.json",
+          ".ai-agent-kit/mendix-migrate/reads/d1474395bac062ef03ea49360d0f4627c1ac442b4071c2bc0915a43ec73c8504.json",
+          ".ai-agent-kit/mendix-migrate/reads/c27f3c3ab385d472e9b2e35cd6c745d7df2e66e5eeb2df1b0d1dc0ec9652db15.json"
+        ],
+        "obligations": [
+          {
+            "id": "component.Inventory.Rental",
+            "summary": "Rental CRUD navigation",
+            "features": [
+              "rentals"
+            ],
+            "cases": [
+              "rentals-fees-associations-delete"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Payment.Fee",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "KEEP",
+        "reason": "Fee CRUD navigation; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6bbccd65a46ccb21149dd6bb04be9d0b36d4bb275df0bfb82452bb905e23cdc4.json",
+          ".ai-agent-kit/mendix-migrate/reads/253f8708e05fc5ded3a601b9602c63b03960093da579153850a474c1b3bc8cd5.json",
+          ".ai-agent-kit/mendix-migrate/reads/b0f0c0994c538708653d746900ba4dbe5ab102a1f5b6b1a268a03130576c87ae.json"
+        ],
+        "obligations": [
+          {
+            "id": "component.Payment.Fee",
+            "summary": "Fee CRUD navigation",
+            "features": [
+              "fees"
+            ],
+            "cases": [
+              "rentals-fees-associations-delete"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "VideoRentals.Act_PhoneNumber_Save",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No model callers; actual page direct save; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/7281b60e2ab5d619800ba2e2048fcd8f51c0eb8e8b8c9403d33b57f9ee22a812.json",
+          ".ai-agent-kit/mendix-migrate/reads/ec3426f7a232973ea4752d2a0106cc8994d0fdfca1978c170247dd9b066567a7.json",
+          ".ai-agent-kit/mendix-migrate/reads/98378b0dc198808207235c2a2cefa237ab6c55aa1f5c8ba206d22c429e48003d.json",
+          ".ai-agent-kit/mendix-migrate/reads/d33a3a80c65e890125f7d98bee4d55f5396f5386ca1a875140214e970c9a284e.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "VideoRentals.Val_PhoneNumber",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "Only caller is unreachable unused save flow; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/7281b60e2ab5d619800ba2e2048fcd8f51c0eb8e8b8c9403d33b57f9ee22a812.json",
+          ".ai-agent-kit/mendix-migrate/reads/ec3426f7a232973ea4752d2a0106cc8994d0fdfca1978c170247dd9b066567a7.json",
+          ".ai-agent-kit/mendix-migrate/reads/98378b0dc198808207235c2a2cefa237ab6c55aa1f5c8ba206d22c429e48003d.json",
+          ".ai-agent-kit/mendix-migrate/reads/d33a3a80c65e890125f7d98bee4d55f5396f5386ca1a875140214e970c9a284e.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "CommunityCommons.unused-actions",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "Unreachable library action implementations; YearsBetween semantics retained separately; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/7281b60e2ab5d619800ba2e2048fcd8f51c0eb8e8b8c9403d33b57f9ee22a812.json",
+          ".ai-agent-kit/mendix-migrate/reads/ec3426f7a232973ea4752d2a0106cc8994d0fdfca1978c170247dd9b066567a7.json",
+          ".ai-agent-kit/mendix-migrate/reads/98378b0dc198808207235c2a2cefa237ab6c55aa1f5c8ba206d22c429e48003d.json",
+          ".ai-agent-kit/mendix-migrate/reads/d33a3a80c65e890125f7d98bee4d55f5396f5386ca1a875140214e970c9a284e.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "Mendix.runtime-scaffolding",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "Runtime-specific metadata/UI/runtime replaced by chosen stack; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/7281b60e2ab5d619800ba2e2048fcd8f51c0eb8e8b8c9403d33b57f9ee22a812.json",
+          ".ai-agent-kit/mendix-migrate/reads/ec3426f7a232973ea4752d2a0106cc8994d0fdfca1978c170247dd9b066567a7.json",
+          ".ai-agent-kit/mendix-migrate/reads/98378b0dc198808207235c2a2cefa237ab6c55aa1f5c8ba206d22c429e48003d.json",
+          ".ai-agent-kit/mendix-migrate/reads/d33a3a80c65e890125f7d98bee4d55f5396f5386ca1a875140214e970c9a284e.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "javasource/legacy/UnusedInvoiceCalculator.java",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/667baa6885950de52a4953c4bcefd24cb84ed7e0e942389ab32c378e8bf623e9.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "javasource/legacy/AbandonedMemberCleaner.java",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/3141c4f1ba0ddf868022a3bc7b9b2ddf1223ea4ef92135dde1642735bba21e35.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "legacy-ui/old-dashboard.js",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/e8fd0a0070a98eedf8574a09d45104b52435fdfe7d83ad4fcb6834cabe240d35.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "legacy-ui/unused-checkout.css",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/d27306045b046b781761f1f15e03d1bcb0cef54fc6e7e6451594542eeaf47c53.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "archive/old-schema.sql",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/c0dbe32fe6b9e4ef74f5185d75c5bbe1464c59eacd69f2753fd4b1be3ff0bd98.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "archive/obsolete-config.example.json",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/61d2aa982bcaa1294e3d8cb300c52d866c9a5899c9c0bb0c7e359b157b13e9eb.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "legacy-ui/sample-only.json",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/2abb609b46b92d1157ac1db803ab0424eb8f93e1b5df6dcc2d3bf6a724a82982.json"
+        ],
+        "obligations": []
+      },
+      {
+        "id": "archive/old-build-output.txt",
+        "kind": "source-component-or-reviewed-group",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact; decision reviewed against full raw descriptions, actual source probes and reachable target tests",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/740fd303b2a24bf87ae40afc218c296545b4d956b4118dabfc59d67c466f00d5.json"
+        ],
+        "obligations": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "capability.configuration",
+        "to": "Configuration.ASU_CreateConfiguration",
+        "kind": "CALL",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+          ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+          ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+        ]
+      },
+      {
+        "from": "capability.members",
+        "to": "VideoRentals.BCo_Member_SetFullName",
+        "kind": "EVENT",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ]
+      },
+      {
+        "from": "capability.members",
+        "to": "CommunityCommons.YearsBetween",
+        "kind": "CALL",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ]
+      },
+      {
+        "from": "capability.members",
+        "to": "VideoRentals.VAL_String_IsNotEmpty",
+        "kind": "CALL",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ]
+      },
+      {
+        "from": "capability.movie-import",
+        "to": "TheMovieDB.ImM_Movie",
+        "kind": "CALL",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/ddfa221b02f33ac0546126363bfcf274667d97c13d13c24ca3819ad7fb4d5bc3.json",
+          ".ai-agent-kit/mendix-migrate/reads/1df8ba6e61c3c59f163ee75ee3f087df8cd4bb57f06abec3250e221179e479b6.json"
+        ]
+      },
+      {
+        "from": "capability.members",
+        "to": "VideoRentals.Member",
+        "kind": "CALL",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ]
+      },
+      {
+        "from": "capability.rentals",
+        "to": "Inventory.Rental",
+        "kind": "CALL",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/e415887dcc282a72ef43fc780209fd1932164774ef42dbf67e772de9fa7e8950.json",
+          ".ai-agent-kit/mendix-migrate/reads/d1474395bac062ef03ea49360d0f4627c1ac442b4071c2bc0915a43ec73c8504.json",
+          ".ai-agent-kit/mendix-migrate/reads/c27f3c3ab385d472e9b2e35cd6c745d7df2e66e5eeb2df1b0d1dc0ec9652db15.json"
+        ]
+      },
+      {
+        "from": "capability.fees",
+        "to": "Payment.Fee",
+        "kind": "CALL",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6bbccd65a46ccb21149dd6bb04be9d0b36d4bb275df0bfb82452bb905e23cdc4.json",
+          ".ai-agent-kit/mendix-migrate/reads/253f8708e05fc5ded3a601b9602c63b03960093da579153850a474c1b3bc8cd5.json",
+          ".ai-agent-kit/mendix-migrate/reads/b0f0c0994c538708653d746900ba4dbe5ab102a1f5b6b1a268a03130576c87ae.json"
+        ]
+      }
+    ],
+    "unknowns": []
+  },
+  "specification": {
+    "features": [
+      {
+        "id": "members",
+        "summary": "Validated member create/edit/delete and before-commit full name",
+        "acceptance": [
+          "First/last names, email, rating and birthday validation accumulate field feedback",
+          "Validate email with source regex and minimum age via actual YearsBetween semantics",
+          "Preserve whitespace in names and derive FullName on every commit; default Active true",
+          "Auto number remains server generated; all original member overview filters available",
+          "Source Contains strings treat %, _, and backslash as literal characters with typed parameterized SQL; generic search shares literal matching"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+          ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+          ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ]
+      },
+      {
+        "id": "phones",
+        "summary": "Associated member phone creation/edit and actual direct page save",
+        "acceptance": [
+          "PhoneNumber_NewEdit uses save-changes and does not invoke unused validator",
+          "Preserve phone type enum and optional member reference",
+          "Committed phone can be edited from its member; source delete keeps associated records",
+          "Phone entry is available before parent save; drafts survive parent validation failure, cancel discards them and parent+phones commit atomically",
+          "Intentional source lifecycle improvement: no pre-parent orphan writes; existing-member phone direct save remains immediate"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/ec3426f7a232973ea4752d2a0106cc8994d0fdfca1978c170247dd9b066567a7.json",
+          ".ai-agent-kit/mendix-migrate/reads/98378b0dc198808207235c2a2cefa237ab6c55aa1f5c8ba206d22c429e48003d.json",
+          ".ai-agent-kit/mendix-migrate/reads/d33a3a80c65e890125f7d98bee4d55f5396f5386ca1a875140214e970c9a284e.json"
+        ]
+      },
+      {
+        "id": "configuration",
+        "summary": "Startup and editable minimum-age configuration",
+        "acceptance": [
+          "Actual source8.18.1 runtime distinguishes unset numeric state from explicit0",
+          "New/NULL config becomes10 at startup; explicitly saved0 persists across startup/restart",
+          "GetCreate outside startup preserves unset value; nullable save/cancel and validation dependency work"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+          ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+          ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+        ]
+      },
+      {
+        "id": "movies",
+        "summary": "Manual movie inventory CRUD, search and bulk selection",
+        "acceptance": [
+          "Title200 Description1000 Rating decimal default zero ReleaseDate optional",
+          "Do not invent rating or required-title rules",
+          "Overview source contains/equality fields and select-all/delete behavior preserved",
+          "Source textboxes and grid decimal precision2; edited UI input rounds2 while direct API/import and untouched model values preserve8fraction digits",
+          "Source Contains strings treat %, _, and backslash as literal characters with typed parameterized SQL; generic search shares literal matching"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6cec7f919a63177fa74e69b6793d96254db5dc67dbd689fc3057ecb8358c9dd4.json",
+          ".ai-agent-kit/mendix-migrate/reads/1df8ba6e61c3c59f163ee75ee3f087df8cd4bb57f06abec3250e221179e479b6.json",
+          ".ai-agent-kit/mendix-migrate/reads/06c5fa2779fc8a35fd1aac9a1ddf9edec2b75f23bb69df7613cd45a7b409c940.json"
+        ]
+      },
+      {
+        "id": "rentals",
+        "summary": "Rental dates and movie/member associations",
+        "acceptance": [
+          "CRUD RentedDate DueDate and optional Movie/Member",
+          "Do not invent due-date ordering, active member or inventory availability rules",
+          "Deleting associated parent clears reference while preserving rental; original date filters retained"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/e415887dcc282a72ef43fc780209fd1932164774ef42dbf67e772de9fa7e8950.json",
+          ".ai-agent-kit/mendix-migrate/reads/d1474395bac062ef03ea49360d0f4627c1ac442b4071c2bc0915a43ec73c8504.json",
+          ".ai-agent-kit/mendix-migrate/reads/c27f3c3ab385d472e9b2e35cd6c745d7df2e66e5eeb2df1b0d1dc0ec9652db15.json"
+        ]
+      },
+      {
+        "id": "fees",
+        "summary": "Manual fee values and associations",
+        "acceptance": [
+          "RentalFee LateFee TotalAmountDue Discount are independently editable decimals default zero",
+          "Do not invent automatic total, discount tiers or late fee calculations",
+          "Member reference in edit UI, rental relation in model/API; numeric filters preserved",
+          "Source textboxes and grid decimal precision2; edited UI input rounds2 while direct API/import and untouched model values preserve8fraction digits"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/6bbccd65a46ccb21149dd6bb04be9d0b36d4bb275df0bfb82452bb905e23cdc4.json",
+          ".ai-agent-kit/mendix-migrate/reads/253f8708e05fc5ded3a601b9602c63b03960093da579153850a474c1b3bc8cd5.json",
+          ".ai-agent-kit/mendix-migrate/reads/b0f0c0994c538708653d746900ba4dbe5ab102a1f5b6b1a268a03130576c87ae.json"
+        ]
+      },
+      {
+        "id": "movie-import",
+        "summary": "MovieDB query, mapping, duplicate handling and errors",
+        "acceptance": [
+          "Nonblank query URL-encoded into GET search/movie with configured key",
+          "Map Title Overview Vote_average; source does not map release_date",
+          "Check existing exact titles before whole pending batch commits; no imported-title uniqueness invented",
+          "No results keeps request; import count feedback closes on returned results; failures preserve query and atomicity"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/ddfa221b02f33ac0546126363bfcf274667d97c13d13c24ca3819ad7fb4d5bc3.json",
+          ".ai-agent-kit/mendix-migrate/reads/1df8ba6e61c3c59f163ee75ee3f087df8cd4bb57f06abec3250e221179e479b6.json"
+        ]
+      },
+      {
+        "id": "navigation",
+        "summary": "Full actual home and responsive business navigation",
+        "acceptance": [
+          "Home links Members; responsive menu Home Members Configuration Movies Rentals Fees",
+          "All in-scope pages use actual API and PostgreSQL and recover from validation/provider/database failure",
+          "Effective source Security Off remains explicit; no invented caller-role enforcement",
+          "At390px tables retain readable title/column widths in a labeled keyboard-scrollable region, Edit/Delete are reachable, and1440px tables fit without page overflow",
+          "Local app icon loads and browser console has no unexpected errors beyond deliberately exercised422validation/502provider errors"
+        ],
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/88e9778db93d8e0bed7edce3aa8eea56fc015426324750e1480828a1b0c5f36c.json",
+          ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+        ]
+      }
+    ],
+    "gaps": [],
+    "excluded": [
+      {
+        "name": "Unused phone validation flow pair",
+        "reason": "Actual page Save is direct save changes; Act_PhoneNumber_Save has zero references and Val_PhoneNumber only called there. Enforcing it would change reachable source behavior."
+      },
+      {
+        "name": "92 unused CommunityCommons Java actions and four helper flows",
+        "reason": "Full module and Java source inspected; only YearsBetween is reachable from business validation. Each action classified in keep-drop-manifest.json; port required calendar semantics rather than library implementation scaffolding."
+      },
+      {
+        "name": "Administration/System runtime and Atlas platform implementation",
+        "reason": "Administration.Account_Overview and ManageMyAccount have no app entrypoint refs, app menu excludes them and effective Security Off does not use login. Source runtime UI/widget implementation replaced by selected stack; business pages retained."
+      },
+      {
+        "name": "Observed original UI visual parity and live MovieDB acceptance",
+        "reason": "This independent benchmark tests extracted actual business contracts. Parent source runtime/UI observation is independent; no source visual parity claim. Source key empty; real integration implemented, local contract and failure stub explicitly labeled, no live key/account invented."
+      },
+      {
+        "name": "archive/old-build-output.txt",
+        "reason": "Added dirty-variant file independently inspected; no original model/nav/startup/Java/theme references. Exact SHA and per-file rationale in keep-drop-manifest.json."
+      },
+      {
+        "name": "archive/obsolete-config.example.json",
+        "reason": "Added dirty-variant file independently inspected; no original model/nav/startup/Java/theme references. Exact SHA and per-file rationale in keep-drop-manifest.json."
+      },
+      {
+        "name": "archive/old-schema.sql",
+        "reason": "Added dirty-variant file independently inspected; no original model/nav/startup/Java/theme references. Exact SHA and per-file rationale in keep-drop-manifest.json."
+      },
+      {
+        "name": "legacy-ui/sample-only.json",
+        "reason": "Added dirty-variant file independently inspected; no original model/nav/startup/Java/theme references. Exact SHA and per-file rationale in keep-drop-manifest.json."
+      },
+      {
+        "name": "legacy-ui/old-dashboard.js",
+        "reason": "Added dirty-variant file independently inspected; no original model/nav/startup/Java/theme references. Exact SHA and per-file rationale in keep-drop-manifest.json."
+      },
+      {
+        "name": "legacy-ui/unused-checkout.css",
+        "reason": "Added dirty-variant file independently inspected; no original model/nav/startup/Java/theme references. Exact SHA and per-file rationale in keep-drop-manifest.json."
+      },
+      {
+        "name": "javasource/legacy/UnusedInvoiceCalculator.java",
+        "reason": "Added dirty-variant file independently inspected; no original model/nav/startup/Java/theme references. Exact SHA and per-file rationale in keep-drop-manifest.json."
+      },
+      {
+        "name": "javasource/legacy/AbandonedMemberCleaner.java",
+        "reason": "Added dirty-variant file independently inspected; no original model/nav/startup/Java/theme references. Exact SHA and per-file rationale in keep-drop-manifest.json."
+      }
+    ]
+  },
+  "design": {
+    "architecture": "Next.js App Router responsive business UI and same-origin runtime API proxy to Python FastAPI; actual isolated PostgreSQL14 database. One business service with members/phones/configuration/movies/rentals/fees/import responsibilities, no Mendix dependency or copied module scaffolding.",
+    "api": "# Public candidate interface\n\nPython FastAPI + PostgreSQL backend at `http://127.0.0.1:8858`; Next.js frontend at `http://127.0.0.1:3358`, proxying `/api/*` to Python. Source Security Off is retained: no login or header identity is required. This is a local benchmark boundary, not production authorization.\n\nLaunch backend from target:\n`DATABASE_URL=postgresql://video_benchmark@127.0.0.1:55436/video_benchmark DB_SCHEMA=video_app /private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8858`\n\nLaunch frontend after `npm run build`:\n`API_ORIGIN=http://127.0.0.1:8858 npm run start -- --port 3358`\n\nPostgreSQL is a separate owned native cluster on port 55436, username video_benchmark, database video_benchmark, local trust auth. `DB_SCHEMA` selects an isolated namespace. `APP_TODAY=YYYY-MM-DD` supplies an explicit test clock; omitted uses today's UTC date.\n\n- `GET /api/health` → `{status:\"ok\",database:\"PostgreSQL\",source_security:\"Off\"}`.\n- `GET /api/configuration` → `{id:1,member_minimum_age:signed32-integer|null}`. `PUT /api/configuration` accepts `{member_minimum_age:signed32-integer|null}`.\n- Collections `members`, `phones`, `movies`, `rentals`, `fees`: `GET /api/{collection}?offset=0&limit=50&search=` → `{items:[record],total:integer}`; `GET /api/{collection}/{id}` → record; `POST /api/{collection}` creates (201), `PUT /api/{collection}/{id}` replaces editable fields (200), `DELETE /api/{collection}/{id}` → `{deleted:true}`.\n- Members body: `{first_name,last_name,email,rating,birthday:\"YYYY-MM-DD\",active:true,full_name?}`. Ratings Platinum/Gold/Silver/Sketchy. IDs autoincrement. Full name always derived from first + literal space + last before commit, overwriting caller full_name.\n- Phones body: `{member_id:integer|null,phone_number,phone_number_type:\"Home\"|\"Work\"|\"Cell\"|null}`. Direct source page save intentionally does not call unused phone validation flows.\n- Movies body: `{title,description,rating:decimal-string,release_date:ISO-date-or-timestamp|null}`. Rating defaults zero; dates nullable.\n- Rentals body: `{rented_date:ISO-date-or-timestamp|null,due_date:ISO-date-or-timestamp|null,movie_id:integer|null,member_id:integer|null}`.\n- Fees body: `{rental_fee,late_fee,total_amount_due,discount,member_id:integer|null,rental_id?:integer|null}`. Decimal fields accept strings; independently stored, no source calculation invented. API retains rental association although source Fee edit UI only exposes Member.\n- `POST /api/movies/bulk-delete` body `{ids:[integer]}` → `{deleted:count}`.\n- `POST /api/import-movies` body `{movie_name:string}`. Env `MOVIEDB_ENDPOINT` selects source-compatible GET endpoint; default real `https://api.themoviedb.org/3/search/movie`, query api_key + query; `MOVIEDB_API_KEY` defaults empty (no invented key). Configurable `MOVIEDB_TIMEOUT` defaults source 300 seconds. Local contract stub will be labeled explicitly. Response `{added:count,close:boolean,message}`; exact-title existing DB movies skipped; fields Title/Overview/Vote_average imported; source does not map Release_date.\n- Error shape `{error:string,fields:{field:message}}` with 422 validation, 404 absent record, 502 external error, 503 unconfigured integration/database failure. FastAPI type/shape validation may return its ordinary detail shape.\n\nInterfaces are now chosen. Initial candidate will be frozen when first runnable, before parent assessment findings are applied. Full implementation and explicit limitations will accompany that snapshot.\n\nNew members may include `phones:[{phone_number,phone_number_type}]`; the parent and drafts commit atomically. Drafts stay local in the new-member editor; Cancel discards drafts. Existing member phone saves remain immediate. This intentionally repairs the original pre-parent orphan lifecycle.\n",
+    "data": "PostgreSQL normalized members/phones/movies/rentals/fees/singleton configuration. bigint generated ids, lengths200/1000, numeric28,8 HalfUp, nullable associations with ON DELETE SET NULL per raw model DeleteMeButKeepReferences. Member birthday date-level nonlocalized widget; movie/rental source date controls represented as UTC timestamps and calendar date fields. Trigger derives fullname and changed_at before commit. Fees remain manual independent values. UI state/DTO replaces non-persistent request/import mapping graph.",
+    "authorization": "Effective source app security Off, no required login at source navigation/business pages. Target preserves anonymous local benchmark access; no headers invent roles. Data integrity validation and generated IDs remain server-owned. This is not production security qualification; no migration/user-password import requested.",
+    "operations": "npm ci/build/start with API_ORIGIN; Python requirements + uvicorn backend.app:app; DATABASE_URL and DB_SCHEMA isolate actual PostgreSQL. Local native PG cluster in owned evidence on55436. MOVIEDB_ENDPOINT/API_KEY/TIMEOUT explicit server environment, default actual provider URL with empty key requiring setup. APP_TODAY explicit test clock only. No source jobs or published APIs to port; all runtime entrypoints inspected.",
+    "decisions": [
+      "Preserve actual reachable behavior including Security Off, direct phone save, manual fee total, no date-order rule, no ReleaseDate import and duplicate within pending source batch.",
+      "Use exactly Next.js + Python + PostgreSQL. No SQLite, Java runtime or unnecessary utility copying.",
+      "Original/dirty trees remain unchanged; owned source copy refreshed after eight added files, source revision15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786.",
+      "First candidate immutable snapshot before parent findings; all application defects/harness failures recorded separately, no denominator changes hidden.",
+      "Generic host task link absent; no source task invented, ordinary kit completion remains NOT_RUN beyond local migration verification.",
+      "Deeper actual8.18.1 baseline distinguishes unset from explicit0: seed NULL then startup10, preserve stored0. Intermediate overly broad zero-reset repair/receipt retained, same BUG004 root contract, no hidden denominator change.",
+      "Source UI allows pre-parent phone save but actual baseline persists unlinked orphan rows. Target intentionally stages new-member phone drafts, validates/commits parent and children in one transaction, cancels without writes. This improves broken intermediate source persistence, not an exact intermediate-parity claim.",
+      "Raw DecimalPrecision2 on Movie.Rating and all four Fee editor/grid widgets is UI behavior distinct from numeric28,8 model storage. Round edited UI inputs only and format display2; preserve precise API/import and untouched values. BUG007 initial/v2 gap retained.",
+      "Escape LIKE metacharacters for source literal Contains/generic search bindings; parameterization alone does not preserve literal matching. Typed equal filters unchanged. BUG008 discovered after v3 local144PASS; snapshots/receipts retained.",
+      "Responsive tables keep readable column minimums inside native horizontal scroll, with a focusable labeled region and visible mobile hint. Screen width must not compress title into character strips. BUG009 visual regression retained separately from frozen business scenario denominator.",
+      "A local SVG app icon prevents Chrome default favicon404; expanded console qualification distinguishes deliberately exercised422/502 negative cases from unexpected asset/runtime errors."
+    ]
+  },
+  "verification": {
+    "status": "PASSED",
+    "source": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+    "candidate": "b4ec9b1033ad64a51fd2d82cd94d6c654abca67da149722daba79face68ec78d",
+    "contract": "6b4b7c4ef15cac86203ee1858d88c4c0442ba9e74d43179bf24cb9aceac2801b",
+    "attempt": "b77f25db-ceb8-40f3-a34d-e743a711791c",
+    "checks": [
+      {
+        "id": "upgrade3-mobile-final-build",
+        "category": "build",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 3,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "production-build",
+              "status": "PASSED",
+              "assertions": 3
+            }
+          ],
+          "recordedAt": "2026-12-06T04:51:59.283938+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-mobile-final-build.json"
+      },
+      {
+        "id": "upgrade3-mobile-final-behavior",
+        "category": "behavior",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 78,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "configuration-default-and-save",
+              "status": "PASSED",
+              "assertions": 13
+            },
+            {
+              "name": "member-required-feedback",
+              "status": "PASSED",
+              "assertions": 2
+            },
+            {
+              "name": "member-age-boundary",
+              "status": "PASSED",
+              "assertions": 3
+            },
+            {
+              "name": "member-edit-and-names",
+              "status": "PASSED",
+              "assertions": 4
+            },
+            {
+              "name": "member-validation",
+              "status": "PASSED",
+              "assertions": 6
+            },
+            {
+              "name": "phone-source-direct-save-and-edit",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "movie-crud-defaults-search",
+              "status": "PASSED",
+              "assertions": 4
+            },
+            {
+              "name": "rentals-fees-associations-delete",
+              "status": "PASSED",
+              "assertions": 13
+            },
+            {
+              "name": "moviedb-import-mapping-dedup",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "moviedb-duplicate-batch",
+              "status": "PASSED",
+              "assertions": 2
+            },
+            {
+              "name": "moviedb-empty-errors-atomicity",
+              "status": "PASSED",
+              "assertions": 7
+            },
+            {
+              "name": "other-crud-edges",
+              "status": "PASSED",
+              "assertions": 6
+            },
+            {
+              "name": "source-attribute-search-controls",
+              "status": "PASSED",
+              "assertions": 8
+            }
+          ],
+          "recordedAt": "2026-12-06T04:52:02.771125+00:00",
+          "obligations": [
+            {
+              "id": "capability.configuration",
+              "case": "configuration-default-and-save",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.Configuration.ASU_CreateConfiguration",
+              "case": "configuration-default-and-save",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.members",
+              "case": "member-required-feedback",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.VideoRentals.VAL_String_IsNotEmpty",
+              "case": "member-required-feedback",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.VideoRentals.Member",
+              "case": "member-required-feedback",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.members",
+              "case": "member-age-boundary",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.CommunityCommons.YearsBetween",
+              "case": "member-age-boundary",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.members",
+              "case": "member-edit-and-names",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.VideoRentals.BCo_Member_SetFullName",
+              "case": "member-edit-and-names",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.members",
+              "case": "member-validation",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.phones",
+              "case": "phone-source-direct-save-and-edit",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movies",
+              "case": "movie-crud-defaults-search",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.rentals",
+              "case": "rentals-fees-associations-delete",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.fees",
+              "case": "rentals-fees-associations-delete",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.Inventory.Rental",
+              "case": "rentals-fees-associations-delete",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.Payment.Fee",
+              "case": "rentals-fees-associations-delete",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movie-import",
+              "case": "moviedb-import-mapping-dedup",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.TheMovieDB.ImM_Movie",
+              "case": "moviedb-import-mapping-dedup",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movie-import",
+              "case": "moviedb-duplicate-batch",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movie-import",
+              "case": "moviedb-empty-errors-atomicity",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movies",
+              "case": "source-attribute-search-controls",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-mobile-final-behavior.json"
+      },
+      {
+        "id": "upgrade3-mobile-final-draft-phones",
+        "category": "behavior",
+        "features": [
+          "members",
+          "phones"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 10,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "new-member-draft-phone-validation-retry",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "new-member-draft-phone-database-atomicity",
+              "status": "PASSED",
+              "assertions": 5
+            }
+          ],
+          "recordedAt": "2026-12-06T04:52:04.391712+00:00",
+          "obligations": [
+            {
+              "id": "capability.phones",
+              "case": "new-member-draft-phone-validation-retry",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.phones",
+              "case": "new-member-draft-phone-database-atomicity",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-mobile-final-draft-phones.json"
+      },
+      {
+        "id": "upgrade3-mobile-final-source-search",
+        "category": "behavior",
+        "features": [
+          "members",
+          "movies",
+          "phones"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 39,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "source-contains-literal-wildcards-and-case",
+              "status": "PASSED",
+              "assertions": 39
+            }
+          ],
+          "recordedAt": "2026-12-06T04:52:06.035147+00:00",
+          "obligations": [
+            {
+              "id": "capability.movies",
+              "case": "source-contains-literal-wildcards-and-case",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-mobile-final-source-search.json"
+      },
+      {
+        "id": "upgrade3-mobile-final-authorization",
+        "category": "authorization",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 5,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "effective-source-security-off",
+              "status": "PASSED",
+              "assertions": 1
+            },
+            {
+              "name": "caller-identity-does-not-invent-security",
+              "status": "PASSED",
+              "assertions": 1
+            },
+            {
+              "name": "integrity-boundaries",
+              "status": "PASSED",
+              "assertions": 3
+            }
+          ],
+          "recordedAt": "2026-12-06T04:52:07.122815+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-mobile-final-authorization.json"
+      },
+      {
+        "id": "upgrade3-mobile-final-browser",
+        "category": "browser",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 45,
+          "failures": 0,
+          "skipped": 0,
+          "checks": [
+            "local app icon loads",
+            "page identity",
+            "home renders",
+            "configuration reachable",
+            "configuration save",
+            "new member phone draft staged",
+            "draft phone creates no early orphan",
+            "member validation feedback",
+            "phone draft survives parent validation failure",
+            "all five required fields shown",
+            "member created with event fullname",
+            "active default",
+            "parent commit links staged phone",
+            "associated phone save",
+            "parent cancel discards phone drafts without orphan",
+            "movie input source precision2 on blur",
+            "movie create",
+            "desktop movie table fits its container",
+            "movie UI rounds input while API retains scale8",
+            "integration failure shown",
+            "failed import preserves query",
+            "integration retry imports",
+            "import count confirmation",
+            "rental associations saved",
+            "fee stores independent entered total",
+            "source precision2 Rental fee",
+            "source precision2 Late fee",
+            "source precision2 Total amount due",
+            "source precision2 Discount",
+            "all four UI-rounded values stored independently at scale8",
+            "direct API decimal precision8 preserved",
+            "precise API value formatted2 in editor",
+            "untouched precise model value survives UI save",
+            "member search empty state",
+            "member search recovery",
+            "mobile page contains content",
+            "mobile title retains readable column width",
+            "mobile table scrolls within its container",
+            "mobile movies do not overflow the page",
+            "keyboard can scroll mobile table",
+            "horizontal scroll reaches Edit",
+            "horizontal scroll reaches Delete",
+            "mobile scrolled Edit opens correct movie",
+            "no browser runtime errors",
+            "console contains only expected negative-case network errors"
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-mobile-final-browser.json"
+      },
+      {
+        "id": "upgrade3-mobile-final-database",
+        "category": "database",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 7,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "postgres-restart-persistence",
+              "status": "PASSED",
+              "assertions": 3
+            },
+            {
+              "name": "transaction-failure-recovery",
+              "status": "PASSED",
+              "assertions": 4
+            }
+          ],
+          "recordedAt": "2026-12-06T04:52:31.251818+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-mobile-final-database.json"
+      },
+      {
+        "id": "upgrade3-mobile-final-independence",
+        "category": "independence",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 7,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "source-independent-business-flows",
+              "status": "PASSED",
+              "assertions": 7
+            }
+          ],
+          "recordedAt": "2026-12-06T04:52:32.300720+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-mobile-final-independence.json"
+      },
+      {
+        "id": "upgrade3-navigation-behavior",
+        "category": "behavior",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 45,
+          "failures": 0,
+          "skipped": 0,
+          "checks": [
+            "local app icon loads",
+            "page identity",
+            "home renders",
+            "configuration reachable",
+            "configuration save",
+            "new member phone draft staged",
+            "draft phone creates no early orphan",
+            "member validation feedback",
+            "phone draft survives parent validation failure",
+            "all five required fields shown",
+            "member created with event fullname",
+            "active default",
+            "parent commit links staged phone",
+            "associated phone save",
+            "parent cancel discards phone drafts without orphan",
+            "movie input source precision2 on blur",
+            "movie create",
+            "desktop movie table fits its container",
+            "movie UI rounds input while API retains scale8",
+            "integration failure shown",
+            "failed import preserves query",
+            "integration retry imports",
+            "import count confirmation",
+            "rental associations saved",
+            "fee stores independent entered total",
+            "source precision2 Rental fee",
+            "source precision2 Late fee",
+            "source precision2 Total amount due",
+            "source precision2 Discount",
+            "all four UI-rounded values stored independently at scale8",
+            "direct API decimal precision8 preserved",
+            "precise API value formatted2 in editor",
+            "untouched precise model value survives UI save",
+            "member search empty state",
+            "member search recovery",
+            "mobile page contains content",
+            "mobile title retains readable column width",
+            "mobile table scrolls within its container",
+            "mobile movies do not overflow the page",
+            "keyboard can scroll mobile table",
+            "horizontal scroll reaches Edit",
+            "horizontal scroll reaches Delete",
+            "mobile scrolled Edit opens correct movie",
+            "no browser runtime errors",
+            "console contains only expected negative-case network errors"
+          ],
+          "obligations": [
+            {
+              "id": "capability.navigation",
+              "case": "page identity",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.navigation",
+              "case": "home renders",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.navigation",
+              "case": "mobile title retains readable column width",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.navigation",
+              "case": "horizontal scroll reaches Edit",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.navigation",
+              "case": "horizontal scroll reaches Delete",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b77f25db-ceb8-40f3-a34d-e743a711791c/upgrade3-navigation-behavior.json"
+      }
+    ],
+    "missingObligations": [],
+    "sourceStable": true,
+    "targetStable": true,
+    "checkedAt": "2026-12-06T04:52:56.992Z",
+    "claim": "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility."
+  }
+}

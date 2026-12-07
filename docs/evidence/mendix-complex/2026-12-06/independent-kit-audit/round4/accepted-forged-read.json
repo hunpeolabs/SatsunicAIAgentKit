@@ -1,0 +1,52 @@
+{
+  "ref": ".ai-agent-kit/mendix-migrate/reads/87d27d5fc343d4955697e43b89ae0cb5e90bd24ec04727d5dda58ed9708d19af.json",
+  "value": {
+    "tool": "invented_reader",
+    "arguments": {},
+    "result": {
+      "revision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02",
+      "claim": "Never read"
+    }
+  },
+  "result": {
+    "schema": 1,
+    "status": "NOT_READY",
+    "source": {
+      "root": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round4/source",
+      "project": "Fixture.mpr",
+      "version": "synthetic",
+      "revision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02"
+    },
+    "currentSourceRevision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02",
+    "target": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round4/fixtures/8-forged-evidence",
+    "stack": {
+      "frontend": "synthetic",
+      "backend": "Node fixture",
+      "database": "none"
+    },
+    "features": [],
+    "blockers": [
+      "OBLIGATIONS_UNMAPPED",
+      "SPECIFICATION_REQUIRED",
+      "DESIGN_REQUIRED",
+      "FEATURES_REQUIRED",
+      "VERIFICATION_REQUIRED"
+    ],
+    "analysis": {
+      "digest": "a13ba453bde2888de40de840e4c7728cc3a5ab796da57b160fb4bf650e3e7978",
+      "status": "READY_FOR_DESIGN",
+      "counts": {
+        "nodes": 3,
+        "edges": 1,
+        "entrypoints": 1,
+        "reachable": 2,
+        "obligations": 2
+      },
+      "openUnknowns": []
+    },
+    "verification": null,
+    "next": "Resolve analysis blockers, map retained obligations to features, then renew target design and checks.",
+    "permissions": "UNCHANGED",
+    "evidenceClass": "LOCAL_EXECUTION"
+  }
+}

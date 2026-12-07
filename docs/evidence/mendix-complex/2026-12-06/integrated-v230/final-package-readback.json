@@ -1,0 +1,8 @@
+{
+  "version": "2.3.0",
+  "runtimeQualifiedTarballSha256": "d66fa3c78cef991ac6288c1ad73612a08af81e5c3528e9c417937284fb0746f6",
+  "finalDocumentationTarballSha256": "d779785958bd25a24fdb064a7e24dbe42ceafde89b82058127501d5513d0aedf",
+  "runtimeAssetsAndManifestCompared": 1198,
+  "mismatches": [],
+  "scope": "Final documentation archive has identical runtime/assets/manifest to independently audited archive and actual9check239assertion real-app requalification; doc-only difference is not a new generation or publication."
+}

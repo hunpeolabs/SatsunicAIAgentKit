@@ -1,0 +1,492 @@
+{
+  "schema": 1,
+  "sourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "digest": "b007d27dec14c0931329060e6682f69c09f9dcebdabb5cd2c691b775a32a4549",
+  "status": "NEEDS_REVIEW",
+  "blockers": [
+    "COVERAGE_UNKNOWN:decimal_model",
+    "COVERAGE_UNKNOWN:decimal_widget",
+    "COVERAGE_UNKNOWN:date_time",
+    "COVERAGE_UNKNOWN:defaults",
+    "COVERAGE_UNKNOWN:integer",
+    "COVERAGE_UNKNOWN:literal_search",
+    "COVERAGE_UNKNOWN:transactions_hooks",
+    "COVERAGE_UNKNOWN:authorization",
+    "COVERAGE_UNKNOWN:associations",
+    "COVERAGE_UNKNOWN:integrations",
+    "COVERAGE_UNKNOWN:jobs"
+  ],
+  "cases": [
+    {
+      "id": "semantic:movie-rating:precision",
+      "fact": "movie-rating",
+      "domain": "decimal_model",
+      "owner": "Inventory.Movie.Rating",
+      "features": [
+        "movie-rating"
+      ],
+      "category": "behavior",
+      "probe": "Round-trip source model scale, range and tie behavior without binary floating-point loss.",
+      "settings": {
+        "observedInput": "1.12345678",
+        "scale": 8
+      },
+      "sources": [
+        "evaluator/source-api-probe-r2.log#sha256:b9758a3c9b3a5adae931ea2c8e3a362b41d953488b4919150abe9ecdc18d9711"
+      ]
+    },
+    {
+      "id": "semantic:movie-rating:persistence",
+      "fact": "movie-rating",
+      "domain": "decimal_model",
+      "owner": "Inventory.Movie.Rating",
+      "features": [
+        "movie-rating"
+      ],
+      "category": "database",
+      "probe": "Read precise values back after persistence and restart; preserve untouched values.",
+      "settings": {
+        "observedInput": "1.12345678",
+        "scale": 8
+      },
+      "sources": [
+        "evaluator/source-api-probe-r2.log#sha256:b9758a3c9b3a5adae931ea2c8e3a362b41d953488b4919150abe9ecdc18d9711"
+      ]
+    },
+    {
+      "id": "semantic:fee-input:edited-input",
+      "fact": "fee-input",
+      "domain": "decimal_widget",
+      "owner": "Payment.Fee_NewEdit",
+      "features": [
+        "fee-input"
+      ],
+      "category": "browser",
+      "probe": "Observe parsing, blur, edited-input rounding and saved value separately from model precision.",
+      "settings": {
+        "decimalPrecision": 2,
+        "editedInput": "1.12345678"
+      },
+      "sources": [
+        "evaluator/source-fee-values.log#sha256:44004f2d2f3f1fe84bd47b3ea7e9075b8195b60b3e662d464239da6002c98656",
+        "evaluator/runners/source_browser.mjs#sha256:cc49987f69bf44550cb03b34002c54074be4ebbebc0f1f6cacf089cb227029b6",
+        "forward-agent/source-decimal-widget-format.json#sha256:7a9fc58e0ab0cf37d79e58b0495a937ebbd05160bfa15d4d52228ea3a34d0b0c"
+      ]
+    },
+    {
+      "id": "semantic:fee-input:untouched-input",
+      "fact": "fee-input",
+      "domain": "decimal_widget",
+      "owner": "Payment.Fee_NewEdit",
+      "features": [
+        "fee-input"
+      ],
+      "category": "browser",
+      "probe": "Save another field without reducing an untouched precise value.",
+      "settings": {
+        "decimalPrecision": 2,
+        "editedInput": "1.12345678"
+      },
+      "sources": [
+        "evaluator/source-fee-values.log#sha256:44004f2d2f3f1fe84bd47b3ea7e9075b8195b60b3e662d464239da6002c98656",
+        "evaluator/runners/source_browser.mjs#sha256:cc49987f69bf44550cb03b34002c54074be4ebbebc0f1f6cacf089cb227029b6",
+        "forward-agent/source-decimal-widget-format.json#sha256:7a9fc58e0ab0cf37d79e58b0495a937ebbd05160bfa15d4d52228ea3a34d0b0c"
+      ]
+    },
+    {
+      "id": "semantic:fee-input:adjacent-input",
+      "fact": "fee-input",
+      "domain": "decimal_widget",
+      "owner": "Payment.Fee_NewEdit",
+      "features": [
+        "fee-input"
+      ],
+      "category": "browser",
+      "probe": "Edit adjacent numeric fields through blur and save without losing either value.",
+      "settings": {
+        "decimalPrecision": 2,
+        "editedInput": "1.12345678"
+      },
+      "sources": [
+        "evaluator/source-fee-values.log#sha256:44004f2d2f3f1fe84bd47b3ea7e9075b8195b60b3e662d464239da6002c98656",
+        "evaluator/runners/source_browser.mjs#sha256:cc49987f69bf44550cb03b34002c54074be4ebbebc0f1f6cacf089cb227029b6",
+        "forward-agent/source-decimal-widget-format.json#sha256:7a9fc58e0ab0cf37d79e58b0495a937ebbd05160bfa15d4d52228ea3a34d0b0c"
+      ]
+    },
+    {
+      "id": "semantic:movie-date:round-trip",
+      "fact": "movie-date",
+      "domain": "date_time",
+      "owner": "Inventory.Movie.ReleaseDate",
+      "features": [
+        "movie-date"
+      ],
+      "category": "behavior",
+      "probe": "Round-trip date-only and timestamp fields using the source localization setting.",
+      "settings": {
+        "qualification": "UTC calendar and explicit-offset transport boundary"
+      },
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "id": "semantic:movie-date:timezone-boundary",
+      "fact": "movie-date",
+      "domain": "date_time",
+      "owner": "Inventory.Movie.ReleaseDate",
+      "features": [
+        "movie-date"
+      ],
+      "category": "behavior",
+      "probe": "Compare explicit timezone offsets around calendar-day and daylight-saving boundaries.",
+      "settings": {
+        "qualification": "UTC calendar and explicit-offset transport boundary"
+      },
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "id": "semantic:movie-date:calendar-edit",
+      "fact": "movie-date",
+      "domain": "date_time",
+      "owner": "Inventory.Movie.ReleaseDate",
+      "features": [
+        "movie-date"
+      ],
+      "category": "browser",
+      "probe": "Create, display and reopen date inputs without moving the selected calendar date.",
+      "settings": {
+        "qualification": "UTC calendar and explicit-offset transport boundary"
+      },
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "id": "semantic:minimum-age:unset-versus-zero",
+      "fact": "minimum-age",
+      "domain": "defaults",
+      "owner": "Configuration.Configuration.MemberMinimumAge",
+      "features": [
+        "minimum-age"
+      ],
+      "category": "behavior",
+      "probe": "Distinguish omitted, unset, explicit zero, false and empty values where supported.",
+      "settings": {
+        "explicitZero": 0,
+        "initial": 10,
+        "unset": null
+      },
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "id": "semantic:minimum-age:startup-restart",
+      "fact": "minimum-age",
+      "domain": "defaults",
+      "owner": "Configuration.Configuration.MemberMinimumAge",
+      "features": [
+        "minimum-age"
+      ],
+      "category": "database",
+      "probe": "Observe new data and explicitly saved values across startup and restart.",
+      "settings": {
+        "explicitZero": 0,
+        "initial": 10,
+        "unset": null
+      },
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "id": "semantic:movie-search:literal-markers",
+      "fact": "movie-search",
+      "domain": "literal_search",
+      "owner": "Inventory.Movie_Overview",
+      "features": [
+        "movie-search"
+      ],
+      "category": "behavior",
+      "probe": "Search literal percent, underscore, escape and punctuation characters without SQL wildcard expansion.",
+      "settings": {
+        "caseInsensitive": true,
+        "titleOperator": "Contains"
+      },
+      "sources": [
+        "forward-agent/source-filter-summary.json#sha256:5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+      ]
+    },
+    {
+      "id": "semantic:movie-search:operators",
+      "fact": "movie-search",
+      "domain": "literal_search",
+      "owner": "Inventory.Movie_Overview",
+      "features": [
+        "movie-search"
+      ],
+      "category": "behavior",
+      "probe": "Preserve source case handling, contains/equality operators and combined field filters.",
+      "settings": {
+        "caseInsensitive": true,
+        "titleOperator": "Contains"
+      },
+      "sources": [
+        "forward-agent/source-filter-summary.json#sha256:5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+      ]
+    },
+    {
+      "id": "semantic:movie-search:controls",
+      "fact": "movie-search",
+      "domain": "literal_search",
+      "owner": "Inventory.Movie_Overview",
+      "features": [
+        "movie-search"
+      ],
+      "category": "browser",
+      "probe": "Exercise every retained source search field through its actual browser control.",
+      "settings": {
+        "caseInsensitive": true,
+        "titleOperator": "Contains"
+      },
+      "sources": [
+        "forward-agent/source-filter-summary.json#sha256:5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+      ]
+    },
+    {
+      "id": "semantic:member-save:hook-effects",
+      "fact": "member-save",
+      "domain": "transactions_hooks",
+      "owner": "VideoRentals.Act_Member_Save",
+      "features": [
+        "member-save"
+      ],
+      "category": "behavior",
+      "probe": "Observe required entity events and custom side effects on create, update and delete.",
+      "settings": {
+        "draftFailure": "whole request transaction rollback",
+        "fullName": "first + space + last"
+      },
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "id": "semantic:member-save:rollback-retry",
+      "fact": "member-save",
+      "domain": "transactions_hooks",
+      "owner": "VideoRentals.Act_Member_Save",
+      "features": [
+        "member-save"
+      ],
+      "category": "database",
+      "probe": "Force a failure after an intermediate write; verify complete rollback and successful retry.",
+      "settings": {
+        "draftFailure": "whole request transaction rollback",
+        "fullName": "first + space + last"
+      },
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "id": "semantic:member-save:draft-lifecycle",
+      "fact": "member-save",
+      "domain": "transactions_hooks",
+      "owner": "VideoRentals.Act_Member_Save",
+      "features": [
+        "member-save"
+      ],
+      "category": "browser",
+      "probe": "Exercise child drafts before parent save, validation failure, retry and cancel.",
+      "settings": {
+        "draftFailure": "whole request transaction rollback",
+        "fullName": "first + space + last"
+      },
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    }
+  ],
+  "omittedCases": [],
+  "profile": {
+    "coverage": {
+      "associations": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "authorization": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "date_time": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "decimal_model": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "decimal_widget": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "defaults": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "integer": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "integrations": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "jobs": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "literal_search": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      },
+      "transactions_hooks": {
+        "reason": "Bounded requalification; other source constructs and full source coverage are not qualified here",
+        "sources": [
+          "forward-agent/source-provenance.json#sha256:539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+        ],
+        "status": "UNKNOWN"
+      }
+    },
+    "facts": [
+      {
+        "domain": "decimal_model",
+        "features": [
+          "movie-rating"
+        ],
+        "id": "movie-rating",
+        "owner": "Inventory.Movie.Rating",
+        "settings": {
+          "observedInput": "1.12345678",
+          "scale": 8
+        },
+        "sources": [
+          "evaluator/source-api-probe-r2.log#sha256:b9758a3c9b3a5adae931ea2c8e3a362b41d953488b4919150abe9ecdc18d9711"
+        ]
+      },
+      {
+        "domain": "decimal_widget",
+        "features": [
+          "fee-input"
+        ],
+        "id": "fee-input",
+        "owner": "Payment.Fee_NewEdit",
+        "settings": {
+          "decimalPrecision": 2,
+          "editedInput": "1.12345678"
+        },
+        "sources": [
+          "evaluator/source-fee-values.log#sha256:44004f2d2f3f1fe84bd47b3ea7e9075b8195b60b3e662d464239da6002c98656",
+          "evaluator/runners/source_browser.mjs#sha256:cc49987f69bf44550cb03b34002c54074be4ebbebc0f1f6cacf089cb227029b6",
+          "forward-agent/source-decimal-widget-format.json#sha256:7a9fc58e0ab0cf37d79e58b0495a937ebbd05160bfa15d4d52228ea3a34d0b0c"
+        ]
+      },
+      {
+        "domain": "date_time",
+        "features": [
+          "movie-date"
+        ],
+        "id": "movie-date",
+        "owner": "Inventory.Movie.ReleaseDate",
+        "settings": {
+          "qualification": "UTC calendar and explicit-offset transport boundary"
+        },
+        "sources": [
+          "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+        ]
+      },
+      {
+        "domain": "defaults",
+        "features": [
+          "minimum-age"
+        ],
+        "id": "minimum-age",
+        "owner": "Configuration.Configuration.MemberMinimumAge",
+        "settings": {
+          "explicitZero": 0,
+          "initial": 10,
+          "unset": null
+        },
+        "sources": [
+          "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+        ]
+      },
+      {
+        "domain": "literal_search",
+        "features": [
+          "movie-search"
+        ],
+        "id": "movie-search",
+        "owner": "Inventory.Movie_Overview",
+        "settings": {
+          "caseInsensitive": true,
+          "titleOperator": "Contains"
+        },
+        "sources": [
+          "forward-agent/source-filter-summary.json#sha256:5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+        ]
+      },
+      {
+        "domain": "transactions_hooks",
+        "features": [
+          "member-save"
+        ],
+        "id": "member-save",
+        "owner": "VideoRentals.Act_Member_Save",
+        "settings": {
+          "draftFailure": "whole request transaction rollback",
+          "fullName": "first + space + last"
+        },
+        "sources": [
+          "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+        ]
+      }
+    ],
+    "schema": 1,
+    "sourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786"
+  }
+}

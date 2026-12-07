@@ -1,0 +1,46 @@
+{
+  "time": "2026-12-06T05:33:57.559Z",
+  "checks": [
+    {
+      "mode": "global",
+      "literal": "%",
+      "status": "PASSED"
+    },
+    {
+      "mode": "field",
+      "literal": "%",
+      "status": "PASSED"
+    },
+    {
+      "mode": "global",
+      "literal": "_",
+      "status": "PASSED"
+    },
+    {
+      "mode": "field",
+      "literal": "_",
+      "status": "PASSED"
+    },
+    {
+      "mode": "global",
+      "literal": "\\",
+      "status": "PASSED"
+    },
+    {
+      "mode": "field",
+      "literal": "\\",
+      "status": "PASSED"
+    },
+    {
+      "mode": "global",
+      "literal": "!",
+      "status": "PASSED"
+    },
+    {
+      "mode": "field",
+      "literal": "!",
+      "status": "PASSED"
+    }
+  ],
+  "errors": []
+}

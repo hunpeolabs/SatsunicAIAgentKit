@@ -1,0 +1,22 @@
+{
+  "id": "repeat-behavior",
+  "category": "behavior",
+  "command": [
+    "python3",
+    "tests/check.py",
+    "behavior",
+    "coverage/mendix-migrate/repeat-behavior.json"
+  ],
+  "features": [
+    "order-intake",
+    "total-submit",
+    "tenant-access",
+    "manager-review",
+    "orders-ui"
+  ],
+  "timeoutMs": 120000,
+  "resultFile": "coverage/mendix-migrate/repeat-behavior.json",
+  "code": 0,
+  "stdout": "{\"schema\": 1, \"assertions\": 33, \"failures\": 0, \"skipped\": 0}\n",
+  "stderr": ""
+}

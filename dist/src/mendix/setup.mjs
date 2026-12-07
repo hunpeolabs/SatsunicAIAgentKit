@@ -11,6 +11,7 @@ import { mergeThreeWay } from "../content-merge.mjs";
 
 import { persistRuntimeBundle, verifyRuntimeBundle } from "./runtime-bundle.mjs";
 import { beginSetup, recoverSetup } from "./setup-transaction.mjs";
+import { MENDIX_SKILLS, MENDIX_RULES } from "./guidance.mjs";
 
 const ID = "ai-agent-kit-mendix";
 const ASSET_ROOT = [new URL("../../assets/mendix/", import.meta.url), new URL("../../../assets/mendix/", import.meta.url)].map(fileURLToPath).find(fs.existsSync);
@@ -86,13 +87,13 @@ async function setupUnlocked(options, deps) {
   if (!options.repository && !ignore.split(/\r?\n/).includes(".ai-agent-kit/mendix/")) files.set(".gitignore", `${ignore.trimEnd()}\n\n# AI Agent Kit Mendix: machine-local runtime and recovery copies\n.ai-agent-kit/mendix/\n`);
   progress(5, "Installing scoped Mendix guidance and a persistent local runtime...");
   const owned = new Map();
-  for (const name of ["project.mjs", "tools.mjs", "bridge.mjs", "changes.mjs", "toolchain.json"]) owned.set(`.ai-agent-kit/mendix/runtime/${name}`, fs.readFileSync(path.join(RUNTIME_DIRECTORY, name), "utf8"));
-  for (const rel of ["SKILL.md", "references/safe-changes.md", "references/verification.md"]) {
-    const text = fs.readFileSync(path.join(ASSET_ROOT, "mendix-development", rel), "utf8");
-    for (const dir of [".ai/skills-src", ...selectedSkillRoots(adapters)]) owned.set(`${dir}/mendix-development/${rel}`, text);
+  for (const name of ["project.mjs", "tools.mjs", "install-io.mjs", "bridge.mjs", "changes.mjs", "read-context.mjs", "diagnostics.mjs", "intent.mjs", "toolchain.json"]) owned.set(`.ai-agent-kit/mendix/runtime/${name}`, fs.readFileSync(path.join(RUNTIME_DIRECTORY, name), "utf8"));
+  for (const [skill, resources] of Object.entries(MENDIX_SKILLS)) for (const rel of resources) {
+    const text = fs.readFileSync(path.join(ASSET_ROOT, skill, rel), "utf8");
+    for (const dir of [".ai/skills-src", ...selectedSkillRoots(adapters)]) owned.set(`${dir}/${skill}/${rel}`, text);
   }
-  owned.set(".ai/rules/mendix-model-safety.md", fs.readFileSync(path.join(ASSET_ROOT, "mendix-model-safety.md"), "utf8"));
-  const runtimeBundle = persistRuntimeBundle(root);
+  for (const name of MENDIX_RULES) owned.set(`.ai/rules/${name}`, fs.readFileSync(path.join(ASSET_ROOT, name), "utf8"));
+  const runtimeBundle = persistRuntimeBundle(root, undefined, { io });
   verifyRuntimeBundle(root, runtimeBundle);
   const runtimeImport = `../runtimes/${runtimeBundle.id}/src/`;
   const binding = fs.readFileSync(path.join(RUNTIME_DIRECTORY, "binding-template.mjs"), "utf8")
@@ -110,7 +111,8 @@ async function setupUnlocked(options, deps) {
       files.set(rel, merged.content);
     } else throw new Error(`Mendix file has unverified local changes: ${rel}. Existing files were preserved.`);
   }
-  const state = { schema: 1, status: "READ_READY", project, identity, mxcli, validator, adapters, backend: "file", repository: options.repository ?? { type: "git" }, ignoreStatus: options.ignoreStatus, governance: options.repository ? "UNAVAILABLE_NON_GIT" : "HOST_TASK_REQUIRED", runtimeBundle, readReady: true, writeReady: !options.repository && validator.writeReady && isWriteQualified({ identity, mxcli }), baselines: incomingBaselines, hostActivation: "PENDING", modelRevision: before };
+  const readerOnly = options.mendixMigrate === true && options.mendix !== true && (!previous || previous.readerOnly === true);
+  const state = { schema: 1, status: "READ_READY", project, identity, mxcli, validator, adapters, backend: "file", repository: options.repository ?? { type: "git" }, ignoreStatus: options.ignoreStatus, governance: options.repository ? "UNAVAILABLE_NON_GIT" : "HOST_TASK_REQUIRED", runtimeBundle, readReady: true, readerOnly, writeReady: !readerOnly && !options.repository && validator.writeReady && isWriteQualified({ identity, mxcli }), baselines: incomingBaselines, hostActivation: "PENDING", modelRevision: before };
   files.set(STATE, JSON.stringify(state, null, 2) + "\n");
   const transaction = beginSetup(root, files);
   try {

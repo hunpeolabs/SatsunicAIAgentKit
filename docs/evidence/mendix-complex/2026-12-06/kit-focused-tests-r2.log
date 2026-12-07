@@ -1,0 +1,39 @@
+✔ migration is an independent opt-in and supports explicit project selection (0.813667ms)
+✔ rewrite routing recognizes Vietnamese and English while preserving research intent (4.441125ms)
+✔ installed migration routing respects research-only requests (71.643417ms)
+✔ source and nested targets cannot be selected and existing target work survives (5.486083ms)
+✔ startup preserves exact target technologies and refuses replacing a retained task (10.510959ms)
+✔ migration inspection cannot invoke source mutation tools (8.068667ms)
+✔ specification refuses invented source evidence and duplicate feature identifiers (8.955958ms)
+✔ real subprocess checks require all categories and fresh assertion reports (539.18375ms)
+✔ failed assertions prevent completion then a corrected candidate can pass (841.82975ms)
+✔ zero assertions cannot satisfy completion (50.772291ms)
+✔ skipped tests cannot satisfy completion (35.341167ms)
+✔ missing schema cannot satisfy completion (32.903167ms)
+✔ fresh target edits invalidate completed verification without overwriting developer work (297.346875ms)
+✔ source drift requires explicit review, preserves target files and invalidates plans (15.39975ms)
+✔ verification source or target changes during execution cannot certify completion (20.726333ms)
+✔ path escape, symlink results and concurrent writers fail closed (14.38025ms)
+✔ interrupted verification retains an incomplete attempt and releases its lock (257.026ms)
+✔ migration installation preserves the model, survives repeated setup and rejects customized assets (1851.409959ms)
+✔ ordinary completion cannot bypass incomplete migration and delivery receipts bind ignored source/state (2261.971625ms)
+✔ source evidence tampering and specification edits invalidate a passed candidate (230.641666ms)
+✔ concurrent contract edits are preserved and cannot be certified (16.898667ms)
+✔ check identifiers cannot collide after evidence path normalization (9.591458ms)
+✔ explicit source task links gate source-host completion and bind sibling target drift (237.451833ms)
+✔ source-host ordinary verification cannot complete an unlinked rebuild (2807.658916ms)
+✔ missing cases stay in denominators; partial features and unobserved source cannot pass (36.08625ms)
+✔ blocked cases do not lower observed failure rate or disappear from coverage (8.190166ms)
+✔ zero executed tests has unknown failure rate, not zero (29.406416ms)
+✔ unsafe removal and uncertain removal prevent acceptance despite passing tests (9.014375ms)
+✔ duplicate, unknown, changed, or escaped evidence cannot produce rates (35.401084ms)
+✔ target acceptance and observed parity remain separate claims (24.955959ms)
+✔ symlinked external logs cannot serve as retained benchmark evidence (76.188041ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10615.725125

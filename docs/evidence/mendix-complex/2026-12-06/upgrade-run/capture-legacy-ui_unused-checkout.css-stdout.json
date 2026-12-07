@@ -1,0 +1,8 @@
+{
+  "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "path": "legacy-ui/unused-checkout.css",
+  "sha256": "7e55788a792a719fae5bf680c8caf36ec5e2544f3e88276370a32beb61af7275",
+  "content": ".obsolete-checkout { color: purple; }\n",
+  "truncated": false,
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/d27306045b046b781761f1f15e03d1bcb0cef54fc6e7e6451594542eeaf47c53.json"
+}

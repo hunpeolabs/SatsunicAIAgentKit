@@ -40,6 +40,8 @@
     "design-taste-website",
     "animation-design-engineering",
     "database-change",
+    "logging-and-error-handling",
+    "organize-project-structure",
     "implement-feature",
     "start-task"
   ],
@@ -724,6 +726,79 @@
             "database index",
             "sql migration",
             "toi uu truy van"
+          ],
+          "weight": 3
+        }
+      ]
+    },
+    "logging-and-error-handling": {
+      "label": "Implement application logging and error recovery",
+      "skill": "logging-and-error-handling/SKILL.md",
+      "rules": [
+        {
+          "any": [
+            "structured logging",
+            "exception handling",
+            "error handling",
+            "logging and recovery",
+            "xử lý ngoại lệ",
+            "ghi log",
+            "logging và xử lý lỗi"
+          ],
+          "exclude": [
+            "fix",
+            "bug",
+            "defect",
+            "regression",
+            "sửa lỗi",
+            "code review",
+            "review code",
+            "review pr",
+            "review pull request",
+            "kiểm tra code",
+            "implement feature",
+            "build feature",
+            "add feature",
+            "phát triển tính năng",
+            "thêm tính năng"
+          ],
+          "weight": 3
+        }
+      ]
+    },
+    "organize-project-structure": {
+      "label": "Organize project structure and choose file placement",
+      "skill": "organize-project-structure/SKILL.md",
+      "rules": [
+        {
+          "any": [
+            "project structure",
+            "folder structure",
+            "directory structure",
+            "file placement",
+            "package layout",
+            "organize project tree",
+            "cấu trúc thư mục",
+            "cấu trúc dự án",
+            "đặt file đúng",
+            "sắp xếp thư mục"
+          ],
+          "exclude": [
+            "fix",
+            "bug",
+            "defect",
+            "regression",
+            "sửa lỗi",
+            "code review",
+            "review code",
+            "review pr",
+            "review pull request",
+            "kiểm tra code",
+            "implement feature",
+            "build feature",
+            "add feature",
+            "phát triển tính năng",
+            "thêm tính năng"
           ],
           "weight": 3
         }

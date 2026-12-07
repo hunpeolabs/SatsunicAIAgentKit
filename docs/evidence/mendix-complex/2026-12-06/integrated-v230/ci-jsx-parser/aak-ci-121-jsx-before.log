@@ -1,0 +1,29 @@
+✖ actual local security finding remains failed when advisory lookup is unavailable (301.576792ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 437.801708
+
+✖ failing tests:
+
+test at test/v200-harness.test.mjs:142:1
+✖ actual local security finding remains failed when advisory lookup is unavailable (301.576792ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(report.findings.some(finding => finding.path === "unsafe.jsx" && finding.rule === "security/detect-eval-with-expression"))
+  
+      at TestContext.<anonymous> (file:///private/tmp/ai-agent-kit-mendix-workflow-20261205/test/v200-harness.test.mjs:159:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1062:25)
+      at Test.start (node:internal/test_runner/test:959:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:332:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }

@@ -1,0 +1,13 @@
+{
+  "candidate": "immutable initial snapshot",
+  "case": "source Integer32 upper bound",
+  "input": 2147483648,
+  "observedStatus": 200,
+  "observed": {
+    "id": 1,
+    "member_minimum_age": 2147483648
+  },
+  "expected": "reject outside source signed32-bit Integer domain",
+  "failed": true,
+  "time": "2026-12-06T03:52:24.061188+00:00"
+}

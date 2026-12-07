@@ -1,0 +1,48 @@
+mdl 1;
+-- Project ID: 7c3e8268-c6a0-421b-9e13-8f1d8d0bfdb9 (read-only; Business Events uses it as the app id, and a copy of the model shares it)
+
+alter settings runtime (
+  HashAlgorithm: 'BCrypt',
+  BcryptCost: 12,
+  JavaVersion: '21',
+  RoundingMode: 'HalfUp',
+  AllowUserMultipleSessions: true,
+  EnableDataStorageOptimisticLocking: false,
+  UseDatabaseForeignKeyConstraints: true,
+  UseOQLVersion2: true,
+  DecimalScale: 8,
+  FirstDayOfWeek: 'Default',
+  SslCertificateAlgorithm: 'PKIX',
+  ScheduledEventTimeZoneCode: 'Etc/UTC'
+);
+
+create or modify configuration 'Default' (
+  DatabaseType: 'Hsqldb',
+  DatabaseUrl: '',
+  DatabaseName: 'default',
+  DatabaseUserName: '',
+  HttpPortNumber: 8080,
+  ServerPortNumber: 8090,
+  ApplicationRootUrl: 'http://localhost:8080/'
+);
+
+alter settings LANGUAGE add or modify 'en_US' (
+  CheckCompleteness: false,
+  CustomDateFormat: '',
+  CustomTimeFormat: '',
+  CustomDateTimeFormat: ''
+);
+alter settings LANGUAGE (
+  DefaultLanguageCode: 'en_US'
+);
+
+alter settings workflows (
+  UserEntity: 'System.User',
+  DefaultTaskParallelism: 3,
+  WorkflowEngineParallelism: 5
+);
+
+alter settings webui (
+  OptimizedClient: 'Yes'
+);
+

@@ -1,0 +1,72 @@
+INFO:     Started server process [47648]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8858 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65037 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65039 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65037 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65039 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [47648]
+INFO:     Started server process [47997]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8858 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65047 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65049 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [47997]
+INFO:     Started server process [48528]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8858 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65057 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65059 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65057 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65059 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48528]
+INFO:     Started server process [48828]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8858 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65067 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65070 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65067 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65070 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65067 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65070 - "GET /api/movies?title=%25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65067 - "GET /api/movies?title=_ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65070 - "GET /api/movies?title=%5C HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65067 - "GET /api/movies?title=plain HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65070 - "GET /api/movies?title=PLAIN HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65067 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65070 - "POST /api/members HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:65067 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65070 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65103 - "GET /api/movies?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "GET /api/movies?limit=25&offset=0&search=%25&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "GET /api/fees?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "GET /api/members?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "PUT /api/fees/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "GET /api/fees?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65067 - "GET /api/fees/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "GET /api/members?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:65103 - "GET /api/fees?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65067 - "GET /api/fees HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "GET /api/members?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65067 - "GET /api/phones HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65103 - "GET /api/members?limit=200 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65067 - "GET /api/phones HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65067 - "GET /api/phones HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [48828]

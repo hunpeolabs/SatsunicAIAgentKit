@@ -7,6 +7,9 @@ import { createRunner } from "./runner.mjs";
 import { hasSymlinkComponent, normalizeRelPath } from "./paths.mjs";
 import { retrieveScopedMemory } from "./memory-lifecycle.mjs";
 import { bindTaskContextPack } from "./governed-runtime.mjs";
+import { mendixGuidanceKind, isMendixTask } from "./mendix/guidance.mjs";
+import { migrationGuidance } from "./mendix-migrate/setup.mjs";
+import { isMigrationRequest } from "./mendix-migrate/workflow.mjs";
 
 const MANDATORY_CORE = [
   ".ai/core/instruction-precedence.md",
@@ -161,6 +164,7 @@ export function compileContext(options, deps = {}) {
   ].join("\n");
   const intent = words(intentText);
   const candidates = [];
+  const migration = fs.existsSync(path.join(root, ".ai-agent-kit/mendix-migrate/installation.json")) && (task.workflow_routing?.workflow === "mendix_migrate" || isMigrationRequest(intentText));
   const languageSupport = inspectLanguageSupport(task.workflow_routing?.target ?? root, { installationRoot: root });
   if (languageSupport.status !== "NOT_INSTALLED") candidates.push({
     path: `task://${task.id}/language-support`, mandatory: true, score: Number.MAX_SAFE_INTEGER,
@@ -175,11 +179,16 @@ export function compileContext(options, deps = {}) {
   }
   for (const relPath of OPTIONAL_ROOTS.flatMap((item) => listFiles(root, item))) {
     if (REQUIRED_CONTEXT.includes(relPath)) continue;
-    const mendixAsset = relPath.includes("/mendix-development/") || relPath.endsWith("/mendix-model-safety.md");
-    if (mendixAsset && (!fs.existsSync(path.join(root, ".ai-agent-kit/mendix/installation.json")) || !/\b(mendix|microflow|nanoflow|mpr|mxcli)\b/i.test(intentText))) continue;
+    const mendixAsset = mendixGuidanceKind(relPath);
+    const migrationAsset = migrationGuidance(relPath);
+    if (migrationAsset && (!migration || (relPath !== ".ai/rules/mendix-migrate.md" && !relPath.endsWith("/SKILL.md")))) continue;
+    if (migration && mendixAsset) continue;
+    if (mendixAsset && (!fs.existsSync(path.join(root, ".ai-agent-kit/mendix/installation.json")) || !isMendixTask(task, intentText))) continue;
+    // The entry routes specialists/references on demand; explicit skill routing
+    // below can still select a requested specialist as mandatory.
+    if (mendixAsset && mendixAsset !== "core") continue;
     const content = fs.readFileSync(path.join(root, relPath), "utf8");
-    if (mendixAsset && relPath.includes("/references/")) continue;
-    candidates.push({ path: relPath, content, mandatory: mendixAsset, score: mendixAsset ? Number.MAX_SAFE_INTEGER : scoreCandidate(relPath, content, intent) });
+    candidates.push({ path: relPath, content, mandatory: Boolean(mendixAsset || migrationAsset), score: mendixAsset || migrationAsset ? Number.MAX_SAFE_INTEGER : scoreCandidate(relPath, content, intent) });
   }
   if (task.skill_routing?.status === "ROUTED" && task.skill_routing.skill) {
     const routedPath = normalizeRelPath(path.posix.join(".ai/skills-src", task.skill_routing.skill));

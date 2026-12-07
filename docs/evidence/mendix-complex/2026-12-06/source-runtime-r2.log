@@ -1,0 +1,126 @@
+2026-12-06 03:46:36.314 ERROR - M2EE: An error occurred while executing action 'start_logging'.
+2026-12-06 03:46:36.314 ERROR - M2EE: com.mendix.m2ee.api.AdminException: An unhandled exception occurred!
+	at com.mendix.m2ee.appcontainer.server.handler.HttpAdminHandler.handle(HttpAdminHandler.java:149)
+
+Caused by: com.mendix.logging.LoggingException: Logging has already been started.
+	at com.mendix.logging.impl.LogManager.start(LogManager.java:59)
+	at com.mendix.m2ee.appcontainer.actions.StartLoggingAction.execute(StartLoggingAction.java:35)
+	at com.mendix.m2ee.appcontainer.server.handler.HttpAdminHandler.handle(HttpAdminHandler.java:129)
+	at org.eclipse.jetty.server.handler.HandlerWrapper.handle(HandlerWrapper.java:127)
+	at org.eclipse.jetty.server.Server.handle(Server.java:501)
+	at org.eclipse.jetty.server.HttpChannel.lambda$handle$1(HttpChannel.java:383)
+	at org.eclipse.jetty.server.HttpChannel.dispatch(HttpChannel.java:556)
+	at org.eclipse.jetty.server.HttpChannel.handle(HttpChannel.java:375)
+	at org.eclipse.jetty.server.HttpConnection.onFillable(HttpConnection.java:272)
+	at org.eclipse.jetty.io.AbstractConnection$ReadCallback.succeeded(AbstractConnection.java:311)
+	at org.eclipse.jetty.io.FillInterest.fillable(FillInterest.java:103)
+	at org.eclipse.jetty.io.ChannelEndPoint$1.run(ChannelEndPoint.java:104)
+	at org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.runTask(EatWhatYouKill.java:336)
+	at org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.doProduce(EatWhatYouKill.java:313)
+	at org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.tryProduce(EatWhatYouKill.java:171)
+	at org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.run(EatWhatYouKill.java:129)
+	at org.eclipse.jetty.util.thread.ReservedThreadExecutor$ReservedThread.run(ReservedThreadExecutor.java:375)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool.runJob(QueuedThreadPool.java:806)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.run(QueuedThreadPool.java:938)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+2026-12-06 03:46:36.318 INFO - Configuration: Updating configuration...
+2026-12-06 03:46:36.403 INFO - Services: Adding 0 authority certificate(s)
+2026-12-06 03:46:36.417 INFO - Configuration: Configuration updated.
+2026-12-06 03:46:36.538 INFO - Core: Initializing InternalCore and Modules...
+2026-12-06 03:46:36.709 INFO - Core: Initialized InternalCore and Modules.
+2026-12-06 03:46:36.709 INFO - Core: Initializing ConnectionBus...
+Dec 06, 2026 3:46:37 AM org.hsqldb.persist.Logger logSevereEvent
+SEVERE: could not reopen database
+org.hsqldb.HsqlException: Database does not exists: /bench/baseline-original/deployment/data/database/hsqldb/default/default
+	at org.hsqldb.error.Error.error(Unknown Source)
+	at org.hsqldb.error.Error.error(Unknown Source)
+	at org.hsqldb.persist.Logger.open(Unknown Source)
+	at org.hsqldb.Database.reopen(Unknown Source)
+	at org.hsqldb.Database.open(Unknown Source)
+	at org.hsqldb.DatabaseManager.getDatabase(Unknown Source)
+	at org.hsqldb.DatabaseManager.newSession(Unknown Source)
+	at org.hsqldb.jdbc.JDBCConnection.<init>(Unknown Source)
+	at org.hsqldb.jdbc.JDBCDriver.getConnection(Unknown Source)
+	at org.hsqldb.jdbc.JDBCDataSource.getConnection(Unknown Source)
+	at org.hsqldb.jdbc.JDBCDataSource.getConnection(Unknown Source)
+	at org.apache.commons.dbcp2.DataSourceConnectionFactory.createConnection(DataSourceConnectionFactory.java:83)
+	at org.apache.commons.dbcp2.PoolableConnectionFactory.makeObject(PoolableConnectionFactory.java:355)
+	at org.apache.commons.pool2.impl.GenericObjectPool.create(GenericObjectPool.java:874)
+	at org.apache.commons.pool2.impl.GenericObjectPool.borrowObject(GenericObjectPool.java:417)
+	at org.apache.commons.pool2.impl.GenericObjectPool.borrowObject(GenericObjectPool.java:346)
+	at org.apache.commons.dbcp2.PoolingDataSource.getConnection(PoolingDataSource.java:134)
+	at com.mendix.connectionbus.connections.jdbc.ConnectionManager.getConnection(ConnectionManager.java:49)
+	at com.mendix.connectionbus.ConnectionBusInitializer.$anonfun$createConnection$1(ConnectionBusInitializer.scala:48)
+	at scala.util.Try$.apply(Try.scala:210)
+	at com.mendix.connectionbus.ConnectionBusInitializer.retry(ConnectionBusInitializer.scala:56)
+	at com.mendix.connectionbus.ConnectionBusInitializer.createConnection(ConnectionBusInitializer.scala:48)
+	at com.mendix.connectionbus.ConnectionBusInitializer.initialize(ConnectionBusInitializer.scala:40)
+	at com.mendix.connectionbus.ConnectionBusImpl.initialize(ConnectionBusImpl.java:338)
+	at com.mendix.basis.impl.MxRuntimeImplBase.initializeConnectionBus(MxRuntimeImplBase.java:500)
+	at com.mendix.basis.impl.MxRuntimeImplBase.start(MxRuntimeImplBase.java:314)
+	at com.mendix.m2ee.appcontainer.actions.StartAction.startRuntime(StartAction.java:48)
+	at com.mendix.m2ee.appcontainer.actions.StartAction.execute(StartAction.java:30)
+	at com.mendix.m2ee.appcontainer.server.handler.HttpAdminHandler.handle(HttpAdminHandler.java:129)
+	at org.eclipse.jetty.server.handler.HandlerWrapper.handle(HandlerWrapper.java:127)
+	at org.eclipse.jetty.server.Server.handle(Server.java:501)
+	at org.eclipse.jetty.server.HttpChannel.lambda$handle$1(HttpChannel.java:383)
+	at org.eclipse.jetty.server.HttpChannel.dispatch(HttpChannel.java:556)
+	at org.eclipse.jetty.server.HttpChannel.handle(HttpChannel.java:375)
+	at org.eclipse.jetty.server.HttpConnection.onFillable(HttpConnection.java:272)
+	at org.eclipse.jetty.io.AbstractConnection$ReadCallback.succeeded(AbstractConnection.java:311)
+	at org.eclipse.jetty.io.FillInterest.fillable(FillInterest.java:103)
+	at org.eclipse.jetty.io.ChannelEndPoint$1.run(ChannelEndPoint.java:104)
+	at org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.runTask(EatWhatYouKill.java:336)
+	at org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.doProduce(EatWhatYouKill.java:313)
+	at org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.tryProduce(EatWhatYouKill.java:171)
+	at org.eclipse.jetty.util.thread.strategy.EatWhatYouKill.run(EatWhatYouKill.java:129)
+	at org.eclipse.jetty.util.thread.ReservedThreadExecutor$ReservedThread.run(ReservedThreadExecutor.java:375)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool.runJob(QueuedThreadPool.java:806)
+	at org.eclipse.jetty.util.thread.QueuedThreadPool$Runner.run(QueuedThreadPool.java:938)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+2026-12-06 03:46:37.039 INFO - Core: Executing DDL commands...
+Dec 06, 2026 3:46:37 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: Checkpoint start
+Dec 06, 2026 3:46:37 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: checkpointClose start
+Dec 06, 2026 3:46:37 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: checkpointClose synched
+Dec 06, 2026 3:46:37 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: checkpointClose script done
+Dec 06, 2026 3:46:37 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: checkpointClose end
+Dec 06, 2026 3:46:37 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: Checkpoint end - txts: 1
+2026-12-06 03:46:37.091 INFO - Core: Executed DDL commands.
+2026-12-06 03:46:37.094 INFO - Core: Initializing ConnectionBus...
+2026-12-06 03:46:37.110 INFO - Core: Initialized ConnectionBus.
+2026-12-06 03:46:37.163 INFO - ConnectionBus: Database product information: HSQL Database Engine 2.5.0
+2026-12-06 03:46:37.163 INFO - ConnectionBus: Database engine version: 2.5
+2026-12-06 03:46:37.245 INFO - ConnectionBus: Starting uniqueness constraint violation diagnostics...
+2026-12-06 03:46:37.246 INFO - ConnectionBus: Uniqueness constraint violation diagnostics has been successfully finished. No violations are found.
+2026-12-06 03:46:37.268 INFO - Core: Upgrading database schema...
+2026-12-06 03:46:37.268 INFO - Core: Executing DDL commands...
+2026-12-06 03:46:37.273 INFO - ConnectionBus: Executing 341 database synchronization command(s)...
+2026-12-06 03:46:37.331 INFO - ConnectionBus: Executing database synchronization commands finished.
+2026-12-06 03:46:37.331 INFO - Core: Executed DDL commands.
+2026-12-06 03:46:37.331 INFO - Core: Upgraded database schema.
+2026-12-06 03:46:37.331 INFO - Core: Waiting for configured storage service: com.mendix.storage.localfilesystem
+2026-12-06 03:46:37.332 INFO - Core: Storage service: Local file system storage, uploaded files path: /bench/baseline-original/deployment/data/files
+2026-12-06 03:46:37.344 INFO - ConnectionBus: Database: HSQL Database Engine 2.5.0, name: 'default'
+Driver: HSQL Database Engine Driver 2.5.0
+2026-12-06 03:46:37.349 INFO - Core: Configured storage service started.
+2026-12-06 03:46:37.360 INFO - Core: Initializing license...
+Dec 06, 2026 3:46:37 AM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+2026-12-06 03:46:37.546 WARNING - Core: The runtime has been started using a trial license, the framework will be terminated when the maximum time is exceeded!
+2026-12-06 03:46:37.546 INFO - Core: Initialized license.
+2026-12-06 03:46:38.072 INFO - Queue: Initializing task queue manager with configuration: .
+2026-12-06 03:46:38.302 INFO - Core: Running after-startup-action...
+2026-12-06 03:46:38.341 INFO - Core: Successfully ran after-startup-action.
+2026-12-06 03:46:38.530 INFO - Core: Mendix Runtime successfully started, the application is now available.
+2026-12-06 04:02:10.408 INFO - Core: Mendix Runtime is shutting down now...
+Dec 06, 2026 4:02:10 AM org.hsqldb.persist.Logger logInfoEvent
+INFO: Database closed
+2026-12-06 04:02:10.571 INFO - Core: Mendix Runtime is now shut down.

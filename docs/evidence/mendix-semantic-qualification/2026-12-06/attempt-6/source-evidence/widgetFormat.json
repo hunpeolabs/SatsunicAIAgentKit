@@ -1,0 +1,182 @@
+[
+  {
+    "page": "Inventory.Movie_NewEdit",
+    "widget": "textBox3",
+    "type": "Forms$TextBox",
+    "attribute": "Inventory.Movie.Rating",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "uo1OQcD6vEWsmgHfholaMA=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Inventory.Movie_Overview",
+    "widget": "column4",
+    "type": "Forms$DataGridColumn",
+    "attribute": "Inventory.Movie.Rating",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "5QyrNtO9b0eFNwj4erA0jg=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Payment.Fee_NewEdit",
+    "widget": "textBox1",
+    "type": "Forms$TextBox",
+    "attribute": "Payment.Fee.RentalFee",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "u1FmLccUOUyF3dSw99vOZA=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Payment.Fee_NewEdit",
+    "widget": "textBox2",
+    "type": "Forms$TextBox",
+    "attribute": "Payment.Fee.LateFee",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "PSo2vSgs1EiNt9RahWhVpw=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Payment.Fee_NewEdit",
+    "widget": "textBox3",
+    "type": "Forms$TextBox",
+    "attribute": "Payment.Fee.TotalAmountDue",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "I3SQCVwLkUmgRP+MtkGtzQ=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Payment.Fee_NewEdit",
+    "widget": "textBox4",
+    "type": "Forms$TextBox",
+    "attribute": "Payment.Fee.Discount",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "7yLZRU58PkGcY10T88mQYQ=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Payment.Fee_Overview",
+    "widget": "column2",
+    "type": "Forms$DataGridColumn",
+    "attribute": "Payment.Fee.RentalFee",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "kFCK89tkYEaSnWICJJjySA=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Payment.Fee_Overview",
+    "widget": "column3",
+    "type": "Forms$DataGridColumn",
+    "attribute": "Payment.Fee.LateFee",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "ZQBg1phA5ka6DyVroreumg=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Payment.Fee_Overview",
+    "widget": "column4",
+    "type": "Forms$DataGridColumn",
+    "attribute": "Payment.Fee.TotalAmountDue",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "EbhMA9hltUGNwhaQGcLymA=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  },
+  {
+    "page": "Payment.Fee_Overview",
+    "widget": "column1",
+    "type": "Forms$DataGridColumn",
+    "attribute": "Payment.Fee.Discount",
+    "format": {
+      "$ID": {
+        "Subtype": 0,
+        "Data": "wBNrDjXNDUyf11uhpuZs3w=="
+      },
+      "$Type": "Forms$FormattingInfo",
+      "CustomDateFormat": "",
+      "DateFormat": "Date",
+      "DecimalPrecision": 2,
+      "EnumFormat": "Text",
+      "GroupDigits": false
+    }
+  }
+]

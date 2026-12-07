@@ -1,0 +1,118 @@
+mdl 1;
+create or modify module Configuration;
+create or modify module role Configuration.Admin;
+create or modify module role Configuration.Customer;
+
+@Position(220, 60)
+create or modify persistent entity Configuration.Configuration (
+  MemberMinimumAge: Integer
+);
+
+create or modify microflow Configuration.ACT_Configuration_View ()
+folder 'Microflows'
+begin
+  @start(85, 200)
+  @position(260, 200)
+  @size(190, 60)
+  @curve(from: (30, 0), to: (-30, 0))
+  $Configuration = call microflow Configuration.SUB_Configuration_GetCreate();
+  @position(465, 200)
+  @curve(from: (30, 0), to: (-15, 0))
+  show page Configuration.Configuration_View;
+  @position(600, 200)
+  return;
+end;
+
+grant execute on microflow Configuration.ACT_Configuration_View to Configuration.Admin;
+
+create or modify microflow Configuration.SUB_Configuration_GetCreate ()
+returns Configuration.Configuration
+folder 'Microflows'
+begin
+  @annotation(text: 'The ''GetCreate'' method is useful in many scenarios. It does a simple retrieve to check if a record is in the database. If nothing is found, a record is create and committed. ', position: (270, 100), size: (400, 80))
+  @start(75, 200)
+  @position(215, 200)
+  @curve(from: (30, 0), to: (-15, 0))
+  retrieve $Configuration from Configuration.Configuration
+    first;
+  @position(395, 200)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+  @caption 'Found?'
+  if $Configuration != empty then
+    @position(590, 200)
+    return $Configuration;
+  else
+    @position(395, 320)
+    @anchor(to: top)
+    @curve(from: (30, 0), to: (-15, 0))
+    $NewConfiguration = create Configuration.Configuration commit refresh;
+    @position(590, 320)
+    return $NewConfiguration;
+  end if;
+end;
+
+create or modify microflow Configuration.ASU_CreateConfiguration ()
+returns Boolean
+folder 'Private'
+begin
+  @annotation(text: 'This After Start Microflow was added to ensure a Configuration record exists in the database with a proper value set for the min age.', position: (-125, 90), size: (310, 80))
+  @start(-265, 200)
+  @position(-90, 200)
+  @size(200, 60)
+  @curve(from: (30, 0), to: (-15, 0))
+  $Configuration = call microflow Configuration.SUB_Configuration_GetCreate();
+  @position(115, 200)
+  @anchor(true: (from: right), false: (from: bottom))
+  @curve(true: (from: (15, 0), to: (-15, 0)), false: (from: (0, 15), to: (0, -30)))
+  @caption 'Has Min Age Set?'
+  if $Configuration/MemberMinimumAge != empty then
+    @position(245, 195)
+    return true;
+  else
+    @position(115, 335)
+    @anchor(to: top)
+    @curve(from: (30, 0), to: (-15, 0))
+    change $Configuration (MemberMinimumAge = 10) commit;
+    @position(245, 335)
+    return true;
+  end if;
+end;
+
+create or modify page Configuration.Configuration_View folder 'Pages' (
+  Title: 'System Configuration',
+  Layout: Atlas_UI_Resources.PopupLayout,
+  PopupWidth: 0,
+  PopupHeight: 0,
+  PopupResizable: true
+) {
+  container container7 (Class: 'pageheader') {
+    layoutgrid layoutGrid7 (
+      Width: FixedWidth,
+      DesignProperties: ('Spacing top': 'Medium', 'Spacing bottom': 'Medium', 'Spacing left': 'Medium')
+    ) {
+      row {
+        column (DesktopWidth: AutoFit, TabletWidth: AutoFit, PhoneWidth: AutoFit) {
+          dynamictext text1 (Content: 'System Configuration', RenderMode: H2)
+          dynamictext text2 (Content: 'Control application level configurations from this page')
+        }
+        column (DesktopWidth: AutoFill) {
+        }
+      }
+    }
+  }
+  layoutgrid layoutGrid3 (Width: FixedWidth, Class: 'layoutgridcard') {
+    row {
+      column (DesktopWidth: AutoFill) {
+        dataview dataView1 (ReadOnlyStyle: Control) {
+          textbox textBox1 (Label: 'Member minimum age', Attribute: MemberMinimumAge)
+          footer {
+            actionbutton actionButton1 (Caption: 'Save', Action: save changes close page, ButtonStyle: Success)
+            actionbutton actionButton2 (Caption: 'Cancel', Action: cancel changes close page)
+          }
+        }
+      }
+    }
+  }
+};
+

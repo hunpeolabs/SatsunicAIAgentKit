@@ -1,3 +1,4 @@
+import { applicationImpact } from "./application-checks.mjs";
 import { assessQualityRequirements } from "./quality-gates.mjs";
 import { assessResourceRequirements, resourceSource, verificationDiffBase } from "./resource-gates.mjs";
 import fs from "node:fs";
@@ -42,7 +43,7 @@ export function inspectVerificationImpact(root, policy) {
     if (!result.changed_paths.length) { result.unknown = true; result.reasons.push("No changed surface against the configured base; widen instead of inferring no risk."); }
     if (result.changed_paths.length > 5000) throw new Error("Changed-surface evidence exceeds the file budget.");
     const affected = new Set(result.changed_paths);
-    if (((policy.resource_gates || policy.quality_gates) && result.changed_paths.some(resourceSource) || policy.checks.some(check => check.triggers) && result.changed_paths.some(file => /\.(?:m?[jt]sx?|java|py|go|rs|cs)$/.test(file)))) {
+    if (((policy.resource_gates || policy.quality_gates) && result.changed_paths.some(resourceSource) || (policy.applications || policy.checks.some(check => check.triggers)) && result.changed_paths.some(file => /\.(?:m?[jt]sx?|java|py|go|rs|cs)$/.test(file)))) {
       const pulse = analyzeArchitecturePulse({ target: root, configObject: { max_files: 5000, timeout_ms: 10000 } });
       result.dependency_analysis = pulse.analysis_status;
       if (pulse.analysis_status !== "COMPLETE" || pulse.coverage.unresolved_internal || pulse.coverage.ambiguous || pulse.coverage.parse_failed || pulse.inventory.counts.truncated || pulse.coverage.unsupported_in_scope) {
@@ -75,11 +76,12 @@ export function selectVerificationChecks(root, policy, tier = "handoff", intent 
   if (!VERIFICATION_TIERS.includes(tier)) throw new Error(`Verification tier must be ${VERIFICATION_TIERS.join(", ")}.`);
   const impact = inspectVerificationImpact(root, policy);
   const resources = assessResourceRequirements(root, policy, impact, intent);
+  const applications = applicationImpact(root, policy, impact);
   const quality = assessQualityRequirements(root, policy, impact);
   const selected = []; const excluded = [];
   for (const check of policy.checks) {
     const checkTier = check.tier ?? "handoff";
-    const base = { id: check.id, tier: checkTier, required: check.required };
+    const base = { id: check.id, tier: checkTier, required: check.required, ...(check.application ? { application: check.application, cwd: check.cwd ?? "." } : {}) };
     if (tier === "fast" && !(checkTier === "fast" || (!check.tier && check.commit))) {
       excluded.push({ ...base, status: "DEFERRED", reason: `Required ${checkTier} obligation is outside the fast partial tier.` }); continue;
     }
@@ -88,6 +90,9 @@ export function selectVerificationChecks(root, policy, tier = "handoff", intent 
     }
     if (check.resource_contract && !check.triggers && !resources.required_profiles.includes(check.resource_contract.profile)) {
       excluded.push({ ...base, status: "NOT_APPLICABLE", reason: "No production resource risk or explicit profile requirement matched." }); continue;
+    }
+    if (check.application && check.application !== "." && !check.mendix_contract && !check.resource_contract && !applications.widen && !applications.blockers.length && !applications.affected.includes(check.application)) {
+      excluded.push({ ...base, status: "NOT_APPLICABLE", reason: `No changed or dependent surface belongs to application ${check.application}.` }); continue;
     }
     if (check.configuration_contract && !quality.required_profiles.includes("configuration")) {
       excluded.push({ ...base, status: "NOT_APPLICABLE", reason: "No changed configuration consumer or setting requires this check." }); continue;
@@ -102,7 +107,7 @@ export function selectVerificationChecks(root, policy, tier = "handoff", intent 
       }
       selected.push({ ...base, reason: `Pinned trigger matched ${[...matchingPaths.slice(0, 5), ...matchingRisks].join(", ")}.` }); continue;
     }
-    selected.push({ ...base, reason: triggers ? "Impact is unknown; conservatively include this risk obligation." : "Unconditional pinned project obligation." });
+    selected.push({ ...base, reason: triggers ? "Impact is unknown; conservatively include this risk obligation." : check.application ? `Application ${check.application}: ${applications.widen ? "conservative dependency scope" : "changed/dependent application or workspace-wide check"}.` : "Unconditional pinned project obligation." });
   }
-  return { tier, impact, resources, quality, selected, excluded, partial: tier === "fast", release_scope: tier === "release" };
+  return { tier, impact, resources, quality, applications, selected, excluded, partial: tier === "fast", release_scope: tier === "release" };
 }

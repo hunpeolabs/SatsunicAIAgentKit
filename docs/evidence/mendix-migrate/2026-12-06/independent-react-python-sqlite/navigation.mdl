@@ -1,0 +1,11 @@
+mdl 1;
+-- navigation PROFILE: Responsive
+--   Kind: Responsive
+create or modify navigation Responsive
+  app title 'Mendix'
+  app icon Atlas_Core.Content.Mendix
+  home page MyFirstModule.Home_Web
+{
+  menu item 'Home' ( OnClick: show page MyFirstModule.Home_Web with (DisabledDuringExecution: false), Icon: glyph 57377 )
+};
+

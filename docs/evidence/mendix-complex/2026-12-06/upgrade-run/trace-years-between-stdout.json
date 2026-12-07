@@ -1,0 +1,28 @@
+{
+  "digest": "7cb3c547b3472b2d3cbaed7c17d5ec9fde6087d8ee230edcf33a920b7f132b52",
+  "sourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "id": "CommunityCommons.YearsBetween",
+  "classification": "REQUIRED",
+  "disposition": "KEEP",
+  "trace": [
+    "capability.members",
+    "CommunityCommons.YearsBetween"
+  ],
+  "obligations": [
+    {
+      "id": "component.CommunityCommons.YearsBetween",
+      "summary": "Reachable via member age validation",
+      "features": [
+        "members"
+      ],
+      "cases": [
+        "member-age-boundary"
+      ]
+    }
+  ],
+  "limitations": [
+    "Graph and coverage declarations are agent-authored from cited reads; hashes detect changes, not completeness or truth",
+    "Static reachability does not prove runtime equivalence; exclusion candidates require reviewed rationale",
+    "READY_FOR_DESIGN is not migration completion or independent review"
+  ]
+}

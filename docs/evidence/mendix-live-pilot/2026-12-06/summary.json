@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "executionClass": "ONE_REAL_SOURCE_ONLY_AGENT_PILOT_NOT_PAIRED_COMPARISON",
+  "manifestSha256": "bc242eb296e84236ab6d40d9a4596a22c922cb29d1d9d5a9d290cb12ec950acc",
+  "candidateArchiveSha256": "3140d65feeea942d243195e40f9bdf0e1b6f81470f947784a8c29fca7d165e3d",
+  "targetSha256": "71ce6275b16633e17655cbd371fea43adb00c94009f7ce7ebc3c6853d027a30f",
+  "writerStatus": "TIMED_OUT",
+  "writerElapsedMs": 720065,
+  "writerBudgetMs": 720000,
+  "requestedIdentity": {
+    "model": "gpt-6-astra",
+    "provider": "openai",
+    "reasoningEffort": "high",
+    "serviceTier": null
+  },
+  "resolvedIdentity": {
+    "status": "NOT_REPORTED",
+    "model": null,
+    "observations": []
+  },
+  "usage": null,
+  "costUsd": null,
+  "sourceStableDuringWriter": true,
+  "kitStableDuringWriter": true,
+  "frozenTargetUnchangedAfterGrading": true,
+  "counts": {
+    "PASSED": 20,
+    "FAILED": 0,
+    "BLOCKED": 0,
+    "NOT_RUN": 0
+  },
+  "requiredCases": 20,
+  "results": [
+    {
+      "id": "source.stable",
+      "status": "PASSED",
+      "httpRows": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "build.frontend",
+      "status": "PASSED",
+      "evidence": "grader/consumer-build-r2.log"
+    },
+    {
+      "id": "api.sqlite",
+      "status": "PASSED",
+      "httpRows": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "configuration.startup",
+      "status": "PASSED",
+      "httpRows": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "members.fullname",
+      "status": "PASSED",
+      "httpRows": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "members.required",
+      "status": "PASSED",
+      "httpRows": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "members.email",
+      "status": "PASSED",
+      "httpRows": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "members.age",
+      "status": "PASSED",
+      "httpRows": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "members.boundary",
+      "status": "PASSED",
+      "httpRows": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "phones.nullable",
+      "status": "PASSED",
+      "httpRows": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "movies.precision",
+      "status": "PASSED",
+      "httpRows": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "movies.date",
+      "status": "PASSED",
+      "httpRows": [
+        15,
+        17
+      ]
+    },
+    {
+      "id": "rentals.optional",
+      "status": "PASSED",
+      "httpRows": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "fees.manual",
+      "status": "PASSED",
+      "httpRows": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "search.literal",
+      "status": "PASSED",
+      "httpRows": [
+        20,
+        26
+      ]
+    },
+    {
+      "id": "runtime.independence",
+      "status": "PASSED",
+      "httpRows": [
+        26,
+        28
+      ]
+    },
+    {
+      "id": "browser.navigation",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.member",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.fee",
+      "status": "PASSED"
+    }
+  ],
+  "graderAttempts": {
+    "browser1": "Anchored regex missed trailing whitespace; harness bug",
+    "browser2": "Exact label matcher missed select option text; harness bug",
+    "browser3": "Boundary regex still missed adjacent select text; harness bug",
+    "browser4": "Source-caption prefix; all four browser cases passed; fee additionally requires new row ID"
+  },
+  "wholeMigrationStatus": "NOT_QUALIFIED",
+  "limitations": [
+    "Unpaired12minute pilot; no treatment/control superiority estimate",
+    "20finitecases are not the historical74case denominator",
+    "Source runtime was not run; declared source/model criteria do not prove whole-source equivalence",
+    "Writer timed out before turn.completed; model resolution/tokens/cost unknown",
+    "Candidatepackage predates final unsafe-integer refinement; not exactfinalreleasequalification",
+    "No independent target policy review, fresh dependency install, live provider, historical-data cutover or source-enabledsecurity/jobs qualification",
+    "Source/kit boundaries are instructions plus hashes, not adversarial filesystem isolation"
+  ]
+}

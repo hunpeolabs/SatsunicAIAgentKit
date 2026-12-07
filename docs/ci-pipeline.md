@@ -60,6 +60,23 @@ Platform smoke performs its own prepack build; a redundant preceding build and
 repeated full-suite recovery tests were removed. The regression catalog still
 requires every test file to be mapped.
 
+The complete test suite can outlive one ordinary check's ten-minute limit.
+This repository's pinned policy therefore runs Node's two complementary file
+partitions in sequence: `npm run test -- --test-shard=1/2` and
+`npm run test -- --test-shard=2/2`. Each remains an unconditional required fast
+check with its own current-candidate receipt and the original 600-second limit.
+Both must pass. Node performs its normal test discovery; no filename list, name
+filter, retry or omitted partition changes coverage. The baseline `npm test` and
+`npm run check` scripts remain unchanged, including full platform test runs.
+
+The same repository policy governs local handoff checks. Its partition exception
+is confined to this kit's canonical CI assertion; automatic pipeline detection
+for other projects retains their original commands. Matrix rows keep the logical
+`test` obligation and report both required receipt hashes. Missing, duplicate,
+failed or stale partition evidence cannot make that obligation pass. Existing
+pinned stores still require the normal reviewed policy migration; CI pins the
+policy in a fresh checkout.
+
 Packed smoke gives individual commands a three-minute limit and its nested
 seven-scenario npm-update suite a separate fifteen-minute limit. The suite's
 individual commands retain their own four-minute limits. This avoids terminating

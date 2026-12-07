@@ -22,12 +22,13 @@ export function calculateShipping(value) {
 }
 `;
 const git = (root, ...args) => execFileSync("git", ["--no-optional-locks", ...args], { cwd: root, encoding: "utf8", env: { ...process.env, GIT_CONFIG_NOSYSTEM: "1" }, stdio: ["pipe", "pipe", "pipe"] }).trim();
-function fixture(t) {
+function fixture(t, configuration = {}) {
   const parent = fs.mkdtempSync(path.join(os.tmpdir(), "aak-changes-"));
   t.after(() => fs.rmSync(parent, { recursive: true, force: true }));
   const root = path.join(parent, "repo"), left = path.join(parent, "left"), right = path.join(parent, "right");
   fs.mkdirSync(root); git(root, "init", "-q", "-b", "dev");
   git(root, "config", "user.name", "Harness"); git(root, "config", "user.email", "harness@invalid.local");
+  for (const [key, value] of Object.entries(configuration)) git(root, "config", key, String(value));
   fs.writeFileSync(path.join(root, ".gitignore"), ".ai-agent-kit/\n");
   fs.writeFileSync(path.join(root, "order.mjs"), code);
   fs.writeFileSync(path.join(root, "other.mjs"), "export function other(value) { return value + 1; }\n");
@@ -56,6 +57,91 @@ test("independent function edits in the same file combine without a workspace or
   assert.match(combined, /discount = 3/); assert.match(combined, /rate = 5/);
   assert.equal(report.evidence.semantic_independence_proven, false);
   assert.equal(report.evidence.requires_combined_validation, true);
+});
+
+test("committed independent edits preserve snapshot identity through filesystem case aliases", t => {
+  const f = fixture(t, { "core.autocrlf": true, "core.filemode": false });
+  const alias = f.left.toUpperCase();
+  if (!fs.existsSync(alias)) { t.skip("This filesystem does not resolve case aliases; the case-sensitive distinction is tested separately."); return; }
+  independentChanges(f);
+  for (const side of [f.left, f.right]) { git(side, "add", "order.mjs"); git(side, "commit", "-qm", "independent committed behavior"); }
+  const before = [f.root, f.left, f.right].map(state);
+  const original = analyzeChatChanges(f.options);
+  assert.equal(original.status, "INDEPENDENT", JSON.stringify(original));
+  const aliased = analyzeChatChanges({ ...f.options, target: f.root.toUpperCase(), left: { ...f.options.left, execution_root: alias }, right: { ...f.options.right, execution_root: f.right.toUpperCase() } });
+  assert.equal(aliased.status, "INDEPENDENT", JSON.stringify(aliased)); assert.equal(aliased.merge.status, "CLEAN");
+  assert.equal(aliased.evidence.candidate_fingerprint, original.evidence.candidate_fingerprint);
+  assert.equal(aliased.merge.tree, original.merge.tree);
+  assert.deepEqual([f.root, f.left, f.right].map(state), before);
+  const duplicate = analyzeChatChanges({ ...f.options, right: { ...f.options.left, execution_root: alias } });
+  assert.equal(duplicate.status, "UNKNOWN"); assert.match(duplicate.evidence.reason, /Separate candidate worktrees/);
+});
+
+test("case-sensitive worktree names remain distinct directory identities", t => {
+  const f = fixture(t), sibling = path.join(path.dirname(f.left), "LEFT");
+  if (fs.existsSync(sibling)) { t.skip("This filesystem resolves the sibling name to the existing worktree."); return; }
+  git(f.root, "worktree", "add", "-qb", "chat-c", sibling);
+  f.edit(f.left, "order.mjs", "discount = 0", "discount = 3"); f.edit(sibling, "other.mjs", "value + 1", "value + 2");
+  const result = analyzeChatChanges({ ...f.options, right: { ...f.options.right, execution_root: sibling, branch: "chat-c" } });
+  assert.equal(result.status, "INDEPENDENT", JSON.stringify(result)); assert.equal(result.merge.status, "CLEAN");
+});
+
+test("built-in EOL conversion combines independent dirty CRLF edits and retains exact raw source trees", t => {
+  const f = fixture(t, { "core.autocrlf": true }); independentChanges(f);
+  const before = [f.root, f.left, f.right].map(state);
+  const leftBytes = fs.readFileSync(path.join(f.left, "order.mjs")), rightBytes = fs.readFileSync(path.join(f.right, "order.mjs"));
+  assert.ok(leftBytes.includes(Buffer.from("\r\n"))); assert.ok(rightBytes.includes(Buffer.from("\r\n")));
+  const report = analyzeChatChanges(f.options);
+  assert.equal(report.status, "INDEPENDENT", JSON.stringify(report)); assert.equal(report.merge.status, "CLEAN");
+  for (const [snapshot, bytes] of [[report.evidence.left, leftBytes], [report.evidence.right, rightBytes]]) {
+    assert.deepEqual(execFileSync("git", ["show", `${snapshot.tree}:order.mjs`], { cwd: f.root }), bytes);
+    assert.notEqual(snapshot.tree, snapshot.comparison_tree);
+    assert.equal(git(f.root, "rev-parse", `${snapshot.synthetic}^{tree}`), snapshot.comparison_tree);
+  }
+  const merged = execFileSync("git", ["show", `${report.merge.tree}:order.mjs`], { cwd: f.root });
+  assert.equal(merged.includes(Buffer.from("\r\n")), false);
+  assert.match(merged.toString(), /discount = 3/); assert.match(merged.toString(), /rate = 5/);
+  assert.deepEqual([f.root, f.left, f.right].map(state), before);
+});
+
+test("Git-clean raw EOL drift in committed task changes invalidates the snapshot fingerprint", t => {
+  const f = fixture(t, { "core.autocrlf": true }); independentChanges(f);
+  for (const side of [f.left, f.right]) { git(side, "add", "order.mjs"); git(side, "commit", "-qm", "independent committed behavior"); }
+  const first = analyzeChatChanges(f.options); assert.equal(first.status, "INDEPENDENT", JSON.stringify(first));
+  const file = path.join(f.left, "order.mjs"), raw = fs.readFileSync(file, "utf8");
+  assert.ok(raw.includes("\r\n")); fs.writeFileSync(file, raw.replaceAll("\r\n", "\n"));
+  assert.equal(git(f.left, "diff", "HEAD", "--", "order.mjs"), "", "Git's repository representation ignores this EOL-only drift");
+  const changed = analyzeChatChanges(f.options); assert.equal(changed.status, "INDEPENDENT", JSON.stringify(changed));
+  assert.equal(changed.merge.tree, first.merge.tree); assert.equal(changed.evidence.left.comparison_tree, first.evidence.left.comparison_tree);
+  assert.notEqual(changed.evidence.left.tree, first.evidence.left.tree);
+  assert.notEqual(changed.evidence.candidate_fingerprint, first.evidence.candidate_fingerprint);
+});
+
+test("explicit non-text attributes preserve raw EOL content instead of silently normalizing it", t => {
+  const f = fixture(t, { "core.autocrlf": true });
+  fs.writeFileSync(path.join(f.root, ".gitattributes"), "*.mjs -text\n"); git(f.root, "add", ".gitattributes"); git(f.root, "commit", "-qm", "preserve source bytes");
+  const base = git(f.root, "rev-parse", "HEAD");
+  for (const side of [f.left, f.right]) { git(side, "reset", "--hard", base); fs.writeFileSync(path.join(side, "order.mjs"), code.replaceAll("\n", "\r\n")); }
+  f.options.left.base_commit = base; f.options.right.base_commit = base; independentChanges(f);
+  const result = analyzeChatChanges(f.options);
+  assert.equal(result.status, "CONFLICT", JSON.stringify(result));
+  for (const snapshot of [result.evidence.left, result.evidence.right]) assert.equal(snapshot.tree, snapshot.comparison_tree);
+});
+
+test("core.filemode=false preserves tracked executable modes and gives new files Git's default mode", t => {
+  const f = fixture(t, { "core.filemode": false });
+  git(f.root, "update-index", "--chmod=+x", "order.mjs"); git(f.root, "commit", "-qm", "preserve executable source");
+  const base = git(f.root, "rev-parse", "HEAD");
+  for (const side of [f.left, f.right]) { git(side, "reset", "--hard", base); fs.chmodSync(path.join(side, "order.mjs"), 0o644); }
+  f.options.left.base_commit = base; f.options.right.base_commit = base; independentChanges(f);
+  for (const side of [f.left, f.right]) { git(side, "add", "order.mjs"); git(side, "commit", "-qm", "independent executable behavior"); }
+  const before = [f.root, f.left, f.right].map(state), result = analyzeChatChanges(f.options);
+  assert.equal(result.status, "INDEPENDENT", JSON.stringify(result));
+  for (const snapshot of [result.evidence.left, result.evidence.right]) for (const tree of [snapshot.tree, snapshot.comparison_tree]) assert.match(git(f.root, "ls-tree", tree, "--", "order.mjs"), /^100755 blob /);
+  assert.deepEqual([f.root, f.left, f.right].map(state), before);
+  fs.writeFileSync(path.join(f.left, "new.mjs"), "export function newCode() { return 1; }\n", { mode: 0o755 });
+  const untracked = analyzeChatChanges(f.options);
+  assert.match(git(f.root, "ls-tree", untracked.evidence.left.tree, "--", "new.mjs"), /^100644 blob /);
 });
 test("separate existing code files remain independent and yield exactly two independent MRs", t => {
   const f = fixture(t); f.edit(f.left, "order.mjs", "discount = 0", "discount = 3"); f.edit(f.right, "other.mjs", "value + 1", "value + 2");
@@ -212,7 +298,15 @@ test("MR plans accept a detached destination commit and require destination reso
   assert.equal(plan.ready_for_delivery, false); assert.equal(plan.remote_mutated, false);
 });
 
-test("Git snapshots preserve filenames containing spaces and quotes", t => {
+test("Git snapshots preserve portable filenames containing spaces and apostrophes", t => {
+  const f = fixture(t); const name = "a space and 'apostrophe'.mjs";
+  fs.writeFileSync(path.join(f.left, name), "export function quoted() { return 1; }\n");
+  const report = analyzeChatChanges(f.options);
+  assert.equal(report.status, "UNKNOWN"); assert.equal(report.files.left[0].path, name);
+  assert.match(git(f.root, "show", `${report.evidence.left.tree}:${name}`), /quoted/);
+});
+
+test("Git snapshots preserve POSIX double-quote filenames", { skip: process.platform === "win32" }, t => {
   const f = fixture(t); const name = 'a space and "quote".mjs';
   fs.writeFileSync(path.join(f.left, name), "export function quoted() { return 1; }\n");
   const report = analyzeChatChanges(f.options);

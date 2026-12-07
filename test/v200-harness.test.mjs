@@ -5,7 +5,7 @@ import path from "node:path";
 import { spawnSync, execFileSync } from "node:child_process";
 import { spawnCommandSync } from "../src/command.mjs";
 import test from "node:test";
-import { loadHarnessMatrix, validateHarnessMatrix } from "../scripts/harness/catalog.mjs";
+import { loadHarnessMatrix, validateHarnessMatrix, harnessCheckEvidence } from "../scripts/harness/catalog.mjs";
 import { assertWorkflowContract } from "../scripts/ci/workflow-contract.mjs";
 import { assertCanonicalCiPolicy } from "../scripts/harness/ci-policy.mjs";
 import { detectNpmPipeline } from "../src/pipeline-policy.mjs";
@@ -119,6 +119,44 @@ test("CI requires v2 handoff checks independently of the unchanged baseline comm
     assert.throws(() => assertCanonicalCiPolicy(root), /canonical CI extension script/);
     writeManifest(manifest);
   }
+});
+
+test("canonical kit test partitions are complementary required receipts with unchanged command limits", t => {
+  const root = fixture(t);
+  const manifest = JSON.parse(fs.readFileSync(path.join(source, "package.json")));
+  const policy = JSON.parse(fs.readFileSync(path.join(source, ".ai/verification.json")));
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify(manifest));
+  assert.equal(manifest.scripts.test, "node --test");
+  assert.ok(detectNpmPipeline(root).checks.some(check => check.id === "test" && JSON.stringify(check.args) === JSON.stringify(["run", "test"])), "generic project detection keeps its original command");
+  const partitions = policy.checks.filter(check => check.id.startsWith("test-shard-"));
+  assert.deepEqual(partitions.map(check => check.args), [["run", "test", "--", "--test-shard=1/2"], ["run", "test", "--", "--test-shard=2/2"]]);
+  assert.ok(partitions.every(check => check.timeout_ms === 600000 && check.required && check.commit && check.tier === "fast"));
+  writePolicy(root, policy); assert.doesNotThrow(() => assertCanonicalCiPolicy(root));
+  for (const patch of [{ required: false }, { commit: false }, { tier: "release" }, { timeout_ms: 600001 }, { args: ["run", "test", "--", "--test-shard=1/2"] }, { args: ["run", "test", "--", "--test-shard=2/3"] }, { args: ["run", "test", "--", "--test-shard=2/2", "--test-name-pattern=easy"] }, { triggers: { paths: ["never/**"] } }]) {
+    const altered = structuredClone(policy); Object.assign(altered.checks.find(check => check.id === "test-shard-2"), patch);
+    writePolicy(root, altered); assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/);
+  }
+  for (const checks of [policy.checks.filter(check => check.id !== "test-shard-2"), [...policy.checks, partitions[0]], [...policy.checks, { ...partitions[0], id: "test", tier: "release" }], [...policy.checks, { ...partitions[0], id: "test-shard-3", tier: "release" }]]) {
+    writePolicy(root, { ...policy, checks }); assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/);
+  }
+  writePolicy(root, policy);
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ ...manifest, scripts: { ...manifest.scripts, test: "node --test test/easy.test.mjs" } }));
+  assert.throws(() => assertCanonicalCiPolicy(root), /unchanged complete npm test/);
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ ...manifest, name: "other-project" }));
+  assert.throws(() => assertCanonicalCiPolicy(root), /retain every canonical/, "the repository-specific partition exception cannot weaken generic project detection");
+});
+
+test("matrix test evidence requires both current partition receipts without legacy ambiguity", () => {
+  const partitions = [1, 2].map(part => ({ id: `test-shard-${part}`, status: "PASSED", required: true, receipt_hash: String(part).repeat(64) }));
+  const report = checks => harnessCheckEvidence({ checks }, "test");
+  const passed = report(partitions);
+  assert.equal(passed.status, "PASSED"); assert.equal(passed.receipt_hash, null);
+  assert.deepEqual(passed.check_ids, ["test-shard-1", "test-shard-2"]);
+  assert.deepEqual(passed.receipt_hashes, partitions.map(check => check.receipt_hash));
+  for (const checks of [partitions.slice(0, 1), [...partitions, partitions[0]], [...partitions, { ...partitions[0], id: "test" }], partitions.map(check => check.id === "test-shard-2" ? { ...check, status: "STALE" } : check), partitions.map(check => check.id === "test-shard-2" ? { ...check, receipt_hash: null } : check), partitions.map(check => check.id === "test-shard-2" ? { ...check, required: false } : check)]) assert.equal(report(checks).status, "BLOCKED");
+  const legacy = { id: "test", status: "PASSED", receipt_hash: "a".repeat(64) };
+  assert.deepEqual(report([legacy]), legacy, "existing unpartitioned matrix inputs remain compatible");
+  assert.equal(harnessCheckEvidence({ checks: partitions }, "quality-node"), null);
 });
 
 test("public release gate rejects missing authority even if a hand-authored matrix says passed", t => {

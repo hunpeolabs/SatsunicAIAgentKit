@@ -5,8 +5,9 @@ import path from "node:path";
 import { execFileSync, spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import test from "node:test";
-import { prepareChatWorkspace, inspectChatWorkspaces, validateChatWorkspace, relocateChatTask } from "../src/chat-workspace.mjs";
+import { prepareChatWorkspace, inspectChatWorkspaces, validateChatWorkspace, relocateChatTask, restorePinnedVerificationEol } from "../src/chat-workspace.mjs";
 import { deliveryDigest } from "../src/delivery-evidence.mjs";
+import { installVerificationPolicy, loadVerificationPolicy } from "../src/verification.mjs";
 
 const moduleUrl = pathToFileURL(path.resolve("src/chat-workspace.mjs")).href;
 const git = (root, ...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
@@ -49,6 +50,96 @@ test("worktree creation preserves staged, unstaged and untracked origin work", t
   assert.deepEqual({ staged: git(root, "diff", "--cached", "--binary"), diff: git(root, "diff", "--binary"), status: git(root, "status", "--porcelain=v1"), content: fs.readFileSync(path.join(root, "app.mjs"), "utf8") }, before);
   assert.equal(fs.existsSync(path.join(workspace.execution_root, "draft.txt")), false);
   assert.doesNotMatch(fs.readFileSync(path.join(workspace.execution_root, "app.mjs"), "utf8"), /WIP/);
+});
+
+function pinnedEolFixture(t) {
+  const root = fixture(t); git(root, "config", "core.autocrlf", "true");
+  fs.writeFileSync(path.join(root, "check.mjs"), "process.exit(0);\n");
+  fs.writeFileSync(path.join(root, "package.json"), '{"name":"pinned-checks"}\n');
+  git(root, "add", "check.mjs", "package.json"); git(root, "commit", "-qm", "verification inputs");
+  fs.mkdirSync(path.join(root, ".ai"));
+  fs.writeFileSync(path.join(root, ".ai/verification.json"), JSON.stringify({ schema_version: 1, review_required: false, checks: [{ id: "checks", kind: "test", command: process.execPath, args: ["check.mjs"], parser: "exit", required: true, commit: true, timeout_ms: 5000, tool_version: process.version }] }));
+  installVerificationPolicy({ target: root });
+  return root;
+}
+
+test("new owned checkouts retain the exact pinned verification bytes through automatic EOL conversion", t => {
+  const root = pinnedEolFixture(t);
+  fs.appendFileSync(path.join(root, "app.mjs"), "// staged origin WIP\n"); git(root, "add", "app.mjs");
+  fs.writeFileSync(path.join(root, "draft.txt"), "preserve untracked origin WIP\n");
+  const before = { staged: git(root, "diff", "--cached", "--binary"), status: git(root, "status", "--porcelain=v1"), app: fs.readFileSync(path.join(root, "app.mjs"), "utf8") };
+  const workspace = prepare(root);
+  for (const file of ["check.mjs", "package.json"]) assert.deepEqual(fs.readFileSync(path.join(workspace.execution_root, file)), fs.readFileSync(path.join(root, file)));
+  assert.doesNotThrow(() => loadVerificationPolicy(workspace.execution_root));
+  assert.equal(git(workspace.execution_root, "diff", "--name-only", "HEAD"), "");
+  assert.deepEqual({ staged: git(root, "diff", "--cached", "--binary"), status: git(root, "status", "--porcelain=v1"), app: fs.readFileSync(path.join(root, "app.mjs"), "utf8") }, before);
+});
+
+test("pinned EOL restoration preserves changed source and destination check behavior", t => {
+  const root = pinnedEolFixture(t), workspace = prepare(root);
+  const source = path.join(root, "check.mjs"), destination = path.join(workspace.execution_root, "check.mjs");
+  const original = fs.readFileSync(source);
+  const converted = Buffer.from(original.toString("utf8").replaceAll("\n", "\r\n"));
+  fs.writeFileSync(destination, converted);
+  fs.writeFileSync(source, "process.exit(1);\n");
+  assert.throws(() => restorePinnedVerificationEol({ originRoot: root, executionRoot: workspace.execution_root }), /source changed/);
+  assert.deepEqual(fs.readFileSync(destination), converted);
+  fs.writeFileSync(source, original); fs.writeFileSync(destination, "process.exit(2);\r\n");
+  assert.throws(() => restorePinnedVerificationEol({ originRoot: root, executionRoot: workspace.execution_root }), /destination behavior differs/);
+  assert.equal(fs.readFileSync(destination, "utf8"), "process.exit(2);\r\n");
+  assert.deepEqual(fs.readFileSync(source), original);
+});
+
+test("an exact pinned checkout preserves unrelated protected origin WIP without reading it for restoration", t => {
+  const root = pinnedEolFixture(t), source = path.join(root, "check.mjs");
+  git(root, "config", "core.autocrlf", "false");
+  fs.writeFileSync(source, "process.exit(1);\n");
+  git(root, "add", "check.mjs");
+  const before = { status: git(root, "status", "--porcelain=v1"), staged: git(root, "diff", "--cached", "--binary"), content: fs.readFileSync(source, "utf8") };
+  const workspace = prepare(root);
+  assert.equal(fs.readFileSync(path.join(workspace.execution_root, "check.mjs"), "utf8"), "process.exit(0);\n");
+  assert.doesNotThrow(() => loadVerificationPolicy(workspace.execution_root));
+  assert.deepEqual({ status: git(root, "status", "--porcelain=v1"), staged: git(root, "diff", "--cached", "--binary"), content: fs.readFileSync(source, "utf8") }, before);
+});
+
+test("interrupted owned workspace setup retries pinned EOL restoration before recording the task", t => {
+  const root = pinnedEolFixture(t), source = path.join(root, "check.mjs"), original = fs.readFileSync(source);
+  fs.writeFileSync(source, "process.exit(1);\n");
+  assert.throws(() => prepare(root), /source changed/);
+  assert.equal(inspectChatWorkspaces({ target: root }).length, 0);
+  assert.equal(fs.readFileSync(source, "utf8"), "process.exit(1);\n");
+  fs.writeFileSync(source, original);
+  const workspace = prepare(root);
+  assert.doesNotThrow(() => loadVerificationPolicy(workspace.execution_root));
+  assert.deepEqual(fs.readFileSync(path.join(workspace.execution_root, "check.mjs")), original);
+  assert.equal(inspectChatWorkspaces({ target: root }).length, 1);
+  fs.writeFileSync(path.join(workspace.execution_root, "check.mjs"), "process.exit(2);\r\n");
+  assert.equal(prepare(root).execution_root, workspace.execution_root);
+  assert.equal(fs.readFileSync(path.join(workspace.execution_root, "check.mjs"), "utf8"), "process.exit(2);\r\n", "registered task WIP is never repaired during resume");
+});
+
+test("an interrupted EOL temporary write leaves the original check intact and retries safely", t => {
+  const root = pinnedEolFixture(t), workspace = prepare(root);
+  const source = fs.readFileSync(path.join(root, "check.mjs")), destination = path.join(workspace.execution_root, "check.mjs");
+  const converted = Buffer.from(source.toString("utf8").replaceAll("\n", "\r\n"));
+  fs.writeFileSync(destination, converted);
+  const mode = fs.statSync(destination).mode;
+  const write = fs.writeFileSync;
+  fs.writeFileSync = function(file, bytes, options) {
+    if (typeof file === "string" && file.includes(path.join(".ai-agent-kit", "eol-restore"))) {
+      write(file, bytes.subarray(0, Math.max(1, bytes.length - 2)), options);
+      throw Object.assign(new Error("simulated interrupted temporary write"), { code: "EIO" });
+    }
+    return write(file, bytes, options);
+  };
+  try { assert.throws(() => restorePinnedVerificationEol({ originRoot: root, executionRoot: workspace.execution_root }), /interrupted temporary write/); }
+  finally { fs.writeFileSync = write; }
+  assert.deepEqual(fs.readFileSync(destination), converted);
+  assert.equal(fs.statSync(destination).mode, mode);
+  assert.deepEqual(fs.readdirSync(path.join(workspace.execution_root, ".ai-agent-kit/eol-restore")), []);
+  assert.deepEqual(restorePinnedVerificationEol({ originRoot: root, executionRoot: workspace.execution_root }).restored_paths, ["check.mjs"]);
+  assert.deepEqual(fs.readFileSync(destination), source); assert.equal(fs.statSync(destination).mode, mode);
+  assert.doesNotThrow(() => loadVerificationPolicy(workspace.execution_root));
 });
 
 test("workspace preparation is stable after task edits and across real process races", async t => {

@@ -16,6 +16,7 @@
         "test/chat-sync.test.mjs",
         "test/chat-group-sync.test.mjs",
         "test/chat-workspace-handoff.test.mjs",
+        "test/host-work-receipt.test.mjs",
         "test/chat-delivery.test.mjs"
       ],
       "expectation": "Real Git and installed hook scenarios must preserve origin WIP, isolate task branches and verification, detect same-file/function and contract risks without default human prompts, compare fresh exact snapshots, run combined checks, recover interrupted checkers, reject wrong-root/task/symlink/stale operations, and retain two separately authorized MR outcomes. Advisory symbol scans and scripted hooks do not certify full semantic independence or every native host."

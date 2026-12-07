@@ -19,6 +19,12 @@ system sandbox for arbitrary shell programs or third-party tools.
 The runtime compares exact Git snapshots, including staged, unstaged and
 untracked changes, using temporary indexes. It does not stage or overwrite the
 user's files. A real three-way merge checks whether the changes can be combined.
+Git's built-in text and line-ending conversion supplies the comparison tree;
+the original task-file bytes are also retained in the candidate fingerprint.
+This allows independent CRLF edits to combine while detecting later byte changes.
+Custom filters and merge drivers remain disabled. Native filesystem identity
+recognizes equivalent case/short-name paths without treating distinct directories
+on a case-sensitive filesystem as the same workspace.
 Function names, signature changes, import/caller relationships and protected
 contracts identify additional synchronization risks. Different function names
 alone never prove semantic independence; unsupported source or missing dependency

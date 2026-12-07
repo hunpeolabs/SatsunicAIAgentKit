@@ -1,4 +1,4 @@
-import { assertTaskWorkspaceTarget, hasSymlinkComponent } from "./paths.mjs";
+import { assertTaskWorkspaceTarget, hasSymlinkComponent, sameFilesystemPath } from "./paths.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -15,6 +15,11 @@ function identity(target, adapter, sessionId) {
   return { root, adapter, session_id: sessionId, session_key: deliveryDigest({ root, adapter, sessionId }) };
 }
 function latest(events, key) { return events.filter(e => e.type === "chat.session" && e.session_key === key).at(-1); }
+function currentSessions(events) { return [...new Map(events.filter(event => event.type === "chat.session").map(event => [event.session_key, event])).values()]; }
+function uniqueSession(sessions) {
+  if (sessions.length > 1) throw new Error("Host session has ambiguous workspace bindings; existing ownership must be recovered before continuing.");
+  return sessions[0] ?? null;
+}
 function sessionData(value) {
   const { root, adapter, session_id, session_key, task_id, status, tool_observed, initial_content, workspace, execution_root, read_only } = value;
   return { root, adapter, session_id, session_key, task_id, status, tool_observed, initial_content, ...(read_only != null ? { read_only } : {}), ...(workspace ? { workspace, execution_root } : {}) };
@@ -42,7 +47,7 @@ function archivedCompleteSession(session) {
   for (const name of Object.keys(env)) if (/^GIT_/i.test(name) && !["GIT_OPTIONAL_LOCKS", "GIT_NO_REPLACE_OBJECTS"].includes(name)) delete env[name];
   const git = args => spawnSync("git", ["--no-optional-locks", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", ...args], { cwd: session.root, env, encoding: "utf8", timeout: 5000, maxBuffer: 65536, shell: false });
   const common = git(["rev-parse", "--path-format=absolute", "--git-common-dir"]);
-  if (common.error || common.status !== 0 || fs.realpathSync(common.stdout.trim()) !== fs.realpathSync(workspace.common_git_dir)) return null;
+  if (common.error || common.status !== 0 || !sameFilesystemPath(common.stdout.trim(), workspace.common_git_dir)) return null;
   const marker = `ai-agent-kit/chat-workspaces/${deliveryDigest({ origin_root: session.root, task_id: session.task_id, session_key: session.session_key })}.json`;
   if (deliveryDigest(readDeliveryJson(workspace.common_git_dir, marker)) !== deliveryDigest(identify(workspace))) return null;
   const ancestry = git(["merge-base", "--is-ancestor", workspace.base_commit, expected]);
@@ -64,23 +69,33 @@ export function inspectChatSession({ target, adapter, sessionId }) {
     if (direct.workspace) validateChatWorkspace({ target: direct.root, workspace: direct.workspace });
     return direct;
   }
-  // Only an explicitly recorded execution workspace can alias an origin session.
-  // Identical host IDs in another checkout never select a repository-wide latest task.
-  const owned = [...new Map(events.map(event => [event.session_key, event])).values()].find(event => event.adapter === adapter && event.session_id === sessionId && event.execution_root === key.root);
-  if (owned) validateChatWorkspace({ target: owned.root, workspace: owned.workspace });
-  return owned ?? null;
+  // Preserve historical keys and path spelling. A native filesystem alias may
+  // resume only one exact host session at its origin or registered workspace.
+  // Identical host IDs in another checkout never select a latest task.
+  const owned = uniqueSession(currentSessions(events).filter(event => event.adapter === adapter && event.session_id === sessionId && (sameFilesystemPath(event.root, key.root) || event.workspace && event.execution_root === event.workspace.execution_root && sameFilesystemPath(event.execution_root, key.root))));
+  if (!owned) return null;
+  const archived = archivedCompleteSession(owned);
+  if (archived) return archived;
+  if (owned.workspace) validateChatWorkspace({ target: owned.root, workspace: owned.workspace });
+  return owned;
 }
 export function startChatSession({ target, adapter, sessionId }) {
   const key = identity(target, adapter, sessionId);
   const owned = inspectChatSession({ target, adapter, sessionId });
   if (owned) return owned;
-  return controlMutation(key.root, (events, append) => {
+  const registered = controlMutation(key.root, (events, append) => {
     const previous = latest(events, key.session_key);
     if (previous) return previous; // resume/compact never clears binding or attempts
+    // Concurrent SessionStart calls with different native path spelling must
+    // converge on the existing origin binding without replacing its key.
+    const aliased = uniqueSession(currentSessions(events).filter(event => event.adapter === adapter && event.session_id === sessionId && sameFilesystemPath(event.root, key.root)));
+    if (aliased) return aliased;
     const session = { ...key, task_id: null, status: "IDLE", tool_observed: false, initial_content: deliveryDigest(deliveryScopeSnapshot(key.root)) };
     append("chat.session", session);
     return session;
   });
+  if (registered.workspace) validateChatWorkspace({ target: registered.root, workspace: registered.workspace });
+  return registered;
 }
 export function chatSessionFromEnvironment(target, env = process.env) {
   const explicit = env.AAK_HOST_SESSION_ID || env.AAK_HOST_ADAPTER;
@@ -167,7 +182,7 @@ export function resolveChatTask({ target, adapter, event, legacyId }) {
     throw new Error("Host SessionStart did not register this conversation.");
   }
   const allowedRoots = [session.root, session.execution_root].filter(Boolean);
-  if (event?.cwd && !allowedRoots.includes(fs.realpathSync(event.cwd))) throw new Error("Hook workspace differs from its execution root.");
+  if (event?.cwd && !allowedRoots.some(root => sameFilesystemPath(root, event.cwd))) throw new Error("Hook workspace differs from its execution root.");
   if (session.workspace) validateChatWorkspace({ target: session.root, workspace: session.workspace });
   if (legacyId && legacyId !== session.task_id) throw new Error("Environment task conflicts with the host conversation binding.");
   return { id: session.task_id, session, target: session.execution_root ?? session.root };

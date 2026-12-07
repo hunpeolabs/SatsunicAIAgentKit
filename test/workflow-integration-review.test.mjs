@@ -7,7 +7,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadInstallationFiles } from '../src/assets.mjs';
 import { createTask } from '../src/governed-runtime.mjs';
-import { readHostWorkResult, runHostWorkJob } from '../src/host-work-bridge.mjs';
+import { parseHostWorkInvocation, saveHostWorkResult, readHostWorkResult, runHostWorkJob } from '../src/host-work-bridge.mjs';
 import { runDeliveryCheck } from '../src/delivery-evidence.mjs';
 import { syncChatChanges } from '../src/chat-sync.mjs';
 import { controlEvents, controlMutation } from '../src/managed-control.mjs';
@@ -278,6 +278,44 @@ function assertRootBound(root, result, id = 'ROOT-BOUND') {
   assert.equal(session.execution_root, undefined);
 }
 
+test('bridge filesystem aliases preserve owned parsing and exact native receipt follow-through', t => {
+  const root = compatibilityFixture(t), alias = root.toUpperCase();
+  if (!fs.existsSync(alias)) { t.skip('This filesystem does not resolve case aliases.'); return; }
+  const event = { tool_name: 'Bash', cwd: alias, tool_input: { command: 'node .ai/scripts/kit.mjs chats status' } };
+  assert.deepEqual(parseHostWorkInvocation({ event, originRoot: root }), { root: fs.realpathSync.native(root), argv: ['chats', 'status'] });
+  assert.throws(() => parseHostWorkInvocation({ event, originRoot: path.dirname(root) }), /origin or owned task workspace/);
+  const argv = ['chats', 'status'], result = { code: 0, lines: ['{"status":"ALIAS_RECEIPT","workspaces":[]}'] };
+  saveHostWorkResult(alias, 'compatibility-chat', argv, result);
+  for (const target of [root, alias]) {
+    const receipt = readHostWorkResult(target, 'compatibility-chat', argv);
+    assert.equal(receipt.root, fs.realpathSync.native(root)); assert.deepEqual(receipt.lines, result.lines);
+  }
+  const env = { ...process.env, CODEX_THREAD_ID: 'compatibility-chat' };
+  delete env.AAK_HOST_WORK_BRIDGE;
+  const native = spawnSync(process.execPath, [path.join(alias, '.ai/scripts/kit.mjs'), ...argv], { cwd: alias, env, encoding: 'utf8', timeout: 10000 });
+  assert.equal(native.status, 0, native.stderr); assert.equal(native.stdout.trim(), result.lines[0]);
+});
+
+test('bridge filesystem aliases admit one owned background generation and retain foreign refusal', async t => {
+  const root = compatibilityFixture(t), alias = root.toUpperCase();
+  if (!fs.existsSync(alias)) { t.skip('This filesystem does not resolve case aliases.'); return; }
+  const created = compatibilityWork(root, ['--id', 'ALIAS-JOB', '--goal', 'Fix existing application output'], 'source');
+  const execution = created.workspace.execution_root;
+  const request = { root: execution.toUpperCase(), adapter: 'codex', sessionId: 'compatibility-chat', argv: ['chats', 'coordinate', '--id', 'ALIAS-JOB'] };
+  const first = JSON.parse((await runHostWorkJob(request)).lines[0]);
+  assert.equal(first.status, 'RUNNING');
+  let observed = first;
+  for (let attempt = 0; observed.status === 'RUNNING' && attempt < 100; attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+    observed = JSON.parse((await runHostWorkJob({ ...request, root: execution })).lines[0]);
+  }
+  assert.equal(observed.status, 'COMPLETED', JSON.stringify(observed)); assert.equal(observed.job_id, first.job_id);
+  const saved = JSON.parse(fs.readFileSync(observed.result_path, 'utf8'));
+  assert.equal(saved.code, 0); assert.equal(JSON.parse(saved.lines[0]).merge_ready, true);
+  assert.equal(fs.readdirSync(path.join(root, '.git/ai-agent-kit/chat-work/jobs')).length, 1);
+  await assert.rejects(runHostWorkJob({ ...request, sessionId: 'unregistered-chat' }), /registered, resumed task workspace/);
+});
+
 const rootBoundCases = [
   { label: 'explicit product discovery', args: ['--intent', 'discovery'], workflow: 'product_discovery' },
   { label: 'explicit Mendix migration workflow', transports: ['source'], args: ['--workflow', 'mendix_migrate'], workflow: 'mendix_migrate' },
@@ -442,7 +480,12 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
     const child = spawn(process.execPath, [path.join(root, '.ai/scripts/governed_action_gateway.mjs')], { cwd: root, env, stdio: ['pipe', 'pipe', 'pipe'], timeout: 10000 });
     let stdout = '', stderr = '';
     child.stdout.on('data', value => { stdout += value; }); child.stderr.on('data', value => { stderr += value; }); child.on('error', reject);
-    child.on('close', code => { try { assert.equal(code, 0, stderr); assert.equal(JSON.parse(stdout).hookSpecificOutput?.permissionDecision, undefined, stdout); resolve(readHostWorkResult(left, 'compatibility-chat', argv)); } catch (error) { reject(error); } });
+    child.on('close', code => { try {
+      assert.equal(code, 0, stderr); assert.equal(JSON.parse(stdout).hookSpecificOutput?.permissionDecision, undefined, stdout);
+      const receipt = readHostWorkResult(left, 'compatibility-chat', argv);
+      assert.ok(receipt, `The concurrent native hook must publish its receipt; stdout=${stdout}; stderr=${stderr}`);
+      resolve(receipt);
+    } catch (error) { reject(error); } });
     child.stdin.end(input);
   });
   const common = compatGit(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']);
@@ -509,7 +552,7 @@ test('async bridge compatibility: checks outlive the hook timeout and supervisor
 test('async bridge compatibility: a surviving check group prevents retry after both job owners die', { skip: process.platform === 'win32' }, async t => {
   const root = compatibilityFixture(t, owner => {
     const starts = path.join(owner, '.ai-agent-kit/orphan-check-starts.log');
-    put(owner, 'orphan-check.mjs', `import fs from 'node:fs';fs.appendFileSync(${JSON.stringify(starts)},process.pid+'\\n');setTimeout(()=>process.exit(0),15000);\n`);
+    put(owner, 'orphan-check.mjs', `import fs from 'node:fs';fs.appendFileSync(${JSON.stringify(starts)},process.pid+'\\n');setInterval(()=>{},1000);\n`);
     put(owner, '.ai/verification.json', JSON.stringify({ schema_version: 1, review_required: false, checks: [{ id: 'orphan-regression', kind: 'test', command: process.execPath, args: ['orphan-check.mjs'], parser: 'exit', required: true, commit: true, timeout_ms: 20000, tool_version: process.version }] }));
   });
   installVerificationPolicy({ target: root });

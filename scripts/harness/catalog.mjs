@@ -5,6 +5,15 @@ import { loadAdapterRegistry } from "../../src/adapter-sdk.mjs";
 
 const catalogFile = fileURLToPath(new URL("./matrix.json", import.meta.url));
 export function loadHarnessMatrix() { return JSON.parse(fs.readFileSync(catalogFile, "utf8")); }
+export function harnessCheckEvidence(decision, checkId) {
+  const checks = decision.checks ?? [];
+  if (checkId !== "test" || !checks.some(check => check.id.startsWith("test-shard-"))) return checks.find(check => check.id === checkId) ?? null;
+  const ids = ["test-shard-1", "test-shard-2"], partitions = checks.filter(check => check.id.startsWith("test-shard-"));
+  const complete = !checks.some(check => check.id === "test") && partitions.length === ids.length && ids.every(id => partitions.filter(check => check.id === id).length === 1);
+  const evidence = ids.map(id => partitions.find(check => check.id === id));
+  const passed = complete && evidence.every(check => check.required === true && check.status === "PASSED" && typeof check.receipt_hash === "string" && /^[a-f0-9]{64}$/.test(check.receipt_hash));
+  return { id: "test", status: passed ? "PASSED" : "BLOCKED", receipt_hash: null, check_ids: ids, receipt_hashes: evidence.map(check => check?.receipt_hash ?? null), partitions: evidence.map((check, index) => ({ id: ids[index], status: check?.status ?? "NOT_RUN", receipt_hash: check?.receipt_hash ?? null })), scope: "ALL_REQUIRED_TEST_PARTITIONS" };
+}
 export function validateHarnessMatrix(root, matrix = loadHarnessMatrix()) {
   const errors = [], ids = new Set(), mapped = new Set();
   if (matrix.schema_version !== 1 || !Array.isArray(matrix.rows) || !matrix.rows.length) throw new Error("Harness matrix must contain versioned rows.");

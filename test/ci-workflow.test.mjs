@@ -147,3 +147,24 @@ test("packed smoke distinguishes suite budgets and reports actual subprocess fai
   assert.throws(() => runSmokeCommand("aak-missing-command-fixture", [], source), /ENOENT/);
   for (const timeout of [0, -1, NaN, Infinity]) assert.throws(() => runSmokeCommand(process.execPath, [], source, { timeout }), /positive finite/);
 });
+
+test("Node test partitions execute every discovered file once and preserve assertion failures", t => {
+  const root = temporary(t), log = path.join(root, "executed.jsonl");
+  const files = ["one.test.mjs", "test/two.test.mjs", "test/nested/three.test.mjs", "src/four.test.mjs", "scripts/five.test.mjs"];
+  for (const file of files) {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    fs.writeFileSync(path.join(root, file), `import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';test(${JSON.stringify(file)},()=>{assert.equal(2+3,5);fs.appendFileSync(${JSON.stringify(log)},JSON.stringify(${JSON.stringify(file)})+'\\n');});\n`);
+  }
+  const env = { ...process.env }; delete env.NODE_TEST_CONTEXT; // Start an independent discovery run, not an IPC child of this test file.
+  const run = part => spawnSync(process.execPath, ["--test", `--test-shard=${part}/2`], { cwd: root, env, encoding: "utf8", timeout: 10000 });
+  const read = () => fs.readFileSync(log, "utf8").trim().split("\n").map(line => JSON.parse(line));
+  const first = run(1); assert.equal(first.status, 0, first.stderr + first.stdout);
+  const firstFiles = read(); assert.ok(firstFiles.length > 0 && firstFiles.length < files.length);
+  const second = run(2); assert.equal(second.status, 0, second.stderr + second.stdout);
+  const all = read(); assert.equal(all.length, files.length); assert.equal(new Set(all).size, files.length);
+  assert.deepEqual([...all].sort(), [...files].sort());
+  fs.writeFileSync(path.join(root, files[0]), "import test from 'node:test';import assert from 'node:assert/strict';test('required negative assertion',()=>assert.fail('preserved partition failure'));\n");
+  const negative = [run(1), run(2)];
+  assert.equal(negative.filter(result => result.status !== 0).length, 1, "a failure in either required partition remains a failed command");
+  assert.match(negative.map(result => result.stdout + result.stderr).join("\n"), /preserved partition failure/);
+});

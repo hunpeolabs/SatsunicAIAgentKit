@@ -91,6 +91,8 @@ try {
   execute("git", ["init", "-q", "-b", "dev"], concurrent);
   execute("git", ["config", "user.name", "Packed smoke"], concurrent);
   execute("git", ["config", "user.email", "smoke@example.invalid"], concurrent);
+  execute("git", ["config", "core.autocrlf", "true"], concurrent);
+  execute("git", ["config", "core.filemode", "false"], concurrent);
   const arithmetic = "export function add(a, b) {\n  return a + b;\n}\n\n// Independent arithmetic operations share one source file.\n// Separate task commits must retain their own changes.\n// Combined verification checks both omitted and signed inputs.\n\nexport function multiply(a, b) {\n  return a * b;\n}\n";
   fs.writeFileSync(path.join(concurrent, ".gitignore"), ".ai-agent-kit/\n");
   fs.writeFileSync(path.join(concurrent, "README.md"), "Existing arithmetic application.\n");
@@ -112,12 +114,14 @@ try {
   const left = firstChat.workspace.execution_root, right = secondChat.workspace.execution_root;
   assert.notEqual(left, right); assert.notEqual(left, concurrent); assert.notEqual(right, concurrent);
   assert.notEqual(firstChat.workspace.branch, secondChat.workspace.branch);
-  fs.writeFileSync(path.join(left, "app.mjs"), arithmetic.replace("return a + b;", "return (a ?? 0) + (b ?? 0);"));
-  fs.writeFileSync(path.join(right, "app.mjs"), arithmetic.replace("return a * b;", "return a * (b ?? 1);"));
-  for (const [root, message] of [[left, "fix(smoke): handle omitted addition inputs"], [right, "fix(smoke): handle omitted multiplication input"]]) { execute("git", ["add", "app.mjs"], root); execute("git", ["commit", "-qm", message], root); }
+  fs.writeFileSync(path.join(left, "app.mjs"), arithmetic.replace("return a + b;", "return (a ?? 0) + (b ?? 0);").replaceAll("\n", "\r\n"));
+  fs.writeFileSync(path.join(right, "app.mjs"), arithmetic.replace("return a * b;", "return a * (b ?? 1);").replaceAll("\n", "\r\n"));
   const compareArgs = ["--left", "PACKED-CHAT-A", "--right", "PACKED-CHAT-B"];
+  const dirtyComparison = JSON.parse(executePacked(["chats", "compare", ...compareArgs], concurrent, { env: chatEnv("packed-chat-a") }).stdout);
+  assert.equal(dirtyComparison.status, "INDEPENDENT", JSON.stringify(dirtyComparison)); assert.equal(dirtyComparison.merge.status, "CLEAN", JSON.stringify(dirtyComparison));
+  for (const [root, message] of [[left, "fix(smoke): handle omitted addition inputs"], [right, "fix(smoke): handle omitted multiplication input"]]) { execute("git", ["add", "app.mjs"], root); execute("git", ["commit", "-qm", message], root); }
   const comparison = JSON.parse(executePacked(["chats", "compare", ...compareArgs], concurrent, { env: chatEnv("packed-chat-a") }).stdout);
-  assert.equal(comparison.status, "INDEPENDENT"); assert.equal(comparison.merge.status, "CLEAN");
+  assert.equal(comparison.status, "INDEPENDENT", JSON.stringify(comparison)); assert.equal(comparison.merge.status, "CLEAN", JSON.stringify(comparison));
   const combined = JSON.parse(executePacked(["chats", "sync", ...compareArgs], concurrent, { env: chatEnv("packed-chat-a") }).stdout);
   assert.equal(combined.status, "SYNCED", JSON.stringify(combined.local_checks));
   assert.ok(combined.local_checks.checks.some(check => check.id === "arithmetic" && check.status === "PASSED"));

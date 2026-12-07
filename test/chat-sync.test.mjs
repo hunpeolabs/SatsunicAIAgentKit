@@ -57,6 +57,63 @@ test("compatible same-file changes receive real combined checks in an owned deta
   assert.equal(controlEvents(options.target, "verification.run").filter(event => event.task_id === result.verification_task_id).length, 1);
 });
 
+test("filesystem case aliases reuse the exact combined preview without weakening task ownership", t => {
+  const options = fixture(t), alias = options.target.toUpperCase();
+  if (!fs.existsSync(alias)) { t.skip("This filesystem does not resolve case aliases."); return; }
+  const before = sourceState(options), first = syncChatChanges(options);
+  assert.equal(first.status, "SYNCED", JSON.stringify(first.local_checks));
+  const candidate = workspace => ({ execution_root: workspace.execution_root.toUpperCase(), branch: workspace.branch, base_commit: workspace.base_commit, task_id: workspace.task_id });
+  const aliased = syncChatChanges({ target: alias, left: candidate(options.left), right: candidate(options.right) });
+  assert.equal(aliased.status, "SYNCED", JSON.stringify(aliased.local_checks));
+  assert.equal(aliased.cached, true);
+  assert.equal(aliased.preview_root, first.preview_root);
+  assert.equal(aliased.preview_fingerprint, first.preview_fingerprint);
+  assert.equal(controlEvents(options.target, "verification.run").filter(event => event.task_id === first.verification_task_id).length, 1);
+  assert.deepEqual(sourceState(options), before);
+});
+
+test("dirty CRLF task edits pass real combined checks while raw EOL drift cannot reuse their cache", t => {
+  const options = fixture(t);
+  git(options.target, "config", "core.autocrlf", "true");
+  for (const workspace of [options.left, options.right]) {
+    const file = path.join(workspace.execution_root, "app.mjs");
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replaceAll("\n", "\r\n"));
+  }
+  const before = sourceState(options), first = syncChatChanges(options);
+  assert.equal(first.status, "SYNCED", JSON.stringify(first.local_checks));
+  assert.equal(first.local_checks.checks[0].status, "PASSED");
+  assert.deepEqual(sourceState(options), before);
+  assert.equal(syncChatChanges(options).cached, true);
+  const file = path.join(options.left.execution_root, "app.mjs");
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n"));
+  const changed = syncChatChanges(options);
+  assert.equal(changed.status, "SYNCED", JSON.stringify(changed.local_checks));
+  assert.equal(changed.cached, false);
+  assert.equal(changed.analysis.merge.tree, first.analysis.merge.tree);
+  assert.notEqual(changed.preview_fingerprint, first.preview_fingerprint);
+  assert.equal(controlEvents(options.target, "verification.run").filter(event => [first.verification_task_id, changed.verification_task_id].includes(event.task_id)).length, 2);
+});
+
+test("an interrupted owned preview retries exact pinned EOL setup without replacing either source task", t => {
+  const options = fixture(t), source = path.join(options.target, "check.mjs"), original = fs.readFileSync(source);
+  git(options.target, "config", "core.autocrlf", "true");
+  const before = sourceState(options);
+  fs.writeFileSync(source, "process.exit(1);\n");
+  const interrupted = syncChatChanges(options);
+  assert.equal(interrupted.status, "VERIFICATION_UNAVAILABLE");
+  assert.ok(interrupted.preview_root);
+  assert.match(interrupted.local_checks.blockers.join(" "), /source changed/);
+  assert.equal(fs.readFileSync(source, "utf8"), "process.exit(1);\n");
+  fs.writeFileSync(source, original);
+  const resumed = syncChatChanges(options);
+  assert.equal(resumed.status, "SYNCED", JSON.stringify(resumed.local_checks));
+  assert.equal(resumed.preview_root, interrupted.preview_root);
+  assert.deepEqual(fs.readFileSync(path.join(resumed.preview_root, "check.mjs")), original);
+  assert.equal(resumed.cached, false);
+  assert.equal(syncChatChanges(options).cached, true);
+  assert.deepEqual(sourceState(options), before);
+});
+
 test("text conflicts request autonomous repair without writing either task or asking a human", t => {
   const options = fixture(t);
   fs.writeFileSync(path.join(options.right.execution_root, "app.mjs"), code(99, 2));
@@ -200,6 +257,7 @@ for (const storageFailure of [true, false]) test(`grouped preview ownership surv
   const script = `import{syncChatChanges}from ${JSON.stringify(moduleUrl)};console.log(JSON.stringify(syncChatChanges(${JSON.stringify(options)})));`;
   const worker = spawn(process.execPath, ["--input-type=module", "-e", script], { cwd: options.target, detached: true, stdio: ["ignore", "pipe", "pipe"] });
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  let groupGone = false;
   try {
     const result = await new Promise((resolve, reject) => {
       let stdout = "", stderr = "";
@@ -228,6 +286,7 @@ for (const storageFailure of [true, false]) test(`grouped preview ownership surv
       await sleep(20);
     }
     assert.throws(() => process.kill(-worker.pid, 0), error => error.code === "ESRCH");
+    groupGone = true;
     const recovered = syncChatChanges({ ...options, ...(storageFailure ? { prepareOnly: true } : {}) });
     assert.equal(recovered.status, storageFailure ? "PREPARED" : "SYNCED", JSON.stringify(recovered.local_checks));
     if (!storageFailure) {
@@ -236,7 +295,9 @@ for (const storageFailure of [true, false]) test(`grouped preview ownership surv
     }
     assert.equal(fs.readFileSync(path.join(result.preview_root, ".ai-agent-kit/group-check-starts.log"), "utf8"), "started\n", "lock recovery does not execute another check");
   } finally {
-    try { process.kill(-worker.pid, "SIGKILL"); } catch (error) { if (error.code !== "ESRCH") throw error; }
+    // An observed-dead numeric group may be reused. Never signal it again;
+    // permission failures while cleaning an unconfirmed group remain errors.
+    if (!groupGone) try { process.kill(-worker.pid, "SIGKILL"); } catch (error) { if (error.code !== "ESRCH") throw error; }
     await sleep(100);
   }
 });

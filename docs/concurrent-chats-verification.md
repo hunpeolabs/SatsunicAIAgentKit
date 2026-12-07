@@ -52,6 +52,10 @@
 - Source snapshots use temporary Git indexes, immutable trees and real
   three-way merges. Custom Git hooks, merge drivers and filters do not execute
   during internal snapshot/preview operations.
+- Raw task-file bytes and Git's built-in text/EOL representation are retained
+  separately. Comparison uses the repository representation to avoid false
+  CRLF conflicts; both identities invalidate stale evidence. Binary and `-text`
+  files retain their configured representation.
 - Shared history outside the MR destination requires bounded ownership evidence.
   Equality with a peer's current tip alone does not establish an independent diff.
 - Retention checkpoints preserve authoritative projections and unknown event
@@ -84,6 +88,8 @@
 
 **Test Results:**
 
+- Initial implementation evidence for branch commit `159d2ad`; the later CI
+  repair and its separate verification boundary are described below.
 - Environment: macOS (`darwin`, `arm64`), Node.js `v24.23.0`.
 - Full regression: 1,061 tests, 1,037 passed, zero failed, 24 skipped in 747 seconds.
   The skipped native SVN cases require SVN/SVNadmin, which were unavailable.
@@ -174,3 +180,51 @@ npm run smoke:packed
   semantics are outside the local qualification claim.
 - Upgrade all chats sharing a store before checkpoint compaction; do not erase
   the store to downgrade. No package version, dependency or release is changed.
+
+**CI repair follow-up:**
+
+- Run `47742972753` tested merge commit `374be338` with the same source tree as
+  branch commit `159d2ad`. Windows Node 22/24 failed the installed comparison
+  assertion (`UNKNOWN`); its old assertion omitted the reason. Node 24 Linux's
+  full test command reached its 600-second limit while tests were still
+  progressing. Node 20/22 canonical checks and release reference workloads passed;
+  subsequent canceled jobs and gate failures are not independent source failures.
+- Real filesystem-alias regressions reproduce incorrect root rejection, preview
+  ownership collisions and hook/session lookup failures. Native filesystem
+  identity fixes these without changing existing session keys or selecting an
+  ambiguous binding. Completed workspace archival also preserves aliased origin
+  history after its owned worktree is removed. Foreign roots and unsafe paths
+  remain rejected.
+- Real CRLF fixtures reproduce false merge conflicts and protected-input mismatch
+  after Git checkout conversion. Separate raw/comparison snapshots retain exact
+  byte drift, while new owned checkouts restore only LF/CRLF-equivalent inputs
+  from their exact trusted hashes. Changed check behavior is never restored or
+  repinned. Git executable modes remain intact when `core.filemode=false`.
+- The installed-package fixture now compares dirty CRLF edits before committing,
+  then runs real combined checks and verifies two distinct MR diffs. Failures
+  include the complete comparison reason. CI's complementary full-test partitions
+  preserve all test discovery and the original per-command limits; see
+  [CI policy](ci-pipeline.md).
+- An exploratory suite overlapped implementation edits and produced two process
+  lock failures: its loaded parent and new worker used different fingerprint
+  formats. Both cases passed when rerun on the same source. Only verification
+  performed after source freeze is suitable for the final repair handoff.
+- A subsequent frozen canonical run passed packed installation and every other
+  check, but exposed two additional failures in its first test partition. A real
+  receipt race captured the clock before a concurrent hook published its result;
+  legitimate atomic replacement could also collide with inode inspection. Read
+  retries are bounded to safe atomic replacements, and receipt freshness is
+  checked after reading without extending the existing 30-second lifetime.
+  Malformed timestamps, unsafe links and mismatched identities remain rejected.
+- The other frozen-run failure was fixture cleanup: it signaled a numeric process
+  group again after explicitly proving that group no longer existed. Cleanup now
+  skips only that already-confirmed case; active cleanup errors still fail.
+  The two test partitions completed in about 315 and 313 seconds, below their
+  unchanged 600-second command limits. These diagnostics alone are not a passing
+  final qualification; rerun all required checks after the repair.
+- The repair inventory maps 71 test files to the same 59 obligations. Receipt
+  race regressions also passed on local Node 20, 22 and 24; these local runtime
+  checks do not substitute for native Linux or Windows execution.
+- Native Windows descendant process-tree cleanup remains outside this local
+  qualification. POSIX group cleanup tests do not establish Windows Job Object
+  semantics or safe cleanup after every parent/descendant failure pattern.

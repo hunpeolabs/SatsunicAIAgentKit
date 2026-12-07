@@ -9,7 +9,8 @@ import { startChatSession, inspectChatSession, bindChatTask, assertChatTaskAcces
 import { runChatLifecycle, runChatStop, stopHookOutput, readHookEvent } from "../src/chat-hooks.mjs";
 import { createTask } from "../src/governed-runtime.mjs";
 import { installVerificationPolicy, proposeVerificationPolicy, migrateVerificationPolicy, loadVerificationPolicy } from "../src/verification.mjs";
-import { controlEvents } from "../src/managed-control.mjs";
+import { controlEvents, controlMutation } from "../src/managed-control.mjs";
+import { prepareChatWorkspace } from "../src/chat-workspace.mjs";
 import { deliveryDigest, writeDeliveryJson } from "../src/delivery-evidence.mjs";
 import { generateTeamSigningKeyPair, createSignedTeamAction } from "../src/team-control-contract.mjs";
 import { withTeamControlStore } from "../src/team-control-store.mjs";
@@ -109,6 +110,97 @@ test("S06: same session ID in separate repositories cannot borrow state", t => {
   const first = fixture(t), second = fixture(t); task(first, session(first));
   assert.equal(session(second).task_id, null);
   assert.throws(() => resolveChatTask({ target: second, adapter: "codex", event: { cwd: first, session_id: "chat-1" } }), /workspace differs/);
+});
+function nativeCaseAlias(root) {
+  const canonical = fs.realpathSync.native(root);
+  const alias = path.join(path.dirname(canonical), path.basename(canonical).toUpperCase());
+  return fs.existsSync(alias) && fs.realpathSync(alias) !== fs.realpathSync(canonical) ? { canonical, alias } : null;
+}
+test("S06a: native origin aliases resume the original session key and task without rewriting ownership", t => {
+  const root = fixture(t), paths = nativeCaseAlias(root);
+  if (!paths) { t.skip("The filesystem does not expose distinct native case aliases."); return; }
+  const current = task(paths.alias, session(paths.alias));
+  const binding = controlEvents(root, "chat.binding").at(-1);
+  const sessionCount = controlEvents(root, "chat.session").length;
+  const resumed = startChatSession({ target: paths.canonical, adapter: "codex", sessionId: current.session_id });
+  assert.equal(resumed.session_key, current.session_key);
+  assert.equal(resumed.root, current.root);
+  assert.equal(resumed.task_id, "FIX");
+  assert.equal(controlEvents(root, "chat.session").length, sessionCount);
+  assert.deepEqual(controlEvents(root, "chat.binding").at(-1), binding);
+  const resolved = resolveChatTask({ target: paths.canonical, adapter: "codex", event: { session_id: current.session_id, cwd: paths.canonical } });
+  assert.equal(resolved.id, "FIX");
+  assert.equal(resolved.target, current.root);
+  const interrupted = updateChatSession({ target: paths.canonical, adapter: "codex", sessionId: current.session_id, action: "interrupt" });
+  assert.equal(interrupted.session_key, current.session_key);
+  assert.equal(bindChatTask({ target: paths.canonical, id: "FIX", session: interrupted }).status, "ACTIVE");
+  assert.equal(inspectChatSession({ target: paths.canonical, adapter: "claude", sessionId: current.session_id }), null);
+  const foreign = fixture(t), foreignSession = session(foreign);
+  assert.equal(foreignSession.task_id, null);
+  assert.notEqual(foreignSession.session_key, current.session_key);
+  assert.throws(() => resolveChatTask({ target: paths.canonical, adapter: "codex", event: { session_id: current.session_id, cwd: foreign } }), /workspace differs/);
+});
+test("S06b: native execution aliases resolve only the registered owned worktree", t => {
+  const root = fixture(t), paths = nativeCaseAlias(root);
+  if (!paths) { t.skip("The filesystem does not expose distinct native case aliases."); return; }
+  execFileSync("git", ["add", "."], { cwd: root });
+  execFileSync("git", ["-c", "user.name=Harness", "-c", "user.email=harness@example.test", "commit", "-qm", "fixture"], { cwd: root });
+  const initial = session(paths.alias);
+  const workspace = prepareChatWorkspace({ target: initial.root, id: "OWNED", sessionKey: initial.session_key });
+  createTask({ target: workspace.execution_root, id: "OWNED", goal: "Fix isolated value", acceptanceCriteria: ["value equals fixed"], orchestrate: false });
+  const current = bindChatTask({ target: initial.root, id: "OWNED", session: initial, workspace });
+  const execution = fs.realpathSync.native(workspace.execution_root);
+  const before = controlEvents(root, "chat.session").length;
+  const resumed = startChatSession({ target: execution, adapter: "codex", sessionId: initial.session_id });
+  assert.equal(resumed.session_key, initial.session_key);
+  assert.equal(resumed.task_id, "OWNED");
+  assert.deepEqual(resumed.workspace, current.workspace);
+  assert.equal(controlEvents(root, "chat.session").length, before);
+  const resolved = resolveChatTask({ target: execution, adapter: "codex", event: { session_id: initial.session_id, cwd: execution } });
+  assert.equal(resolved.target, workspace.execution_root);
+  assert.equal(resolved.id, "OWNED");
+  const forged = { ...current, execution_root: root, workspace: { ...workspace, execution_root: root } };
+  controlMutation(root, (_events, append) => append("chat.session", forged));
+  assert.throws(() => inspectChatSession({ target: paths.canonical, adapter: "codex", sessionId: initial.session_id }), /workspace path|branch|ownership|binding/i);
+});
+test("S06c: ambiguous legacy aliases fail closed while an exact original key remains resumable", t => {
+  const root = fixture(t), paths = nativeCaseAlias(root);
+  if (!paths) { t.skip("The filesystem does not expose distinct native case aliases."); return; }
+  const current = session(paths.alias);
+  controlMutation(root, (_events, append) => append("chat.session", { ...current, session_key: "a".repeat(64) }));
+  assert.throws(() => inspectChatSession({ target: paths.canonical, adapter: "codex", sessionId: current.session_id }), /ambiguous workspace bindings/);
+  assert.throws(() => startChatSession({ target: paths.canonical, adapter: "codex", sessionId: current.session_id }), /ambiguous workspace bindings/);
+  assert.equal(startChatSession({ target: paths.alias, adapter: "codex", sessionId: current.session_id }).session_key, current.session_key);
+  assert.equal(controlEvents(root, "chat.session").length, 2);
+});
+test("S06d: exact terminal delivery archives a removed case-aliased workspace without rewriting ownership", t => {
+  const root = fixture(t), paths = nativeCaseAlias(root);
+  if (!paths) { t.skip("The filesystem does not expose distinct native case aliases."); return; }
+  execFileSync("git", ["add", "."], { cwd: root });
+  execFileSync("git", ["-c", "user.name=Harness", "-c", "user.email=harness@example.test", "commit", "-qm", "fixture"], { cwd: root });
+  const original = session(paths.alias);
+  const workspace = prepareChatWorkspace({ target: original.root, id: "ARCHIVED", sessionKey: original.session_key });
+  createTask({ target: workspace.execution_root, id: "ARCHIVED", goal: "Preserve isolated value", acceptanceCriteria: ["value remains fixed"], orchestrate: false });
+  bindChatTask({ target: original.root, id: "ARCHIVED", session: original, workspace });
+  updateChatSession({ target: original.root, adapter: original.adapter, sessionId: original.session_id, action: "complete" });
+  const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: workspace.execution_root, encoding: "utf8" }).trim();
+  const unit = { id: "change", task_id: workspace.task_id, status: "MERGED", head_commit: head, branch: workspace.branch, worktree: workspace.execution_root, chat_session_key: workspace.session_key, chat_workspace: { origin_root: original.root, execution_root: workspace.execution_root, session_key: workspace.session_key, branch: workspace.branch } };
+  controlMutation(root, (_events, append) => append("delivery.unit", { unit }));
+  execFileSync("git", ["worktree", "remove", workspace.execution_root], { cwd: root });
+  execFileSync("git", ["branch", "-D", workspace.branch], { cwd: root });
+  const history = controlEvents(root, "chat.session"), bindings = controlEvents(root, "chat.binding");
+  for (const target of [paths.canonical, paths.alias]) {
+    const current = inspectChatSession({ target, adapter: original.adapter, sessionId: original.session_id });
+    assert.equal(current.status, "IDLE"); assert.equal(current.task_id, null); assert.equal(current.archived_task_id, "ARCHIVED");
+    assert.equal(current.session_key, original.session_key); assert.equal(current.root, original.root);
+    assert.equal(current.workspace, undefined); assert.equal(current.execution_root, undefined);
+    assert.deepEqual(startChatSession({ target, adapter: original.adapter, sessionId: original.session_id }), current);
+  }
+  assert.deepEqual(controlEvents(root, "chat.session"), history);
+  assert.deepEqual(controlEvents(root, "chat.binding"), bindings);
+  const foreign = fixture(t);
+  assert.throws(() => resolveChatTask({ target: paths.canonical, adapter: original.adapter, event: { session_id: original.session_id, cwd: foreign } }), /workspace differs/);
+  assert.equal(inspectChatSession({ target: foreign, adapter: original.adapter, sessionId: original.session_id }), null);
 });
 test("S07: interruption preserves task and budgets, explicit resume restores it", t => {
   const root = fixture(t), current = task(root, session(root));

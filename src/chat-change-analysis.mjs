@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { sameFilesystemPath } from "./paths.mjs";
 
 const MAX_FILES = 5000;
 const MAX_FILE_BYTES = 1024 * 1024;
@@ -14,7 +15,7 @@ const safetyConfigs = new Map();
 
 function gitEnvironment(extra = {}) {
   const env = { ...process.env };
-  for (const key of Object.keys(env)) if (/^GIT_/.test(key)) delete env[key];
+  for (const key of Object.keys(env)) if (/^GIT_/i.test(key)) delete env[key];
   return { ...env, GIT_OPTIONAL_LOCKS: "0", GIT_NO_REPLACE_OBJECTS: "1", ...extra };
 }
 function safeConfig(root) {
@@ -57,24 +58,34 @@ function rootInfo(input, target) {
   const requested = path.resolve(input.execution_root ?? target);
   if (/[\x00-\x1f\x7f]/.test(requested)) throw new Error("Unsafe execution root path");
   if (fs.lstatSync(requested).isSymbolicLink()) throw new Error("Symlink execution roots are not inspected");
-  const root = fs.realpathSync(requested);
-  if (fs.realpathSync(output(root, ["rev-parse", "--show-toplevel"])) !== root) throw new Error("Chat execution root must be the repository/worktree root");
+  // JS realpath can preserve case/short-name aliases on Windows and other
+  // case-insensitive filesystems. Bind to the actual directory identity, not
+  // the spelling Git happens to return, and keep snapshot fingerprints stable.
+  const root = fs.realpathSync.native(requested);
+  if (!sameFilesystemPath(output(root, ["rev-parse", "--show-toplevel"]), root)) throw new Error("Chat execution root must be the repository/worktree root");
   const base = commit(root, input.base_commit ?? input.base_ref ?? "HEAD");
   const head = commit(root, "HEAD");
   if (git(root, ["merge-base", "--is-ancestor", base, head], { allowFailure: true }).status !== 0) throw new Error("Declared base is not an ancestor of the chat candidate");
   const actualBranch = output(root, ["branch", "--show-current"]);
   if (input.branch && input.branch !== actualBranch) throw new Error("Chat branch no longer matches its execution root; refresh ownership");
-  return { root, base, head, branch: actualBranch, task_id: input.task_id ?? null, common: fs.realpathSync(output(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"])) };
+  return { root, base, head, branch: actualBranch, task_id: input.task_id ?? null, common: fs.realpathSync.native(output(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"])) };
 }
 function snapshot(info, temp) {
   const index = path.join(temp, crypto.randomUUID());
   const env = { GIT_INDEX_FILE: index };
   git(info.root, ["read-tree", info.head], { env });
   const paths = [...new Set([
+    ...git(info.root, ["diff", "--no-ext-diff", "--name-only", "-z", info.base, info.head, "--"]).stdout.split("\0"),
     ...git(info.root, ["diff", "--no-ext-diff", "--name-only", "-z", info.head, "--"]).stdout.split("\0"),
     ...git(info.root, ["ls-files", "--others", "--exclude-standard", "-z"]).stdout.split("\0")
   ].filter(Boolean))].sort();
   if (paths.length > MAX_FILES) throw new Error(`Candidate exceeds ${MAX_FILES} dirty/untracked files`);
+  const trustFileMode = output(info.root, ["config", "--bool", "--default", "true", "--get", "core.filemode"]) !== "false";
+  const indexModes = new Map();
+  if (!trustFileMode) for (const entry of git(info.root, ["ls-files", "--stage", "-z"]).stdout.split("\0").filter(Boolean)) {
+    const separator = entry.indexOf("\t"), [mode, , stage] = entry.slice(0, separator).split(" ");
+    if (stage === "0") indexModes.set(entry.slice(separator + 1), mode);
+  }
   let bytes = 0; const files = []; const entries = [];
   for (const name of paths) {
     const absolute = filePath(info.root, name);
@@ -82,19 +93,30 @@ function snapshot(info, temp) {
     const stat = fs.statSync(absolute);
     if (!stat.isFile()) throw new Error("Submodules and non-file candidate paths need separate coordination");
     if (stat.size > MAX_FILE_BYTES || (bytes += stat.size) > MAX_TOTAL_BYTES) throw new Error("Candidate content exceeds the bounded analysis budget");
-    files.push(absolute); entries.push({ name, mode: stat.mode & 0o111 ? "100755" : "100644" });
+    const mode = trustFileMode ? stat.mode & 0o111 ? "100755" : "100644" : indexModes.get(name) ?? "100644";
+    files.push({ absolute, name }); entries.push({ name, mode });
   }
-  const blobs = files.length ? output(info.root, ["hash-object", "-w", "--no-filters", "--stdin-paths"], { input: files.join("\n") + "\n" }).split("\n") : [];
-  let blobIndex = 0;
-  if (entries.length) git(info.root, ["update-index", "-z", "--index-info"], { env, input: entries.map(entry => `${entry.mode} ${entry.mode === "0" ? "0".repeat(info.head.length) : blobs[blobIndex++]}\t${entry.name}\0`).join("") });
+  const rawBlobs = files.length ? output(info.root, ["hash-object", "-w", "--no-filters", "--stdin-paths"], { input: files.map(file => file.absolute).join("\n") + "\n" }).split(/\r?\n/) : [];
+  const apply = blobs => {
+    let blobIndex = 0;
+    if (entries.length) git(info.root, ["update-index", "-z", "--index-info"], { env, input: entries.map(entry => `${entry.mode} ${entry.mode === "0" ? "0".repeat(info.head.length) : blobs[blobIndex++]}\t${entry.name}\0`).join("") });
+  };
+  apply(rawBlobs);
   const tree = output(info.root, ["write-tree"], { env });
-  const synthetic = output(info.root, ["commit-tree", tree, "-p", info.head], {
+  // Compare Git's repository representation, including its built-in text/EOL
+  // conversion. safeConfig disables every external filter and merge driver.
+  // Keep the exact raw tree independently, so even Git-clean EOL drift in a
+  // task's committed files invalidates stale analysis without modifying WIP.
+  const comparisonBlobs = files.length ? output(info.root, ["hash-object", "-w", "--stdin-paths"], { input: files.map(file => JSON.stringify(file.name)).join("\n") + "\n" }).split(/\r?\n/) : [];
+  apply(comparisonBlobs);
+  const comparisonTree = output(info.root, ["write-tree"], { env });
+  const synthetic = output(info.root, ["commit-tree", comparisonTree, "-p", info.head], {
     input: "AI Agent Kit immutable chat comparison snapshot\n",
     env: { GIT_AUTHOR_NAME: "AI Agent Kit", GIT_AUTHOR_EMAIL: "snapshot@invalid.local", GIT_COMMITTER_NAME: "AI Agent Kit", GIT_COMMITTER_EMAIL: "snapshot@invalid.local", GIT_AUTHOR_DATE: "2000-01-01T00:00:00Z", GIT_COMMITTER_DATE: "2000-01-01T00:00:00Z" }
   });
   const currentHead = commit(info.root, "HEAD");
   if (currentHead !== info.head) throw new Error("Candidate HEAD changed during analysis; retry with the current source");
-  return { tree, synthetic, head: info.head, base_commit: info.base, execution_root: info.root, branch: info.branch, task_id: info.task_id, fingerprint: digest({ root: info.root, base: info.base, head: info.head, tree, branch: info.branch }) };
+  return { tree, comparison_tree: comparisonTree, synthetic, head: info.head, base_commit: info.base, execution_root: info.root, branch: info.branch, task_id: info.task_id, fingerprint: digest({ root: info.root, base: info.base, head: info.head, tree, comparison_tree: comparisonTree, branch: info.branch }) };
 }
 function readBlobs(root, hashes) {
   const unique = [...new Set(hashes.filter(hash => !/^0+$/.test(hash)))]; const blobs = new Map();
@@ -123,7 +145,7 @@ function symbols(source) {
   return result;
 }
 function changedFiles(info, snap) {
-  const raw = git(info.root, ["diff", "--no-ext-diff", "--no-renames", "--raw", "--no-abbrev", "-z", info.base, snap.tree, "--"]).stdout.split("\0").filter(Boolean);
+  const raw = git(info.root, ["diff", "--no-ext-diff", "--no-renames", "--raw", "--no-abbrev", "-z", info.base, snap.comparison_tree, "--"]).stdout.split("\0").filter(Boolean);
   if (raw.length / 2 > MAX_FILES) throw new Error(`Candidate exceeds ${MAX_FILES} changed files`);
   const rows = [];
   for (let index = 0; index < raw.length; index += 2) {
@@ -132,7 +154,7 @@ function changedFiles(info, snap) {
     const name = raw[index + 1]; filePath(info.root, name); rows.push({ kind, name, beforeHash, afterHash });
   }
   const blobs = readBlobs(info.root, rows.flatMap(row => [row.beforeHash, row.afterHash]));
-  const patches = git(info.root, ["diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--unified=0", info.base, snap.tree, "--"]).stdout.split(/^diff --git .*\n/gm).slice(1);
+  const patches = git(info.root, ["diff", "--no-ext-diff", "--no-textconv", "--no-renames", "--unified=0", info.base, snap.comparison_tree, "--"]).stdout.split(/^diff --git .*\n/gm).slice(1);
   const result = [];
   let bytes = 0;
   for (let index = 0; index < rows.length; index++) {
@@ -180,8 +202,8 @@ export function analyzeChatChanges(options = {}) {
     if (!options.left || !options.right) throw new Error("Change analysis requires two chat candidates");
     const targetHead = commit(target, "HEAD");
     const left = rootInfo(options.left, target), right = rootInfo(options.right, target);
-    if (left.common !== right.common) throw new Error("Candidates must belong to the same Git repository; isolated clones need object exchange first");
-    if (left.root === right.root) throw new Error("Separate candidate worktrees are required to distinguish change ownership");
+    if (!sameFilesystemPath(left.common, right.common)) throw new Error("Candidates must belong to the same Git repository; isolated clones need object exchange first");
+    if (sameFilesystemPath(left.root, right.root)) throw new Error("Separate candidate worktrees are required to distinguish change ownership");
     temp = fs.mkdtempSync(path.join(os.tmpdir(), "aak-chat-analysis-"));
     const leftSnapshot = snapshot(left, temp), rightSnapshot = snapshot(right, temp);
     const leftFiles = changedFiles(left, leftSnapshot), rightFiles = changedFiles(right, rightSnapshot);

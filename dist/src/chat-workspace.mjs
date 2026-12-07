@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { controlEvents, controlMutation } from "./managed-control.mjs";
-import { deliveryDigest, deliveryId } from "./delivery-evidence.mjs";
+import { deliveryDigest, deliveryId, deliveryFile, readDeliveryFile, readDeliveryJson } from "./delivery-evidence.mjs";
 import { sameFilesystemPath } from "./paths.mjs";
 import { loadScaffoldFiles } from "./assets.mjs";
 
@@ -135,6 +136,72 @@ export function copyChatWorkspaceScaffold({ originRoot, executionRoot }) {
   return { scaffold_warnings: copyScaffoldFiles(scaffoldSnapshot(origin.root), execution.root) };
 }
 
+// Only restore checkout EOL conversion during owned isolation setup or preview
+// verification. Registered writable task workspaces never call this on resume.
+// The operator's exact pinned bytes remain authoritative; behavior changes,
+// missing inputs, credentials and local approvals are never copied or repaired.
+export function restorePinnedVerificationEol({ originRoot, executionRoot }) {
+  const origin = repository(originRoot), execution = repository(executionRoot);
+  if (sameFilesystemPath(origin.root, execution.root) || !sameFilesystemPath(origin.common, execution.common)) throw new Error("Protected-input EOL restoration requires a separate worktree of the same repository.");
+  const pinned = controlEvents(origin.root, "verification.policy").at(-1);
+  if (!pinned) return { status: "NOT_PINNED", restored_paths: [] };
+  if (deliveryDigest(readDeliveryJson(origin.root, pinned.source)) !== deliveryDigest(pinned.policy)) throw new Error("Protected verification policy source differs from its trusted pin.");
+  const entries = Object.entries(pinned.protected_sources ?? {});
+  if (entries.length > 10000) throw new Error("Protected verification EOL inputs exceed the file budget.");
+  const repairs = []; let bytes = 0;
+  const text = value => !value.includes(0) && Buffer.from(value.toString("utf8")).equals(value);
+  const normalize = value => value.toString("utf8").replaceAll("\r\n", "\n");
+  for (const [relative, expected] of entries) {
+    if (expected == null) continue;
+    if (!/^[a-f0-9]{64}$/.test(expected)) throw new Error("Protected verification input has no trusted source hash.");
+    if (relative.split("/").some(part => SKIP_PARTS.has(part) || part === ".env" || part.startsWith(".env.")) || /(?:^|\/)auth\.json$/i.test(relative)) continue;
+    const destination = readDeliveryFile(execution.root, relative, 16 * 1024 * 1024);
+    if (destination.sha256 === expected) continue;
+    const source = readDeliveryFile(origin.root, relative, 16 * 1024 * 1024);
+    if (source.sha256 !== expected) throw new Error(`Protected verification source changed: ${relative}`);
+    if (!text(source.bytes) || !text(destination.bytes) || normalize(source.bytes) !== normalize(destination.bytes)) throw new Error(`Protected verification destination behavior differs from its trusted source: ${relative}`);
+    bytes += source.bytes.length;
+    if (bytes > 64 * 1024 * 1024) throw new Error("Protected verification EOL repairs exceed the byte budget.");
+    repairs.push({ relative, bytes: source.bytes, before: destination.sha256 });
+  }
+  for (const repair of repairs) {
+    const file = deliveryFile(execution.root, repair.relative);
+    const directory = path.join(execution.root, ".ai-agent-kit", "eol-restore");
+    noSymlinksWithin(execution.root, directory);
+    fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
+    noSymlinksWithin(execution.root, directory);
+    const temporary = path.join(directory, `${crypto.randomUUID()}.tmp`);
+    const current = () => {
+      const fd = fs.openSync(deliveryFile(execution.root, repair.relative), fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
+      try {
+        const stat = fs.fstatSync(fd), named = fs.lstatSync(file);
+        if (!stat.isFile() || stat.nlink !== 1 || named.isSymbolicLink() || named.dev !== stat.dev || named.ino !== stat.ino || stat.size > 16 * 1024 * 1024 || crypto.createHash("sha256").update(fs.readFileSync(fd)).digest("hex") !== repair.before) throw new Error("Protected verification destination changed during EOL restoration.");
+        return stat;
+      } finally { fs.closeSync(fd); }
+    };
+    const original = current();
+    try {
+      fs.writeFileSync(temporary, repair.bytes, { flag: "wx", mode: 0o600 });
+      const fd = fs.openSync(temporary, fs.constants.O_RDWR | (fs.constants.O_NOFOLLOW ?? 0));
+      try {
+        const stat = fs.fstatSync(fd), named = fs.lstatSync(temporary);
+        if (!stat.isFile() || stat.nlink !== 1 || named.isSymbolicLink() || named.dev !== stat.dev || named.ino !== stat.ino || stat.size !== repair.bytes.length || !fs.readFileSync(fd).equals(repair.bytes)) throw new Error("Protected verification EOL temporary changed before replacement.");
+        fs.fchmodSync(fd, original.mode & 0o777); fs.fsyncSync(fd);
+      } finally { fs.closeSync(fd); }
+      for (let attempt = 0; ; attempt++) {
+        const observed = current();
+        if (observed.dev !== original.dev || observed.ino !== original.ino || observed.mode !== original.mode) throw new Error("Protected verification destination identity changed during EOL restoration.");
+        try { fs.renameSync(temporary, file); break; }
+        catch (error) {
+          if (process.platform !== "win32" || !["EPERM", "EACCES", "EBUSY"].includes(error.code) || attempt >= 20) throw error;
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+        }
+      }
+    } finally { try { fs.unlinkSync(temporary); } catch (error) { if (error.code !== "ENOENT") throw error; } }
+  }
+  return { status: "RESTORED", restored_paths: repairs.map(repair => repair.relative) };
+}
+
 function validateWorkspace(target, workspace) {
   if (!workspace || workspace.schema_version !== 1 || !/^[a-f0-9]{64}$/.test(workspace.session_key ?? "") || !/^[a-f0-9]{40,64}$/.test(workspace.base_commit ?? "")) throw new Error("Invalid chat workspace binding.");
   deliveryId(workspace.task_id);
@@ -229,6 +296,7 @@ export function prepareChatWorkspace({ target, id, sessionKey }) {
     }
     validateWorkspace(source.root, workspace);
     const warnings = copyScaffoldFiles(files, executionRoot);
+    restorePinnedVerificationEol({ originRoot: source.root, executionRoot });
     workspace = { ...workspace, dirty_origin: Boolean(git(source.root, ["status", "--porcelain=v1", "--untracked-files=all"])), scaffold_warnings: warnings, created_at: new Date().toISOString() };
     append("chat.workspace", { task_id: id, session_key: sessionKey, workspace });
     return workspace;

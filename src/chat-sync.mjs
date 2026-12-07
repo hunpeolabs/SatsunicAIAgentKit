@@ -2,8 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { sameFilesystemPath } from "./paths.mjs";
 import { analyzeChatChanges } from "./chat-change-analysis.mjs";
-import { copyChatWorkspaceScaffold, relocateChatTask, validateChatWorkspace } from "./chat-workspace.mjs";
+import { copyChatWorkspaceScaffold, restorePinnedVerificationEol, relocateChatTask, validateChatWorkspace } from "./chat-workspace.mjs";
 import { controlMutation } from "./managed-control.mjs";
 import { deliveryCandidate, deliveryDigest, deliveryId, readDeliveryJson, writeDeliveryJson } from "./delivery-evidence.mjs";
 import { runVerification, verificationDecision } from "./verification.mjs";
@@ -53,9 +54,9 @@ function readOwnedMarker(file) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 function createPreview(target, analysis, requirementHashes) {
-  const root = fs.realpathSync(path.resolve(target));
-  const common = fs.realpathSync(git(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"]));
-  if (common !== analysis.evidence.common_git_dir) throw new Error("Chat sync target belongs to another repository.");
+  const root = fs.realpathSync.native(path.resolve(target));
+  const common = fs.realpathSync.native(git(root, ["rev-parse", "--path-format=absolute", "--git-common-dir"]));
+  if (!sameFilesystemPath(common, analysis.evidence.common_git_dir)) throw new Error("Chat sync target belongs to another repository.");
   const fingerprint = deliveryDigest({ candidate_fingerprint: analysis.evidence.candidate_fingerprint, requirements: requirementHashes });
   if (!/^[a-f0-9]{64}$/.test(fingerprint ?? "") || !/^[a-f0-9]{40,64}$/.test(analysis.merge.tree ?? "")) throw new Error("Chat sync has no immutable combined candidate.");
   const previewRoot = path.join(root, ".ai-agent-kit", "chat-sync", fingerprint);
@@ -83,7 +84,8 @@ function createPreview(target, analysis, requirementHashes) {
       fs.mkdirSync(path.dirname(previewRoot), { recursive: true, mode: 0o700 });
       git(root, ["worktree", "add", "--detach", previewRoot, marker.head]);
     }
-    if (fs.realpathSync(previewRoot) !== previewRoot || fs.realpathSync(git(previewRoot, ["rev-parse", "--show-toplevel"])) !== previewRoot || fs.realpathSync(git(previewRoot, ["rev-parse", "--path-format=absolute", "--git-common-dir"])) !== common || git(previewRoot, ["rev-parse", "HEAD"]) !== marker.head || git(previewRoot, ["branch", "--show-current"])) throw new Error("Chat sync preview identity or detached candidate changed; preserve it and retry with a fresh source snapshot.");
+    safePath(root, previewRoot);
+    if (!sameFilesystemPath(git(previewRoot, ["rev-parse", "--show-toplevel"]), previewRoot) || !sameFilesystemPath(git(previewRoot, ["rev-parse", "--path-format=absolute", "--git-common-dir"]), common) || git(previewRoot, ["rev-parse", "HEAD"]) !== marker.head || git(previewRoot, ["branch", "--show-current"])) throw new Error("Chat sync preview identity or detached candidate changed; preserve it and retry with a fresh source snapshot.");
     const observed = events.find(event => event.type === "chat.sync.preview" && event.fingerprint === fingerprint && event.origin_root === root);
     if (!observed) append("chat.sync.preview", { ...ownership, head: marker.head });
     return { root: previewRoot, head: marker.head, fingerprint, lock: `${markerFile}.lock` };
@@ -96,7 +98,7 @@ function requirements(task) {
 }
 export function chatSyncRequirementFingerprint(workspace) { return requirements(sourceTask(workspace)); }
 export function canonicalChatSyncTarget(options = {}) {
-  const target = fs.realpathSync(path.resolve(options.target ?? process.cwd()));
+  const target = fs.realpathSync.native(path.resolve(options.target ?? process.cwd()));
   const candidates = options.workspaces ?? [options.left, options.right];
   const owned = [];
   for (const workspace of candidates.filter(candidate => candidate?.origin_root != null)) {
@@ -104,9 +106,9 @@ export function canonicalChatSyncTarget(options = {}) {
     owned.push(validateChatWorkspace({ target, workspace }));
   }
   if (!owned.length) return target; // Plain analysis candidates retain their explicit target.
-  const origins = new Set(owned.map(workspace => workspace.origin_root));
+  const origins = new Set(owned.map(workspace => fs.realpathSync.native(workspace.origin_root)));
   if (origins.size !== 1) throw new Error("Combined verification requires task workspaces with the same recorded origin.");
-  return owned[0].origin_root;
+  return fs.realpathSync.native(owned[0].origin_root);
 }
 function combinedTask(left, right, preview, leftTask, rightTask) {
   const task = relocateChatTask({ task: rightTask, originRoot: right.execution_root, executionRoot: preview.root });
@@ -173,6 +175,7 @@ export function syncChatChanges(options = {}) {
     // too. Scope overrides to this synchronous invocation and restore the host.
     restoreGitEnvironment = previewGitEnvironment(preview.root);
     copyChatWorkspaceScaffold({ originRoot: options.right.execution_root, executionRoot: preview.root });
+    restorePinnedVerificationEol({ originRoot: target, executionRoot: preview.root });
     const task = combinedTask(options.left, options.right, preview, leftTask, rightTask);
     const relativeTask = `.ai-agent-kit/runtime/tasks/${task.id}.json`;
     const taskFile = path.join(preview.root, relativeTask);

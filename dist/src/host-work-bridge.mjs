@@ -4,6 +4,7 @@ import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { persistChatCoordinationReport } from "./chat-coordination-report.mjs";
+import { sameFilesystemPath } from "./paths.mjs";
 
 // This bridge handles bounded local task intake and coordination. It cannot launch coding/model workers, pin policy,
 // approve edits, sign reviews, or grant a native tool permission.
@@ -30,8 +31,8 @@ export function parseHostWorkInvocation({ event, originRoot, executionRoot }) {
   if (cd) { root = path.resolve(root, cd[1] ?? cd[2] ?? cd[3]); command = cd[4]; }
   const argv = parseHostWorkCommand(command);
   if (!argv) return null;
-  root = fs.realpathSync(root);
-  if (![originRoot, executionRoot].filter(Boolean).map(value => fs.realpathSync(value)).includes(root)) throw new Error("Internal chat command must run in its origin or owned task workspace.");
+  root = fs.realpathSync.native(root);
+  if (![originRoot, executionRoot].filter(Boolean).some(value => sameFilesystemPath(value, root))) throw new Error("Internal chat command must run in its origin or owned task workspace.");
   return { argv, root };
 }
 function validArgs(argv) {
@@ -54,7 +55,7 @@ function validArgs(argv) {
   return id >= 0 && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(argv[id + 1]);
 }
 function receiptLocation(root, sessionId, create = false) {
-  root = fs.realpathSync(root);
+  root = fs.realpathSync.native(root);
   if (!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(sessionId ?? "")) throw new Error("Invalid host work session");
   const git = spawnSync("git", ["rev-parse", "--git-common-dir"], { cwd: root, encoding: "utf8", timeout: 5000 });
   if (git.status !== 0) throw new Error("Host work requires a Git repository");
@@ -104,24 +105,40 @@ export function saveHostWorkResult(root, sessionId, argv, result) {
   fs.writeFileSync(temporary, content, { flag: "wx", mode: 0o600 });
   fs.renameSync(temporary, location.file);
 }
-export function readHostWorkResult(root, sessionId, argv, now = Date.now()) {
+export function readHostWorkResult(root, sessionId, argv, now) {
   if (!sessionId || !validArgs(argv)) return null;
+  if (now !== undefined && (!Number.isSafeInteger(now) || now < 0)) throw new Error("Invalid host work observation time");
   const location = receiptLocation(root, sessionId);
-  let fd;
-  try {
-    const before = fs.lstatSync(location.file);
-    if (!before.isFile() || before.isSymbolicLink() || before.nlink !== 1) throw new Error("Unsafe host work result");
-    fd = fs.openSync(location.file, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
-    const stat = fs.fstatSync(fd);
-    const after = fs.lstatSync(location.file);
-    if (!stat.isFile() || stat.nlink !== 1 || stat.size > 65536 || after.isSymbolicLink()
-      || stat.dev !== before.dev || stat.ino !== before.ino || stat.dev !== after.dev || stat.ino !== after.ino) throw new Error("Unsafe host work result");
-    const receipt = JSON.parse(fs.readFileSync(fd, "utf8"));
-    if (receipt.root !== location.root || receipt.sessionId !== sessionId || JSON.stringify(receipt.argv) !== JSON.stringify(argv) || now < receipt.issued_at || now - receipt.issued_at > 30000) return null;
-    if (![0, 1].includes(receipt.code) || !Array.isArray(receipt.lines) || !receipt.lines.every(line => typeof line === "string")) throw new Error("Invalid host work result");
-    return receipt;
-  } catch (error) { if (error.code === "ENOENT") return null; throw error; }
-  finally { if (fd !== undefined) fs.closeSync(fd); }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let fd;
+    try {
+      const before = fs.lstatSync(location.file);
+      if (!before.isFile() || before.isSymbolicLink() || before.nlink !== 1 || before.size > 65536) throw new Error("Unsafe host work result");
+      fd = fs.openSync(location.file, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
+      const stat = fs.fstatSync(fd), after = fs.lstatSync(location.file);
+      if (!stat.isFile() || stat.size > 65536 || !after.isFile() || after.isSymbolicLink() || after.nlink !== 1 || after.size > 65536) throw new Error("Unsafe host work result");
+      const matchesBefore = stat.dev === before.dev && stat.ino === before.ino;
+      const matchesAfter = stat.dev === after.dev && stat.ino === after.ino;
+      // Atomic writers can unlink the old regular file after it is opened.
+      // Only that exact old inode may have zero links while we retry a fresh
+      // safe named file. Hardlinks and unsafe path types never receive retries.
+      const replacedOldDescriptor = stat.nlink === 0 && matchesBefore && (before.dev !== after.dev || before.ino !== after.ino);
+      if (stat.nlink !== 1 && !replacedOldDescriptor) throw new Error("Unsafe host work result");
+      if (!matchesBefore || !matchesAfter) {
+        if (attempt < 2) continue;
+        throw new Error("Host work result changed during atomic replacement; retry the existing receipt");
+      }
+      const receipt = JSON.parse(fs.readFileSync(fd, "utf8"));
+      if (!receipt || typeof receipt !== "object" || Array.isArray(receipt) || !Number.isSafeInteger(receipt.issued_at) || receipt.issued_at < 0 || ![0, 1].includes(receipt.code) || !Array.isArray(receipt.lines) || !receipt.lines.every(line => typeof line === "string")) throw new Error("Invalid host work result");
+      // Observe time after reading: another hook may have issued this receipt
+      // while Git resolved its location, after the reader entered this call.
+      const observedAt = now ?? Date.now();
+      if (!Number.isSafeInteger(observedAt) || observedAt < 0) throw new Error("Invalid host work observation time");
+      if (receipt.root !== location.root || receipt.sessionId !== sessionId || JSON.stringify(receipt.argv) !== JSON.stringify(argv) || observedAt < receipt.issued_at || observedAt - receipt.issued_at > 30000) return null;
+      return receipt;
+    } catch (error) { if (error.code === "ENOENT") return null; throw error; }
+    finally { if (fd !== undefined) fs.closeSync(fd); }
+  }
 }
 
 const JOB_RESULT_LIMIT = 2 * 1024 * 1024;
@@ -232,8 +249,9 @@ function pruneJobGenerations(location, currentNonce) {
 export async function runHostWorkJob({ root, adapter, sessionId, argv }) {
   const { inspectChatSession } = await import("./chat-session.mjs");
   const { controlMutation } = await import("./managed-control.mjs");
+  root = fs.realpathSync.native(root);
   const session = inspectChatSession({ target: root, adapter, sessionId });
-  if (!session?.task_id || session.status === "INTERRUPTED" || ![session.root, session.execution_root].filter(Boolean).includes(fs.realpathSync(root))) throw new Error("Background coordination requires this host's registered, resumed task workspace");
+  if (!session?.task_id || session.status === "INTERRUPTED" || ![session.root, session.execution_root].filter(Boolean).some(value => sameFilesystemPath(value, root))) throw new Error("Background coordination requires this host's registered, resumed task workspace");
   const location = jobLocation({ root, adapter, sessionId, argv }, true);
   let timeoutMs = JOB_TIMEOUT_MS;
   try {
@@ -316,7 +334,7 @@ export async function executeHostWorkJob(requestFile, nonce, execute = false) {
     });
     const { inspectChatSession } = await import("./chat-session.mjs");
     const session = inspectChatSession({ target: request.identity.root, adapter: request.identity.adapter, sessionId: request.identity.sessionId });
-    if (!session || ![session.root, session.execution_root].includes(request.identity.root)) throw new Error("Host coordination session changed before execution");
+    if (!session || ![session.root, session.execution_root].filter(Boolean).some(value => sameFilesystemPath(value, request.identity.root))) throw new Error("Host coordination session changed before execution");
     process.chdir(request.identity.root);
     process.env.AAK_HOST_ADAPTER = request.identity.adapter; process.env.AAK_HOST_SESSION_ID = request.identity.sessionId; process.env.AAK_HOST_WORK_BRIDGE = "1";
     delete process.env.AAK_SUPERVISOR_TOKEN;

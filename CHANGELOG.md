@@ -9,7 +9,8 @@ All notable changes to this project will be documented in this file.
 - Fix filesystem aliases, CRLF comparison, executable modes and exact pinned verification inputs across isolated chat worktrees; preserve existing session identities.
 - Read concurrent hook receipts safely across publication and atomic replacement, with bounded Windows sharing retries and preserved failure diagnostics.
 - Preserve Git-clean pinned inputs after CRLF checkout and retain workflows bound through filesystem aliases, without staging user changes or rewriting project configuration.
-- Split this repository's complete CI test obligation into four required partitions with bounded concurrency and the existing command/deadline limits; require all four receipts for harness evidence.
+- Split this repository's complete CI test obligation into four required partitions with two workers and the existing 600-second command limits; require all four receipts for harness evidence.
+- Bound canonical CI execution at 40 minutes inside aligned 45-minute job/handoff wrappers; preserve required checks, generic model policies and separate reference limits.
 - Add optional `--mendix-migrate` for agent-led rebuilds into independently chosen frontend, backend and database stacks.
 - Retain source evidence, scoped requirements, architecture decisions and feature checkpoints across interruptions.
 - Add cited semantic graphs, entrypoint traces, conservative exclusions and residual-unknown gates; require executed behavior coverage for every retained obligation/case.

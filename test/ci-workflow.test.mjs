@@ -8,6 +8,7 @@ import { verificationPlan, assertJobResults, changedFiles } from "../scripts/ci/
 import { releaseIntent, compareStableVersions, assertVersionUnpublished } from "../scripts/ci/release-intent.mjs";
 import { assertWorkflowContract } from "../scripts/ci/workflow-contract.mjs";
 import { runSmokeCommand, SMOKE_COMMAND_TIMEOUT_MS, NPM_UPDATE_SUITE_TIMEOUT_MS } from "../scripts/harness/smoke-command.mjs";
+import { CI_VERIFICATION_TIMEOUT_MS, CI_HANDOFF_WRAPPER_TIMEOUT_MS, assertCiVerificationBudget } from "../scripts/ci/verification-budget.mjs";
 
 const source = path.resolve(import.meta.dirname, "..");
 function temporary(t) {
@@ -119,6 +120,26 @@ test("workflow contract rejects duplicate triggers, weakened gates and artifact 
     assert.ok(original.includes(before), before); fs.writeFileSync(file, original.replace(before, after));
     assert.throws(() => assertWorkflowContract(root), `${name}: ${before}`); fs.writeFileSync(file, original);
   }
+});
+
+test("CI aggregate budget stays bounded inside its exact validate job and handoff wrapper", t => {
+  const root = temporary(t); fs.cpSync(path.join(source, ".github/workflows"), path.join(root, ".github/workflows"), { recursive: true });
+  const file = path.join(root, ".github/workflows/verify.yml"), original = fs.readFileSync(file, "utf8");
+  const validate = original.split("\n  validate:\n")[1].split("\n  platform:\n")[0];
+  assert.doesNotThrow(() => assertWorkflowContract(root));
+  assert.deepEqual(assertCiVerificationBudget(), { aggregate_timeout_ms: 2400000, outer_timeout_ms: 2700000 });
+  for (const timeout of [null, 30, 40, 60]) {
+    const changed = validate.replace(/^    timeout-minutes: [0-9]+/m, timeout == null ? "" : `    timeout-minutes: ${timeout}`);
+    fs.writeFileSync(file, original.replace(validate, changed));
+    assert.throws(() => assertWorkflowContract(root), `validate timeout ${timeout} cannot borrow another job's timeout`);
+  }
+  for (const outerTimeoutMs of [0, CI_VERIFICATION_TIMEOUT_MS - 1, CI_VERIFICATION_TIMEOUT_MS, Infinity]) assert.throws(() => assertCiVerificationBudget({ outerTimeoutMs }), /budget|outlive/);
+  const driver = fs.readFileSync(path.join(source, "scripts/ci-verification.mjs"), "utf8"), harness = fs.readFileSync(path.join(source, "scripts/harness-matrix.mjs"), "utf8");
+  assert.match(driver, /deadline: Date\.now\(\) \+ CI_VERIFICATION_TIMEOUT_MS/);
+  assert.match(driver, /verification_budget: assertCiVerificationBudget\(\)/);
+  assert.match(harness, /"handoff", \{\}, CI_HANDOFF_WRAPPER_TIMEOUT_MS\)/);
+  assert.match(harness, /timeout = 30 \* 60 \* 1000/);
+  assert.ok(CI_HANDOFF_WRAPPER_TIMEOUT_MS > CI_VERIFICATION_TIMEOUT_MS);
 });
 
 test("packed-smoke module import accepts paths with spaces and URL metacharacters", t => {

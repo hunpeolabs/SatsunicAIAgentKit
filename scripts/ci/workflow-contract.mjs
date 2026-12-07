@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { CI_VERIFICATION_TIMEOUT_MS, CI_HANDOFF_WRAPPER_TIMEOUT_MS, assertCiVerificationBudget } from "./verification-budget.mjs";
 
 // Deliberately narrow, auditable workflow contract. actionlint separately checks
 // YAML and Actions expression semantics; this guards our repository's invariants.
@@ -33,6 +34,10 @@ export function assertWorkflowContract(root) {
   assert.match(verify, /EXPECTED_JOBS: \$\{\{ needs.plan.outputs.expected \}\}/);
   assert.match(verify, /node scripts\/ci\/plan.mjs gate/);
   assert.match(verify, /node scripts\/ci-verification.mjs/);
+  const validateJob = verify.match(/(?:^|\n)  validate:\n([\s\S]*?)(?=\n  [a-z][a-z0-9-]*:\n|$)/)?.[1] ?? "";
+  const validateTimeout = Number(validateJob.match(/^    timeout-minutes: ([0-9]+)\s*$/m)?.[1]) * 60 * 1000;
+  assertCiVerificationBudget({ aggregateTimeoutMs: CI_VERIFICATION_TIMEOUT_MS, outerTimeoutMs: validateTimeout });
+  assert.equal(validateTimeout, CI_HANDOFF_WRAPPER_TIMEOUT_MS, "The validate job must retain the canonical outer verification budget.");
   assert.match(verify, /Baseline verification script changed/);
   assert.match(verify, /node scripts\/freeze-release-candidate.mjs/);
   assert.match(verify, /assertFrozenArchive/);

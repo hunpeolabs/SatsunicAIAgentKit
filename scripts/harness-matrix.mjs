@@ -5,6 +5,7 @@ import { loadHarnessMatrix, validateHarnessMatrix, harnessCheckEvidence } from "
 import { deliveryCandidate, deliveryDigest, writeDeliveryJson } from "../src/delivery-evidence.mjs";
 import { verificationDecision } from "../src/verification.mjs";
 import { releaseReadiness } from "./release-readiness.mjs";
+import { CI_HANDOFF_WRAPPER_TIMEOUT_MS } from "./ci/verification-budget.mjs";
 
 const root = process.cwd(), args = process.argv.slice(2);
 if (args.some(arg => !["--inventory", "--run", "--references"].includes(arg)) || args.includes("--references") && !args.includes("--run")) throw new Error("Usage: node scripts/harness-matrix.mjs [--inventory | --run [--references]]");
@@ -29,7 +30,7 @@ if (args.includes("--inventory")) {
     return { status: result.status === 0 && !result.error ? "PASSED" : result.error?.code === "ENOENT" ? "UNAVAILABLE" : "FAILED", exit_code: result.status, signal: result.signal, error: result.error?.message ?? null, log: logPath };
   };
   if (args.includes("--run")) {
-    commandStatus = execute(process.execPath, ["scripts/ci-verification.mjs", "--tier", "handoff"], "handoff");
+    commandStatus = execute(process.execPath, ["scripts/ci-verification.mjs", "--tier", "handoff"], "handoff", {}, CI_HANDOFF_WRAPPER_TIMEOUT_MS);
     const decision = verificationDecision({ target: root, id: "CI-VERIFICATION", checksOnly: true });
     for (const row of rows.filter(row => row.level === "LOCAL_BEHAVIOR" || row.id === "reference-node")) {
       const check = harnessCheckEvidence(decision, row.check_id);

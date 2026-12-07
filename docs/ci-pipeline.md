@@ -74,8 +74,18 @@ that setting from the runner's available CPU count. This bounds scheduling
 without changing discovery or assertion requirements. CI logs Node/libuv
 versions, available parallelism, logical CPU count and the exact pinned test
 commands so later timing failures can be assessed against the actual runner.
-The complete verification run retains its existing 25-minute deadline; extra
-partitions do not extend the total execution budget.
+The complete canonical handoff has a bounded 40-minute execution budget. The
+Linux validation job and the harness handoff wrapper each allow 45 minutes,
+leaving five minutes around execution for setup and reporting. Reference wrappers
+retain their separate 30-minute limit. The aggregate budget is logged with the
+runner capacity and guarded against an outer timeout that would truncate it.
+This measured headroom addresses a real run where three passing partitions
+consumed 1,301 seconds and the former 25-minute deadline cut the fourth short.
+Individual 600-second caps, the two-worker limit and every required check remain
+unchanged. Forty minutes is still less than the sum of all individual maxima:
+an exhausted run remains blocked with incomplete checks, without retries or an
+automatic extension. These limits belong to the kit's CI/harness scripts; the
+generic verification engine and model runner policy are unchanged.
 
 The same repository policy governs local handoff checks. Its partition exception
 is confined to this kit's canonical CI assertion; automatic pipeline detection

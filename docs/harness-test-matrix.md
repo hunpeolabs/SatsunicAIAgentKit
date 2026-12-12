@@ -14,6 +14,11 @@ and remove the temporary file. The concurrent product-contract test also checks
 that the task, flow and contract mirror agree after competing writes. These
 injected cases complement the native Windows CI jobs; they do not replace them.
 
+The Mendix bootstrap test identifies the runtime directory by filesystem
+identity so that temporary path aliases still trigger the simulated `EPERM`.
+It checks that the report records every rename attempt (11 on Windows, one
+elsewhere) and that rollback preserves the project and existing installation.
+
 | Group | Execution | What it establishes | What remains separate |
 | --- | --- | --- | --- |
 | Setup and lifecycle | Bootstrap/lifecycle suites, packed smoke | Readiness, idempotency, rollback, user-content preservation | Actual historical archive upgrades |

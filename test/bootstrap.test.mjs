@@ -20,6 +20,7 @@ import {
 import { parseContractManifest } from "../src/contract.mjs";
 import { detectProfile } from "../src/detect.mjs";
 import { verifyOwnership } from "../src/ownership.mjs";
+import { sameFilesystemPath } from "../src/paths.mjs";
 import { inspectPostinstall, runPostinstall } from "../src/postinstall.mjs";
 import { assertAllowedCommand } from "../src/runner.mjs";
 import { installMissingTools, TOOL_SPECS } from "../src/tools.mjs";
@@ -1006,15 +1007,19 @@ test("Mendix download failures retain structured cause and preserve the existing
 });
 
 test("Mendix runtime rename failures report filesystem cause without inventing merge conflicts", async t => {
-  const root = fs.realpathSync(makeRepo("mendix-rename-report")), transactionId = "20261207T000002Z-rename";
+  const root = makeRepo("mendix-rename-report"), transactionId = "20261207T000002Z-rename";
   t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   fs.writeFileSync(path.join(root, "App.mpr"), "original model");
   await runBootstrap(root, { options: { agents: "codex" } });
   const paths = ["App.mpr", "AGENTS.md", ".codex/config.toml", ".ai-agent-kit/installation.json"], before = snapshotFiles(root, paths), logs = [];
+  // Git may expand a short Windows temp path or resolve a symlink in the fixture root.
+  const runtimes = path.join(root, ".ai-agent-kit/mendix/runtimes");
   const rename = fs.renameSync;
+  let attempts = 0;
   t.mock.method(fs, "renameSync", (from, to) => {
-    if (path.basename(from).startsWith(".stage-") && path.dirname(from) === path.join(root, ".ai-agent-kit/mendix/runtimes")) throw Object.assign(new Error("EPERM: operation not permitted, rename"), { code: "EPERM", syscall: "rename", path: from, dest: to });
-    return rename(from, to);
+    if (!path.basename(from).startsWith(".stage-") || !sameFilesystemPath(path.dirname(from), runtimes)) return rename(from, to);
+    attempts++;
+    throw Object.assign(new Error("EPERM: operation not permitted, rename"), { code: "EPERM", syscall: "rename", path: from, dest: to });
   });
   await assert.rejects(bootstrap({ target: root, agents: "codex", mendix: true, nonInteractive: true, yes: true }, {
     runner: createMockRunner(), transactionId, io: { log: value => logs.push(value) }, mendix: {
@@ -1023,8 +1028,10 @@ test("Mendix runtime rename failures report filesystem cause without inventing m
       execute: async (_file, args) => ({ code: 0, stderr: "", stdout: args.includes("STATUS") ? "Mendix Version: 9.24.30.51827\nMPR Format: v1\n" : "[]" })
     }
   }), /runtime activation failed/);
+  assert.equal(attempts, process.platform === "win32" ? 11 : 1);
   assert.deepEqual(snapshotFiles(root, paths), before);
   const report = JSON.parse(fs.readFileSync(path.join(root, ".ai-agent-kit/transactions", transactionId, "report.json")));
+  assert.equal(report.failure.details.attempts, attempts);
   assert.equal(report.failure.code, "MENDIX_RUNTIME_ACTIVATION_FAILED"); assert.equal(report.failure.cause.code, "EPERM"); assert.equal(report.failure.cause.syscall, "rename");
   assert.equal(report.failure.details.operation, "runtime-activation"); assert.match(report.failure.details.dest, /runtimes/);
   assert.deepEqual(report.conflicts, []); assert.doesNotMatch(logs.join("\n"), /resolve the saved conflict evidence/);

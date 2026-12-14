@@ -1,0 +1,15 @@
+browser.nav PASSED 
+browser.feedback PASSED 
+browser.member-form PASSED 
+members.cancel PASSED 
+browser.phone-form PASSED 
+phones.cancel PASSED 
+browser.movie-form FAILED Stored movie appears on wrong calendar day
+browser.rental-form FAILED Rental due date moved to prior day
+browser.fee-form PASSED 
+browser.config-form PASSED 
+configuration.cancel PASSED 
+browser.integration-recovery PASSED 
+authorization.xss PASSED 
+authorization.provider-secret PASSED 
+SUMMARY 14 passed 12 failed 2

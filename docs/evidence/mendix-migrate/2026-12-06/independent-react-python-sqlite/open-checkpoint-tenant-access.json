@@ -1,0 +1,11 @@
+{
+  "feature": "tenant-access",
+  "status": "IMPLEMENTED",
+  "files": [
+    "server.py",
+    "src/main.jsx",
+    "tests/check.py",
+    "tests/browser.mjs"
+  ],
+  "next": "Run all current-byte acceptance categories; retain missing source UI parity qualification."
+}

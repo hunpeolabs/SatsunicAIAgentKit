@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-06T05:18:18.355Z",
+  "checks": [
+    {
+      "name": "home dashboard loads PostgreSQL counts",
+      "status": "PASSED"
+    }
+  ],
+  "errors": []
+}

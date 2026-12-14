@@ -1,0 +1,17 @@
+{
+  "retained_after_restart": true,
+  "state": {
+    "summary": {
+      "members": 2,
+      "phones": 2,
+      "movies": 1,
+      "rentals": 1,
+      "fees": 3
+    },
+    "configuration": {
+      "id": 1,
+      "member_minimum_age": 10
+    }
+  },
+  "checked_utc": "2026-12-06T05:28:48.439504+00:00"
+}

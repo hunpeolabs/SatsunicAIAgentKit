@@ -1,0 +1,28 @@
+{
+  "frozenAt": "2026-12-06T04:36:41.444113+00:00",
+  "scope": "V5 source-derived functionality plus readable keyboard-scrollable mobile tables and local app icon; BUG001-010 repaired",
+  "files": {
+    "next.config.mjs": "89570ea1164a18960790f87823533b65f8190584b22b314619f7be963efe64ad",
+    "THIRD_PARTY_NOTICES.md": "4990e691ae3ed3718cf79ddf28a83f9032773fd9d269b73dfead7292fd968633",
+    "README.md": "195dfa7587a3cfdb662efe6142dc834fddf272b6bcac2344ff218267ada9eefe",
+    ".gitignore": "5c11269679970e4a39e01fac0533b91250df5847c0f8ba079842e0743b35e828",
+    "package-lock.json": "e902325f2d47f0dd1639ebfa783622d3ea29fde52ad2942fe929d177188b693a",
+    "package.json": "7338e31c0835fdc7b9f4a387682d8e69c299a840a151fc215b2bb1243bd34d53",
+    "app/layout.js": "db1470c623a65b7830b74ab6f817ebef1858637d05f2c69bbf70e3fa79e7b0e0",
+    "app/page.js": "c8acb69881dd908f2b07eadc02705b6954d87bf2d4cb9ac5cab72538e1451269",
+    "app/icon.svg": "af39f08153028db450c6cc5cf73cf0978a4f9ea2e0a8862c8bdb1769331add02",
+    "app/style.css": "5e099a98ea7ee602cbf2bfa3e3f5a0dc685ba204a57ad2b4f34f25962f8b13d2",
+    "tests/browser-service.py": "8566c887d7a9df7169b95b2ec85eda4f3805ae041b262f18765e295d1e89d98f",
+    "tests/browser.mjs": "3888a10de9b64a5f1b30451e38de720af75d71e9a2698e3bcfa37b5f26ad203e",
+    "tests/restricted_backend.py": "2e3e73e9bea2273c3ecc03aadb14d23a7380ecdd0f10b8e3b44796d90cf0c651",
+    "tests/probe.py": "a523fe5a3d173de77fe7bdde081e5348401fd391eb798615da78f589fdaae9d0",
+    "backend/requirements.txt": "16a3d510fe826688e695f7105c2d127e293fcecdf367396ff1f67e4a829f13c3",
+    "backend/source_constants.json": "cdcbac687e8947f8bc0c15db300c6f429be0778818657d7a70c8f87ec5d79f7c",
+    "backend/app.py": "7dcecd4eb92e6b26b22d28fbd38e00f8574a3c9fa9ddbfef1f230c150779ed02",
+    "app/api/[...path]/route.js": "c6dfd7befad3bdba1a371be85e850a8995360311d3c22115bde339452798ff5c"
+  },
+  "aggregateSha256": "aed3bd021eeff924e16add49fab0d76ebec4a7fe56881293ae08ded50ba8447a",
+  "sourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "elapsedSeconds": 4355.67,
+  "elapsedQualification": "Total wall clock including independent parent assessment waits and later mobile follow-up; not active coding time"
+}

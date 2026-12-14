@@ -1,0 +1,187 @@
+{
+  "member-required-feedback": [
+    {
+      "id": "capability.members",
+      "case": "member-required-feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.VideoRentals.VAL_String_IsNotEmpty",
+      "case": "member-required-feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.VideoRentals.Member",
+      "case": "member-required-feedback",
+      "status": "PASSED"
+    }
+  ],
+  "member-age-boundary": [
+    {
+      "id": "capability.members",
+      "case": "member-age-boundary",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.CommunityCommons.YearsBetween",
+      "case": "member-age-boundary",
+      "status": "PASSED"
+    }
+  ],
+  "member-edit-and-names": [
+    {
+      "id": "capability.members",
+      "case": "member-edit-and-names",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.VideoRentals.BCo_Member_SetFullName",
+      "case": "member-edit-and-names",
+      "status": "PASSED"
+    }
+  ],
+  "member-validation": [
+    {
+      "id": "capability.members",
+      "case": "member-validation",
+      "status": "PASSED"
+    }
+  ],
+  "phone-source-direct-save-and-edit": [
+    {
+      "id": "capability.phones",
+      "case": "phone-source-direct-save-and-edit",
+      "status": "PASSED"
+    }
+  ],
+  "new-member-draft-phone-validation-retry": [
+    {
+      "id": "capability.phones",
+      "case": "new-member-draft-phone-validation-retry",
+      "status": "PASSED"
+    }
+  ],
+  "new-member-draft-phone-database-atomicity": [
+    {
+      "id": "capability.phones",
+      "case": "new-member-draft-phone-database-atomicity",
+      "status": "PASSED"
+    }
+  ],
+  "configuration-default-and-save": [
+    {
+      "id": "capability.configuration",
+      "case": "configuration-default-and-save",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.Configuration.ASU_CreateConfiguration",
+      "case": "configuration-default-and-save",
+      "status": "PASSED"
+    }
+  ],
+  "movie-crud-defaults-search": [
+    {
+      "id": "capability.movies",
+      "case": "movie-crud-defaults-search",
+      "status": "PASSED"
+    }
+  ],
+  "source-attribute-search-controls": [
+    {
+      "id": "capability.movies",
+      "case": "source-attribute-search-controls",
+      "status": "PASSED"
+    }
+  ],
+  "source-contains-literal-wildcards-and-case": [
+    {
+      "id": "capability.movies",
+      "case": "source-contains-literal-wildcards-and-case",
+      "status": "PASSED"
+    }
+  ],
+  "rentals-fees-associations-delete": [
+    {
+      "id": "capability.rentals",
+      "case": "rentals-fees-associations-delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.fees",
+      "case": "rentals-fees-associations-delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.Inventory.Rental",
+      "case": "rentals-fees-associations-delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.Payment.Fee",
+      "case": "rentals-fees-associations-delete",
+      "status": "PASSED"
+    }
+  ],
+  "moviedb-import-mapping-dedup": [
+    {
+      "id": "capability.movie-import",
+      "case": "moviedb-import-mapping-dedup",
+      "status": "PASSED"
+    },
+    {
+      "id": "component.TheMovieDB.ImM_Movie",
+      "case": "moviedb-import-mapping-dedup",
+      "status": "PASSED"
+    }
+  ],
+  "moviedb-duplicate-batch": [
+    {
+      "id": "capability.movie-import",
+      "case": "moviedb-duplicate-batch",
+      "status": "PASSED"
+    }
+  ],
+  "moviedb-empty-errors-atomicity": [
+    {
+      "id": "capability.movie-import",
+      "case": "moviedb-empty-errors-atomicity",
+      "status": "PASSED"
+    }
+  ],
+  "page identity": [
+    {
+      "id": "capability.navigation",
+      "case": "page identity",
+      "status": "PASSED"
+    }
+  ],
+  "home renders": [
+    {
+      "id": "capability.navigation",
+      "case": "home renders",
+      "status": "PASSED"
+    }
+  ],
+  "mobile title retains readable column width": [
+    {
+      "id": "capability.navigation",
+      "case": "mobile title retains readable column width",
+      "status": "PASSED"
+    }
+  ],
+  "horizontal scroll reaches Edit": [
+    {
+      "id": "capability.navigation",
+      "case": "horizontal scroll reaches Edit",
+      "status": "PASSED"
+    }
+  ],
+  "horizontal scroll reaches Delete": [
+    {
+      "id": "capability.navigation",
+      "case": "horizontal scroll reaches Delete",
+      "status": "PASSED"
+    }
+  ]
+}

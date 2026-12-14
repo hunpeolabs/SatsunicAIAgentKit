@@ -6,7 +6,7 @@ export function assessNativeRun({ mode, requests, turns, completed, stops, sessi
   }
   const contract = {
     help: [1, 0, 0, "NO_TASK"], pass: [1, 1, 1, "PASSED"],
-    fail: [2, 1, 0, "BLOCKED"], review: [1, 1, 0, "BLOCKED"], quality: [1, 1, 0, "BLOCKED"],
+    quality: [1, 1, 0, "BLOCKED"], fail: [2, 1, 0, "BLOCKED"], review: [1, 1, 0, "BLOCKED"],
     guards: [3, 1, 1, "PASSED"], journey: [4, 1, 1, "PASSED"]
   }[mode];
   if (mode === "mendix") return { status: !failure && exitCode === 0 && requests === 2 && turns === 0 && completed === 0 && stops.length <= 1 && !forbidden ? "PASSED" : "FAILED" };

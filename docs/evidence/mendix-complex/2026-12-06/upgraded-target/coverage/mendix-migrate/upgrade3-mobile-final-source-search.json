@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "assertions": 39,
+  "failures": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "source-contains-literal-wildcards-and-case",
+      "status": "PASSED",
+      "assertions": 39
+    }
+  ],
+  "recordedAt": "2026-12-06T04:52:06.035147+00:00",
+  "obligations": [
+    {
+      "id": "capability.movies",
+      "case": "source-contains-literal-wildcards-and-case",
+      "status": "PASSED"
+    }
+  ]
+}

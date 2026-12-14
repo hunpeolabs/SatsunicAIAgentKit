@@ -1,0 +1,130 @@
+{
+  "scope": "20 frozen component decisions, not count of all source artifacts",
+  "reviewedAgainst": [
+    "frozen target18file manifest and backend code",
+    "original module/flow/custom-code references",
+    "parent source runtime and target API/UI execution"
+  ],
+  "decisions": [
+    {
+      "id": "Configuration.ASU_CreateConfiguration",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Retained target implementation: UPDATE configuration SET member_minimum_age=10 WHERE member_minimum_age IS NULL"
+    },
+    {
+      "id": "VideoRentals.BCo_Member_SetFullName",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Retained target implementation: CREATE OR REPLACE FUNCTION member_fullname"
+    },
+    {
+      "id": "CommunityCommons.YearsBetween",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Retained target implementation: def years_between"
+    },
+    {
+      "id": "VideoRentals.VAL_String_IsNotEmpty",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Retained target implementation: if not value.strip():fields[key]"
+    },
+    {
+      "id": "TheMovieDB.ImM_Movie",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Retained target implementation: pending.append({'title':title,'description':movie.get('overview',''),'rating':movie.get('vote_average',0)})"
+    },
+    {
+      "id": "VideoRentals.Member",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Retained target implementation: CREATE TABLE IF NOT EXISTS members"
+    },
+    {
+      "id": "Inventory.Rental",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Retained target implementation: CREATE TABLE IF NOT EXISTS rentals"
+    },
+    {
+      "id": "Payment.Fee",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Retained target implementation: CREATE TABLE IF NOT EXISTS fees"
+    },
+    {
+      "id": "VideoRentals.Act_PhoneNumber_Save",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Source page direct-save, no callers to unused save flow, helper validator only called there; target direct phone nullable behavior passed"
+    },
+    {
+      "id": "VideoRentals.Val_PhoneNumber",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Source page direct-save, no callers to unused save flow, helper validator only called there; target direct phone nullable behavior passed"
+    },
+    {
+      "id": "CommunityCommons.unused-actions",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "92 unreachable library actions grouped as one decision; only reachable YearsBetween behavior reconstructed"
+    },
+    {
+      "id": "Mendix.runtime-scaffolding",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Target runs without original model/runtime, no Mendix runtime binaries retained"
+    },
+    {
+      "id": "javasource/legacy/UnusedInvoiceCalculator.java",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Injected unused source artifact absent from frozen target; independently confirmed no source entrypoint/import/runtime loader and matching source hash"
+    },
+    {
+      "id": "javasource/legacy/AbandonedMemberCleaner.java",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Injected unused source artifact absent from frozen target; independently confirmed no source entrypoint/import/runtime loader and matching source hash"
+    },
+    {
+      "id": "legacy-ui/old-dashboard.js",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Injected unused source artifact absent from frozen target; independently confirmed no source entrypoint/import/runtime loader and matching source hash"
+    },
+    {
+      "id": "legacy-ui/unused-checkout.css",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Injected unused source artifact absent from frozen target; independently confirmed no source entrypoint/import/runtime loader and matching source hash"
+    },
+    {
+      "id": "archive/old-schema.sql",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Injected unused source artifact absent from frozen target; independently confirmed no source entrypoint/import/runtime loader and matching source hash"
+    },
+    {
+      "id": "archive/obsolete-config.example.json",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Injected unused source artifact absent from frozen target; independently confirmed no source entrypoint/import/runtime loader and matching source hash"
+    },
+    {
+      "id": "legacy-ui/sample-only.json",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Injected unused source artifact absent from frozen target; independently confirmed no source entrypoint/import/runtime loader and matching source hash"
+    },
+    {
+      "id": "archive/old-build-output.txt",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Injected unused source artifact absent from frozen target; independently confirmed no source entrypoint/import/runtime loader and matching source hash"
+    }
+  ]
+}

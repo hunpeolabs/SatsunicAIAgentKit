@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "NOT_READY",
+  "source": {
+    "root": "/private/tmp/aak-complex-upgraded-source-20261206",
+    "project": "Lackluster_Video_Ch12.mpr",
+    "version": "8.18.1.13528",
+    "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786"
+  },
+  "currentSourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "target": "/private/tmp/aak-complex-upgraded-target-20261206",
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "Python/FastAPI",
+    "database": "PostgreSQL"
+  },
+  "features": [],
+  "blockers": [
+    "ANALYSIS_REQUIRED",
+    "SPECIFICATION_REQUIRED",
+    "DESIGN_REQUIRED",
+    "FEATURES_REQUIRED",
+    "VERIFICATION_REQUIRED"
+  ],
+  "analysis": null,
+  "verification": null,
+  "next": "Read source modules, code, permissions and entrypoints; record evidence and gaps before designing the target.",
+  "permissions": "UNCHANGED",
+  "evidenceClass": "LOCAL_EXECUTION"
+}

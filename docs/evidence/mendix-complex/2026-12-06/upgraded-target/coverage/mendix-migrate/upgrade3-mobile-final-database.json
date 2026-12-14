@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "assertions": 7,
+  "failures": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "postgres-restart-persistence",
+      "status": "PASSED",
+      "assertions": 3
+    },
+    {
+      "name": "transaction-failure-recovery",
+      "status": "PASSED",
+      "assertions": 4
+    }
+  ],
+  "recordedAt": "2026-12-06T04:52:31.251818+00:00"
+}

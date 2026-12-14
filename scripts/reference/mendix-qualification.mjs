@@ -38,7 +38,7 @@ try {
   const testArgs = model => ["test", regression, "-p", model, "--local", "--db-type", "hsqldb", "--skip-app-startup", "--require-assertions"];
   const red = await step("red", mxcli.path, [...testArgs(project), "--junit", path.join(output, "red.xml")], 600000);
   assert.notEqual(red.code, 0); junit(path.join(output, "red.xml"), 2); report.steps.push("two behavior assertions reproduce the bug");
-  const written = await step("guarded-write", process.execPath, [path.join(base, "scripts/reference/mendix-write.mjs"), "--fixture", fixture, "--cache", cacheRoot, "--change", path.join(base, "test/fixtures/mendix/fix.mdl")], 600000);
+  const written = await step("guarded-write", process.execPath, [path.join(base, "scripts/reference/mendix-write.mjs"), "--fixture", fixture, "--cache", cacheRoot, "--change", path.join(base, "test/fixtures/mendix/fix.mdl"), "--intent"], 600000);
   const applied = JSON.parse(requireSuccess(written, "Guarded model change failed"));
   fs.writeFileSync(path.join(output, "guarded-write.json"), JSON.stringify(applied, null, 2));
   assert.equal(applied.status, "PASSED"); report.steps.push(...applied.steps); report.target = applied.target;

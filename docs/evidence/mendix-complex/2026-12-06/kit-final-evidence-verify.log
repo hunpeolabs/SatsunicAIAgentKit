@@ -1,0 +1,5 @@
+
+> @hunpeolabs/ai-agent-kit@2.2.0 evidence:verify
+> node scripts/verify-release-evidence.mjs
+
+release evidence verified (452 canonical entries)

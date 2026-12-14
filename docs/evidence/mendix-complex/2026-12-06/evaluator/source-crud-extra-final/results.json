@@ -1,0 +1,19 @@
+{
+  "scope": "Actual source UI edit/delete completes frozen CRUD scenarios; create in source_browser and movie edit retained separately",
+  "rows": [
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "FAILED",
+      "error": "TimeoutError: locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Select all', exact: true })\u001b[22m\n"
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "FAILED",
+      "error": "TimeoutError: locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Select all', exact: true })\u001b[22m\n"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+INFO:     Started server process [33723]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8858 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64355 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64357 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64355 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64357 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33723]
+INFO:     Started server process [33729]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8858 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64365 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64367 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33729]
+INFO:     Started server process [33735]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8858 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64375 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64377 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64375 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64377 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33735]
+INFO:     Started server process [33741]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8858 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64386 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64389 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64386 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64389 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64386 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64389 - "GET /api/movies?title=%25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64386 - "GET /api/movies?title=_ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64389 - "GET /api/movies?title=%5C HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64386 - "GET /api/movies?title=plain HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64389 - "GET /api/movies?title=PLAIN HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64386 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64389 - "POST /api/members HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64386 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64389 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64422 - "GET /api/movies?limit=25&offset=0&search=&active= HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33741]

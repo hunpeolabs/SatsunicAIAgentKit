@@ -1,0 +1,19 @@
+{
+  "packageRoot": "/private/tmp/aak-migration-upgrade-final-install-20261206/node_modules/@hunpeolabs/ai-agent-kit",
+  "version": "2.2.0",
+  "recordedAt": "2026-12-06T04:49:12.227771+00:00",
+  "files": {
+    "dist/src/mendix-migrate/state.mjs": "03f0ce6bb876ba8e6f0881d8f26c4f423765d2e3433f163d52c80dfb7127ee73",
+    "dist/src/mendix-migrate/setup.mjs": "dd886ded360906416785ff071ca0fd4f80602fc003cd16ed483f67a6a2dd0080",
+    "dist/src/mendix-migrate/analysis.mjs": "e478f485befba9b4e7cce55c05b0dc9d30123c65ce2b13b0f83f1ff156f26e16",
+    "dist/src/mendix-migrate/workflow.mjs": "3738a93764f0bd6a6c91e501b75367184bddb4101964bac912802b7d1799f9ad",
+    "dist/src/mendix-migrate/cli.mjs": "2992dc54b567ef86c2c23b647bb3b9ded1bc5623d34be7711c6bf9e9ac6f143f",
+    "assets/mendix-migrate/mendix-migrate.md": "7a420156e42d461b4a822215cd1a69cfadcfe2c43cd91a9c995b030c388c1635",
+    "assets/mendix-migrate/mendix-migrate/SKILL.md": "6639ad96c3d7fdc76185ba083e4fd573418cd056c0a5243e56662869a7f333b3",
+    "assets/mendix-migrate/mendix-migrate/references/rebuild.md": "954788691d35970919c2fb89ec2415239a0446129b7164d32d59636d68b9ba33",
+    "assets/mendix-migrate/mendix-migrate/references/analysis.md": "0232077759e3c2c251cf0b36c7d9311b6b3fc95d5ab903e19896733b47d307fa",
+    "assets/mendix-migrate/mendix-migrate/references/verification.md": "112f7f6b592fcc4cd89050dc277dd7b2b4e4a351997881db60d316f9f9a6ecef"
+  },
+  "aggregateSha256": "a0ecf37ce3b4d0accda09cd0ccb5423a91168f684b8f0e2c6c2a5261f7ec0f0e",
+  "scope": "Only installed mendix-migrate runtime and guidance plus package metadata inspected; no repo test/evaluator reads. No kit/app writes."
+}

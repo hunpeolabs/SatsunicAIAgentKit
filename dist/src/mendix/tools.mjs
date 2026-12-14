@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { hash, entryExists } from "./project.mjs";
+import { cleanupInstallStage, downloadVerifiedArtifact, renameWithRetry } from "./install-io.mjs";
 
 export const TOOLCHAIN = JSON.parse(fs.readFileSync(new URL("./toolchain.json", import.meta.url), "utf8"));
 export function writeQualificationTarget(state) {
@@ -69,7 +70,7 @@ function safeCache(directory) {
     const parent = path.dirname(current); if (current === parent) break; current = parent;
   }
 }
-export async function provisionMxcli({ cacheRoot, platform = process.platform, arch = process.arch, fetcher = fetch, execute = runTool } = {}) {
+export async function provisionMxcli({ cacheRoot, platform = process.platform, arch = process.arch, fetcher = fetch, execute = runTool, io, ...downloadOptions } = {}) {
   const artifact = TOOLCHAIN.assets[`${platform}-${arch}`];
   if (!artifact) throw new Error(`No qualified mxcli artifact for ${platform}/${arch}.`);
   const directory = path.join(cacheRoot ?? path.join(os.homedir(), ".cache", "ai-agent-kit", "mendix"), TOOLCHAIN.mxcliVersion, `${platform}-${arch}`);
@@ -84,19 +85,31 @@ export async function provisionMxcli({ cacheRoot, platform = process.platform, a
       try { release = acquireLock(lock); break; } catch (error) {
         if (!error.message.startsWith("Mendix setup is already running")) throw error;
         await new Promise(resolve => setTimeout(resolve, 1000));
-        if (fs.existsSync(file)) return provisionMxcli({ cacheRoot, platform, arch, fetcher, execute });
+        if (fs.existsSync(file)) return provisionMxcli({ cacheRoot, platform, arch, fetcher, execute, io, ...downloadOptions });
       }
     }
     if (!release) throw new Error(`Mendix tool download is already running. Retry after it finishes; lock: ${lock}`);
     const stage = `${file}.${crypto.randomUUID()}.part`;
+    let failure;
     try {
-      const response = await fetcher(artifact.url, { signal: AbortSignal.timeout(180000) });
-      if (!response.ok) throw new Error(`mxcli download failed (HTTP ${response.status}); existing tools were preserved.`);
-      const out = fs.openSync(stage, "wx", 0o700); let size = 0; const digest = crypto.createHash("sha256");
-      try { for await (const chunk of response.body) { size += chunk.length; if (size > artifact.size) throw new Error("mxcli download exceeded its pinned size."); digest.update(chunk); fs.writeSync(out, chunk); } } finally { fs.closeSync(out); }
-      if (size !== artifact.size || digest.digest("hex") !== artifact.sha256) throw new Error("Downloaded mxcli does not match the pinned checksum; it was not executed.");
-      fs.renameSync(stage, file);
-    } finally { fs.rmSync(stage, { force: true }); release(); }
+      // A different installer can complete between the initial cache check and
+      // acquisition of the download lock. Reuse only its verified bytes.
+      safeCache(file);
+      if (entryExists(file)) {
+        if (hash(fs.readFileSync(file)) !== artifact.sha256) throw new Error("Cached mxcli checksum mismatch. Existing tools were preserved.");
+      } else {
+        await downloadVerifiedArtifact(artifact, stage, { ...downloadOptions, fetcher, io });
+        renameWithRetry(stage, file, { ...downloadOptions, platform, io, rename(from, to) {
+          safeCache(to);
+          if (entryExists(to)) {
+            if (hash(fs.readFileSync(to)) !== artifact.sha256) throw new Error("Cached mxcli checksum mismatch. Existing tools were preserved.");
+            return;
+          }
+          fs.renameSync(from, to);
+        } });
+      }
+    } catch (error) { failure = error; throw error; }
+    finally { try { cleanupInstallStage(stage, failure); } finally { release(); } }
   }
   const output = requireSuccess(await execute(file, ["--version"]), "mxcli probe failed");
   if (!output.includes(`version ${TOOLCHAIN.mxcliVersion} `)) throw new Error("mxcli version does not match the pinned runtime.");

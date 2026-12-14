@@ -1,0 +1,6 @@
+Resolved Mendix 8.18.1 to 8.18.1.13528
+  Downloading MxBuild 8.18.1.13528 for amd64...
+  URL: https://cdn.mendix.com/runtime/mxbuild-8.18.1.13528.tar.gz
+  Size: 378.5 MB
+  Extracting to /root/.mxcli/mxbuild/8.18.1.13528...
+Error: mxbuild binary not found after extraction (looked in /root/.mxcli/mxbuild/8.18.1.13528/modeler/)

@@ -1,0 +1,22 @@
+{
+  "id": "repeat-build",
+  "category": "build",
+  "command": [
+    "python3",
+    "tests/check.py",
+    "build",
+    "coverage/mendix-migrate/repeat-build.json"
+  ],
+  "features": [
+    "order-intake",
+    "total-submit",
+    "tenant-access",
+    "manager-review",
+    "orders-ui"
+  ],
+  "timeoutMs": 120000,
+  "resultFile": "coverage/mendix-migrate/repeat-build.json",
+  "code": 0,
+  "stdout": "\n> independent-orders-rebuild@0.1.0 build\n> vite build\n\nvite v8.3.2 building client environment for production...\ntransforming...\n✓ 16 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.34 kB │ gzip:  0.25 kB\ndist/assets/index-u6oE6cB1.css    2.91 kB │ gzip:  1.12 kB\ndist/assets/index-eWAlK3Ki.js   196.92 kB │ gzip: 62.01 kB\n\n✓ built in 152ms\n{\"schema\": 1, \"assertions\": 4, \"failures\": 0, \"skipped\": 0}\n",
+  "stderr": ""
+}

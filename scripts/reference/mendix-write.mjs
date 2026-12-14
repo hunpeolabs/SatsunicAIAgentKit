@@ -39,7 +39,17 @@ try {
   const { createBridge } = await import(pathToFileURL(path.join(runtime, "bridge.mjs")));
   const call = createBridge(root), context = { adapter: "codex", sessionId, taskId: id };
   await assert.rejects(call("mendix_preview", { script, context: { ...context, sessionId: "unbound-session" } })); steps.push("unbound session rejected by real governance binding");
-  const preview = await call("mendix_preview", { script, context });
+  let contract;
+  if (args.includes("--intent")) {
+    const targetUnits = [...original.keys()].filter(rel => rel.endsWith(".mxunit") && fs.readFileSync(path.join(root, rel)).includes(Buffer.from("CalculateTotal")));
+    assert.equal(targetUnits.length, 1, "The generated fixture must have exactly one calculation unit.");
+    contract = { allowedPaths: [project, ...targetUnits], postconditions: [{ type: "microflow", name: "MyFirstModule.CalculateTotal", contains: ["return $Quantity * $Price;"], excludes: ["return $Quantity + $Price;"] }], preserve: [{ type: "microflow", name: "Administration.ChangePassword" }] };
+    const wrong = { ...contract, postconditions: [{ type: "microflow", name: "MyFirstModule.CalculateTotal", contains: ["this postcondition must fail"] }] };
+    await assert.rejects(call("mendix_preview", { script, context, contract: wrong }), /postcondition failed/);
+    assert.equal(revision(projectFiles(root, project)), before); steps.push("failed intent assertion rejects candidate and preserves source");
+  }
+  const preview = await call("mendix_preview", { script, context, ...(contract ? { contract } : {}) });
+  if (contract) { assert.equal(preview.intent.status, "PASSED"); steps.push("exact file scope, model postconditions and protected description pass on real model"); }
   assert.equal(revision(projectFiles(root, project)), before); assert.notEqual(preview.afterRevision, before);
   steps.push("real MDL preflight, semantic diff and official candidate validation passed without changing baseline");
   report.preview = preview;

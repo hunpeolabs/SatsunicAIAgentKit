@@ -100,3 +100,5 @@ telemetry_quality:
   - "Every critical business transaction should be traceable end-to-end."
   - "Every external dependency should have latency and failure metrics."
   - "Every production incident should be diagnosable from telemetry without requiring code changes."
+For application logging and exception recovery decisions, apply
+`.ai/rules/logging-and-error-handling.md` and its linked skill.

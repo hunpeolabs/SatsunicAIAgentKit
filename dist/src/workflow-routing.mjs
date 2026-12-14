@@ -7,9 +7,10 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { detectProjectContext } from "./detect.mjs";
 import { hasSymlinkComponent } from "./paths.mjs";
+import { isMigrationRequest } from "./mendix-migrate/workflow.mjs";
 
 export const TASK_INTENTS = ["investigate", "fix", "extend", "refactor", "review", "design", "implement", "discovery", "status", "resume", "unknown"];
-export const WORKFLOWS = ["existing_project_developer", "new_module", "starter_continuation", "greenfield_implementation", "product_discovery", "status", "resume", "clarify"];
+export const WORKFLOWS = ["existing_project_developer", "new_module", "starter_continuation", "greenfield_implementation", "product_discovery", "status", "resume", "clarify", "mendix_migrate"];
 const hash = value => crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const normalize = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d").toLowerCase();
 
@@ -20,6 +21,7 @@ export function inferTaskIntent(hint = "") {
   if (/\b(resume|continue|tiep tuc|lam tiep)\b/.test(text)) return "resume";
   if (/\b(investigate|debug|diagnose|explain|tim nguyen nhan|dieu tra)\b/.test(text)) return "investigate";
   if (requestConstraints(hint).read_only) return /\b(review|audit|danh gia)\b/.test(text) ? "review" : "investigate";
+  if (isMigrationRequest(hint)) return "implement";
   if (/\b(fix|bug|repair|sua loi|sua bug)\b/.test(text)) return "fix";
   if (/\b(refactor|tai cau truc)\b/.test(text)) return "refactor";
   if (/\b(review|audit|danh gia)\b/.test(text)) return "review";
@@ -130,6 +132,7 @@ export function routeTask(input = {}) {
   if (["status", "resume"].includes(intent) && state !== "unknown") { workflow = intent; reason = "NO_ONBOARDING_FOR_STATUS_OR_RESUME"; }
   else if (state !== "unknown") {
     if (intent === "discovery") { workflow = "product_discovery"; reason = "EXPLICIT_PRODUCT_DISCOVERY"; }
+    else if (!["investigate", "review"].includes(intent) && !requestConstraints(hint).read_only && isMigrationRequest(hint) && fs.existsSync(path.join(resolution.workspace_root ?? resolution.target, ".ai-agent-kit/mendix-migrate/installation.json"))) { workflow = "mendix_migrate"; reason = "MENDIX_REBUILD_REQUEST"; }
     else if (intent === "unknown") reason = "TASK_SCOPE_UNRESOLVED";
     else if (scope === "new_module") { workflow = "new_module"; reason = "PRESERVE_SURROUNDING_ARCHITECTURE_AND_CONTRACTS"; }
     else if (scope === "new_project") { workflow = "greenfield_implementation"; reason = "EXPLICIT_NEW_PROJECT_SCOPE"; }

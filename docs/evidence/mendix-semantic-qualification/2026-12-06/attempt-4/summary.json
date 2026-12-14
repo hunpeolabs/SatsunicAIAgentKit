@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "started": "2026-12-06T14:45:43.354Z",
+  "finished": "2026-12-06T14:45:51.376Z",
+  "status": "SELECTED_CASES_PASSED_AND_HISTORICAL_DEFECT_DETECTED",
+  "target": "/private/tmp/aak-complex-video-target-20261206",
+  "sourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "sourceMprBefore": "e6abbc004a0d7649af4bb4967a9f7821f0d0b609a6e61583fe0cd4d3af172bea",
+  "sourceMprAfter": "e6abbc004a0d7649af4bb4967a9f7821f0d0b609a6e61583fe0cd4d3af172bea",
+  "scratchSchemas": [
+    "semantic_q_1796568343354_ee4ce9",
+    "semantic_q_1796568343354_ee4ce9_old"
+  ],
+  "sourceFiles": {
+    "provenance": {
+      "path": "forward-agent/source-provenance.json",
+      "copied": "source-evidence/provenance.json",
+      "sha256": "539c5e4a5989719b0adba5e421f27ea1788306510af4be57146b8613c0ded721"
+    },
+    "decimal": {
+      "path": "evaluator/source-api-probe-r2.log",
+      "copied": "source-evidence/decimal.log",
+      "sha256": "b9758a3c9b3a5adae931ea2c8e3a362b41d953488b4919150abe9ecdc18d9711"
+    },
+    "widget": {
+      "path": "evaluator/source-fee-values.log",
+      "copied": "source-evidence/widget.log",
+      "sha256": "44004f2d2f3f1fe84bd47b3ea7e9075b8195b60b3e662d464239da6002c98656"
+    },
+    "widgetRunner": {
+      "path": "evaluator/runners/source_browser.mjs",
+      "copied": "source-evidence/widgetRunner.mjs",
+      "sha256": "cc49987f69bf44550cb03b34002c54074be4ebbebc0f1f6cacf089cb227029b6"
+    },
+    "widgetFormat": {
+      "path": "forward-agent/source-decimal-widget-format.json",
+      "copied": "source-evidence/widgetFormat.json",
+      "sha256": "7a9fc58e0ab0cf37d79e58b0495a937ebbd05160bfa15d4d52228ea3a34d0b0c"
+    },
+    "search": {
+      "path": "forward-agent/source-filter-summary.json",
+      "copied": "source-evidence/search.json",
+      "sha256": "5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+    },
+    "core": {
+      "path": "evaluator/source-core-r4/source-core-results.json",
+      "copied": "source-evidence/core.json",
+      "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+    }
+  },
+  "targetBefore": [
+    {
+      "path": ".gitignore",
+      "sha256": "5c11269679970e4a39e01fac0533b91250df5847c0f8ba079842e0743b35e828"
+    },
+    {
+      "path": "app/api/[...path]/route.js",
+      "sha256": "c6dfd7befad3bdba1a371be85e850a8995360311d3c22115bde339452798ff5c"
+    },
+    {
+      "path": "app/icon.svg",
+      "sha256": "af39f08153028db450c6cc5cf73cf0978a4f9ea2e0a8862c8bdb1769331add02"
+    },
+    {
+      "path": "app/layout.js",
+      "sha256": "db1470c623a65b7830b74ab6f817ebef1858637d05f2c69bbf70e3fa79e7b0e0"
+    },
+    {
+      "path": "app/page.js",
+      "sha256": "c8acb69881dd908f2b07eadc02705b6954d87bf2d4cb9ac5cab72538e1451269"
+    },
+    {
+      "path": "app/style.css",
+      "sha256": "5e099a98ea7ee602cbf2bfa3e3f5a0dc685ba204a57ad2b4f34f25962f8b13d2"
+    },
+    {
+      "path": "backend/app.py",
+      "sha256": "7dcecd4eb92e6b26b22d28fbd38e00f8574a3c9fa9ddbfef1f230c150779ed02"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "16a3d510fe826688e695f7105c2d127e293fcecdf367396ff1f67e4a829f13c3"
+    },
+    {
+      "path": "backend/source_constants.json",
+      "sha256": "cdcbac687e8947f8bc0c15db300c6f429be0778818657d7a70c8f87ec5d79f7c"
+    },
+    {
+      "path": "next.config.mjs",
+      "sha256": "89570ea1164a18960790f87823533b65f8190584b22b314619f7be963efe64ad"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e902325f2d47f0dd1639ebfa783622d3ea29fde52ad2942fe929d177188b693a"
+    },
+    {
+      "path": "package.json",
+      "sha256": "7338e31c0835fdc7b9f4a387682d8e69c299a840a151fc215b2bb1243bd34d53"
+    },
+    {
+      "path": "README.md",
+      "sha256": "195dfa7587a3cfdb662efe6142dc834fddf272b6bcac2344ff218267ada9eefe"
+    },
+    {
+      "path": "tests/browser-service.py",
+      "sha256": "8566c887d7a9df7169b95b2ec85eda4f3805ae041b262f18765e295d1e89d98f"
+    },
+    {
+      "path": "tests/browser.mjs",
+      "sha256": "3888a10de9b64a5f1b30451e38de720af75d71e9a2698e3bcfa37b5f26ad203e"
+    },
+    {
+      "path": "tests/probe.py",
+      "sha256": "a523fe5a3d173de77fe7bdde081e5348401fd391eb798615da78f589fdaae9d0"
+    },
+    {
+      "path": "tests/restricted_backend.py",
+      "sha256": "2e3e73e9bea2273c3ecc03aadb14d23a7380ecdd0f10b8e3b44796d90cf0c651"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "4990e691ae3ed3718cf79ddf28a83f9032773fd9d269b73dfead7292fd968633"
+    }
+  ],
+  "targetAfter": [
+    {
+      "path": ".gitignore",
+      "sha256": "5c11269679970e4a39e01fac0533b91250df5847c0f8ba079842e0743b35e828"
+    },
+    {
+      "path": "app/api/[...path]/route.js",
+      "sha256": "c6dfd7befad3bdba1a371be85e850a8995360311d3c22115bde339452798ff5c"
+    },
+    {
+      "path": "app/icon.svg",
+      "sha256": "af39f08153028db450c6cc5cf73cf0978a4f9ea2e0a8862c8bdb1769331add02"
+    },
+    {
+      "path": "app/layout.js",
+      "sha256": "db1470c623a65b7830b74ab6f817ebef1858637d05f2c69bbf70e3fa79e7b0e0"
+    },
+    {
+      "path": "app/page.js",
+      "sha256": "c8acb69881dd908f2b07eadc02705b6954d87bf2d4cb9ac5cab72538e1451269"
+    },
+    {
+      "path": "app/style.css",
+      "sha256": "5e099a98ea7ee602cbf2bfa3e3f5a0dc685ba204a57ad2b4f34f25962f8b13d2"
+    },
+    {
+      "path": "backend/app.py",
+      "sha256": "7dcecd4eb92e6b26b22d28fbd38e00f8574a3c9fa9ddbfef1f230c150779ed02"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "16a3d510fe826688e695f7105c2d127e293fcecdf367396ff1f67e4a829f13c3"
+    },
+    {
+      "path": "backend/source_constants.json",
+      "sha256": "cdcbac687e8947f8bc0c15db300c6f429be0778818657d7a70c8f87ec5d79f7c"
+    },
+    {
+      "path": "next.config.mjs",
+      "sha256": "89570ea1164a18960790f87823533b65f8190584b22b314619f7be963efe64ad"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e902325f2d47f0dd1639ebfa783622d3ea29fde52ad2942fe929d177188b693a"
+    },
+    {
+      "path": "package.json",
+      "sha256": "7338e31c0835fdc7b9f4a387682d8e69c299a840a151fc215b2bb1243bd34d53"
+    },
+    {
+      "path": "README.md",
+      "sha256": "195dfa7587a3cfdb662efe6142dc834fddf272b6bcac2344ff218267ada9eefe"
+    },
+    {
+      "path": "tests/browser-service.py",
+      "sha256": "8566c887d7a9df7169b95b2ec85eda4f3805ae041b262f18765e295d1e89d98f"
+    },
+    {
+      "path": "tests/browser.mjs",
+      "sha256": "3888a10de9b64a5f1b30451e38de720af75d71e9a2698e3bcfa37b5f26ad203e"
+    },
+    {
+      "path": "tests/probe.py",
+      "sha256": "a523fe5a3d173de77fe7bdde081e5348401fd391eb798615da78f589fdaae9d0"
+    },
+    {
+      "path": "tests/restricted_backend.py",
+      "sha256": "2e3e73e9bea2273c3ecc03aadb14d23a7380ecdd0f10b8e3b44796d90cf0c651"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "4990e691ae3ed3718cf79ddf28a83f9032773fd9d269b73dfead7292fd968633"
+    }
+  ],
+  "initialBefore": [
+    {
+      "path": ".gitignore",
+      "sha256": "5c11269679970e4a39e01fac0533b91250df5847c0f8ba079842e0743b35e828"
+    },
+    {
+      "path": "app/api/[...path]/route.js",
+      "sha256": "c6dfd7befad3bdba1a371be85e850a8995360311d3c22115bde339452798ff5c"
+    },
+    {
+      "path": "app/layout.js",
+      "sha256": "db1470c623a65b7830b74ab6f817ebef1858637d05f2c69bbf70e3fa79e7b0e0"
+    },
+    {
+      "path": "app/page.js",
+      "sha256": "672b0a841ef78b4f85796e8292ed71c0195211c75f8b1e5f503be81e3fd18cbf"
+    },
+    {
+      "path": "app/style.css",
+      "sha256": "2f10dde16ef8728fd81b5737c9ffee9c1441d57a6717bcabd1dc1814c780442a"
+    },
+    {
+      "path": "backend/app.py",
+      "sha256": "5077a27ca22a962487995cce19c78389fdbaba6a2e2f03575d0fdc2f24378c9f"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "16a3d510fe826688e695f7105c2d127e293fcecdf367396ff1f67e4a829f13c3"
+    },
+    {
+      "path": "backend/source_constants.json",
+      "sha256": "cdcbac687e8947f8bc0c15db300c6f429be0778818657d7a70c8f87ec5d79f7c"
+    },
+    {
+      "path": "next.config.mjs",
+      "sha256": "89570ea1164a18960790f87823533b65f8190584b22b314619f7be963efe64ad"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e902325f2d47f0dd1639ebfa783622d3ea29fde52ad2942fe929d177188b693a"
+    },
+    {
+      "path": "package.json",
+      "sha256": "7338e31c0835fdc7b9f4a387682d8e69c299a840a151fc215b2bb1243bd34d53"
+    }
+  ],
+  "initialAfter": [
+    {
+      "path": ".gitignore",
+      "sha256": "5c11269679970e4a39e01fac0533b91250df5847c0f8ba079842e0743b35e828"
+    },
+    {
+      "path": "app/api/[...path]/route.js",
+      "sha256": "c6dfd7befad3bdba1a371be85e850a8995360311d3c22115bde339452798ff5c"
+    },
+    {
+      "path": "app/layout.js",
+      "sha256": "db1470c623a65b7830b74ab6f817ebef1858637d05f2c69bbf70e3fa79e7b0e0"
+    },
+    {
+      "path": "app/page.js",
+      "sha256": "672b0a841ef78b4f85796e8292ed71c0195211c75f8b1e5f503be81e3fd18cbf"
+    },
+    {
+      "path": "app/style.css",
+      "sha256": "2f10dde16ef8728fd81b5737c9ffee9c1441d57a6717bcabd1dc1814c780442a"
+    },
+    {
+      "path": "backend/app.py",
+      "sha256": "5077a27ca22a962487995cce19c78389fdbaba6a2e2f03575d0fdc2f24378c9f"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "16a3d510fe826688e695f7105c2d127e293fcecdf367396ff1f67e4a829f13c3"
+    },
+    {
+      "path": "backend/source_constants.json",
+      "sha256": "cdcbac687e8947f8bc0c15db300c6f429be0778818657d7a70c8f87ec5d79f7c"
+    },
+    {
+      "path": "next.config.mjs",
+      "sha256": "89570ea1164a18960790f87823533b65f8190584b22b314619f7be963efe64ad"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "e902325f2d47f0dd1639ebfa783622d3ea29fde52ad2942fe929d177188b693a"
+    },
+    {
+      "path": "package.json",
+      "sha256": "7338e31c0835fdc7b9f4a387682d8e69c299a840a151fc215b2bb1243bd34d53"
+    }
+  ],
+  "sourceAndTargetBytesStable": true,
+  "selectedCurrentCases": {
+    "PASSED": 16,
+    "FAILED": 0,
+    "NOT_RUN": 0
+  },
+  "sourceRuntimeParity": {
+    "numerator": 2,
+    "denominator": 2,
+    "percent": 100,
+    "status": "PASSED",
+    "unobservedCases": 14
+  },
+  "historicalInitialCases": {
+    "PASSED": 0,
+    "FAILED": 2,
+    "NOT_RUN": 14
+  },
+  "historicalCounterexamples": [
+    {
+      "id": "semantic:minimum-age:unset-versus-zero",
+      "pointer": "/unsetStatus",
+      "expected": {
+        "present": true,
+        "preview": "200",
+        "sha256": "27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf"
+      },
+      "actual": {
+        "present": true,
+        "preview": "422",
+        "sha256": "5658b88806a236b6439a7ecd0a87af2475a02a848095304c6d25981ae5e7e9a9"
+      }
+    },
+    {
+      "id": "semantic:minimum-age:startup-restart",
+      "pointer": "/initial",
+      "expected": {
+        "present": true,
+        "preview": "10",
+        "sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+      },
+      "actual": {
+        "present": true,
+        "preview": "0",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    }
+  ],
+  "failure": null,
+  "limitations": [
+    "Actual retained Next.js/FastAPI/PostgreSQL app requalification, not a fresh agent generation or model-effectiveness comparison",
+    "Source runtime is not rerun; only two exact retained source-runtime observations are labeled SOURCE_RUNTIME",
+    "Other expectations are MODEL_DERIVED; historical status-only evidence is not promoted into structured runtime equivalence",
+    "UNKNOWN extraction coverage intentionally leaves overall semantic plan and migration NOT_READY despite passing selected cases",
+    "No enabled-security/XPath/jobs/live-provider or production-data qualification",
+    "Historical default probes replay retained initial backend; unexecuted historical cases remain NOT_RUN",
+    "Fresh scratch schemas retained; no unrelated data or source files removed",
+    "Browser runs existing retained production build; this script does not rebuild or authenticate the application artifact"
+  ]
+}

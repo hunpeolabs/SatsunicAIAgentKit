@@ -1,0 +1,40 @@
+{
+  "tarballSha256": "8ee2560e9a1faa7d73315578689ddf4e4b45afc132220ff59dac6cc5ffea6d92",
+  "files": [
+    {
+      "file": "src/mendix-migrate/analysis.mjs",
+      "sha256": "e478f485befba9b4e7cce55c05b0dc9d30123c65ce2b13b0f83f1ff156f26e16",
+      "sameAsSource": true
+    },
+    {
+      "file": "src/mendix-migrate/workflow.mjs",
+      "sha256": "3738a93764f0bd6a6c91e501b75367184bddb4101964bac912802b7d1799f9ad",
+      "sameAsSource": true
+    },
+    {
+      "file": "src/mendix-migrate/state.mjs",
+      "sha256": "03f0ce6bb876ba8e6f0881d8f26c4f423765d2e3433f163d52c80dfb7127ee73",
+      "sameAsSource": true
+    },
+    {
+      "file": "src/mendix-migrate/cli.mjs",
+      "sha256": "2992dc54b567ef86c2c23b647bb3b9ded1bc5623d34be7711c6bf9e9ac6f143f",
+      "sameAsSource": true
+    },
+    {
+      "file": "src/mendix-migrate/setup.mjs",
+      "sha256": "dd886ded360906416785ff071ca0fd4f80602fc003cd16ed483f67a6a2dd0080",
+      "sameAsSource": true
+    },
+    {
+      "file": "assets/mendix-migrate/mendix-migrate/references/analysis.md",
+      "sha256": "0232077759e3c2c251cf0b36c7d9311b6b3fc95d5ab903e19896733b47d307fa",
+      "sameAsSource": true
+    },
+    {
+      "file": "assets/mendix-migrate/mendix-migrate/references/verification.md",
+      "sha256": "112f7f6b592fcc4cd89050dc277dd7b2b4e4a351997881db60d316f9f9a6ecef",
+      "sameAsSource": true
+    }
+  ]
+}

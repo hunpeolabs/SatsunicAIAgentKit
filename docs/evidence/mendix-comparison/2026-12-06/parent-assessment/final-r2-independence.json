@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "operations.independence",
+  "status": "PASSED",
+  "recordedAt": "2026-12-06T05:35:58.669611+00:00",
+  "assertions": 9,
+  "checks": [
+    "original source container absent",
+    "original source HTTP unavailable",
+    "actual target PostgreSQL",
+    "member event",
+    "phone persistence",
+    "movie precise storage",
+    "rental links",
+    "manual precise fee",
+    "fresh readback"
+  ],
+  "scope": "Repaired frozen app process; original source container absent/HTTP unavailable; actual target API/PostgreSQL; no live provider assurance"
+}

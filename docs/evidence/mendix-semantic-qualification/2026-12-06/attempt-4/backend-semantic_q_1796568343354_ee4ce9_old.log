@@ -1,0 +1,32 @@
+INFO:     Started server process [36478]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8859 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64691 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64693 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64691 - "PUT /api/configuration HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:64693 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [36478]
+INFO:     Started server process [36483]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8859 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64700 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64702 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [36483]
+INFO:     Started server process [36489]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8859 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64709 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64711 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [36489]

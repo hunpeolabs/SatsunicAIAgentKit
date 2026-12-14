@@ -1,0 +1,17 @@
+{
+  "scope": "Completes edit/delete parts of existing frozen browser CRUD scenarios; create proved in main browser runner, not new scenarios",
+  "rows": [
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+browser.nav PASSED 
+browser.feedback PASSED 
+members.aggregate-errors PASSED 
+browser.member-form PASSED 
+members.cancel PASSED 
+browser.phone-form PASSED 
+phones.cancel PASSED 
+browser.movie-form PASSED 
+browser.rental-form PASSED 
+browser.fee-form PASSED 
+browser.config-form PASSED 
+configuration.cancel PASSED 
+browser.integration-recovery PASSED 

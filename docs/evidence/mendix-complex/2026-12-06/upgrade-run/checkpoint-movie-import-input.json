@@ -1,0 +1,11 @@
+{
+  "feature": "movie-import",
+  "status": "IMPLEMENTED",
+  "files": [
+    "backend/app.py",
+    "app/page.js",
+    "tests/probe.py",
+    "tests/browser.mjs"
+  ],
+  "next": "Run actual case-bound checks from the new installed package"
+}

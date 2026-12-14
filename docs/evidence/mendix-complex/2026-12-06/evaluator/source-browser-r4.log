@@ -1,0 +1,27 @@
+browser.nav FAILED Error: locator.isVisible: Error: strict mode violation: getByTitle('Toggle Menu', { exact: true }) resolved to 2 elements:
+    1) <button tabindex="0" type="button" title="Toggle Menu" id="mxui_widget_SidebarToggleButton_0" widgetid="mxui_widget_SidebarToggleButton_0" data-mendix-id="26.Atlas_UI_Resources.Atlas_Default.sidebarToggle1" class="btn mx-button mx-name-sidebarToggle1 hidden-xs toggle-btn btn-inverse">…</button> aka locator('#mxui_widget_SidebarToggleButton_0')
+    2) <span tabindex="-1" title="Toggle Menu" id="mxui_widget_SidebarToggleButton_1" widgetid="mxui_widget_SidebarToggleButton_1" class="mx-link mx-name-sidebarToggle2 toggle-btn" data-mendix-id="26.Atlas_UI_Resources.Atlas_Default.sidebarToggle2">…</span> aka locator('#mxui_widget_SidebarToggleButton_1')
+
+Call log:
+[2m    - checking visibility of getByTitle('Toggle Menu', { exact: true })[22m
+
+browser.feedback PASSED 
+members.aggregate-errors PASSED 
+browser.member-form PASSED 
+members.cancel PASSED 
+browser.phone-form PASSED 
+phones.cancel PASSED 
+browser.movie-form PASSED 
+browser.rental-form PASSED 
+browser.fee-form PASSED 
+browser.config-form FAILED Error: locator.isVisible: Error: strict mode violation: getByTitle('Toggle Menu', { exact: true }) resolved to 2 elements:
+    1) <button tabindex="0" type="button" title="Toggle Menu" id="mxui_widget_SidebarToggleButton_0" widgetid="mxui_widget_SidebarToggleButton_0" data-mendix-id="26.Atlas_UI_Resources.Atlas_Default.sidebarToggle1" class="btn mx-button mx-name-sidebarToggle1 hidden-xs toggle-btn btn-inverse">…</button> aka locator('#mxui_widget_SidebarToggleButton_0')
+    2) <span tabindex="-1" title="Toggle Menu" id="mxui_widget_SidebarToggleButton_1" widgetid="mxui_widget_SidebarToggleButton_1" class="mx-link mx-name-sidebarToggle2 toggle-btn" data-mendix-id="26.Atlas_UI_Resources.Atlas_Default.sidebarToggle2">…</span> aka locator('#mxui_widget_SidebarToggleButton_1')
+
+Call log:
+[2m    - checking visibility of getByTitle('Toggle Menu', { exact: true })[22m
+
+configuration.cancel FAILED AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'91' !== '22'
+

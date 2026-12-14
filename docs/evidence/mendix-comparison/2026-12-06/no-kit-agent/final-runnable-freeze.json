@@ -1,0 +1,25 @@
+{
+  "frozen_utc": "2026-12-06T05:28:49.290152+00:00",
+  "repair_earliest_observed_utc": "2026-12-06T05:23:18Z",
+  "file_count": 23,
+  "source_unchanged": true,
+  "original_22_file_snapshot_unchanged": true,
+  "api_checks": "9/9 passed",
+  "broad_browser_checks": "12/12 passed",
+  "targeted_repair_browser_checks": "8/8 passed",
+  "production_build": "passed with TypeScript",
+  "postgres_restart_retention": "passed",
+  "repair_schema": "control_repair",
+  "ports": {
+    "api": 8870,
+    "ui": 3370
+  },
+  "cost_telemetry": "unknown",
+  "implementation_status": "PAUSED_AFTER_FINAL_REPAIR_FREEZE",
+  "repairs": [
+    "preexisting-only title dedup preserves same-batch new duplicates",
+    "fee widgets round four inputs half-up to2 places; API/DB8 places; entered total independent",
+    "unsaved-member phone drafts survive invalid save, persist atomically with valid member, cancel without orphans",
+    "API and UI listener ports configurable; API_BASE_URL configurable at Next build"
+  ]
+}

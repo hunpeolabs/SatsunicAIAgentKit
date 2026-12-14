@@ -1,0 +1,18 @@
+[
+  {
+    "query": "%",
+    "titles": [
+      "WildProbe _ literal",
+      "WildProbe X literal",
+      "WildProbe % literal"
+    ]
+  },
+  {
+    "query": "_",
+    "titles": [
+      "WildProbe _ literal",
+      "WildProbe X literal",
+      "WildProbe % literal"
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "mdl": "mdl 1;\ncreate or modify page Orders.Overview (Title: 'Orders', Layout: Atlas_Core.Atlas_Default) {\n  datagrid orders (DataSource: database from Orders.Order) {\n    -- Context: $currentObject (Orders.Order), $orders (selection)\n    column (Attribute: Number, Caption: 'Order')\n    column (Attribute: Status, Caption: 'Status')\n    column (Attribute: Total, Caption: 'Total')\n  }\n};\n",
+  "resultRef": "2973d1f7122568a004218af98cb4453745f67979944066b41ee5c579442e7426",
+  "offset": 0,
+  "totalChars": 381,
+  "hasMore": false,
+  "nextOffset": null,
+  "offsetUnit": "utf16",
+  "warnings": "",
+  "coverage": {
+    "status": "PARTIAL",
+    "source": "mxcli catalog and describe",
+    "absenceProvesUnused": false,
+    "limitations": [
+      "Dynamic references and unsupported model constructs may be absent.",
+      "An MDL description is not a lossless representation of every stored model property."
+    ]
+  },
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/4221cc7d75316f7b6d5776d376bc4882bd06011ad8ee23c8238e93e0fda329ea.json"
+}

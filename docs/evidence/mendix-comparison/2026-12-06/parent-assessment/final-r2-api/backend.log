@@ -1,0 +1,146 @@
+INFO:     Started server process [15310]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8861 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60722 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60724 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15310]
+INFO:     Started server process [15328]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8861 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60733 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60735 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15328]
+INFO:     Started server process [15339]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8861 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60743 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60746 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60748 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60750 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60752 - "POST /api/members HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60754 - "POST /api/members HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60756 - "POST /api/members HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60758 - "POST /api/members HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60760 - "POST /api/members HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60762 - "POST /api/members HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60764 - "POST /api/members HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60766 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60768 - "POST /api/members HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60770 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60772 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60774 - "PUT /api/members/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60778 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60780 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60782 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60784 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60786 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60788 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60790 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60792 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60794 - "DELETE /api/members/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60796 - "GET /api/phones/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60798 - "GET /api/rentals/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60800 - "GET /api/fees/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60802 - "GET /api/phones/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60804 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60806 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60808 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60810 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60812 - "GET /api/phones/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60814 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60816 - "PUT /api/phones/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60818 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60820 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60822 - "PUT /api/movies/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60824 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60826 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60828 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60830 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60832 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60834 - "GET /api/movies?filters=%7B%22title%22%3A+%22Needle-Exact%22%7D HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "DELETE /api/movies/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60838 - "GET /api/rentals/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60840 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60842 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60844 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60846 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60848 - "PUT /api/rentals/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60850 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60852 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60854 - "DELETE /api/rentals/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60856 - "GET /api/fees/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60858 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60860 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60862 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60864 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60866 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60868 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60870 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60872 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60874 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60876 - "DELETE /api/fees/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60878 - "GET /api/members/11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60880 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60882 - "POST /api/movies/import HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60883 - "POST /api/movies/import HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60886 - "POST /api/movies/import HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60889 - "GET /api/movies?filters=%7B%22title%22%3A+%22Mapping+result%22%7D HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60891 - "POST /api/movies/import HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60894 - "GET /api/movies?filters=%7B%22title%22%3A+%22Existing+exact%22%7D HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60896 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60898 - "POST /api/movies/import HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60901 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60903 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60905 - "POST /api/movies/import HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60907 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60909 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60911 - "POST /api/movies/import HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:60913 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60915 - "POST /api/movies/import HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60918 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60920 - "POST /api/movies/import HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:60923 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60925 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15339]
+INFO:     Started server process [15429]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8861 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60932 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60934 - "GET /api/movies/16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60938 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60940 - "POST /api/movies HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:60942 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60945 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60946 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60947 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60948 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60950 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60949 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60952 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60951 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60962 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60961 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60965 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60966 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60970 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60972 - "GET /api/members/not-an-integer HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:60973 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:60975 - "GET /api/members HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15429]

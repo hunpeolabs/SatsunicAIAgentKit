@@ -1,0 +1,26 @@
+{
+  "mdl": "mdl 1;\n/**\n * Order intake, submission and manager review. Tenant and actor are supplied by the authenticated application boundary.\n */\n@Position(100, 100)\ncreate or modify persistent entity Orders.Order (\n  Number: String(80),\n  OwnerName: String(80),\n  Tenant: String(80),\n  Quantity: Integer,\n  Price: Decimal,\n  Total: Decimal default 0,\n  Status: String(20) default 'Draft'\n)\non before commit call Orders.Validate($currentObject) raise error;\n",
+  "resultRef": "dfc3de4a335d7e0dad14871b99b3c7313bf958c18b41f5b1a90ecbc7de17286c",
+  "offset": 0,
+  "totalChars": 448,
+  "hasMore": false,
+  "nextOffset": null,
+  "offsetUnit": "utf16",
+  "warnings": "",
+  "coverage": {
+    "status": "PARTIAL",
+    "source": "mxcli catalog and describe",
+    "absenceProvesUnused": false,
+    "limitations": [
+      "Dynamic references and unsupported model constructs may be absent.",
+      "An MDL description is not a lossless representation of every stored model property."
+    ]
+  },
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/fac07edb4c5166606fcef4cadffbef20638a26b8cf90095994a6fdd489cf652d.json"
+}

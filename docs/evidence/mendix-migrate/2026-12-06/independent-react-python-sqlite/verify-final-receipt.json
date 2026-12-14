@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "source": {
+    "root": "/private/tmp/aak-mendix-migrate-proof-20261206/source",
+    "project": "KitQualification.mpr",
+    "version": "11.13.0",
+    "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209"
+  },
+  "currentSourceRevision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "target": "/private/tmp/aak-migration-independent-20261206",
+  "stack": {
+    "frontend": "React + Vite",
+    "backend": "Python",
+    "database": "SQLite"
+  },
+  "features": [
+    {
+      "id": "order-intake",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "total-submit",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "tenant-access",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "manager-review",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "orders-ui",
+      "status": "IMPLEMENTED",
+      "files": [
+        "server.py",
+        "src/main.jsx",
+        "tests/check.py",
+        "tests/browser.mjs"
+      ]
+    }
+  ],
+  "blockers": [],
+  "verification": {
+    "status": "PASSED",
+    "source": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+    "candidate": "4e6a40b53e52afb39c6bcd073db4e6b04947bac81b5b68d4db7d0b1f294c525f",
+    "attempt": "b1a2aa76-3c44-4b97-b83a-fb5c03b8dce0",
+    "checks": [
+      {
+        "id": "final-build",
+        "category": "build",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 4,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b1a2aa76-3c44-4b97-b83a-fb5c03b8dce0/final-build.json"
+      },
+      {
+        "id": "final-behavior",
+        "category": "behavior",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 33,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b1a2aa76-3c44-4b97-b83a-fb5c03b8dce0/final-behavior.json"
+      },
+      {
+        "id": "final-authorization",
+        "category": "authorization",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 32,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b1a2aa76-3c44-4b97-b83a-fb5c03b8dce0/final-authorization.json"
+      },
+      {
+        "id": "final-browser",
+        "category": "browser",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 29,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b1a2aa76-3c44-4b97-b83a-fb5c03b8dce0/final-browser.json"
+      },
+      {
+        "id": "final-database",
+        "category": "database",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 8,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b1a2aa76-3c44-4b97-b83a-fb5c03b8dce0/final-database.json"
+      },
+      {
+        "id": "final-independence",
+        "category": "independence",
+        "features": [
+          "order-intake",
+          "total-submit",
+          "tenant-access",
+          "manager-review",
+          "orders-ui"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 6,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b1a2aa76-3c44-4b97-b83a-fb5c03b8dce0/final-independence.json"
+      }
+    ],
+    "sourceStable": true,
+    "targetStable": true,
+    "checkedAt": "2026-12-06T02:40:45.162Z",
+    "claim": "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility."
+  },
+  "next": "Execute six-category current-byte checks; parent independent review and host kit verification remain separate.",
+  "permissions": "UNCHANGED",
+  "evidenceClass": "LOCAL_EXECUTION"
+}

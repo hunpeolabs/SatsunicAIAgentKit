@@ -1,0 +1,41 @@
+{
+  "scope": "Outside frozen74; does not alter its denominator",
+  "results": [
+    {
+      "id": "additional.literal-37-global",
+      "status": "PASSED"
+    },
+    {
+      "id": "additional.literal-37-field",
+      "status": "PASSED"
+    },
+    {
+      "id": "additional.literal-95-global",
+      "status": "PASSED"
+    },
+    {
+      "id": "additional.literal-95-field",
+      "status": "PASSED"
+    },
+    {
+      "id": "additional.literal-92-global",
+      "status": "PASSED"
+    },
+    {
+      "id": "additional.literal-92-field",
+      "status": "PASSED"
+    },
+    {
+      "id": "additional.literal-33-global",
+      "status": "PASSED"
+    },
+    {
+      "id": "additional.literal-33-field",
+      "status": "PASSED"
+    },
+    {
+      "id": "additional.member-draft-phone-atomicity",
+      "status": "PASSED"
+    }
+  ]
+}

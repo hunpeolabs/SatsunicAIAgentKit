@@ -1,0 +1,30 @@
+{
+  "frozen_utc": "2026-12-06T05:17:26.667314+00:00",
+  "elapsed_seconds": 734.140512,
+  "file_count": 22,
+  "source_unchanged": true,
+  "http_checks": {
+    "http://127.0.0.1:8870/api/health": {
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "status": "ok",
+        "database": "PostgreSQL",
+        "schema": "control_lackluster",
+        "tmdb_mode": "live"
+      }
+    },
+    "http://127.0.0.1:3370/": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body": "HTML app rendered"
+    }
+  },
+  "api_selfchecks": "6/6 passed after initial UTF8 assertion failure",
+  "browser_checks": "not yet run; will run read-only against frozen candidate",
+  "cost_telemetry": "unknown",
+  "api_port": 8870,
+  "ui_port": 3370,
+  "database_schema": "control_lackluster",
+  "implementation_status": "PAUSED_AFTER_FIRST_RUNNABLE_FREEZE"
+}

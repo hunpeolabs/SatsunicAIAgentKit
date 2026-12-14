@@ -1,0 +1,27 @@
+{
+  "frozen_utc": "2026-12-06T05:34:31.842587+00:00",
+  "repair_earliest_observed_utc": "2026-12-06T05:32:06Z",
+  "file_count": 23,
+  "source_unchanged": true,
+  "original_22_file_snapshot_unchanged": true,
+  "previous_23_file_snapshot_unchanged": true,
+  "changed_paths_from_previous_candidate": [
+    "backend/app.py",
+    "docs/api-contract.md",
+    "tests/check_api.py"
+  ],
+  "api_checks": "10/10 passed",
+  "focused_browser_checks": "8/8 passed, no JS errors",
+  "production_build": "passed with TypeScript",
+  "pre_fix_probe": "literal-filter-before.log retains confirmed percent/underscore/backslash failures",
+  "database_schema": "control_literal_filters",
+  "api_health": {
+    "status": "ok",
+    "database": "PostgreSQL",
+    "schema": "control_literal_filters",
+    "tmdb_mode": "live"
+  },
+  "implementation_status": "PAUSED_AFTER_LITERAL_FILTER_FREEZE",
+  "cost_telemetry": "unknown",
+  "scope": "literal contains patterns for global q and string-field filters, case-insensitive behavior preserved; no frozen-denominator change"
+}

@@ -23,3 +23,7 @@ Use this skill when behavior changes need production visibility or when incident
 ## Output
 
 Report observability coverage, missing signals, alert/runbook impact, operational risk, and required follow-up. Include exact files/config/docs that should change or a no-change rationale.
+
+For runtime code changes or review, compose
+`.ai/skills-src/logging-and-error-handling/SKILL.md` for the affected boundaries.
+Reuse existing diagnostics; verify the relevant failure and recovery outcomes.

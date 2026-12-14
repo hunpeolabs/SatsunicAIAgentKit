@@ -3,14 +3,23 @@
   "description": "Source-maintained coverage obligations. No claimed pass without executed evidence; this inventory is not an approval store.",
   "rows": [
     {
-      "id": "reuse-configuration",
-      "area": "Reuse, duplicate code and configuration completion evidence",
+      "id": "concurrent-chat-coordination",
+      "area": "Concurrent chat isolation, overlapping edits, automatic combined checks and separate MR delivery",
       "level": "LOCAL_BEHAVIOR",
       "check_id": "test",
       "files": [
-        "test/quality-gates.test.mjs"
+        "test/chat-coordination.test.mjs",
+        "test/chat-coordination-report.test.mjs",
+        "test/control-retention.test.mjs",
+        "test/chat-workspace.test.mjs",
+        "test/chat-change-analysis.test.mjs",
+        "test/chat-sync.test.mjs",
+        "test/chat-group-sync.test.mjs",
+        "test/chat-workspace-handoff.test.mjs",
+        "test/host-work-receipt.test.mjs",
+        "test/chat-delivery.test.mjs"
       ],
-      "expectation": "Source identity, clone regressions, configuration scenario coverage and independent review cannot be replaced by ordinary green checks. Legacy policies remain explicit."
+      "expectation": "Real Git and installed hook scenarios must preserve origin WIP, isolate task branches and verification, detect same-file/function and contract risks without default human prompts, compare fresh exact snapshots, run combined checks, recover interrupted checkers, reject wrong-root/task/symlink/stale operations, and retain two separately authorized MR outcomes. Advisory symbol scans and scripted hooks do not certify full semantic independence or every native host."
     },
     {
       "id": "language-verification-setup",
@@ -24,6 +33,16 @@
         "test/workflow-integration-review.test.mjs"
       ],
       "expectation": "All requested language profiles detect supported manifests; preserve environments, source and existing policies; reject ambiguity, missing tests and invalid success. New terminal installs require choices; existing projects proceed automatically. Terminal cleanup must allow normal process exit. Fixture detection is distinct from native toolchain qualification."
+    },
+    {
+      "id": "reuse-configuration",
+      "area": "Reuse, duplicate code and configuration completion evidence",
+      "level": "LOCAL_BEHAVIOR",
+      "check_id": "test",
+      "files": [
+        "test/quality-gates.test.mjs"
+      ],
+      "expectation": "Source identity, clone regressions, configuration scenario coverage and independent review cannot be replaced by ordinary green checks. Legacy policies remain explicit."
     },
     {
       "id": "source-control-installation",
@@ -62,7 +81,14 @@
       "level": "LOCAL_BEHAVIOR",
       "check_id": "test",
       "files": [
-        "test/mendix.test.mjs"
+        "test/mendix.test.mjs",
+        "test/mendix-install-recovery.test.mjs",
+        "test/mendix-workflow.test.mjs",
+        "test/mendix-migrate.test.mjs",
+        "test/mendix-migration-analysis.test.mjs",
+        "test/mendix-migration-metrics.test.mjs",
+        "test/mendix-migration-worker.test.mjs",
+        "test/mendix-migration-semantics.test.mjs"
       ],
       "expectation": "Normal paths remain unchanged; discovery, typed reads, conflicts, tool integrity, cancellation and synthetic transaction recovery pass. Mocked writes do not qualify a real Mendix version."
     },

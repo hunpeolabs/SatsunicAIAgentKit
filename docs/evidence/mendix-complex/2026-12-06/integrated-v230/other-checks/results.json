@@ -1,0 +1,57 @@
+[
+  {
+    "check": "eval:pulse",
+    "exitCode": 0,
+    "seconds": 1.3093705419742037
+  },
+  {
+    "check": "eval:gate",
+    "exitCode": 0,
+    "seconds": 0.2886358750110958
+  },
+  {
+    "check": "eval:system-design",
+    "exitCode": 0,
+    "seconds": 0.23683712500496767
+  },
+  {
+    "check": "eval:team",
+    "exitCode": 0,
+    "seconds": 0.2383084999746643
+  },
+  {
+    "check": "eval:routing",
+    "exitCode": 0,
+    "seconds": 0.7219389590027276
+  },
+  {
+    "check": "eval:intent",
+    "exitCode": 0,
+    "seconds": 0.6714577499951702
+  },
+  {
+    "check": "eval:memory",
+    "exitCode": 0,
+    "seconds": 0.23972324997885153
+  },
+  {
+    "check": "evidence:verify",
+    "exitCode": 0,
+    "seconds": 0.18625349999638274
+  },
+  {
+    "check": "security:supply-chain",
+    "exitCode": 0,
+    "seconds": 0.18367500000749715
+  },
+  {
+    "check": "eval:developer",
+    "exitCode": 0,
+    "seconds": 1.9131675410026219
+  },
+  {
+    "check": "quality:node",
+    "exitCode": 1,
+    "seconds": 0.2919585409981664
+  }
+]

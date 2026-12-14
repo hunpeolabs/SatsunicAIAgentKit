@@ -1,0 +1,8 @@
+{
+  "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "path": "archive/obsolete-config.example.json",
+  "sha256": "df543ec28b83ff8ea336078f449a6d00d66cf2fe9764b0e0254fc80a5a723367",
+  "content": "{\"prototype\":true,\"unusedFeature\":\"loyalty-experiment\"}\n",
+  "truncated": false,
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/61d2aa982bcaa1294e3d8cb300c52d866c9a5899c9c0bb0c7e359b157b13e9eb.json"
+}

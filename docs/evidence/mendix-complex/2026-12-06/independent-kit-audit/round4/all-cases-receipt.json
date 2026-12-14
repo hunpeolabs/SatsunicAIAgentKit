@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "source": {
+    "root": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round4/source",
+    "project": "Fixture.mpr",
+    "version": "synthetic",
+    "revision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02"
+  },
+  "currentSourceRevision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02",
+  "target": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round4/fixtures/7-all-cases",
+  "stack": {
+    "frontend": "synthetic",
+    "backend": "Node fixture",
+    "database": "none"
+  },
+  "features": [
+    {
+      "id": "members",
+      "status": "IMPLEMENTED",
+      "files": [
+        "app.mjs",
+        "runner.mjs"
+      ]
+    }
+  ],
+  "blockers": [],
+  "analysis": {
+    "digest": "c75bf27dca62e39d2b6581513e0552ae17589dc7aa183624127196a131ea9d95",
+    "status": "READY_FOR_DESIGN",
+    "counts": {
+      "nodes": 3,
+      "edges": 1,
+      "entrypoints": 1,
+      "reachable": 2,
+      "obligations": 2
+    },
+    "openUnknowns": []
+  },
+  "verification": {
+    "status": "PASSED",
+    "source": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02",
+    "candidate": "5eb5f47cc3c64308cf23a7ccb4399e232b71676b5e79ec9e663ccbaed3ef0505",
+    "contract": "7399490d7ecb08c5a3f8ec7787a9da045a32fc6efb0adec54ccf9bbb8fda924a",
+    "attempt": "921041b3-82d5-4f0a-8936-bfd70fa04ff9",
+    "checks": [
+      {
+        "id": "all-build",
+        "category": "build",
+        "features": [
+          "members"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 100,
+          "failures": 0,
+          "skipped": 0,
+          "obligations": []
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/921041b3-82d5-4f0a-8936-bfd70fa04ff9/all-build.json"
+      },
+      {
+        "id": "all-behavior",
+        "category": "behavior",
+        "features": [
+          "members"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 100,
+          "failures": 0,
+          "skipped": 0,
+          "obligations": [
+            {
+              "id": "member-save",
+              "case": "valid",
+              "status": "PASSED"
+            },
+            {
+              "id": "member-save",
+              "case": "invalid",
+              "status": "PASSED"
+            },
+            {
+              "id": "transaction",
+              "case": "rollback",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/921041b3-82d5-4f0a-8936-bfd70fa04ff9/all-behavior.json"
+      },
+      {
+        "id": "all-authorization",
+        "category": "authorization",
+        "features": [
+          "members"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 100,
+          "failures": 0,
+          "skipped": 0,
+          "obligations": []
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/921041b3-82d5-4f0a-8936-bfd70fa04ff9/all-authorization.json"
+      },
+      {
+        "id": "all-browser",
+        "category": "browser",
+        "features": [
+          "members"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 100,
+          "failures": 0,
+          "skipped": 0,
+          "obligations": []
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/921041b3-82d5-4f0a-8936-bfd70fa04ff9/all-browser.json"
+      },
+      {
+        "id": "all-database",
+        "category": "database",
+        "features": [
+          "members"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 100,
+          "failures": 0,
+          "skipped": 0,
+          "obligations": []
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/921041b3-82d5-4f0a-8936-bfd70fa04ff9/all-database.json"
+      },
+      {
+        "id": "all-independence",
+        "category": "independence",
+        "features": [
+          "members"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 100,
+          "failures": 0,
+          "skipped": 0,
+          "obligations": []
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/921041b3-82d5-4f0a-8936-bfd70fa04ff9/all-independence.json"
+      }
+    ],
+    "missingObligations": [],
+    "sourceStable": true,
+    "targetStable": true,
+    "checkedAt": "2026-12-06T04:52:53.425Z",
+    "claim": "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility."
+  },
+  "next": "Synthetic gate audit, not business qualification",
+  "permissions": "UNCHANGED",
+  "evidenceClass": "LOCAL_EXECUTION"
+}

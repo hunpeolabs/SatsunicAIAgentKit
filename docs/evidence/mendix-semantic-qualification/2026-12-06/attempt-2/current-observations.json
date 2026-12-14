@@ -1,0 +1,81 @@
+[
+  {
+    "id": "semantic:minimum-age:unset-versus-zero",
+    "actual": {
+      "unsetStatus": 200,
+      "unset": null,
+      "zero": 0
+    }
+  },
+  {
+    "id": "semantic:minimum-age:startup-restart",
+    "actual": {
+      "initial": 10,
+      "explicitZeroRestart": 0,
+      "unsetRestart": 10
+    }
+  },
+  {
+    "id": "semantic:movie-rating:precision",
+    "actual": "1.12345678"
+  },
+  {
+    "id": "semantic:movie-date:round-trip",
+    "actual": "2000-01-02T00:00:00+00:00"
+  },
+  {
+    "id": "semantic:movie-date:timezone-boundary",
+    "actual": "2000-01-02T00:00:00+00:00"
+  },
+  {
+    "id": "semantic:movie-rating:persistence",
+    "actual": "b'1.12345678'"
+  },
+  {
+    "id": "semantic:movie-search:literal-markers",
+    "actual": {
+      "percent": [
+        "Sem % marker"
+      ],
+      "underscore": [
+        "Sem _ marker"
+      ],
+      "slash": [
+        "Sem \\ marker"
+      ]
+    }
+  },
+  {
+    "id": "semantic:movie-search:operators",
+    "actual": {
+      "contains": [
+        "Sem plain"
+      ],
+      "caseInsensitive": [
+        "Sem plain"
+      ]
+    }
+  },
+  {
+    "id": "semantic:member-save:hook-effects",
+    "actual": {
+      "full_name": "Semantic Member",
+      "active": true
+    }
+  },
+  {
+    "id": "semantic:member-save:rollback-retry",
+    "actual": {
+      "failureStatus": 503,
+      "membersAfterFailure": 0,
+      "phonesAfterFailure": 0,
+      "retryStatus": 201,
+      "membersAfterRetry": 1,
+      "phonesAfterRetry": 2
+    }
+  },
+  {
+    "id": "semantic:movie-date:calendar-edit",
+    "actual": "2000-01-02"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/morluto/rea",
+  "commit": "7a12719fbee6c7c893d018ed86191833bf738f8f",
+  "method": "Official GitHub connector; pinned source read, no target execution or npm dependency installed",
+  "sourceFiles": [
+    "docs/reference/reconstruction-obligation-ledgers.md",
+    "docs/guides/javascript/javascript-application-workflows.md",
+    "src/domain/reconstructionCoverageEvaluation.ts",
+    "src/domain/reconstructionVerification.ts",
+    "src/domain/residualUnknown.ts"
+  ],
+  "purpose": "Compare retained evidence, feature tracing, obligation closure and residual unknown patterns; independent Mendix-specific implementation"
+}

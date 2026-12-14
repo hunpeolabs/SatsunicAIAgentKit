@@ -1,0 +1,146 @@
+{
+  "recordedAt": "2026-12-06T04:37:41.681772+00:00",
+  "features": [
+    {
+      "id": "members",
+      "decision": "KEEP",
+      "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED",
+      "summary": "Validated member create/edit/delete and before-commit full name",
+      "acceptance": [
+        "First/last names, email, rating and birthday validation accumulate field feedback",
+        "Validate email with source regex and minimum age via actual YearsBetween semantics",
+        "Preserve whitespace in names and derive FullName on every commit; default Active true",
+        "Auto number remains server generated; all original member overview filters available",
+        "Source Contains strings treat %, _, and backslash as literal characters with typed parameterized SQL; generic search shares literal matching"
+      ],
+      "sourceEvidence": [
+        ".ai-agent-kit/mendix-migrate/reads/6d0b9060eb1ece7cab6f10719bccde95687545c3a17ef9d9e8897422178abcc0.json",
+        ".ai-agent-kit/mendix-migrate/reads/437609462a19190f6c4097a3741b15e689eeb4962d0af7db018a9f212d89223d.json",
+        ".ai-agent-kit/mendix-migrate/reads/f6621009e4b700e87b77c958ab3a0056dab73d82a6d74f52c0762838ae2a22b9.json",
+        ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+      ]
+    },
+    {
+      "id": "phones",
+      "decision": "KEEP",
+      "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED",
+      "summary": "Associated member phone creation/edit and actual direct page save",
+      "acceptance": [
+        "PhoneNumber_NewEdit uses save-changes and does not invoke unused validator",
+        "Preserve phone type enum and optional member reference",
+        "Committed phone can be edited from its member; source delete keeps associated records",
+        "Phone entry is available before parent save; drafts survive parent validation failure, cancel discards them and parent+phones commit atomically",
+        "Intentional source lifecycle improvement: no pre-parent orphan writes; existing-member phone direct save remains immediate"
+      ],
+      "sourceEvidence": [
+        ".ai-agent-kit/mendix-migrate/reads/ec3426f7a232973ea4752d2a0106cc8994d0fdfca1978c170247dd9b066567a7.json",
+        ".ai-agent-kit/mendix-migrate/reads/98378b0dc198808207235c2a2cefa237ab6c55aa1f5c8ba206d22c429e48003d.json",
+        ".ai-agent-kit/mendix-migrate/reads/d33a3a80c65e890125f7d98bee4d55f5396f5386ca1a875140214e970c9a284e.json"
+      ]
+    },
+    {
+      "id": "configuration",
+      "decision": "KEEP",
+      "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED",
+      "summary": "Startup and editable minimum-age configuration",
+      "acceptance": [
+        "Actual source8.18.1 runtime distinguishes unset numeric state from explicit0",
+        "New/NULL config becomes10 at startup; explicitly saved0 persists across startup/restart",
+        "GetCreate outside startup preserves unset value; nullable save/cancel and validation dependency work"
+      ],
+      "sourceEvidence": [
+        ".ai-agent-kit/mendix-migrate/reads/9c605b41318d840ce749763244af68ecb14eda1cf47b332739925d4379e662e3.json",
+        ".ai-agent-kit/mendix-migrate/reads/30151d01a4ce2ae4db56adb2b98c8261ad6fc7c01cc2ba788c3917613db029fd.json",
+        ".ai-agent-kit/mendix-migrate/reads/d77e8457c685311f84913b9b5991a7300323c9f4ed1a5379e1c0bf64749bb54d.json"
+      ]
+    },
+    {
+      "id": "movies",
+      "decision": "KEEP",
+      "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED",
+      "summary": "Manual movie inventory CRUD, search and bulk selection",
+      "acceptance": [
+        "Title200 Description1000 Rating decimal default zero ReleaseDate optional",
+        "Do not invent rating or required-title rules",
+        "Overview source contains/equality fields and select-all/delete behavior preserved",
+        "Source textboxes and grid decimal precision2; edited UI input rounds2 while direct API/import and untouched model values preserve8fraction digits",
+        "Source Contains strings treat %, _, and backslash as literal characters with typed parameterized SQL; generic search shares literal matching"
+      ],
+      "sourceEvidence": [
+        ".ai-agent-kit/mendix-migrate/reads/6cec7f919a63177fa74e69b6793d96254db5dc67dbd689fc3057ecb8358c9dd4.json",
+        ".ai-agent-kit/mendix-migrate/reads/1df8ba6e61c3c59f163ee75ee3f087df8cd4bb57f06abec3250e221179e479b6.json",
+        ".ai-agent-kit/mendix-migrate/reads/06c5fa2779fc8a35fd1aac9a1ddf9edec2b75f23bb69df7613cd45a7b409c940.json"
+      ]
+    },
+    {
+      "id": "rentals",
+      "decision": "KEEP",
+      "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED",
+      "summary": "Rental dates and movie/member associations",
+      "acceptance": [
+        "CRUD RentedDate DueDate and optional Movie/Member",
+        "Do not invent due-date ordering, active member or inventory availability rules",
+        "Deleting associated parent clears reference while preserving rental; original date filters retained"
+      ],
+      "sourceEvidence": [
+        ".ai-agent-kit/mendix-migrate/reads/e415887dcc282a72ef43fc780209fd1932164774ef42dbf67e772de9fa7e8950.json",
+        ".ai-agent-kit/mendix-migrate/reads/d1474395bac062ef03ea49360d0f4627c1ac442b4071c2bc0915a43ec73c8504.json",
+        ".ai-agent-kit/mendix-migrate/reads/c27f3c3ab385d472e9b2e35cd6c745d7df2e66e5eeb2df1b0d1dc0ec9652db15.json"
+      ]
+    },
+    {
+      "id": "fees",
+      "decision": "KEEP",
+      "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED",
+      "summary": "Manual fee values and associations",
+      "acceptance": [
+        "RentalFee LateFee TotalAmountDue Discount are independently editable decimals default zero",
+        "Do not invent automatic total, discount tiers or late fee calculations",
+        "Member reference in edit UI, rental relation in model/API; numeric filters preserved",
+        "Source textboxes and grid decimal precision2; edited UI input rounds2 while direct API/import and untouched model values preserve8fraction digits"
+      ],
+      "sourceEvidence": [
+        ".ai-agent-kit/mendix-migrate/reads/6bbccd65a46ccb21149dd6bb04be9d0b36d4bb275df0bfb82452bb905e23cdc4.json",
+        ".ai-agent-kit/mendix-migrate/reads/253f8708e05fc5ded3a601b9602c63b03960093da579153850a474c1b3bc8cd5.json",
+        ".ai-agent-kit/mendix-migrate/reads/b0f0c0994c538708653d746900ba4dbe5ab102a1f5b6b1a268a03130576c87ae.json"
+      ]
+    },
+    {
+      "id": "movie-import",
+      "decision": "KEEP",
+      "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED",
+      "summary": "MovieDB query, mapping, duplicate handling and errors",
+      "acceptance": [
+        "Nonblank query URL-encoded into GET search/movie with configured key",
+        "Map Title Overview Vote_average; source does not map release_date",
+        "Check existing exact titles before whole pending batch commits; no imported-title uniqueness invented",
+        "No results keeps request; import count feedback closes on returned results; failures preserve query and atomicity"
+      ],
+      "sourceEvidence": [
+        ".ai-agent-kit/mendix-migrate/reads/ddfa221b02f33ac0546126363bfcf274667d97c13d13c24ca3819ad7fb4d5bc3.json",
+        ".ai-agent-kit/mendix-migrate/reads/1df8ba6e61c3c59f163ee75ee3f087df8cd4bb57f06abec3250e221179e479b6.json"
+      ]
+    },
+    {
+      "id": "navigation",
+      "decision": "KEEP",
+      "status": "IMPLEMENTED_LOCAL_CHECKS_PASSED",
+      "summary": "Full actual home and responsive business navigation",
+      "acceptance": [
+        "Home links Members; responsive menu Home Members Configuration Movies Rentals Fees",
+        "All in-scope pages use actual API and PostgreSQL and recover from validation/provider/database failure",
+        "Effective source Security Off remains explicit; no invented caller-role enforcement",
+        "At390px tables retain readable title/column widths in a labeled keyboard-scrollable region, Edit/Delete are reachable, and1440px tables fit without page overflow",
+        "Local app icon loads and browser console has no unexpected errors beyond deliberately exercised422validation/502provider errors"
+      ],
+      "sourceEvidence": [
+        ".ai-agent-kit/mendix-migrate/reads/88e9778db93d8e0bed7edce3aa8eea56fc015426324750e1480828a1b0c5f36c.json",
+        ".ai-agent-kit/mendix-migrate/reads/92f994b0c7b308f91109f8609821cc2bab4cab5d078ff72285626dc17595e503.json"
+      ]
+    }
+  ],
+  "dropManifest": "keep-drop-manifest.json",
+  "unknownRuntimeNeededBusinessElements": [],
+  "qualification": "Source-derived business contract; intentionally improved unsaved-parent phone lifecycle; original visual parity and production qualification excluded explicitly",
+  "formatEvidence": "source-decimal-widget-format.json"
+}

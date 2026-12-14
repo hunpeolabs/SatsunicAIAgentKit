@@ -1,0 +1,11 @@
+WARNING: This is a vibe-coded PoC, alpha quality, use with caution.
+| Scheduled Event | Repeat | Microflow | Enabled |
+|-----------------|--------|-----------|---------|
+
+(0 scheduled event(s))
+| Queue | Parallelism | Cluster Wide |
+|-------|-------------|--------------|
+
+(0 queue(s))
+No published rest services found.
+No published OData services found.

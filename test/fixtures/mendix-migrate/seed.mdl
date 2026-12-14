@@ -1,0 +1,61 @@
+CREATE MODULE Orders;
+CREATE MODULE ROLE Orders.Employee;
+CREATE MODULE ROLE Orders.Manager;
+/** Order intake, submission and manager review. Tenant and actor are supplied by the authenticated application boundary. */
+CREATE PERSISTENT ENTITY Orders.Order (
+  Number: String(80),
+  OwnerName: String(80),
+  Tenant: String(80),
+  Quantity: Integer,
+  Price: Decimal,
+  Total: Decimal DEFAULT 0,
+  Status: String(20) DEFAULT 'Draft'
+);
+CREATE MICROFLOW Orders.CalculateTotal ($Quantity: Integer, $Price: Decimal)
+RETURNS Decimal AS $Total
+BEGIN
+  RETURN $Quantity * $Price;
+END;
+CREATE MICROFLOW Orders.CanAccess ($OwnerName: String, $Tenant: String, $Actor: String, $ActorTenant: String, $Role: String)
+RETURNS Boolean AS $Allowed
+BEGIN
+  RETURN $Tenant = $ActorTenant and ($OwnerName = $Actor or $Role = 'manager');
+END;
+CREATE MICROFLOW Orders.Validate ($Order: Orders.Order)
+RETURNS Boolean AS $Valid
+BEGIN
+  RETURN $Order/Quantity > 0 and $Order/Price >= 0;
+END;
+ALTER ENTITY Orders.Order ADD EVENT HANDLER ON BEFORE COMMIT CALL Orders.Validate($currentObject) RAISE ERROR;
+CREATE MICROFLOW Orders.Submit ($Order: Orders.Order, $Actor: String, $Tenant: String)
+RETURNS Boolean AS $Success
+BEGIN
+  IF $Order/OwnerName != $Actor or $Order/Tenant != $Tenant or $Order/Status != 'Draft' THEN
+    RETURN false;
+  END IF;
+  $Total = CALL MICROFLOW Orders.CalculateTotal(Quantity = $Order/Quantity, Price = $Order/Price);
+  CHANGE $Order (Total = $Total, Status = 'Submitted') COMMIT;
+  RETURN true;
+END;
+CREATE MICROFLOW Orders.Review ($Order: Orders.Order, $Tenant: String, $Role: String, $Approve: Boolean)
+RETURNS Boolean AS $Success
+BEGIN
+  IF $Order/Tenant != $Tenant or $Role != 'manager' or $Order/Status != 'Submitted' THEN
+    RETURN false;
+  END IF;
+  IF $Approve THEN
+    CHANGE $Order (Status = 'Approved') COMMIT;
+  ELSE
+    CHANGE $Order (Status = 'Rejected') COMMIT;
+  END IF;
+  RETURN true;
+END;
+GRANT EXECUTE ON MICROFLOW Orders.Submit TO Orders.Employee;
+GRANT EXECUTE ON MICROFLOW Orders.Review TO Orders.Manager;
+CREATE PAGE Orders.Overview (Title: 'Orders', Layout: Atlas_Core.Atlas_Default) {
+  DATAGRID orders (DataSource: DATABASE Orders.Order) {
+    COLUMN (Attribute: Number, Caption: 'Order')
+    COLUMN (Attribute: Status, Caption: 'Status')
+    COLUMN (Attribute: Total, Caption: 'Total')
+  }
+};

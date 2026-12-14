@@ -4,6 +4,8 @@ import crypto from "node:crypto";
 import { inside, projectFiles, revision, hash } from "./project.mjs";
 import { runTool, requireSuccess, isWriteQualified } from "./tools.mjs";
 
+import { validateContract, capturePreservation, verifyIntent } from "./intent.mjs";
+
 const safeId = value => typeof value === "string" && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(value);
 function checkCancellation(deps) { if (deps.signal?.aborted) throw new Error("Mendix operation cancelled."); }
 export function checkScript(script) {
@@ -45,7 +47,7 @@ function atomicJson(file, value) {
 export async function previewChange(root, state, args, deps = {}) {
   checkCancellation(deps);
   writeGate(state); await binding(root, args.context, deps.authorize, [state.project]);
-  await (deps.assertEditorClosed ?? assertEditorClosed)(); checkScript(args.script);
+  await (deps.assertEditorClosed ?? assertEditorClosed)(); checkScript(args.script); validateContract(root, args.contract);
   const execute = deps.execute ?? runTool, before = projectFiles(root, state.project), beforeRevision = revision(before);
   const id = crypto.randomUUID(), directory = inside(root, `.ai-agent-kit/mendix/changes/${id}`), scratch = path.join(directory, "candidate");
   fs.mkdirSync(scratch, { recursive: true });
@@ -53,19 +55,22 @@ export async function previewChange(root, state, args, deps = {}) {
   const script = path.join(directory, "change.mdl"); fs.writeFileSync(script, args.script);
   const candidate = inside(scratch, state.project);
   try {
+    const preserved = await capturePreservation(state, candidate, args.contract, execute, deps.signal);
     requireSuccess(await execute(state.mxcli.path, ["check", script, "-p", candidate], { cwd: scratch, signal: deps.signal }), "MDL preflight failed");
     const diff = requireSuccess(await execute(state.mxcli.path, ["diff", script, "-p", candidate], { cwd: scratch, timeout: 120000, signal: deps.signal }), "Semantic preview failed");
     requireSuccess(await execute(state.mxcli.path, ["exec", script, "-p", candidate], { cwd: scratch, timeout: 120000, signal: deps.signal }), "Candidate change failed");
     const validation = requireSuccess(await execute(state.mxcli.path, ["docker", "check", "-p", candidate], { cwd: scratch, timeout: 180000, signal: deps.signal }), "Candidate model validation failed");
     checkCancellation(deps);
     const after = projectFiles(scratch, state.project);
+    const intent = await verifyIntent(state, candidate, args.contract, preserved, before, after, execute, deps.signal);
+    if (revision(after) !== revision(projectFiles(scratch, state.project))) throw new Error("Candidate changed during intent inspection.");
     if (beforeRevision !== revision(projectFiles(root, state.project))) throw new Error("Project changed during preview; generate a new preview.");
-    const receipt = { schema: 1, id, root, project: state.project, context: args.context, before: [...before], after: [...after], beforeRevision, afterRevision: revision(after), scriptHash: hash(args.script), mxcliHash: state.mxcli.sha256, createdAt: Date.now(), status: "PREVIEWED", validation };
+    const receipt = { schema: 1, id, root, project: state.project, context: args.context, before: [...before], after: [...after], beforeRevision, afterRevision: revision(after), scriptHash: hash(args.script), mxcliHash: state.mxcli.sha256, createdAt: Date.now(), status: "PREVIEWED", validation, intent, ...(args.contract ? { contract: args.contract } : {}) };
     await binding(root, args.context, deps.authorize, [...new Set([...before.keys(), ...after.keys()])].filter(rel => before.get(rel) !== after.get(rel)));
     const recordReceipt = deps.recordReceipt ?? (await import("./binding.mjs")).recordReceipt;
     await recordReceipt(root, receipt);
     atomicJson(path.join(directory, "receipt.json"), receipt);
-    return { receipt: id, beforeRevision, afterRevision: receipt.afterRevision, diff, validation, behaviorTest: "NOT_RUN", applied: false };
+    return { receipt: id, beforeRevision, afterRevision: receipt.afterRevision, diff, validation, intent, behaviorTest: "NOT_RUN", applied: false };
   } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error; }
 }
 export async function applyChange(root, state, args, deps = {}) {
@@ -107,7 +112,7 @@ export async function applyChange(root, state, args, deps = {}) {
     }
     if (receipt.afterRevision !== revision(projectFiles(root, state.project))) throw new Error("Concurrent model edit detected after application.");
     receipt.status = "APPLIED"; atomicJson(file, receipt); journal.status = "APPLIED"; atomicJson(journalPath, journal);
-    return { status: "APPLIED", receipt: receipt.id, changed: journal.files.map(item => item.path), modelValidation: "PASSED_ON_IDENTICAL_CANDIDATE", behaviorTest: "NOT_RUN", next: "Run the task's behavior regression and required review before reporting completion." };
+    return { status: "APPLIED", receipt: receipt.id, changed: journal.files.map(item => item.path), modelValidation: "PASSED_ON_IDENTICAL_CANDIDATE", intent: receipt.intent ?? { status: "NOT_REQUESTED" }, behaviorTest: "NOT_RUN", next: "Run the task's behavior regression and required review before reporting completion." };
   } catch (error) {
     journal.status = "NEEDS_RECOVERY"; journal.error = error.message; atomicJson(journalPath, journal);
     // Retain lock, backup and candidate. Recovery compares each file; never

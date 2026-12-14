@@ -1,0 +1,104 @@
+{
+  "scope": "Independent source-derived Orders behavior, not observed original UI parity or generic kit completion",
+  "status": "LOCAL_EXECUTION_PASSED_TWICE",
+  "target": "/private/tmp/aak-migration-independent-20261206",
+  "source": {
+    "root": "/private/tmp/aak-mendix-migrate-proof-20261206/source",
+    "project": "KitQualification.mpr",
+    "version": "11.13.0",
+    "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209"
+  },
+  "candidate": "4e6a40b53e52afb39c6bcd073db4e6b04947bac81b5b68d4db7d0b1f294c525f",
+  "sourceModelSha256": "986b2e5bd64b03aebaba4a1631e76db90a1b13781d3a8a557c769bd62c3be153",
+  "cycles": [
+    {
+      "attempt": "b1a2aa76-3c44-4b97-b83a-fb5c03b8dce0",
+      "status": "PASSED",
+      "assertions": 112,
+      "sourceStable": true,
+      "targetStable": true
+    },
+    {
+      "attempt": "d1b51b89-1104-4ae2-8187-8f5cb4f5ee93",
+      "status": "PASSED",
+      "assertions": 112,
+      "sourceStable": true,
+      "targetStable": true
+    }
+  ],
+  "checks": [
+    {
+      "category": "build",
+      "status": "PASSED",
+      "assertions": {
+        "schema": 1,
+        "assertions": 4,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "category": "behavior",
+      "status": "PASSED",
+      "assertions": {
+        "schema": 1,
+        "assertions": 33,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "category": "authorization",
+      "status": "PASSED",
+      "assertions": {
+        "schema": 1,
+        "assertions": 32,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "category": "browser",
+      "status": "PASSED",
+      "assertions": {
+        "schema": 1,
+        "assertions": 29,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "category": "database",
+      "status": "PASSED",
+      "assertions": {
+        "schema": 1,
+        "assertions": 8,
+        "failures": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "category": "independence",
+      "status": "PASSED",
+      "assertions": {
+        "schema": 1,
+        "assertions": 6,
+        "failures": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "elapsedSeconds": 820.2,
+  "versions": {
+    "node": "v25.9.0",
+    "migrationNode": "v24.1.0",
+    "python": "Python 3.14.4",
+    "browser": "158.0.8127.108",
+    "mxcli": "mxcli version v0.35.0 (2026-12-03T15:44:25Z)"
+  },
+  "usage": "Unavailable; host does not expose token/cost accounting to this agent",
+  "sourceParity": "Source-derived expectations only. Original Mendix UI and source enforcement not observed by independent agent.",
+  "genericKitCompletion": "NOT_RUN: ordinary kit task/runtime not installed in this new empty target; parent independent review pending",
+  "outbound": "Disabled in server during independence and browser categories via socket connect/connect_ex denial",
+  "policy": "No source writes, Git changes, commits, pushes, host trust changes, external messaging, hidden coding workers, deployment or publication"
+}

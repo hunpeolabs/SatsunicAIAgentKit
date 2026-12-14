@@ -1,0 +1,7 @@
+import https from 'node:https';import fs from 'node:fs';
+const root='/bench/evaluator';const server=https.createServer({key:fs.readFileSync(root+'/tls/key.pem'),cert:fs.readFileSync(root+'/tls/cert.pem')},(req,res)=>{
+ const url=new URL(req.url,'https://api.themoviedb.org');const q=url.searchParams.get('query')??'';fs.appendFileSync(root+'/source-provider-requests.jsonl',JSON.stringify({at:new Date().toISOString(),path:url.pathname,query:q,rawQuery:url.search.replace(/api_key=[^&]*/,'api_key=[REDACTED]')})+'\n');
+ if(q==='provider-error'){res.writeHead(503);res.end();return;}
+ const movie=title=>({popularity:1,vote_count:1,video:false,poster_path:'',id:1,adult:false,backdrop_path:'',original_language:'en',original_title:title,genre_ids:[],title,vote_average:7.12345678,overview:'Local source contract',release_date:'2020-04-03'});
+ let body=q==='empty'?{page:1,total_results:0,total_pages:0,results:[]}:q==='malformed'?{page:1,total_results:1,total_pages:1,results:[null]}:q==='duplicate-batch'?{page:1,total_results:2,total_pages:1,results:[movie('Source duplicate response'),movie('Source duplicate response')]}:{page:1,total_results:1,total_pages:1,results:[movie(q)]};res.setHeader('content-type','application/json');res.end(JSON.stringify(body));
+});server.listen(443,'127.0.0.1',()=>fs.appendFileSync(root+'/source-provider-start.log',new Date().toISOString()+' local TLS contract server\n'));

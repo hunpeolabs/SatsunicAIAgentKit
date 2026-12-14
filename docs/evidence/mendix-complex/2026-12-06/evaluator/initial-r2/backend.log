@@ -1,0 +1,215 @@
+INFO:     Started server process [98156]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8861 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61693 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61695 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98156]
+INFO:     Started server process [98160]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8861 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61702 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61704 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98160]
+INFO:     Started server process [98164]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8861 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61710 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61713 - "PUT /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61715 - "GET /api/configuration HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61717 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61719 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61721 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61723 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61725 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61727 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61729 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61731 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61733 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61735 - "POST /api/members HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61737 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61739 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61741 - "PUT /api/members/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61743 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61745 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61747 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61749 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61751 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61753 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61755 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61757 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61759 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61761 - "DELETE /api/members/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61763 - "GET /api/phones/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61765 - "GET /api/rentals/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61767 - "GET /api/fees/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61769 - "GET /api/phones/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61771 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61773 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61775 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61777 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61779 - "GET /api/phones/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61781 - "POST /api/phones HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61783 - "PUT /api/phones/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61785 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61788 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61790 - "PUT /api/movies/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61792 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61794 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61796 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61798 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61800 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61802 - "GET /api/movies?title=Needle-Exact HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61804 - "DELETE /api/movies/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61806 - "GET /api/rentals/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61808 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61810 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61812 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61814 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61816 - "PUT /api/rentals/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61818 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61820 - "POST /api/rentals HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61822 - "DELETE /api/rentals/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61824 - "GET /api/fees/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61826 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61828 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61830 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61832 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61834 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61836 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61838 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61840 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61842 - "POST /api/fees HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61844 - "DELETE /api/fees/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61846 - "GET /api/members/11 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61848 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61850 - "POST /api/import-movies HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61851 - "POST /api/import-movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61854 - "POST /api/import-movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61857 - "GET /api/movies?title=Mapping%20result HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61859 - "POST /api/import-movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61862 - "GET /api/movies?title=Existing%20exact HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61864 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61866 - "POST /api/import-movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61869 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61871 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61873 - "POST /api/import-movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61875 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61877 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61879 - "POST /api/import-movies HTTP/1.1" 502 Bad Gateway
+INFO:     127.0.0.1:61881 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61883 - "POST /api/import-movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61886 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61888 - "POST /api/import-movies HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/routing.py", line 162, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/routing.py", line 763, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/routing.py", line 384, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/python-env/lib/python3.12/site-packages/fastapi/telemetry/_api.py", line 251, in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/aak-complex-video-evidence-20261206/initial-candidate/backend/app.py", line 162, in import_movies
+    title=movie.get('title','')
+          ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+INFO:     127.0.0.1:61891 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98164]
+INFO:     Started server process [98252]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8861 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61897 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61899 - "GET /api/movies/16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61902 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61904 - "POST /api/movies HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61906 - "GET /api/movies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61909 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61911 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61910 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61912 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61913 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61915 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61914 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61916 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61926 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61925 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61928 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61927 - "POST /api/members HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61934 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61936 - "GET /api/members/not-an-integer HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:61937 - "POST /api/movies HTTP/1.1" 201 Created
+INFO:     127.0.0.1:61939 - "GET /api/members HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98252]

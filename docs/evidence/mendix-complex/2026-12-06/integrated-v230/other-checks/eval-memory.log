@@ -1,0 +1,31 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 eval:memory
+> node bin/ai-agent-kit.mjs runtime memory eval --file test/fixtures/v130/memory-eval-pass.json
+
+{
+  "schema_version": 1,
+  "status": "PASSED",
+  "fixture_id": "v130-governed-shared-memory-pass",
+  "metrics": {
+    "sample_size": 4,
+    "task_success_rate": 1,
+    "false_retrieval_rate": 0,
+    "stale_rejection_rate": 1,
+    "mean_estimated_tokens": 472.5,
+    "mean_latency_ms": 28.75,
+    "latency_variance": 84.6875,
+    "concurrent_operations": 12,
+    "lost_updates": 0,
+    "failures": 0
+  },
+  "thresholds": {
+    "min_task_success_rate": 1,
+    "max_false_retrieval_rate": 0,
+    "min_stale_rejection_rate": 1,
+    "max_mean_estimated_tokens": 1000,
+    "max_mean_latency_ms": 250,
+    "max_lost_updates": 0,
+    "max_failures": 0
+  },
+  "failure_taxonomy": []
+}

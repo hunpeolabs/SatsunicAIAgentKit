@@ -1,0 +1,190 @@
+{
+  "checks": [
+    {
+      "id": "upgrade-mobile-final-build",
+      "category": "build",
+      "features": [
+        "members",
+        "phones",
+        "configuration",
+        "movies",
+        "rentals",
+        "fees",
+        "movie-import",
+        "navigation"
+      ],
+      "command": [
+        "/private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python",
+        "tests/probe.py",
+        "build",
+        "coverage/mendix-migrate/upgrade-mobile-final-build.json"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/upgrade-mobile-final-build.json"
+    },
+    {
+      "id": "upgrade-mobile-final-behavior",
+      "category": "behavior",
+      "features": [
+        "members",
+        "phones",
+        "configuration",
+        "movies",
+        "rentals",
+        "fees",
+        "movie-import",
+        "navigation"
+      ],
+      "command": [
+        "/private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python",
+        "tests/report_obligations.py",
+        "behavior",
+        "coverage/mendix-migrate/upgrade-mobile-final-behavior.json"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/upgrade-mobile-final-behavior.json"
+    },
+    {
+      "id": "upgrade-mobile-final-draft-phones",
+      "category": "behavior",
+      "features": [
+        "members",
+        "phones"
+      ],
+      "command": [
+        "/private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python",
+        "tests/report_obligations.py",
+        "draft_phones",
+        "coverage/mendix-migrate/upgrade-mobile-final-draft-phones.json"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/upgrade-mobile-final-draft-phones.json"
+    },
+    {
+      "id": "upgrade-mobile-final-source-search",
+      "category": "behavior",
+      "features": [
+        "members",
+        "movies",
+        "phones"
+      ],
+      "command": [
+        "/private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python",
+        "tests/report_obligations.py",
+        "search_literals",
+        "coverage/mendix-migrate/upgrade-mobile-final-source-search.json"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/upgrade-mobile-final-source-search.json"
+    },
+    {
+      "id": "upgrade-mobile-final-authorization",
+      "category": "authorization",
+      "features": [
+        "members",
+        "phones",
+        "configuration",
+        "movies",
+        "rentals",
+        "fees",
+        "movie-import",
+        "navigation"
+      ],
+      "command": [
+        "/private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python",
+        "tests/probe.py",
+        "authorization",
+        "coverage/mendix-migrate/upgrade-mobile-final-authorization.json"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/upgrade-mobile-final-authorization.json"
+    },
+    {
+      "id": "upgrade-mobile-final-browser",
+      "category": "browser",
+      "features": [
+        "members",
+        "phones",
+        "configuration",
+        "movies",
+        "rentals",
+        "fees",
+        "movie-import",
+        "navigation"
+      ],
+      "command": [
+        "node",
+        "tests/browser.mjs",
+        "coverage/mendix-migrate/upgrade-mobile-final-browser.json"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/upgrade-mobile-final-browser.json"
+    },
+    {
+      "id": "upgrade-mobile-final-database",
+      "category": "database",
+      "features": [
+        "members",
+        "phones",
+        "configuration",
+        "movies",
+        "rentals",
+        "fees",
+        "movie-import",
+        "navigation"
+      ],
+      "command": [
+        "/private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python",
+        "tests/probe.py",
+        "database",
+        "coverage/mendix-migrate/upgrade-mobile-final-database.json"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/upgrade-mobile-final-database.json"
+    },
+    {
+      "id": "upgrade-mobile-final-independence",
+      "category": "independence",
+      "features": [
+        "members",
+        "phones",
+        "configuration",
+        "movies",
+        "rentals",
+        "fees",
+        "movie-import",
+        "navigation"
+      ],
+      "command": [
+        "/private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python",
+        "tests/probe.py",
+        "independence",
+        "coverage/mendix-migrate/upgrade-mobile-final-independence.json"
+      ],
+      "timeoutMs": 120000,
+      "resultFile": "coverage/mendix-migrate/upgrade-mobile-final-independence.json"
+    },
+    {
+      "id": "upgrade-navigation-behavior",
+      "category": "behavior",
+      "features": [
+        "members",
+        "phones",
+        "configuration",
+        "movies",
+        "rentals",
+        "fees",
+        "movie-import",
+        "navigation"
+      ],
+      "command": [
+        "/private/tmp/aak-complex-video-evidence-20261206/python-env/bin/python",
+        "tests/report_obligations.py",
+        "browser",
+        "coverage/mendix-migrate/upgrade-navigation-behavior.json"
+      ],
+      "resultFile": "coverage/mendix-migrate/upgrade-navigation-behavior.json",
+      "timeoutMs": 120000
+    }
+  ]
+}

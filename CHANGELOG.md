@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.3.0 (release candidate)
+
+- Isolate concurrent writable chat tasks automatically, compare exact changes, and run combined checks with agent-led repair while retaining one branch and MR per task.
+- Preserve long-running chat ownership and delivery history, recover interrupted verification jobs, and retain root-bound workflows and existing approval boundaries. See [concurrent chats](docs/concurrent-chats.md).
+- Fix filesystem aliases, CRLF comparison, executable modes and exact pinned verification inputs across isolated chat worktrees; preserve existing session identities.
+- Read concurrent hook receipts safely across publication and atomic replacement, with bounded Windows sharing retries and preserved failure diagnostics.
+- Preserve Git-clean pinned inputs after CRLF checkout and retain workflows bound through filesystem aliases, without staging user changes or rewriting project configuration.
+- Split this repository's complete CI test obligation into four required partitions with two workers and the existing 600-second command limits; require all four receipts for harness evidence.
+- Bound canonical CI execution at 40 minutes inside aligned 45-minute job/handoff wrappers; preserve required checks, generic model policies and separate reference limits.
+- Add optional `--mendix-migrate` for agent-led rebuilds into independently chosen frontend, backend and database stacks.
+- Retain source evidence, scoped requirements, architecture decisions and feature checkpoints across interruptions.
+- Add cited semantic graphs, entrypoint traces, conservative exclusions and residual-unknown gates; require executed behavior coverage for every retained obligation/case.
+- Require current build, behavior, authorization, browser, database and independence checks; block incomplete and stale migration completion.
+- Add a public multi-feature Mendix8 benchmark with a labeled dirty variant, frozen scenario/cleanup rates, actual source-runtime comparison and retained bug/fix loops.
+- Add Orders fixture qualification and an independent source-only agent forward test; disclose source UI/security and production-data limits.
+- Add optional Mendix engineering skills, model quality verification and selective language pipelines. See the linked feature documentation for supported boundaries.
+- Reject assertion counters outside the exact integer range and preserve component, quality and native-host checks when integrating the current release.
+- See [candidate release notes](docs/releases/v2.3.0-mendix-reconstruction.md) for usage, scope and rollout limits.
+
 ## 2.2.1 - 2026-12-05
 
 - Include installation and recovery changes omitted from the 2.2.0 package: selective language guidance, keyboard selection for new projects, and actionable background npm recovery.

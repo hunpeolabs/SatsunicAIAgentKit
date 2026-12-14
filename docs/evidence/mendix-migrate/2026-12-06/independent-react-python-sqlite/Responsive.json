@@ -1,0 +1,26 @@
+{
+  "mdl": "mdl 1;\n-- navigation PROFILE: Responsive\n--   Kind: Responsive\ncreate or modify navigation Responsive\n  app title 'Mendix'\n  app icon Atlas_Core.Content.Mendix\n  home page MyFirstModule.Home_Web\n{\n  menu item 'Home' ( OnClick: show page MyFirstModule.Home_Web with (DisabledDuringExecution: false), Icon: glyph 57377 )\n};\n\n",
+  "resultRef": "ac0d2fb478c697ce530765cd8f8cbde41b32be4c10ebc88e9cf58283268af237",
+  "offset": 0,
+  "totalChars": 323,
+  "hasMore": false,
+  "nextOffset": null,
+  "offsetUnit": "utf16",
+  "warnings": "",
+  "coverage": {
+    "status": "PARTIAL",
+    "source": "mxcli catalog and describe",
+    "absenceProvesUnused": false,
+    "limitations": [
+      "Dynamic references and unsupported model constructs may be absent.",
+      "An MDL description is not a lossless representation of every stored model property."
+    ]
+  },
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/4e4ebbd7983e413405553f13b2fe47a0c729e9af5691d7023ba5a38a8a633100.json"
+}

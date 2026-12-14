@@ -1,0 +1,6 @@
+.ai-agent-kit/
+node_modules/
+dist/
+coverage/
+__pycache__/
+*.sqlite*

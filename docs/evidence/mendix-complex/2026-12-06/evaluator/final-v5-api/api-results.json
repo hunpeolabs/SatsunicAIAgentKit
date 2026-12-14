@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "target": "/private/tmp/aak-complex-video-evidence-20261206/repaired-candidate-v5",
+  "scenarioResults": [
+    {
+      "id": "configuration.init-existing",
+      "status": "PASSED",
+      "durationSeconds": 0.6484647920005955
+    },
+    {
+      "id": "configuration.init-singleton",
+      "status": "PASSED",
+      "durationSeconds": 0.7411077500146348
+    },
+    {
+      "id": "configuration.save",
+      "status": "PASSED",
+      "durationSeconds": 0.021869541989872232
+    },
+    {
+      "id": "members.valid",
+      "status": "PASSED",
+      "durationSeconds": 0.01310587499756366
+    },
+    {
+      "id": "members.first-required",
+      "status": "PASSED",
+      "durationSeconds": 0.007125917007215321
+    },
+    {
+      "id": "members.last-required",
+      "status": "PASSED",
+      "durationSeconds": 0.03002345800632611
+    },
+    {
+      "id": "members.email-required",
+      "status": "PASSED",
+      "durationSeconds": 0.021809249999932945
+    },
+    {
+      "id": "members.email-invalid",
+      "status": "PASSED",
+      "durationSeconds": 0.008349165989784524
+    },
+    {
+      "id": "members.rating-required",
+      "status": "PASSED",
+      "durationSeconds": 0.009408209007233381
+    },
+    {
+      "id": "members.birthday-required",
+      "status": "PASSED",
+      "durationSeconds": 0.017555083002662286
+    },
+    {
+      "id": "members.under-age",
+      "status": "PASSED",
+      "durationSeconds": 0.014216207986464724
+    },
+    {
+      "id": "members.age-boundary",
+      "status": "PASSED",
+      "durationSeconds": 0.01454291699337773
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED",
+      "durationSeconds": 0.005626208003377542
+    },
+    {
+      "id": "members.fullname-create",
+      "status": "PASSED",
+      "durationSeconds": 0.020465584006160498
+    },
+    {
+      "id": "members.fullname-update",
+      "status": "PASSED",
+      "durationSeconds": 0.022914250002941117
+    },
+    {
+      "id": "members.autonumber",
+      "status": "PASSED",
+      "durationSeconds": 0.030050083994865417
+    },
+    {
+      "id": "members.active",
+      "status": "PASSED",
+      "durationSeconds": 0.02394445799291134
+    },
+    {
+      "id": "members.unicode",
+      "status": "PASSED",
+      "durationSeconds": 0.009350167005322874
+    },
+    {
+      "id": "members.delete",
+      "status": "PASSED",
+      "durationSeconds": 0.06203066700254567
+    },
+    {
+      "id": "phones.delete-member",
+      "status": "PASSED",
+      "durationSeconds": 0.01432483401731588
+    },
+    {
+      "id": "phones.save-direct",
+      "status": "PASSED",
+      "durationSeconds": 0.01440162499784492
+    },
+    {
+      "id": "phones.nullable-fields",
+      "status": "PASSED",
+      "durationSeconds": 0.018989833013620228
+    },
+    {
+      "id": "phones.link",
+      "status": "PASSED",
+      "durationSeconds": 0.05043004101025872
+    },
+    {
+      "id": "phones.edit",
+      "status": "PASSED",
+      "durationSeconds": 0.024960083013866097
+    },
+    {
+      "id": "movies.create",
+      "status": "PASSED",
+      "durationSeconds": 0.01437750001787208
+    },
+    {
+      "id": "movies.edit",
+      "status": "PASSED",
+      "durationSeconds": 0.02251312500447966
+    },
+    {
+      "id": "movies.empty-title",
+      "status": "PASSED",
+      "durationSeconds": 0.010295957996277139
+    },
+    {
+      "id": "movies.decimal",
+      "status": "PASSED",
+      "durationSeconds": 0.009730165998917073
+    },
+    {
+      "id": "movies.release-date",
+      "status": "PASSED",
+      "durationSeconds": 0.011513665987877175
+    },
+    {
+      "id": "movies.search",
+      "status": "PASSED",
+      "durationSeconds": 0.04381129099056125
+    },
+    {
+      "id": "movies.delete",
+      "status": "PASSED",
+      "durationSeconds": 0.02565195900388062
+    },
+    {
+      "id": "rentals.create",
+      "status": "PASSED",
+      "durationSeconds": 0.014728207985172048
+    },
+    {
+      "id": "rentals.edit",
+      "status": "PASSED",
+      "durationSeconds": 0.03971041599288583
+    },
+    {
+      "id": "rentals.nullable",
+      "status": "PASSED",
+      "durationSeconds": 0.01418479101266712
+    },
+    {
+      "id": "rentals.backdated",
+      "status": "PASSED",
+      "durationSeconds": 0.0093822079943493
+    },
+    {
+      "id": "rentals.delete",
+      "status": "PASSED",
+      "durationSeconds": 0.03368716698605567
+    },
+    {
+      "id": "fees.create",
+      "status": "PASSED",
+      "durationSeconds": 0.07348795898724347
+    },
+    {
+      "id": "fees.manual-total",
+      "status": "PASSED",
+      "durationSeconds": 0.015386084007332101
+    },
+    {
+      "id": "fees.negative",
+      "status": "PASSED",
+      "durationSeconds": 0.01390195800922811
+    },
+    {
+      "id": "fees.precision",
+      "status": "PASSED",
+      "durationSeconds": 0.013094166992232203
+    },
+    {
+      "id": "fees.member-link",
+      "status": "PASSED",
+      "durationSeconds": 0.013438207999570295
+    },
+    {
+      "id": "fees.delete",
+      "status": "PASSED",
+      "durationSeconds": 0.03240700002061203
+    },
+    {
+      "id": "moviedb.name-required",
+      "status": "PASSED",
+      "durationSeconds": 0.002321958018001169
+    },
+    {
+      "id": "moviedb.encode",
+      "status": "PASSED",
+      "durationSeconds": 0.03243412499432452
+    },
+    {
+      "id": "moviedb.map",
+      "status": "PASSED",
+      "durationSeconds": 0.022352792002493516
+    },
+    {
+      "id": "moviedb.existing",
+      "status": "PASSED",
+      "durationSeconds": 0.0452027500141412
+    },
+    {
+      "id": "moviedb.new-batch",
+      "status": "PASSED",
+      "durationSeconds": 0.05452116599190049
+    },
+    {
+      "id": "moviedb.empty-results",
+      "status": "PASSED",
+      "durationSeconds": 0.027351334021659568
+    },
+    {
+      "id": "moviedb.provider-error",
+      "status": "PASSED",
+      "durationSeconds": 0.03491412501898594
+    },
+    {
+      "id": "moviedb.duplicate-batch",
+      "status": "PASSED",
+      "durationSeconds": 0.013956832990515977
+    },
+    {
+      "id": "moviedb.malformed",
+      "status": "PASSED",
+      "durationSeconds": 0.04490287500084378
+    },
+    {
+      "id": "operations.restart",
+      "status": "PASSED",
+      "durationSeconds": 0.9999574999965262
+    },
+    {
+      "id": "operations.atomic-failure",
+      "status": "PASSED",
+      "durationSeconds": 0.08836687498842366
+    },
+    {
+      "id": "operations.parallel-create",
+      "status": "PASSED",
+      "durationSeconds": 0.13253470900235698
+    },
+    {
+      "id": "operations.db-schema",
+      "status": "PASSED",
+      "durationSeconds": 0.011474875005660579
+    },
+    {
+      "id": "authorization.effective-off",
+      "status": "PASSED",
+      "durationSeconds": 0.01759400000446476
+    },
+    {
+      "id": "authorization.unsafe-id",
+      "status": "PASSED",
+      "durationSeconds": 0.0025830000231508166
+    },
+    {
+      "id": "authorization.injection",
+      "status": "PASSED",
+      "durationSeconds": 0.02749070798745379
+    }
+  ],
+  "stubRequests": [
+    {
+      "path": "/search?api_key=local-contract-test&query=A+%26+B+%2B+C%3F",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "A & B + C?"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=Mapping+result",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "Mapping result"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=Mapping+result",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "Mapping result"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=Batch+unique",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "Batch unique"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=empty",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "empty"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=provider-error",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "provider-error"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=duplicate-batch",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "duplicate-batch"
+        ]
+      }
+    },
+    {
+      "path": "/search?api_key=local-contract-test&query=malformed",
+      "query": {
+        "api_key": [
+          "local-contract-test"
+        ],
+        "query": [
+          "malformed"
+        ]
+      }
+    }
+  ],
+  "scope": "Independent API/PG execution; local MovieDB contract stub, not live provider acceptance"
+}

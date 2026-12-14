@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "assertions": 1,
+  "failures": 1,
+  "skipped": 0,
+  "qualification": "Post-hoc source decimal widget regression; exact unchanged initial manifest app, outside parent frozen74",
+  "cases": [
+    {
+      "name": "source-two-decimal-fee-input",
+      "status": "FAILED",
+      "input": "1.12345678",
+      "expected": "1.12",
+      "actual": "1.12345678"
+    }
+  ],
+  "recordedAt": "2026-12-06T04:15:18.302Z"
+}

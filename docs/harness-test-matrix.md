@@ -2,7 +2,7 @@
 
 The source of truth for coverage obligations is
 [`scripts/harness/matrix.json`](../scripts/harness/matrix.json). It currently maps
-all 47 JavaScript test files and defines 54 rows overall.
+all 72 JavaScript test files and defines 59 rows overall.
 It is a coverage inventory, not a claim of exhaustive correctness or an approval
 store. New test files, missing files, duplicate ownership, omitted registered hosts
 and omitted declared platform cells fail `harness:inventory`, a required CI stage.
@@ -13,6 +13,11 @@ with at most 20 waits of 50 ms. Exhausted retries propagate the original error
 and remove the temporary file. The concurrent product-contract test also checks
 that the task, flow and contract mirror agree after competing writes. These
 injected cases complement the native Windows CI jobs; they do not replace them.
+
+The Mendix bootstrap test identifies the runtime directory by filesystem
+identity so that temporary path aliases still trigger the simulated `EPERM`.
+It checks that the report records every rename attempt (11 on Windows, one
+elsewhere) and that rollback preserves the project and existing installation.
 
 | Group | Execution | What it establishes | What remains separate |
 | --- | --- | --- | --- |
@@ -65,6 +70,13 @@ A changing candidate invalidates passed rows. Unknown/unexecuted platform and
 host cells remain NOT_RUN. Suite-level success is not per-line coverage; skipped
 cases must be reviewed in the underlying suite output. Standalone reference
 results are diagnostic and cannot substitute for release-scope trusted receipts.
+
+Local rows with `check_id: "test"` represent the complete test obligation. For
+this repository's partitioned policy, each row records `test-shard-1` through
+`test-shard-4` receipt hashes and statuses. All four current required receipts
+must pass; missing partitions, stale evidence, duplicate IDs or a mixture of
+legacy and partitioned receipts remains blocked. Unpartitioned project inputs
+retain their existing single-check mapping.
 
 Use a clean isolated candidate checkout for a new policy baseline. Do not delete
 an existing trusted store or repin changed policy to suppress a migration blocker.

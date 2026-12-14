@@ -103,3 +103,25 @@ changed. npm's picker requires `--foreground-scripts`; unattended npm setup can
 use `AI_AGENT_KIT_LANGUAGES`. Missing non-interactive choices stop setup before kit
 writes. A selected profile does not install its SDK or authorize optional Mendix
 model tooling.
+
+## Changed applications and languages
+
+New detected policies bind checks to an `applications` inventory and each check's
+repository-relative `cwd`. Before handoff, the runner maps real Git changes and
+known dependency callers to that inventory. Read `selection.applications` and
+selected/excluded reasons; do not substitute a command from another language.
+An unknown dependency boundary widens checks. Package-name dependencies keep the
+declared workspace group together. Root-wide obligations and Mendix checks remain
+required. Existing custom policies are retained and report `LEGACY_UNSCOPED`.
+
+A new app or uncovered source language reports `SETUP_REQUIRED` and blocks before
+unrelated checks execute. Prepare the real checks and use the existing reviewed
+policy migration; do not auto-approve new obligations, remove failing checks or
+claim that another app's passing tests cover the new code. Helpers under `scripts`
+and `tools` are tooling, not proof of a second application test suite. Keep their
+validation in the project's explicit build/tooling checks.
+
+Missing executables, recognized missing Python test-tool modules and recognized
+missing JDK setup are environment failures. Repair the selected environment; do
+not change business logic to hide these failures. Other nonzero exits still need
+diagnosis; automatic classification does not recognize every tool-specific error.

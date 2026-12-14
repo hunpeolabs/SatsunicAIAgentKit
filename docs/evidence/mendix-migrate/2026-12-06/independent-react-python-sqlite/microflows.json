@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "Actions": 0,
+      "Excluded": false,
+      "Folder": "",
+      "McCabe": 1,
+      "Module": "Orders",
+      "Name": "CalculateTotal",
+      "Params": 2,
+      "Qualified Name": "Orders.CalculateTotal",
+      "Returns": "Decimal"
+    },
+    {
+      "Actions": 0,
+      "Excluded": false,
+      "Folder": "",
+      "McCabe": 1,
+      "Module": "Orders",
+      "Name": "CanAccess",
+      "Params": 5,
+      "Qualified Name": "Orders.CanAccess",
+      "Returns": "Boolean"
+    },
+    {
+      "Actions": 4,
+      "Excluded": false,
+      "Folder": "",
+      "McCabe": 3,
+      "Module": "Orders",
+      "Name": "Review",
+      "Params": 4,
+      "Qualified Name": "Orders.Review",
+      "Returns": "Boolean"
+    },
+    {
+      "Actions": 3,
+      "Excluded": false,
+      "Folder": "",
+      "McCabe": 2,
+      "Module": "Orders",
+      "Name": "Submit",
+      "Params": 3,
+      "Qualified Name": "Orders.Submit",
+      "Returns": "Boolean"
+    },
+    {
+      "Actions": 0,
+      "Excluded": false,
+      "Folder": "",
+      "McCabe": 1,
+      "Module": "Orders",
+      "Name": "Validate",
+      "Params": 1,
+      "Qualified Name": "Orders.Validate",
+      "Returns": "Boolean"
+    }
+  ],
+  "total": 5,
+  "offset": 0,
+  "limit": 100,
+  "hasMore": false,
+  "nextOffset": null,
+  "resultRef": "5873cdbaba2d290e622b0ae0b65b9900f386056ba87a7ee04cd0f471d70a7c59",
+  "warnings": "",
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/46d5aecb2988ebde1d280dd986d952827ce3d1487b2c84ee405e15de2b96154c.json"
+}

@@ -1,0 +1,39 @@
+{
+  "time": "2026-12-06T05:19:16.091Z",
+  "checks": [
+    {
+      "name": "home dashboard loads PostgreSQL counts",
+      "status": "PASSED"
+    },
+    {
+      "name": "blank member validation keeps form",
+      "status": "PASSED"
+    },
+    {
+      "name": "member save and derived full name",
+      "status": "PASSED"
+    },
+    {
+      "name": "nested phone persistence",
+      "status": "PASSED"
+    },
+    {
+      "name": "member cancel discards edits",
+      "status": "PASSED"
+    },
+    {
+      "name": "movie create",
+      "status": "PASSED"
+    },
+    {
+      "name": "MovieDB blank and missing-key recovery",
+      "status": "PASSED"
+    },
+    {
+      "name": "rental with member and movie",
+      "status": "FAILED",
+      "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Record saved.', { exact: true }) to be visible\u001b[22m\n"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,26 @@
+{
+  "mdl": "mdl 1;\ncreate or modify microflow Orders.Review (\n  $Order: Orders.Order,\n  $Tenant: String,\n  $Role: String,\n  $Approve: Boolean\n)\nreturns Boolean as $Success\nbegin\n  if $Order/Tenant != $Tenant or $Role != 'manager' or $Order/Status != 'Submitted' then\n    return false;\n  end if;\n  if $Approve then\n    change $Order (Status = 'Approved') commit;\n  else\n    change $Order (Status = 'Rejected') commit;\n  end if;\n  return true;\nend;\n\ngrant execute on microflow Orders.Review to Orders.Manager;\n",
+  "resultRef": "b00f6a89e50c5ebc3864eb00b93d7e5ebac06809ffcdba65a3e7014cf15605b5",
+  "offset": 0,
+  "totalChars": 496,
+  "hasMore": false,
+  "nextOffset": null,
+  "offsetUnit": "utf16",
+  "warnings": "",
+  "coverage": {
+    "status": "PARTIAL",
+    "source": "mxcli catalog and describe",
+    "absenceProvesUnused": false,
+    "limitations": [
+      "Dynamic references and unsupported model constructs may be absent.",
+      "An MDL description is not a lossless representation of every stored model property."
+    ]
+  },
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/fe0f6fe5ba7a3cc1df8642206aea5c4f0d34a49acbdef37a16c75e1cb9c062a0.json"
+}

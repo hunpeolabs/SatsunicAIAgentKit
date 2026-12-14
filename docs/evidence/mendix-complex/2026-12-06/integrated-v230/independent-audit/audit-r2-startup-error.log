@@ -1,0 +1,11 @@
+file:///private/tmp/aak-migration-v230-independent-audit/audit-r2.mjs:4
+const BASE=path.dirname(new URL(import.meta.url).pathname),E=BASE+'/run2',P=BASBASE+'/consumer-project/node_modules/@hunpeolabs/ai-agent-kit',CLI=P+'/dist/bin/ai-agent-kit.mjs',target=E+'/fixture-target',source=E+'/fixture-source',started=Date.now();let assertions=0,seq=0;const results=[],commands=[];
+                                                                            ^
+
+ReferenceError: BASBASE is not defined
+    at file:///private/tmp/aak-migration-v230-independent-audit/audit-r2.mjs:4:77
+    at ModuleJob.run (node:internal/modules/esm/module_job:327:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:663:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:99:5)
+
+Node.js v24.1.0

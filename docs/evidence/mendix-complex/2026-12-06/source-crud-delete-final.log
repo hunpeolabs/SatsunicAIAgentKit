@@ -1,0 +1,2 @@
+browser.rental-form { id: 'browser.rental-form', status: 'PASSED' }
+browser.fee-form { id: 'browser.fee-form', status: 'PASSED' }

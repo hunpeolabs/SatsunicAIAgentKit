@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-06T04:52:52.756Z",
+  "completedAt": "2026-12-06T04:52:53.433Z",
+  "elapsedSeconds": 0.677,
+  "assertions": 67,
+  "failures": 0,
+  "cases": [
+    {
+      "name": "complete graph keeps reachable and marks dead only exclusion-candidate",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "name": "partial inventory prevents drop",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "name": "open dynamic unknown prevents all drops",
+      "status": "PASSED",
+      "assertions": 2
+    },
+    {
+      "name": "reachable drop refused including dynamic/event edges",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "name": "no roots/duplicate ids/bad endpoints rejected",
+      "status": "PASSED",
+      "assertions": 6
+    },
+    {
+      "name": "views page boundedly, cycles trace without recursion",
+      "status": "PASSED",
+      "assertions": 10
+    },
+    {
+      "name": "proof collector rejects unknown duplicate failed undercount and wrong scope",
+      "status": "PASSED",
+      "assertions": 11
+    },
+    {
+      "name": "source_file blocks hidden symlink hardlink oversized nonUTF8 outside-root",
+      "status": "PASSED",
+      "assertions": 7
+    },
+    {
+      "name": "invented and stale refs rejected by actual recording workflow",
+      "status": "PASSED",
+      "assertions": 5
+    },
+    {
+      "name": "source_file evidence outside model dirs invalidates when cited file changes",
+      "status": "PASSED",
+      "assertions": 2
+    },
+    {
+      "name": "resolved unknown with unchanged evidence is accepted (declarative limit)",
+      "status": "PASSED",
+      "assertions": 2,
+      "detail": "No new evidence or resolution field is required; compare skill warning and declared semantic limitations"
+    },
+    {
+      "name": "workflow high assertion counts cannot replace missing obligation cases",
+      "status": "PASSED",
+      "assertions": 5
+    },
+    {
+      "name": "all declared cases produce local pass, view retains paging and task drift gate",
+      "status": "PASSED",
+      "assertions": 4,
+      "detail": "Synthetic runner intentionally demonstrates report truth cannot be inferred from identities; NOT an app qualification"
+    },
+    {
+      "name": "forged content-addressed non-reader evidence accepted (local state limit)",
+      "status": "PASSED",
+      "assertions": 1,
+      "detail": "Requires writing runtime state deliberately; package explicitly says local state is not authority, so report as trust boundary limitation, not authenticated-read proof"
+    }
+  ],
+  "scope": "Independent first attempt; only installed skill/runtime read, no repo test or evaluator holdout access; synthetic graph/state and actual Node child assertion runners; no app/source/kit edits"
+}

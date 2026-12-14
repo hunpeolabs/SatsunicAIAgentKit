@@ -137,16 +137,20 @@ test("supply-chain check follows the unified publisher and rejects weakened publ
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "aak-supply-chain-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const source = path.resolve(import.meta.dirname, "..");
-  const files = ["package.json", "package-lock.json", ".github/workflows/npm-publish.yml", "scripts/supply-chain-check.mjs", "scripts/publish-package.mjs", "scripts/github-release.mjs", ".github/workflows/ci.yml", ".github/workflows/verify.yml", ".github/workflows/svn.yml", "scripts/ci/workflow-contract.mjs"];
+  const files = ["package.json", "package-lock.json", ".github/workflows/npm-publish.yml", "scripts/supply-chain-check.mjs", "scripts/publish-package.mjs", "scripts/github-release.mjs", ".github/workflows/ci.yml", ".github/workflows/verify.yml", ".github/workflows/svn.yml", "scripts/ci/workflow-contract.mjs", "scripts/ci/verification-budget.mjs"];
   for (const file of files) {
     fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
     fs.copyFileSync(path.join(source, file), path.join(root, file));
   }
   const run = () => spawnCommandSync(process.execPath, ["scripts/supply-chain-check.mjs"], { cwd: root, encoding: "utf8" });
-  assert.equal(run().status, 0);
+  const assertAccepted = message => {
+    const result = run();
+    assert.equal(result.status, 0, `${message}\n${result.stderr || result.stdout}`);
+  };
+  assertAccepted("The complete publication fixture must pass before mutation");
   const workflowPath = path.join(root, ".github/workflows/npm-publish.yml");
   fs.writeFileSync(workflowPath, fs.readFileSync(workflowPath, "utf8").replaceAll("\r\n", "\n").replaceAll("\n", "\r\n"));
-  assert.equal(run().status, 0, "Windows line endings preserve the publication contract");
+  assertAccepted("Windows line endings preserve the publication contract");
   for (const [file, before, after] of [
     [".github/workflows/npm-publish.yml", "id-token: write", "id-token: read"],
     [".github/workflows/npm-publish.yml", "id: npm", "id: npm\n        env: { NODE_AUTH_TOKEN: token }"],
@@ -161,7 +165,9 @@ test("supply-chain check follows the unified publisher and rejects weakened publ
     const target = path.join(root, file), original = fs.readFileSync(target, "utf8");
     assert.ok(original.includes(before), `Mutation must modify ${file}`);
     fs.writeFileSync(target, original.replace(before, after));
-    assert.notEqual(run().status, 0, `Must reject removal of ${before}`);
+    const result = run();
+    assert.notEqual(result.status, 0, `Must reject removal of ${before}\n${result.stdout}`);
+    assert.match(result.stderr, /AssertionError/, `The publication contract must reject ${before}, not a missing fixture dependency\n${result.stderr}`);
     fs.writeFileSync(target, original);
   }
 });

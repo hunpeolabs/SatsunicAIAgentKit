@@ -1,0 +1,21 @@
+✔ SBOM bytes survive merge metadata and a source-only checkout (107.623333ms)
+✔ SBOM honors explicit source epoch and rejects invalid timestamps (17.524958ms)
+✔ harness inventory covers every existing suite, supported platform and registered host (4.274ms)
+✔ matrix rejects omitted, duplicated and missing tests, platforms and hosts (6.215166ms)
+✔ CI preserves canonical obligations and accepts only unconditional required release extensions (73.239583ms)
+✔ CI requires v2 handoff checks independently of the unchanged baseline command (155.319583ms)
+✔ public release gate rejects missing authority even if a hand-authored matrix says passed (191.775625ms)
+✔ main publication consumes the tested artifact without repeating validation (1.56425ms)
+✔ actual local security finding remains failed when advisory lookup is unavailable (60.29675ms)
+✔ frozen archive rejects drift and substituted bytes even with a recomputed manifest hash (1116.7955ms)
+✔ real green handoff and release checks cannot replace missing matrix evidence or signed review (9264.0985ms)
+✔ check deleting its task requirements records STALE even when the subprocess exits zero (423.693208ms)
+✔ Node reference preserves unavailable environments and rejects malformed or contradictory subprocess output (0.496125ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11837.336667

@@ -26,3 +26,7 @@ Use this skill to review whether a proposed design or diff fits the current syst
 ## Output
 
 Lead with blocking architectural findings by severity. Include location or artifact, risk, evidence, recommended correction, and whether the design is ready for implementation approval.
+
+For file additions, moves or renames, compose
+`.ai/skills-src/organize-project-structure/SKILL.md` to establish the owning
+package/layer and verify consumers, build inclusion and test placement.

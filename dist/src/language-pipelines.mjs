@@ -1,3 +1,4 @@
+import { discoverProject } from "./mendix/project.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -31,9 +32,9 @@ function requireTests(files, expression, stack) {
 }
 
 // Detection only reads files. It never installs tools, resolves dependencies or runs project code.
-export function detectLanguagePipelines(root) {
+export function detectLanguagePipelines(root, options = {}) {
   const files = pipelineFiles(root), groups = [];
-  if (["pyproject.toml", "requirements.txt", "setup.cfg", "setup.py", "Pipfile"].some(file => exists(root, file)) || files.some(file => /^(?:tests?\/)?(?:test_[^/]+|[^/]+_test)\.py$/.test(file))) {
+  if (options.python !== false && (["pyproject.toml", "requirements.txt", "setup.cfg", "setup.py", "Pipfile"].some(file => exists(root, file)) || files.some(file => /^(?:tests?\/)?(?:test_[^/]+|[^/]+_test)\.py$/.test(file)))) {
     requireTests(files, /(^|\/)(test_[^/]+|[^/]+_test)\.py$/, "Python");
     const configFiles = ["pyproject.toml", "requirements.txt", "requirements-dev.txt", "setup.cfg", "pytest.ini", "tox.ini", "Pipfile"];
     const config = configFiles.map(file => manifestText(root, file)).join("\n");
@@ -51,6 +52,10 @@ export function detectLanguagePipelines(root) {
     if (/\bruff\b/.test(config) || exists(root, "ruff.toml") || exists(root, ".ruff.toml")) checks.unshift(check("python-lint", "ruff", ["check", "."], "static"));
     if (/\bmypy\b/.test(config) || exists(root, "mypy.ini")) checks.push(check("python-types", "mypy", ["."], "typecheck"));
     groups.push(group(checks, [...configFiles, "uv.lock", "poetry.lock", "Pipfile.lock", "ruff.toml", ".ruff.toml", "mypy.ini", "conftest.py", "tests", "test"]));
+  }
+  if (exists(root, "go.mod")) {
+    manifestText(root, "go.mod"); requireTests(files, /_test\.go$/, "Go");
+    groups.push(group([nativeCheck("go-tests", "go", ["test", "./..."], "test"), nativeCheck("go-build", "go", ["build", "./..."], "build", "handoff")], ["go.mod", "go.sum", "go.work", "go.work.sum"]));
   }
   if (exists(root, "Cargo.toml")) {
     manifestText(root, "Cargo.toml");
@@ -104,9 +109,10 @@ export function detectLanguagePipelines(root) {
     groups.push(group([nativeCheck("swift-build", "swift", ["build", ...locked], "build"), nativeCheck("swift-tests", "swift", ["test", ...locked])], ["Package.swift", "Package.resolved", "Tests", ".swift-version"]));
   }
   if (files.some(file => file.endsWith(".mpr"))) {
+    const project = discoverProject(root);
     groups.push(group([
-      nativeCheck("mendix-model", "node", [".ai/scripts/check_mendix_model.mjs"], "static"),
-      nativeCheck("mendix-behavior", "configure-mendix-behavior-tests", [])
+      { ...nativeCheck("mendix-model", "node", [".ai/scripts/check_mendix_model.mjs"], "static"), parser: "mendix", mendix_contract: { project, role: "model", scenarios: ["model-consistency"] } },
+      { ...nativeCheck("mendix-behavior", "configure-mendix-behavior-tests", [], "test", "handoff"), parser: "mendix", mendix_contract: { project, role: "behavior", scenarios: ["behavior-regression"] } }
     ], [".ai/scripts/check_mendix_model.mjs"]));
   }
   return groups;

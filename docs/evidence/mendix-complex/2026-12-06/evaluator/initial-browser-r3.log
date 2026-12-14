@@ -1,0 +1,27 @@
+browser.nav PASSED 
+browser.feedback PASSED 
+browser.member-form PASSED 
+members.cancel PASSED 
+browser.phone-form PASSED 
+phones.cancel PASSED 
+browser.movie-form FAILED Stored movie appears on wrong calendar day
+browser.rental-form FAILED locator.selectOption: Timeout 7000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog').last().getByLabel(/^Member\b/)[22m
+
+browser.fee-form FAILED locator.selectOption: Timeout 7000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog').last().getByLabel(/^Member\b/)[22m
+
+browser.config-form FAILED Expected values to be strictly equal:
+
+0 !== 22
+
+configuration.cancel PASSED 
+browser.integration-recovery PASSED 
+authorization.xss FAILED locator.waitFor: Timeout 7000ms exceeded.
+Call log:
+[2m  - waiting for getByText('<img src=x onerror="window.__xss=true">', { exact: true }) to be visible[22m
+
+authorization.provider-secret PASSED 
+SUMMARY 14 passed 9 failed 5

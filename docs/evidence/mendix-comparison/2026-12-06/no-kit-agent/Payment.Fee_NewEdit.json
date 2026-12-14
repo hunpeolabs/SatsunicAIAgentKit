@@ -1,0 +1,1249 @@
+{
+  "$ID": {
+    "Subtype": 0,
+    "Data": "mxOulCobGkiagSy4gXv6hg=="
+  },
+  "$Type": "Forms$Page",
+  "AllowedModuleRoles": [
+    1
+  ],
+  "Appearance": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "/a+OS/qq1E+iHDOXpep9rg=="
+    },
+    "$Type": "Forms$Appearance",
+    "Class": "",
+    "DesignProperties": [
+      3
+    ],
+    "DynamicClasses": "",
+    "Style": ""
+  },
+  "CanvasHeight": 600,
+  "CanvasWidth": 800,
+  "Documentation": "",
+  "Excluded": false,
+  "FormCall": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "MYGfft4ANkOtHC/QeCT0Ww=="
+    },
+    "$Type": "Forms$LayoutCall",
+    "Arguments": [
+      2,
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "v6mK51ZTqEeIo1YuaC7ykw=="
+        },
+        "$Type": "Forms$FormCallArgument",
+        "Parameter": "Atlas_UI_Resources.PopupLayout.Main",
+        "Widgets": [
+          2,
+          {
+            "$ID": {
+              "Subtype": 0,
+              "Data": "Y+1LLeR+f0S1AVZhQk0hsw=="
+            },
+            "$Type": "Forms$LayoutGrid",
+            "Appearance": {
+              "$ID": {
+                "Subtype": 0,
+                "Data": "DQRbOpvIFEC2cfzDNz+agQ=="
+              },
+              "$Type": "Forms$Appearance",
+              "Class": "",
+              "DesignProperties": [
+                3
+              ],
+              "DynamicClasses": "",
+              "Style": ""
+            },
+            "ConditionalVisibilitySettings": null,
+            "Name": "layoutGrid1",
+            "Rows": [
+              2,
+              {
+                "$ID": {
+                  "Subtype": 0,
+                  "Data": "5X3hveCm4UOra5kQy8JwPQ=="
+                },
+                "$Type": "Forms$LayoutGridRow",
+                "Appearance": {
+                  "$ID": {
+                    "Subtype": 0,
+                    "Data": "PpoDKHMIck64RICpEZ8SSA=="
+                  },
+                  "$Type": "Forms$Appearance",
+                  "Class": "",
+                  "DesignProperties": [
+                    3
+                  ],
+                  "DynamicClasses": "",
+                  "Style": ""
+                },
+                "Columns": [
+                  2,
+                  {
+                    "$ID": {
+                      "Subtype": 0,
+                      "Data": "kxCSB1ysN0+kY5ZB/eimsA=="
+                    },
+                    "$Type": "Forms$LayoutGridColumn",
+                    "Appearance": {
+                      "$ID": {
+                        "Subtype": 0,
+                        "Data": "aTRBRi/JcUSd5+YYclySNw=="
+                      },
+                      "$Type": "Forms$Appearance",
+                      "Class": "",
+                      "DesignProperties": [
+                        3
+                      ],
+                      "DynamicClasses": "",
+                      "Style": ""
+                    },
+                    "PhoneWeight": 12,
+                    "TabletWeight": 12,
+                    "VerticalAlignment": "None",
+                    "Weight": 12,
+                    "Widgets": [
+                      2,
+                      {
+                        "$ID": {
+                          "Subtype": 0,
+                          "Data": "WSSli1ENCESdsxJNdaS0Bw=="
+                        },
+                        "$Type": "Forms$DataView",
+                        "Appearance": {
+                          "$ID": {
+                            "Subtype": 0,
+                            "Data": "4t9HaagOkkeYxQhSA7vNCw=="
+                          },
+                          "$Type": "Forms$Appearance",
+                          "Class": "",
+                          "DesignProperties": [
+                            3
+                          ],
+                          "DynamicClasses": "",
+                          "Style": ""
+                        },
+                        "ConditionalVisibilitySettings": null,
+                        "DataSource": {
+                          "$ID": {
+                            "Subtype": 0,
+                            "Data": "bdomIieKe0uZjYxB50J1FA=="
+                          },
+                          "$Type": "Forms$DataViewSource",
+                          "EntityRef": {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "nkyNKXRntE6TDQ0ifHSRvA=="
+                            },
+                            "$Type": "DomainModels$DirectEntityRef",
+                            "Entity": "Payment.Fee"
+                          }
+                        },
+                        "Editable": true,
+                        "FooterWidgets": [
+                          2,
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "JJv/MdDOKkK0Xyjz5pKZBA=="
+                            },
+                            "$Type": "Forms$ActionButton",
+                            "Action": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "GFCgSQCssUKw6qihkJkhAw=="
+                              },
+                              "$Type": "Forms$SaveChangesClientAction",
+                              "ClosePage": true,
+                              "DisabledDuringExecution": true,
+                              "SyncAutomatically": false
+                            },
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "p1HbMOM5K02sekLnD8gHnQ=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "ButtonStyle": "Success",
+                            "CaptionTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "f0ggnFb7mUSTyxsa2KggrQ=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "rzzEASlOqkKFOKIiohfcNw=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "8DjB3f78JkC7aH+ca3TOag=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "425pz8+6eVygYk/ZbUALjg=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "nl_NL",
+                                    "Text": "Opslaan"
+                                  },
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "VcoL8V748FqZtd02RB3o6w=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Save"
+                                  }
+                                ]
+                              }
+                            },
+                            "ConditionalVisibilitySettings": null,
+                            "Icon": null,
+                            "Name": "actionButton1",
+                            "RenderType": "Button",
+                            "TabIndex": 0,
+                            "Tooltip": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "sNJAnutFpEiwYPrf840HBA=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            }
+                          },
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "3l6y9dpqs0qme2AZ94ffYA=="
+                            },
+                            "$Type": "Forms$ActionButton",
+                            "Action": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "Qwj4KpKLA022S/ZICFh03A=="
+                              },
+                              "$Type": "Forms$CancelChangesClientAction",
+                              "ClosePage": true,
+                              "DisabledDuringExecution": true
+                            },
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "id5kWcifMUGwB5SGE71IMg=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "ButtonStyle": "Default",
+                            "CaptionTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "tHibmlUI9k+wgISSSxa7ig=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "EbRSn/D4jEeAzw/sWA4C+A=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "XEiVKXFSVE+p58ngv9WHEA=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "Fki2tdwV9VuXJ4fGu4NUnw=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "nl_NL",
+                                    "Text": "Annuleren"
+                                  },
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "qXB+2Kvmk1iDLya9S+amIw=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Cancel"
+                                  }
+                                ]
+                              }
+                            },
+                            "ConditionalVisibilitySettings": null,
+                            "Icon": null,
+                            "Name": "actionButton2",
+                            "RenderType": "Button",
+                            "TabIndex": 0,
+                            "Tooltip": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "NeP4ib7oz0Ke21A6Elc7/g=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            }
+                          }
+                        ],
+                        "LabelWidth": 3,
+                        "Name": "dataView1",
+                        "NoEntityMessage": {
+                          "$ID": {
+                            "Subtype": 0,
+                            "Data": "be6QuV+YrUO+/TX/9wQ18w=="
+                          },
+                          "$Type": "Texts$Text",
+                          "Items": [
+                            3
+                          ]
+                        },
+                        "ReadOnlyStyle": "Control",
+                        "ShowFooter": true,
+                        "TabIndex": 0,
+                        "Widgets": [
+                          2,
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "/mniz4AyTU+6vXEoycLnMQ=="
+                            },
+                            "$Type": "Forms$TextBox",
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "GVvrrZtgZ0WsbdrWrpd+dg=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "AttributeRef": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "DE3CJsJJlU+uDtaZ17NloQ=="
+                              },
+                              "$Type": "DomainModels$AttributeRef",
+                              "Attribute": "Payment.Fee.RentalFee",
+                              "EntityRef": null
+                            },
+                            "Autocomplete": true,
+                            "AutocompletePurpose": "On",
+                            "ConditionalEditabilitySettings": null,
+                            "ConditionalVisibilitySettings": null,
+                            "Editable": "Always",
+                            "FormattingInfo": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "u1FmLccUOUyF3dSw99vOZA=="
+                              },
+                              "$Type": "Forms$FormattingInfo",
+                              "CustomDateFormat": "",
+                              "DateFormat": "Date",
+                              "DecimalPrecision": 2,
+                              "EnumFormat": "Text",
+                              "GroupDigits": false
+                            },
+                            "InputMask": "",
+                            "IsPasswordBox": false,
+                            "KeyboardType": "Default",
+                            "LabelTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "PFFr3IA2IESKVIL6WKHp5w=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "yU59IxFX+ECM4+mejqHCZQ=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "qaM1PUe6CUGuyUX9OWObOw=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "7AKa/oUpEF6p1rFSGGDRuA=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Rental fee"
+                                  }
+                                ]
+                              }
+                            },
+                            "MaxLengthCode": -1,
+                            "Name": "textBox1",
+                            "OnChangeAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "aibqhq0U00+ABislZ25UJA=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnEnterAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "iibkVk0qr0up1wLY6m22fg=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnEnterKeyPressAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "Jd6t/HcssEWw/LL3iqTIzw=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnLeaveAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "QmuCLIVOg0yOr9pM/CPyTA=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "Placeholder": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "QKFOP9MOFkCs7lxiOC/QKg=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            },
+                            "ReadOnlyStyle": "Inherit",
+                            "ScreenReaderLabel": null,
+                            "SourceVariable": null,
+                            "SubmitBehaviour": "OnEndEditing",
+                            "SubmitOnInputDelay": 300,
+                            "TabIndex": 0,
+                            "Validation": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "U+Vr0dAF2EmywSMMfwX8WA=="
+                              },
+                              "$Type": "Forms$WidgetValidation",
+                              "Expression": "",
+                              "ExpressionModel": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "UcFZtZ86YE6fxx+ZDLR2+g=="
+                                },
+                                "$Type": "Expressions$NoExpression"
+                              },
+                              "Message": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "wfl7QAUQJ06Rsb8BgEfYcQ=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "10kot/jxMkuaoRfwBdzO5Q=="
+                            },
+                            "$Type": "Forms$TextBox",
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "muBL9Mp1K0uCWG1dBYuMPA=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "AttributeRef": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "eUL7CcmoyU+50xxHa8Fttg=="
+                              },
+                              "$Type": "DomainModels$AttributeRef",
+                              "Attribute": "Payment.Fee.LateFee",
+                              "EntityRef": null
+                            },
+                            "Autocomplete": true,
+                            "AutocompletePurpose": "On",
+                            "ConditionalEditabilitySettings": null,
+                            "ConditionalVisibilitySettings": null,
+                            "Editable": "Always",
+                            "FormattingInfo": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "PSo2vSgs1EiNt9RahWhVpw=="
+                              },
+                              "$Type": "Forms$FormattingInfo",
+                              "CustomDateFormat": "",
+                              "DateFormat": "Date",
+                              "DecimalPrecision": 2,
+                              "EnumFormat": "Text",
+                              "GroupDigits": false
+                            },
+                            "InputMask": "",
+                            "IsPasswordBox": false,
+                            "KeyboardType": "Default",
+                            "LabelTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "7l9ShE+KE0ywkxTHVeFQEQ=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "eRnk3zE/tUabBN+fX/pc9w=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "8ws9R7gYHUOR1cJ9z01qGw=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "1aI0lAxT81+SrOp+QSrHiQ=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Late fee"
+                                  }
+                                ]
+                              }
+                            },
+                            "MaxLengthCode": -1,
+                            "Name": "textBox2",
+                            "OnChangeAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "tzSQOgSz70SDusQvBKXXSA=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnEnterAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "xqBP8+H/FkCcOHURB3T36g=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnEnterKeyPressAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "E2TDgw2nS0yL9qImtLKxDg=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnLeaveAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "wTtHYckTQk2rwJJ8LxNC8w=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "Placeholder": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "NMgiiFsalU6XK0VqbRSfoQ=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            },
+                            "ReadOnlyStyle": "Inherit",
+                            "ScreenReaderLabel": null,
+                            "SourceVariable": null,
+                            "SubmitBehaviour": "OnEndEditing",
+                            "SubmitOnInputDelay": 300,
+                            "TabIndex": 0,
+                            "Validation": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "/Zb8t4y+EUW5oVq3tHJ8TA=="
+                              },
+                              "$Type": "Forms$WidgetValidation",
+                              "Expression": "",
+                              "ExpressionModel": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "mN1CO4QixEmVvde7b2tMqg=="
+                                },
+                                "$Type": "Expressions$NoExpression"
+                              },
+                              "Message": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "LWLqvrCsqEKWJHEC5RmQXg=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "B5FhgQ5AyU+ksz/fr4TmXA=="
+                            },
+                            "$Type": "Forms$TextBox",
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "UfK1tkOjhEKtnimwNMK9MA=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "AttributeRef": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "BhK8Twox4EW2xWPAyDvqiw=="
+                              },
+                              "$Type": "DomainModels$AttributeRef",
+                              "Attribute": "Payment.Fee.TotalAmountDue",
+                              "EntityRef": null
+                            },
+                            "Autocomplete": true,
+                            "AutocompletePurpose": "On",
+                            "ConditionalEditabilitySettings": null,
+                            "ConditionalVisibilitySettings": null,
+                            "Editable": "Always",
+                            "FormattingInfo": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "I3SQCVwLkUmgRP+MtkGtzQ=="
+                              },
+                              "$Type": "Forms$FormattingInfo",
+                              "CustomDateFormat": "",
+                              "DateFormat": "Date",
+                              "DecimalPrecision": 2,
+                              "EnumFormat": "Text",
+                              "GroupDigits": false
+                            },
+                            "InputMask": "",
+                            "IsPasswordBox": false,
+                            "KeyboardType": "Default",
+                            "LabelTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "FapmwDxx3kSeR4xxVlTrHg=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "OxQcBk7aE0GgiJJ68eV7vA=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "kxMTGqclBkmx38beclXvnQ=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "AxdJT7YqqFSsaDoIc7AwWQ=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Total amount due"
+                                  }
+                                ]
+                              }
+                            },
+                            "MaxLengthCode": -1,
+                            "Name": "textBox3",
+                            "OnChangeAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "WUDAiucHAEqtqZqy8k51DA=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnEnterAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "rLLtz7zzMECacCSX/gakkw=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnEnterKeyPressAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "AfauX+gDc0+3wbO/mLfj2A=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnLeaveAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "/wEhgu8J3k2nUz+ru/xolg=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "Placeholder": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "iAYX5xlvbU+6k35mkWS4xQ=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            },
+                            "ReadOnlyStyle": "Inherit",
+                            "ScreenReaderLabel": null,
+                            "SourceVariable": null,
+                            "SubmitBehaviour": "OnEndEditing",
+                            "SubmitOnInputDelay": 300,
+                            "TabIndex": 0,
+                            "Validation": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "1nIKOOrryUal6vX86/zF2A=="
+                              },
+                              "$Type": "Forms$WidgetValidation",
+                              "Expression": "",
+                              "ExpressionModel": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "Nr9IsY50KUygUhwtr+Yy9A=="
+                                },
+                                "$Type": "Expressions$NoExpression"
+                              },
+                              "Message": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "94yNpSfB60mrdOZWZZhXuw=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "R+X4l5wNXEq/rCL+uRHYKw=="
+                            },
+                            "$Type": "Forms$TextBox",
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "8diot7bhZ0CGQIfF+fEfZA=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "AttributeRef": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "RwsFUXvDWUmr011f8+4elg=="
+                              },
+                              "$Type": "DomainModels$AttributeRef",
+                              "Attribute": "Payment.Fee.Discount",
+                              "EntityRef": null
+                            },
+                            "Autocomplete": true,
+                            "AutocompletePurpose": "On",
+                            "ConditionalEditabilitySettings": null,
+                            "ConditionalVisibilitySettings": null,
+                            "Editable": "Always",
+                            "FormattingInfo": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "7yLZRU58PkGcY10T88mQYQ=="
+                              },
+                              "$Type": "Forms$FormattingInfo",
+                              "CustomDateFormat": "",
+                              "DateFormat": "Date",
+                              "DecimalPrecision": 2,
+                              "EnumFormat": "Text",
+                              "GroupDigits": false
+                            },
+                            "InputMask": "",
+                            "IsPasswordBox": false,
+                            "KeyboardType": "Default",
+                            "LabelTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "eBikf1p18ESNfUneTIN9sw=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "oC+AFOb0SECib0V2cn7YBA=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "YGDAhXPTn0qBLgl3ErIiEQ=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "s+TEC7cWHlGbhQRayiaZjA=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Discount"
+                                  }
+                                ]
+                              }
+                            },
+                            "MaxLengthCode": -1,
+                            "Name": "textBox4",
+                            "OnChangeAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "WpF9aXv1sk2SNr8/c+7Blw=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnEnterAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "JjJZzRkR00iCEyLc4yn0yg=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnEnterKeyPressAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "Ty6hHBlS+EGOm/ZXSaZiwg=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "OnLeaveAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "kwRn+9Pu7EyfRW1XAhzjRA=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "Placeholder": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "1oXrVln26Ea9CoXhZHLZxQ=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            },
+                            "ReadOnlyStyle": "Inherit",
+                            "ScreenReaderLabel": null,
+                            "SourceVariable": null,
+                            "SubmitBehaviour": "OnEndEditing",
+                            "SubmitOnInputDelay": 300,
+                            "TabIndex": 0,
+                            "Validation": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "F/ACpkcaV0ml8gKCEd2+kQ=="
+                              },
+                              "$Type": "Forms$WidgetValidation",
+                              "Expression": "",
+                              "ExpressionModel": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "wNbUHWvsm0qgBAf730B3pQ=="
+                                },
+                                "$Type": "Expressions$NoExpression"
+                              },
+                              "Message": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "1U9l9lKWp02goG3AgNyeYQ=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "$ID": {
+                              "Subtype": 0,
+                              "Data": "rt56XHTG7kmmo3sKcuxpkQ=="
+                            },
+                            "$Type": "Forms$ReferenceSelector",
+                            "Appearance": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "vOH7XI2sU0eZs3hl2tqzWw=="
+                              },
+                              "$Type": "Forms$Appearance",
+                              "Class": "",
+                              "DesignProperties": [
+                                3
+                              ],
+                              "DynamicClasses": "",
+                              "Style": ""
+                            },
+                            "AttributeRef": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "adMaF/0cy0OryGv77fJERw=="
+                              },
+                              "$Type": "DomainModels$AttributeRef",
+                              "Attribute": "VideoRentals.Member.FirstName",
+                              "EntityRef": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "uYs1n7Dsg0W15enYFobZZA=="
+                                },
+                                "$Type": "DomainModels$IndirectEntityRef",
+                                "Steps": [
+                                  2,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "0fJAj0ekK0q9zkcj4CCRow=="
+                                    },
+                                    "$Type": "DomainModels$EntityRefStep",
+                                    "Association": "Payment.Fee_Member",
+                                    "DestinationEntity": "VideoRentals.Member"
+                                  }
+                                ]
+                              }
+                            },
+                            "ConditionalEditabilitySettings": null,
+                            "ConditionalVisibilitySettings": null,
+                            "Editable": "Always",
+                            "EmptyOptionCaption": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "hj26DcLdVkWL9jsQAT8wHg=="
+                              },
+                              "$Type": "Texts$Text",
+                              "Items": [
+                                3
+                              ]
+                            },
+                            "FormattingInfo": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "0zE3pYeuaUyrYK62nFo8Hw=="
+                              },
+                              "$Type": "Forms$FormattingInfo",
+                              "CustomDateFormat": "",
+                              "DateFormat": "Date",
+                              "DecimalPrecision": 2,
+                              "EnumFormat": "Text",
+                              "GroupDigits": false
+                            },
+                            "GotoFormSettings": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "MhqRAQs+TU6/OlVQ9qPh/g=="
+                              },
+                              "$Type": "Forms$FormSettings",
+                              "Form": "",
+                              "TitleOverride": null
+                            },
+                            "LabelTemplate": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "kz2oQfjM30e7lRVnUSsXoA=="
+                              },
+                              "$Type": "Forms$ClientTemplate",
+                              "Fallback": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "9jhEgqq7HkKWFoMCcqtcDQ=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              },
+                              "Parameters": [
+                                2
+                              ],
+                              "Template": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "so8Ogf2a40+qJdfQk6kNKw=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3,
+                                  {
+                                    "$ID": {
+                                      "Subtype": 0,
+                                      "Data": "v646B9oyoVamEtdVKCSFiw=="
+                                    },
+                                    "$Type": "Texts$Translation",
+                                    "LanguageCode": "en_US",
+                                    "Text": "Member"
+                                  }
+                                ]
+                              }
+                            },
+                            "Name": "referenceSelector1",
+                            "OnChangeAction": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "yVRSzxmwoUa2IUFYwCDcnw=="
+                              },
+                              "$Type": "Forms$NoAction",
+                              "DisabledDuringExecution": true
+                            },
+                            "PopupFormSettings": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "BB3WAjvtSUWHDB97/N9YFg=="
+                              },
+                              "$Type": "Forms$FormSettings",
+                              "Form": "",
+                              "TitleOverride": null
+                            },
+                            "ReadOnlyStyle": "Inherit",
+                            "RenderMode": "DropDown",
+                            "ScreenReaderLabel": null,
+                            "SelectorSource": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "3diBz6rA6EOo/ea1MBRFAQ=="
+                              },
+                              "$Type": "Forms$NewSelectorDatabaseSource",
+                              "DatabaseConstraints": [
+                                2
+                              ],
+                              "SortBar": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "L6P5cgceQEu0g8fjU9QdsQ=="
+                                },
+                                "$Type": "Forms$GridSortBar",
+                                "SortItems": [
+                                  2
+                                ]
+                              }
+                            },
+                            "TabIndex": 0,
+                            "Validation": {
+                              "$ID": {
+                                "Subtype": 0,
+                                "Data": "gyaHDA/Kb0GVEN+aIUyDIA=="
+                              },
+                              "$Type": "Forms$WidgetValidation",
+                              "Expression": "",
+                              "ExpressionModel": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "xCpTOCe5GEiQL9aXE7p9hQ=="
+                                },
+                                "$Type": "Expressions$NoExpression"
+                              },
+                              "Message": {
+                                "$ID": {
+                                  "Subtype": 0,
+                                  "Data": "nxCHGAUDjkezjbeALJcNxQ=="
+                                },
+                                "$Type": "Texts$Text",
+                                "Items": [
+                                  3
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "ConditionalVisibilitySettings": null,
+                "HorizontalAlignment": "None",
+                "SpacingBetweenColumns": true,
+                "VerticalAlignment": "None"
+              }
+            ],
+            "TabIndex": 0,
+            "Width": "FullWidth"
+          }
+        ]
+      }
+    ],
+    "Form": "Atlas_UI_Resources.PopupLayout"
+  },
+  "MarkAsUsed": false,
+  "Name": "Fee_NewEdit",
+  "PopupCloseAction": "",
+  "PopupHeight": 0,
+  "PopupResizable": true,
+  "PopupWidth": 0,
+  "Title": {
+    "$ID": {
+      "Subtype": 0,
+      "Data": "IeebeXyEjESgarQfFO4P0A=="
+    },
+    "$Type": "Texts$Text",
+    "Items": [
+      3,
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "cqiQ1saThVCI7Au8FiWV5g=="
+        },
+        "$Type": "Texts$Translation",
+        "LanguageCode": "en_US",
+        "Text": "Edit Fee"
+      },
+      {
+        "$ID": {
+          "Subtype": 0,
+          "Data": "Bery+aC+cVG6d5GfeBjCDA=="
+        },
+        "$Type": "Texts$Translation",
+        "LanguageCode": "nl_NL",
+        "Text": "Fee Bewerken"
+      }
+    ]
+  },
+  "Url": ""
+}

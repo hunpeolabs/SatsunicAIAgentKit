@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-06T05:20:29.086929+00:00",
+  "frozen_candidate_changed_files": [],
+  "implementation_status": "PAUSED_PENDING_INDEPENDENT_ASSESSMENT",
+  "owned_api_pid": 75182,
+  "owned_ui_pid": 75397,
+  "api_8870": "stopped",
+  "ui_3370": "stopped",
+  "test_api_8872": "stopped",
+  "fixture_8871": "stopped",
+  "namespaces": [
+    "control_lackluster",
+    "control_selftest"
+  ],
+  "browser_smoke_data": "one member, phone, movie, rental, fee in control_lackluster; configuration restored to10",
+  "browser_results": [
+    "browser-checks.json",
+    "browser-checks-second.json",
+    "browser-tail-checks.json"
+  ],
+  "cost_telemetry": "unknown"
+}

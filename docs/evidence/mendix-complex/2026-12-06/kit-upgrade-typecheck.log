@@ -1,0 +1,5 @@
+
+> @hunpeolabs/ai-agent-kit@2.2.0 typecheck
+> node scripts/typecheck.mjs
+
+syntax validation passed (246 files)

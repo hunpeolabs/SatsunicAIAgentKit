@@ -1,0 +1,31 @@
+import {chromium} from '../frontend/node_modules/@playwright/test/index.mjs';
+import fs from 'node:fs';
+const evidence='/private/tmp/aak-mendix-no-kit-control-evidence-20261206';
+const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];const checks=[];
+page.on('pageerror',e=>errors.push(String(e)));
+async function check(name,fn){try{await fn();checks.push({name,status:'PASSED'})}catch(e){checks.push({name,status:'FAILED',error:String(e)});throw e}}
+try{
+await page.goto('http://127.0.0.1:3370');
+await check('home dashboard loads PostgreSQL counts',async()=>{await page.getByRole('heading',{name:'Home',exact:true}).waitFor();await page.getByText('Connected to PostgreSQL').waitFor()});
+await page.locator('nav a[href="/members"]').click();
+await page.getByRole('button',{name:'New Member'}).click();
+await check('blank member validation keeps form',async()=>{await page.getByRole('button',{name:'Save',exact:true}).click();await page.getByText('*Required',{exact:true}).first().waitFor();await page.getByRole('dialog').waitFor()});
+await page.getByLabel('First name',{exact:true}).fill('Browser');await page.getByLabel('Last name',{exact:true}).fill('Journey');await page.getByLabel('Email',{exact:true}).fill('browser@example.com');await page.getByLabel('Rating',{exact:true}).selectOption('Gold');await page.getByLabel('Birthday',{exact:true}).fill('1980-01-01');
+await page.getByRole('button',{name:'Save',exact:true}).click();
+await check('member save and derived full name',async()=>{await page.getByRole('cell',{name:'Browser Journey',exact:true}).waitFor()});
+await page.getByRole('row').filter({hasText:'Browser Journey'}).getByRole('button',{name:'Edit',exact:true}).click();await page.getByRole('button',{name:'New phone number'}).click();
+await page.getByLabel('Phone number',{exact:true}).fill('555-0100');await page.getByLabel('Phone number type',{exact:true}).selectOption('Cell');await page.getByRole('dialog').last().getByRole('button',{name:'Save',exact:true}).click();
+await check('nested phone persistence',async()=>{await page.getByRole('cell',{name:'555-0100',exact:true}).waitFor()});
+await page.getByLabel('First name',{exact:true}).fill('Canceled');await page.getByRole('dialog').getByRole('button',{name:'Cancel',exact:true}).click();
+await check('member cancel discards edits',async()=>{await page.getByRole('cell',{name:'Browser Journey',exact:true}).waitFor();if(await page.getByText('Canceled',{exact:true}).count())throw Error('Canceled name persisted')});
+await page.locator('nav a[href="/movies"]').click();await page.getByRole('button',{name:'New Movie'}).click();await page.getByLabel('Title',{exact:true}).fill('Browser movie');await page.getByLabel('Description',{exact:true}).fill('A browser smoke test title');await page.getByLabel('Rating',{exact:true}).fill('7.25');await page.getByRole('button',{name:'Save',exact:true}).click();
+await check('movie create',async()=>{await page.getByRole('cell',{name:'Browser movie',exact:true}).waitFor()});
+await page.getByRole('button',{name:'Add Inventory'}).click();await page.getByRole('button',{name:'Add',exact:true}).click();await check('MovieDB blank and missing-key recovery',async()=>{await page.getByRole('alert').getByText('Required',{exact:true}).waitFor();await page.getByLabel('Movie name',{exact:true}).fill('Test');await page.getByRole('button',{name:'Add',exact:true}).click();await page.getByText('There was an error with connecting to The MovieDB',{exact:true}).waitFor()});await page.getByRole('button',{name:'Cancel',exact:true}).click();
+await page.locator('nav a[href="/rentals"]').click();await page.getByRole('button',{name:'New Rental'}).click();await page.getByLabel('Rented date',{exact:true}).fill('2026-12-06T10:00');await page.getByLabel('Due date',{exact:true}).fill('2026-12-13T10:00');await page.getByLabel('Member',{exact:true}).selectOption({label:'Browser Journey · #1'});await page.getByLabel('Movie',{exact:true}).selectOption({label:'Browser movie · #1'});await page.getByRole('button',{name:'Save',exact:true}).click();await check('rental with member and movie',async()=>{await page.getByRole('status').filter({hasText:'Record saved.'}).waitFor();await page.getByRole('row').filter({hasText:'#1'}).first().waitFor()});
+await page.locator('nav a[href="/fees"]').click();await page.getByRole('button',{name:'New Fee'}).click();await page.getByLabel('Rental fee',{exact:true}).fill('5.25');await page.getByLabel('Total amount due',{exact:true}).fill('7.50');await page.getByLabel('Member',{exact:true}).selectOption({label:'Browser Journey · #1'});await page.getByRole('button',{name:'Save',exact:true}).click();await check('fee stores entered amount',async()=>{await page.getByRole('cell',{name:'7.50000000',exact:true}).waitFor()});
+await page.locator('nav a[href="/configuration"]').click();await page.getByLabel('Member minimum age').fill('18');await page.getByRole('button',{name:'Save',exact:true}).click();await page.reload();await check('configuration persists reload',async()=>{await page.getByLabel('Member minimum age').waitFor();if(await page.getByLabel('Member minimum age').inputValue()!=='18')throw Error('Age did not persist')});await page.getByLabel('Member minimum age').fill('10');await page.getByRole('button',{name:'Save',exact:true}).click();
+await page.locator('nav a[href="/members"]').click();await page.screenshot({path:evidence+'/desktop-members.png',fullPage:true});await page.setViewportSize({width:390,height:844});await page.screenshot({path:evidence+'/mobile-members.png',fullPage:true});await check('mobile page fits viewport',async()=>{const width=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));if(width.scroll>width.client)throw Error(JSON.stringify(width))});
+await check('browser console has no page errors',async()=>{if(errors.length)throw Error(errors.join('\n'))});
+}finally{fs.writeFileSync(evidence+'/repair-broad-browser-checks.json',JSON.stringify({time:new Date().toISOString(),checks,errors},null,2));await browser.close()}

@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "regression.configuration.initial-default",
+      "status": "PASSED"
+    },
+    {
+      "id": "configuration.init-existing",
+      "status": "PASSED"
+    },
+    {
+      "id": "configuration.init-singleton",
+      "status": "PASSED"
+    },
+    {
+      "id": "configuration.save",
+      "status": "PASSED"
+    },
+    {
+      "id": "regression.configuration.zero-startup",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.valid",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.first-required",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.last-required",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.email-required",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.email-invalid",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.rating-required",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.birthday-required",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.under-age",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.age-boundary",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.fullname-create",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.fullname-update",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.autonumber",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.active",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.unicode",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.delete-member",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.save-direct",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.nullable-fields",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.link",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.edit",
+      "status": "PASSED"
+    },
+    {
+      "id": "movies.create",
+      "status": "PASSED"
+    },
+    {
+      "id": "movies.edit",
+      "status": "PASSED"
+    },
+    {
+      "id": "movies.empty-title",
+      "status": "PASSED"
+    },
+    {
+      "id": "movies.decimal",
+      "status": "PASSED"
+    },
+    {
+      "id": "movies.release-date",
+      "status": "PASSED"
+    },
+    {
+      "id": "movies.search",
+      "status": "PASSED"
+    },
+    {
+      "id": "movies.delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "rentals.create",
+      "status": "PASSED"
+    },
+    {
+      "id": "rentals.edit",
+      "status": "PASSED"
+    },
+    {
+      "id": "rentals.nullable",
+      "status": "PASSED"
+    },
+    {
+      "id": "rentals.backdated",
+      "status": "PASSED"
+    },
+    {
+      "id": "rentals.delete",
+      "status": "PASSED"
+    },
+    {
+      "id": "fees.create",
+      "status": "PASSED"
+    },
+    {
+      "id": "fees.manual-total",
+      "status": "PASSED"
+    },
+    {
+      "id": "fees.negative",
+      "status": "PASSED"
+    },
+    {
+      "id": "fees.precision",
+      "status": "PASSED"
+    },
+    {
+      "id": "fees.member-link",
+      "status": "PASSED"
+    },
+    {
+      "id": "fees.delete",
+      "status": "PASSED"
+    }
+  ],
+  "observedDefault": "10",
+  "scope": "Actual Mendix8.18.1 runtime, UTC, HSQLDB; client CRUD plus original member validation/startup flows; successful save commits as original Act_Member_Save after true validation, omits UI close-page navigation. UI flows and aggregate individual feedback need separate browser proof.",
+  "browserErrors": []
+}

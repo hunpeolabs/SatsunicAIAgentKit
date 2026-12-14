@@ -1,0 +1,1068 @@
+[
+  {
+    "path": "archive/old-build-output.txt",
+    "sha256": "255ca7eeb73a00f4ccc8d377b6942ae059093c82f3dc14ebd26410c09944e75b",
+    "decision": "DROP",
+    "reason": "Independently read full file; no original model/navigation/startup call or original Java/theme import references this added file. Retain in source evidence only; not runtime business behavior.",
+    "evidence": [
+      "added-source-files.json",
+      "original-source-hashes.json",
+      "structure.txt",
+      "settings.mdl",
+      "navigation.mdl"
+    ]
+  },
+  {
+    "path": "archive/obsolete-config.example.json",
+    "sha256": "df543ec28b83ff8ea336078f449a6d00d66cf2fe9764b0e0254fc80a5a723367",
+    "decision": "DROP",
+    "reason": "Independently read full file; no original model/navigation/startup call or original Java/theme import references this added file. Retain in source evidence only; not runtime business behavior.",
+    "evidence": [
+      "added-source-files.json",
+      "original-source-hashes.json",
+      "structure.txt",
+      "settings.mdl",
+      "navigation.mdl"
+    ]
+  },
+  {
+    "path": "archive/old-schema.sql",
+    "sha256": "aec75328c767bb646210e1133b59063a43c70f6421c9c13a23936b33a0166c4a",
+    "decision": "DROP",
+    "reason": "Independently read full file; no original model/navigation/startup call or original Java/theme import references this added file. Retain in source evidence only; not runtime business behavior.",
+    "evidence": [
+      "added-source-files.json",
+      "original-source-hashes.json",
+      "structure.txt",
+      "settings.mdl",
+      "navigation.mdl"
+    ]
+  },
+  {
+    "path": "legacy-ui/sample-only.json",
+    "sha256": "553b9832c31e03320bedc4e003b4554177c6d164eb2e3fdd886560bcffaecafd",
+    "decision": "DROP",
+    "reason": "Independently read full file; no original model/navigation/startup call or original Java/theme import references this added file. Retain in source evidence only; not runtime business behavior.",
+    "evidence": [
+      "added-source-files.json",
+      "original-source-hashes.json",
+      "structure.txt",
+      "settings.mdl",
+      "navigation.mdl"
+    ]
+  },
+  {
+    "path": "legacy-ui/old-dashboard.js",
+    "sha256": "dc7cc7f2ac50d204c00e6872305c2708c14b31cbf005c094caabdefd97a288b9",
+    "decision": "DROP",
+    "reason": "Independently read full file; no original model/navigation/startup call or original Java/theme import references this added file. Retain in source evidence only; not runtime business behavior.",
+    "evidence": [
+      "added-source-files.json",
+      "original-source-hashes.json",
+      "structure.txt",
+      "settings.mdl",
+      "navigation.mdl"
+    ]
+  },
+  {
+    "path": "legacy-ui/unused-checkout.css",
+    "sha256": "7e55788a792a719fae5bf680c8caf36ec5e2544f3e88276370a32beb61af7275",
+    "decision": "DROP",
+    "reason": "Independently read full file; no original model/navigation/startup call or original Java/theme import references this added file. Retain in source evidence only; not runtime business behavior.",
+    "evidence": [
+      "added-source-files.json",
+      "original-source-hashes.json",
+      "structure.txt",
+      "settings.mdl",
+      "navigation.mdl"
+    ]
+  },
+  {
+    "path": "javasource/legacy/UnusedInvoiceCalculator.java",
+    "sha256": "e852ebe2eb013e4d63d6e4b2886c3a5fda54579ffab3c65f83571418e3522c37",
+    "decision": "DROP",
+    "reason": "Independently read full file; no original model/navigation/startup call or original Java/theme import references this added file. Retain in source evidence only; not runtime business behavior.",
+    "evidence": [
+      "added-source-files.json",
+      "original-source-hashes.json",
+      "structure.txt",
+      "settings.mdl",
+      "navigation.mdl"
+    ]
+  },
+  {
+    "path": "javasource/legacy/AbandonedMemberCleaner.java",
+    "sha256": "459b4e162bf6484b4f202cd00a22f889c95df3b99b127162bfc5f028cfbb0332",
+    "decision": "DROP",
+    "reason": "Independently read full file; no original model/navigation/startup call or original Java/theme import references this added file. Retain in source evidence only; not runtime business behavior.",
+    "evidence": [
+      "added-source-files.json",
+      "original-source-hashes.json",
+      "structure.txt",
+      "settings.mdl",
+      "navigation.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.YearsBetween",
+    "decision": "KEEP_SEMANTICS",
+    "reason": "Reachable from VideoRentals.Val_Member; port actual java.time.Period.between(...).getYears(), not generic elapsed-days math.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.DateTimeToLong",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.LongToDateTime",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.ParseDateTimeWithTimezone",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GetIntFromDateTime",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.MonthsBetween",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.TimeMeasureStart",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.TimeMeasureEnd",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.CreateLogNode",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeUnverifiedMicroflowAsUser",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeUnverifiedMicroflowInBatches",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeUnverifiedMicroflowInBackground",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeUnverifiedMicroflowAsUser_1",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeMicroflowInBatches",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeMicroflowInBackground",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeMicroflowAsUser",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.RunMicroflowAsyncInQueue",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeMicroflowAsUser_2",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeUnverifiedMicroflowAsUser_2",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.executeMicroflowAsUser_1",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.StringSimplify",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.EscapeHTML",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.HTMLToPlainText",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.DecryptString",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.RegexReplaceAll",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.SubstituteTemplate",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.StringTrim",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.Hash",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.SubstituteTemplate2",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.StringRightPad",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.RandomString",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GenerateHMAC_SHA256_hash",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.XSSSanitize",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.RandomStrongPassword",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.SubstringAfterLast",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GenerateHMAC_SHA256",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.SubstringBeforeLast",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.IsStringSimplified",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.StringSplit",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.EncryptString",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.RemoveEnd",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.HTMLEncode",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.Base64Encode",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.Base64Decode",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.SubstringAfter",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.SubstringBefore",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.StringLeftPad",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.RegexQuote",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.RandomHash",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.ThrowException",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.retrieveURL",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.Delay",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GetApplicationUrl",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.EnumerationFromString",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.ThrowWebserviceException",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GetRuntimeVersion",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GetCFInstanceIndex",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.IsInDevelopment",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GetDefaultLanguage",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GetImageDimensions",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.FileFromFileDocument",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.GetFileContentsFromResource",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.StringToFile",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.OverlayPdfDocument",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.MergeMultiplePdfs",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.storeURLToFileDocument",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.DuplicateImageDocument",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.Base64DecodeToFile",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.Base64EncodeFile",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.StringFromFile",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.DuplicateFileDocument",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.getFileSize",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.FileDocumentFromFile",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.commitWithoutEvents",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.getCreatedByUser",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.getOriginalValueAsString",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.Clone",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.getTypeAsString",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.objectIsNew",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.refreshClass",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.copyAttributes",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.DeepClone",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.encryptMemberIfChanged",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.getLastChangedByUser",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.EndTransaction",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.StartTransaction",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.objectHasChanged",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.getGUID",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.memberHasChanged",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.commitInSeparateDatabaseTransaction",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.refreshClassByObject",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.deleteAll",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "CommunityCommons.recommitInBatches",
+    "decision": "DROP",
+    "reason": "No reachable business entrypoint invokes this library action; do not copy utility scaffolding.",
+    "evidence": [
+      "VideoRentals.mdl",
+      "CommunityCommons.YearsBetween-refs.txt",
+      "CommunityCommons.mdl"
+    ]
+  },
+  {
+    "element": "VideoRentals.Act_PhoneNumber_Save",
+    "decision": "DROP",
+    "reason": "Act_PhoneNumber_Save has zero model references; actual PhoneNumber_NewEdit Save is direct save-changes. Val_PhoneNumber is called only by unused Act_PhoneNumber_Save. Porting it into the reachable page would change behavior.",
+    "evidence": [
+      "VideoRentals.Act_PhoneNumber_Save-refs.txt",
+      "VideoRentals.PhoneNumber_NewEdit-raw.json",
+      "VideoRentals.mdl"
+    ]
+  },
+  {
+    "element": "VideoRentals.Val_PhoneNumber",
+    "decision": "DROP",
+    "reason": "Act_PhoneNumber_Save has zero model references; actual PhoneNumber_NewEdit Save is direct save-changes. Val_PhoneNumber is called only by unused Act_PhoneNumber_Save. Porting it into the reachable page would change behavior.",
+    "evidence": [
+      "VideoRentals.Act_PhoneNumber_Save-refs.txt",
+      "VideoRentals.PhoneNumber_NewEdit-raw.json",
+      "VideoRentals.mdl"
+    ]
+  },
+  {
+    "element": "Administration account management / System runtime / Atlas theme widgets",
+    "decision": "DROP_PLATFORM",
+    "reason": "Administration account overview and ManageMyAccount have no app references; actual responsive menu/home/business entrypoints exclude them and effective Security Off requires no login. System runtime scaffolding and Atlas widget internals are replaced by selected stack; actual user-visible business pages retained.",
+    "evidence": [
+      "Administration.Account_Overview-refs.txt",
+      "Administration.ManageMyAccount-refs.txt",
+      "appsecurity.mdl",
+      "navigation.mdl",
+      "MyFirstModule.mdl"
+    ]
+  }
+]

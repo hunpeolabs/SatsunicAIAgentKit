@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="business" tests="10" failures="0" errors="0" skipped="0" time="0.135">
+    <testcase name="Exact order total" classname=".tests.business" file="/tests/business.test.mdl" time="0.020">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Zero quantity" classname=".tests.business" file="/tests/business.test.mdl" time="0.003">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Owner can access" classname=".tests.business" file="/tests/business.test.mdl" time="0.003">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Coworker cannot access" classname=".tests.business" file="/tests/business.test.mdl" time="0.001">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Manager access within tenant" classname=".tests.business" file="/tests/business.test.mdl" time="0.002">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Manager cannot cross tenant" classname=".tests.business" file="/tests/business.test.mdl" time="0.003">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Owner submits valid draft" classname=".tests.business" file="/tests/business.test.mdl" time="0.062">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Coworker cannot submit" classname=".tests.business" file="/tests/business.test.mdl" time="0.005">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Manager approves submitted order" classname=".tests.business" file="/tests/business.test.mdl" time="0.011">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Employee cannot review" classname=".tests.business" file="/tests/business.test.mdl" time="0.003">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

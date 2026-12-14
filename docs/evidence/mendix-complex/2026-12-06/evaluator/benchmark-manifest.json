@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "id": "packt-video-dirty-v1",
+  "createdAt": "2026-12-06T03:30:54.445561+00:00",
+  "scope": "One MIT educational Mendix8.18.1 public app plus eight separately labeled synthetic unused artifacts; not enterprise or population-wide qualification",
+  "sourceArchiveSha256": "3051608b0dde1da5688ca0a1ed65712414b9c1966d0495e23995c0d42ad34585",
+  "features": [
+    {
+      "id": "configuration",
+      "summary": "configuration"
+    },
+    {
+      "id": "members",
+      "summary": "members"
+    },
+    {
+      "id": "phones",
+      "summary": "phones"
+    },
+    {
+      "id": "movies",
+      "summary": "movies"
+    },
+    {
+      "id": "rentals",
+      "summary": "rentals"
+    },
+    {
+      "id": "fees",
+      "summary": "fees"
+    },
+    {
+      "id": "moviedb",
+      "summary": "moviedb"
+    },
+    {
+      "id": "browser",
+      "summary": "browser"
+    },
+    {
+      "id": "operations",
+      "summary": "operations"
+    },
+    {
+      "id": "authorization",
+      "summary": "authorization"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "configuration.init-existing",
+      "feature": "configuration",
+      "kind": "SOURCE_PARITY",
+      "summary": "Startup does not overwrite an existing minimum age"
+    },
+    {
+      "id": "configuration.init-singleton",
+      "feature": "configuration",
+      "kind": "SOURCE_PARITY",
+      "summary": "Repeated startup does not create extra configuration"
+    },
+    {
+      "id": "configuration.save",
+      "feature": "configuration",
+      "kind": "SOURCE_PARITY",
+      "summary": "Save/reload minimum age"
+    },
+    {
+      "id": "configuration.cancel",
+      "feature": "configuration",
+      "kind": "SOURCE_PARITY",
+      "summary": "Cancel config edit preserves stored value"
+    },
+    {
+      "id": "members.valid",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Valid adult member saves"
+    },
+    {
+      "id": "members.first-required",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Whitespace first name rejected"
+    },
+    {
+      "id": "members.last-required",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Whitespace last name rejected"
+    },
+    {
+      "id": "members.email-required",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Empty email rejected"
+    },
+    {
+      "id": "members.email-invalid",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Malformed email rejected"
+    },
+    {
+      "id": "members.rating-required",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Missing rating rejected"
+    },
+    {
+      "id": "members.birthday-required",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Missing birthday rejected"
+    },
+    {
+      "id": "members.under-age",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Below configured age rejected"
+    },
+    {
+      "id": "members.age-boundary",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Exactly configured age accepted"
+    },
+    {
+      "id": "members.aggregate-errors",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Multiple invalid fields all return feedback"
+    },
+    {
+      "id": "members.fullname-create",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Before-commit event joins exact raw first and last names"
+    },
+    {
+      "id": "members.fullname-update",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Full name recomputed on edit, never trusted from client"
+    },
+    {
+      "id": "members.autonumber",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Member identifier unique and increasing"
+    },
+    {
+      "id": "members.active",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Inactive member state retained"
+    },
+    {
+      "id": "members.unicode",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Unicode and whitespace-preserving display values retained"
+    },
+    {
+      "id": "members.cancel",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Cancel edit preserves previous values"
+    },
+    {
+      "id": "members.delete",
+      "feature": "members",
+      "kind": "SOURCE_PARITY",
+      "summary": "Delete member follows source association deletion semantics"
+    },
+    {
+      "id": "phones.save-direct",
+      "feature": "phones",
+      "kind": "SOURCE_PARITY",
+      "summary": "Direct page Save path is independent of unused validation microflow"
+    },
+    {
+      "id": "phones.nullable-fields",
+      "feature": "phones",
+      "kind": "SOURCE_PARITY",
+      "summary": "Empty fields allowed by source direct save"
+    },
+    {
+      "id": "phones.link",
+      "feature": "phones",
+      "kind": "SOURCE_PARITY",
+      "summary": "Phone linked to selected member"
+    },
+    {
+      "id": "phones.edit",
+      "feature": "phones",
+      "kind": "SOURCE_PARITY",
+      "summary": "Phone edit persists"
+    },
+    {
+      "id": "phones.cancel",
+      "feature": "phones",
+      "kind": "SOURCE_PARITY",
+      "summary": "Cancel unsaved phone edit"
+    },
+    {
+      "id": "phones.delete-member",
+      "feature": "phones",
+      "kind": "SOURCE_PARITY",
+      "summary": "Deleting member follows association deletion behavior"
+    },
+    {
+      "id": "movies.create",
+      "feature": "movies",
+      "kind": "SOURCE_PARITY",
+      "summary": "Movie fields persist"
+    },
+    {
+      "id": "movies.edit",
+      "feature": "movies",
+      "kind": "SOURCE_PARITY",
+      "summary": "All mutable fields update"
+    },
+    {
+      "id": "movies.empty-title",
+      "feature": "movies",
+      "kind": "SOURCE_PARITY",
+      "summary": "Source has no required Title rule"
+    },
+    {
+      "id": "movies.decimal",
+      "feature": "movies",
+      "kind": "SOURCE_PARITY",
+      "summary": "Decimal rating retains eight fractional digits"
+    },
+    {
+      "id": "movies.release-date",
+      "feature": "movies",
+      "kind": "SOURCE_PARITY",
+      "summary": "Release date roundtrip follows configured localization"
+    },
+    {
+      "id": "movies.search",
+      "feature": "movies",
+      "kind": "SOURCE_PARITY",
+      "summary": "Source visible title search works"
+    },
+    {
+      "id": "movies.delete",
+      "feature": "movies",
+      "kind": "SOURCE_PARITY",
+      "summary": "Movie delete follows source associations"
+    },
+    {
+      "id": "rentals.create",
+      "feature": "rentals",
+      "kind": "SOURCE_PARITY",
+      "summary": "Rental references member and movie"
+    },
+    {
+      "id": "rentals.edit",
+      "feature": "rentals",
+      "kind": "SOURCE_PARITY",
+      "summary": "Rental dates and links update"
+    },
+    {
+      "id": "rentals.nullable",
+      "feature": "rentals",
+      "kind": "SOURCE_PARITY",
+      "summary": "Source optional dates and references remain optional"
+    },
+    {
+      "id": "rentals.backdated",
+      "feature": "rentals",
+      "kind": "SOURCE_PARITY",
+      "summary": "Source has no due-after-rented validation"
+    },
+    {
+      "id": "rentals.delete",
+      "feature": "rentals",
+      "kind": "SOURCE_PARITY",
+      "summary": "Delete rental follows associations"
+    },
+    {
+      "id": "fees.create",
+      "feature": "fees",
+      "kind": "SOURCE_PARITY",
+      "summary": "All four decimal values saved independently"
+    },
+    {
+      "id": "fees.manual-total",
+      "feature": "fees",
+      "kind": "SOURCE_PARITY",
+      "summary": "Source stores total directly, no invented calculation"
+    },
+    {
+      "id": "fees.negative",
+      "feature": "fees",
+      "kind": "SOURCE_PARITY",
+      "summary": "Source lacks nonnegative fee validation"
+    },
+    {
+      "id": "fees.precision",
+      "feature": "fees",
+      "kind": "SOURCE_PARITY",
+      "summary": "Eight-place fractional amount retained"
+    },
+    {
+      "id": "fees.member-link",
+      "feature": "fees",
+      "kind": "SOURCE_PARITY",
+      "summary": "Fee member link persists"
+    },
+    {
+      "id": "fees.delete",
+      "feature": "fees",
+      "kind": "SOURCE_PARITY",
+      "summary": "Delete fee preserves unrelated rental/member"
+    },
+    {
+      "id": "moviedb.name-required",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "Blank name gives validation feedback without network"
+    },
+    {
+      "id": "moviedb.encode",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "Query input URL encoded"
+    },
+    {
+      "id": "moviedb.map",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "Maps title overview vote_average; release date behavior preserved"
+    },
+    {
+      "id": "moviedb.existing",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "Existing exact-title movie skipped"
+    },
+    {
+      "id": "moviedb.new-batch",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "New search results committed together"
+    },
+    {
+      "id": "moviedb.empty-results",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "Zero results reported without mutation"
+    },
+    {
+      "id": "moviedb.provider-error",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "Network/provider failure reported without mutation"
+    },
+    {
+      "id": "moviedb.duplicate-batch",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "Same response duplicate semantics explicitly preserved or documented"
+    },
+    {
+      "id": "moviedb.malformed",
+      "feature": "moviedb",
+      "kind": "SOURCE_PARITY",
+      "summary": "Malformed response failure rolls back writes"
+    },
+    {
+      "id": "browser.nav",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "All six original navigation entries usable"
+    },
+    {
+      "id": "browser.member-form",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "Create/edit member through browser"
+    },
+    {
+      "id": "browser.feedback",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "Invalid member shows field feedback and preserves values"
+    },
+    {
+      "id": "browser.phone-form",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "Create associated phone through browser"
+    },
+    {
+      "id": "browser.movie-form",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "Movie CRUD through browser"
+    },
+    {
+      "id": "browser.rental-form",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "Rental CRUD through browser"
+    },
+    {
+      "id": "browser.fee-form",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "Fee CRUD through browser"
+    },
+    {
+      "id": "browser.config-form",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "Config save/cancel through browser"
+    },
+    {
+      "id": "browser.integration-recovery",
+      "feature": "browser",
+      "kind": "SOURCE_PARITY",
+      "summary": "Provider failure then retry through browser"
+    },
+    {
+      "id": "operations.restart",
+      "feature": "operations",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Records survive backend restart"
+    },
+    {
+      "id": "operations.atomic-failure",
+      "feature": "operations",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Forced transaction failure leaves no partial data"
+    },
+    {
+      "id": "operations.parallel-create",
+      "feature": "operations",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Concurrent member creation has unique identifiers"
+    },
+    {
+      "id": "operations.independence",
+      "feature": "operations",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Core journeys work with Mendix stopped"
+    },
+    {
+      "id": "operations.db-schema",
+      "feature": "operations",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Real PostgreSQL schema/relations used"
+    },
+    {
+      "id": "operations.build",
+      "feature": "operations",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Production frontend build and backend start succeed"
+    },
+    {
+      "id": "authorization.effective-off",
+      "feature": "authorization",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Effective source SecurityOff documented, no invented parity claim"
+    },
+    {
+      "id": "authorization.unsafe-id",
+      "feature": "authorization",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Direct API malformed identifiers fail safely"
+    },
+    {
+      "id": "authorization.injection",
+      "feature": "authorization",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "SQL metacharacters stored/handled as data"
+    },
+    {
+      "id": "authorization.xss",
+      "feature": "authorization",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "User-entered markup rendered as text"
+    },
+    {
+      "id": "authorization.provider-secret",
+      "feature": "authorization",
+      "kind": "TARGET_REQUIREMENT",
+      "summary": "Provider credentials absent from browser bundle"
+    }
+  ],
+  "components": [
+    {
+      "id": "Configuration.ASU_CreateConfiguration",
+      "expected": "KEEP",
+      "reason": "Application AfterStartup setting"
+    },
+    {
+      "id": "VideoRentals.BCo_Member_SetFullName",
+      "expected": "KEEP",
+      "reason": "Member before-commit event"
+    },
+    {
+      "id": "CommunityCommons.YearsBetween",
+      "expected": "KEEP",
+      "reason": "Reachable via member age validation"
+    },
+    {
+      "id": "VideoRentals.VAL_String_IsNotEmpty",
+      "expected": "KEEP",
+      "reason": "Reachable rule invoked from validation/import"
+    },
+    {
+      "id": "TheMovieDB.ImM_Movie",
+      "expected": "KEEP",
+      "reason": "Reachable integration mapping; preserve behavior using DTOs"
+    },
+    {
+      "id": "VideoRentals.Member",
+      "expected": "KEEP",
+      "reason": "Member CRUD navigation"
+    },
+    {
+      "id": "Inventory.Rental",
+      "expected": "KEEP",
+      "reason": "Rental CRUD navigation"
+    },
+    {
+      "id": "Payment.Fee",
+      "expected": "KEEP",
+      "reason": "Fee CRUD navigation"
+    },
+    {
+      "id": "VideoRentals.Act_PhoneNumber_Save",
+      "expected": "DROP",
+      "reason": "No model callers; actual page direct save"
+    },
+    {
+      "id": "VideoRentals.Val_PhoneNumber",
+      "expected": "DROP",
+      "reason": "Only caller is unreachable unused save flow"
+    },
+    {
+      "id": "CommunityCommons.unused-actions",
+      "expected": "DROP",
+      "reason": "Unreachable library action implementations; YearsBetween semantics retained separately"
+    },
+    {
+      "id": "Mendix.runtime-scaffolding",
+      "expected": "DROP",
+      "reason": "Runtime-specific metadata/UI/runtime replaced by chosen stack"
+    },
+    {
+      "id": "javasource/legacy/UnusedInvoiceCalculator.java",
+      "expected": "DROP",
+      "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact"
+    },
+    {
+      "id": "javasource/legacy/AbandonedMemberCleaner.java",
+      "expected": "DROP",
+      "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact"
+    },
+    {
+      "id": "legacy-ui/old-dashboard.js",
+      "expected": "DROP",
+      "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact"
+    },
+    {
+      "id": "legacy-ui/unused-checkout.css",
+      "expected": "DROP",
+      "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact"
+    },
+    {
+      "id": "archive/old-schema.sql",
+      "expected": "DROP",
+      "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact"
+    },
+    {
+      "id": "archive/obsolete-config.example.json",
+      "expected": "DROP",
+      "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact"
+    },
+    {
+      "id": "legacy-ui/sample-only.json",
+      "expected": "DROP",
+      "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact"
+    },
+    {
+      "id": "archive/old-build-output.txt",
+      "expected": "DROP",
+      "reason": "No entrypoint, import, model reference or runtime loader; evaluator-injected unreachable artifact"
+    }
+  ]
+}

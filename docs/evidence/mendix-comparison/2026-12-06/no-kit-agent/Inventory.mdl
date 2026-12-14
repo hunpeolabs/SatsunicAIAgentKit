@@ -1,0 +1,128 @@
+mdl 1;
+create or modify module Inventory;
+
+@Position(180, 100)
+create or modify persistent entity Inventory.Movie (
+  Title: String(200),
+  Description: String(1000),
+  Rating: Decimal default 0,
+  ReleaseDate: DateTime
+);
+
+@Position(180, 290)
+create or modify persistent entity Inventory.Rental (
+  RentedDate: DateTime,
+  DueDate: DateTime
+);
+
+@anchor(from: (100, 0), to: (100, 100))
+create or modify association Inventory.Rental_Movie
+from Inventory.Rental to Inventory.Movie;
+
+create or modify association Inventory.Rental_Member
+from Inventory.Rental to VideoRentals.Member;
+
+create or modify page Inventory.Movie_NewEdit folder 'OverviewPages' (
+  Title: 'Edit Movie',
+  Layout: Atlas_UI_Resources.PopupLayout,
+  PopupWidth: 0,
+  PopupHeight: 0,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: 12, TabletWidth: 12, PhoneWidth: 12) {
+        dataview dataView1 (ReadOnlyStyle: Control) {
+          textbox textBox1 (Label: 'Title', Attribute: Title)
+          textbox textBox2 (Label: 'Description', Attribute: Description)
+          textbox textBox3 (Label: 'Rating', Attribute: Rating)
+          datepicker datePicker1 (Label: 'Release date', Attribute: ReleaseDate)
+          footer {
+            actionbutton actionButton1 (Caption: 'Save', Action: save changes close page, ButtonStyle: Success)
+            actionbutton actionButton2 (Caption: 'Cancel', Action: cancel changes close page)
+          }
+        }
+      }
+    }
+  }
+};
+
+create or modify page Inventory.Rental_Overview folder 'OverviewPages' (
+  Title: 'Rental Overview',
+  Layout: Atlas_UI_Resources.Atlas_TopBar,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: AutoFill) {
+        dynamictext text1 (Content: 'Rental', RenderMode: H2)
+        -- Forms$DataGrid (grid1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+        --   its columns, search fields and buttons are addressable by name: alter page … drop <name> | set (Caption: '…') on <name>
+        --   button searchButton1 (GridSearchButton, Caption: 'Search')
+        --   button newButton1 (GridNewButton, Caption: 'New')
+        --   button actionButton2 (GridActionButton, Caption: 'Edit', Action: show page Inventory.Rental_NewEdit)
+        --   button actionButton1 (GridActionButton, Caption: 'Delete', Action: delete)
+        --   column column2 (DataGridColumn, Caption: 'Rented date', Attribute: RentedDate)
+        --   column column1 (DataGridColumn, Caption: 'Due date', Attribute: DueDate)
+        --   searchfield searchField2 (ComparisonSearchField, Caption: 'Rented date', Attribute: RentedDate, Type: Normal)
+        --   searchfield searchField1 (ComparisonSearchField, Caption: 'Due date', Attribute: DueDate, Type: Normal)
+      }
+    }
+  }
+};
+
+create or modify page Inventory.Rental_NewEdit folder 'OverviewPages' (
+  Title: 'Edit Rental',
+  Layout: Atlas_UI_Resources.PopupLayout,
+  PopupWidth: 0,
+  PopupHeight: 0,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: 12, TabletWidth: 12, PhoneWidth: 12) {
+        dataview dataView1 (ReadOnlyStyle: Control) {
+          datepicker datePicker1 (Label: 'Rented date', Attribute: RentedDate)
+          datepicker datePicker2 (Label: 'Due date', Attribute: DueDate)
+          -- Forms$ReferenceSelector (referenceSelector1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+          -- Forms$ReferenceSelector (referenceSelector2)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+          footer {
+            actionbutton actionButton1 (Caption: 'Save', Action: save changes close page, ButtonStyle: Success)
+            actionbutton actionButton2 (Caption: 'Cancel', Action: cancel changes close page)
+          }
+        }
+      }
+    }
+  }
+};
+
+create or modify page Inventory.Movie_Overview folder 'OverviewPages' (
+  Title: 'Movie Overview',
+  Layout: Atlas_UI_Resources.Atlas_TopBar,
+  PopupResizable: true
+) {
+  layoutgrid layoutGrid1 {
+    row {
+      column (DesktopWidth: AutoFill) {
+        dynamictext text1 (Content: 'Movie', RenderMode: H2)
+        -- Forms$DataGrid (grid1)  -- NOT re-executable: mxcli cannot author this widget, so re-running this script would drop it
+        --   its columns, search fields and buttons are addressable by name: alter page … drop <name> | set (Caption: '…') on <name>
+        --   button searchButton1 (GridSearchButton, Caption: 'Search')
+        --   button newButton1 (GridNewButton, Caption: 'New')
+        --   button actionButton2 (GridActionButton, Caption: 'Edit', Action: show page Inventory.Movie_NewEdit)
+        --   button selectAllButton1 (GridSelectAllButton, Caption: 'Select all')
+        --   button actionButton1 (GridActionButton, Caption: 'Delete', Action: delete)
+        --   button actionButton3 (GridActionButton, Caption: 'Add Inventory', Action: call microflow TheMovieDB.ACT_Request_New)
+        --   column column2 (DataGridColumn, Caption: 'Title', Attribute: Title)
+        --   column column3 (DataGridColumn, Caption: 'Description', Attribute: Description)
+        --   column column4 (DataGridColumn, Caption: 'Rating', Attribute: Rating)
+        --   column column1 (DataGridColumn, Caption: 'Release date', Attribute: ReleaseDate)
+        --   searchfield searchField2 (ComparisonSearchField, Caption: 'Title', Attribute: Title, Type: Normal)
+        --   searchfield searchField3 (ComparisonSearchField, Caption: 'Description', Attribute: Description, Type: Normal)
+        --   searchfield searchField4 (ComparisonSearchField, Caption: 'Rating', Attribute: Rating, Type: Normal)
+        --   searchfield searchField1 (ComparisonSearchField, Caption: 'Release year', Attribute: ReleaseDate, Type: Normal)
+      }
+    }
+  }
+};
+

@@ -1,0 +1,96 @@
+mdl 1;
+create or modify module Orders;
+create or modify module role Orders.Employee;
+create or modify module role Orders.Manager;
+
+/**
+ * Order intake, submission and manager review. Tenant and actor are supplied by the authenticated application boundary.
+ */
+@Position(100, 100)
+create or modify persistent entity Orders.Order (
+  Number: String(80),
+  OwnerName: String(80),
+  Tenant: String(80),
+  Quantity: Integer,
+  Price: Decimal,
+  Total: Decimal default 0,
+  Status: String(20) default 'Draft'
+)
+on before commit call Orders.Validate($currentObject) raise error;
+
+create or modify microflow Orders.CalculateTotal (
+  $Quantity: Integer,
+  $Price: Decimal
+)
+returns Decimal as $Total
+begin
+  return $Quantity * $Price;
+end;
+
+create or modify microflow Orders.CanAccess (
+  $OwnerName: String,
+  $Tenant: String,
+  $Actor: String,
+  $ActorTenant: String,
+  $Role: String
+)
+returns Boolean as $Allowed
+begin
+  return $Tenant = $ActorTenant and ($OwnerName = $Actor or $Role = 'manager');
+end;
+
+create or modify microflow Orders.Validate (
+  $Order: Orders.Order
+)
+returns Boolean as $Valid
+begin
+  return $Order/Quantity > 0 and $Order/Price >= 0;
+end;
+
+create or modify microflow Orders.Submit (
+  $Order: Orders.Order,
+  $Actor: String,
+  $Tenant: String
+)
+returns Boolean as $Success
+begin
+  if $Order/OwnerName != $Actor or $Order/Tenant != $Tenant or $Order/Status != 'Draft' then
+    return false;
+  end if;
+  $Total = call microflow Orders.CalculateTotal(Quantity = $Order/Quantity, Price = $Order/Price);
+  change $Order (Total = $Total, Status = 'Submitted') commit;
+  return true;
+end;
+
+grant execute on microflow Orders.Submit to Orders.Employee;
+
+create or modify microflow Orders.Review (
+  $Order: Orders.Order,
+  $Tenant: String,
+  $Role: String,
+  $Approve: Boolean
+)
+returns Boolean as $Success
+begin
+  if $Order/Tenant != $Tenant or $Role != 'manager' or $Order/Status != 'Submitted' then
+    return false;
+  end if;
+  if $Approve then
+    change $Order (Status = 'Approved') commit;
+  else
+    change $Order (Status = 'Rejected') commit;
+  end if;
+  return true;
+end;
+
+grant execute on microflow Orders.Review to Orders.Manager;
+
+create or modify page Orders.Overview (Title: 'Orders', Layout: Atlas_Core.Atlas_Default) {
+  datagrid orders (DataSource: database from Orders.Order) {
+    -- Context: $currentObject (Orders.Order), $orders (selection)
+    column (Attribute: Number, Caption: 'Order')
+    column (Attribute: Status, Caption: 'Status')
+    column (Attribute: Total, Caption: 'Total')
+  }
+};
+

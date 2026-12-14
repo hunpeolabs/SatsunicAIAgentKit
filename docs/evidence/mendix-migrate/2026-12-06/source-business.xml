@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="business" tests="6" failures="0" errors="0" skipped="0" time="0.048">
+    <testcase name="Exact order total" classname=".tests.business" file="/tests/business.test.mdl" time="0.018">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Zero quantity" classname=".tests.business" file="/tests/business.test.mdl" time="0.002">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Owner can access" classname=".tests.business" file="/tests/business.test.mdl" time="0.003">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Coworker cannot access" classname=".tests.business" file="/tests/business.test.mdl" time="0.002">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Manager access within tenant" classname=".tests.business" file="/tests/business.test.mdl" time="0.003">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+    <testcase name="Manager cannot cross tenant" classname=".tests.business" file="/tests/business.test.mdl" time="0.003">
+      <properties>
+        <property name="assertions" value="1"></property>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

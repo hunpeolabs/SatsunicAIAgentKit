@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "assertions": 7,
+  "failures": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "source-independent-business-flows",
+      "status": "PASSED",
+      "assertions": 7
+    }
+  ],
+  "recordedAt": "2026-12-06T04:52:32.300720+00:00"
+}

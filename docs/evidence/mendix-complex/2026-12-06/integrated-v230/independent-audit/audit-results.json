@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-06T05:22:17.373Z",
+  "completedAt": "2026-12-06T05:22:28.231Z",
+  "elapsedMs": 10858,
+  "assertions": 74,
+  "failures": 0,
+  "cases": [
+    {
+      "name": "installed consumer version/bootstrap/native dependency",
+      "status": "PASSED",
+      "assertions": 5
+    },
+    {
+      "name": "CLI source inspection and incomplete analysis fails gate",
+      "status": "PASSED",
+      "assertions": 8
+    },
+    {
+      "name": "missing cases fail despite successful reported checks",
+      "status": "PASSED",
+      "assertions": 3
+    },
+    {
+      "name": "safe integer assertion-count boundary rejects malformed reports",
+      "status": "PASSED",
+      "assertions": 21
+    },
+    {
+      "name": "zero-exit missing report and nonzero process with report both fail",
+      "status": "PASSED",
+      "assertions": 4
+    },
+    {
+      "name": "valid actual fixture cases pass through installed CLI",
+      "status": "PASSED",
+      "assertions": 3
+    },
+    {
+      "name": "fresh-path replay fails closed then fresh rerun recovers",
+      "status": "PASSED",
+      "assertions": 3
+    },
+    {
+      "name": "ignored checkpoint and missing implementation protections retained",
+      "status": "PASSED",
+      "assertions": 9
+    },
+    {
+      "name": "checks mutating candidate bytes cannot pass",
+      "status": "PASSED",
+      "assertions": 6
+    },
+    {
+      "name": "cited custom source drift outside model dirs invalidates gate",
+      "status": "PASSED",
+      "assertions": 2
+    },
+    {
+      "name": "analysis re-record closes prior design and proof; bounded view route works",
+      "status": "PASSED",
+      "assertions": 10
+    }
+  ],
+  "commands": 48,
+  "qualification": "Installed tarball consumer CLI with actual Node assertion fixture runners; synthetic source/task state and category stand-ins, not actual Mendix/bootstrap reader or browser/database equivalence"
+}

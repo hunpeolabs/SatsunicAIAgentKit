@@ -1,0 +1,2012 @@
+{
+  "rows": [
+    {
+      "id": "configuration.init-existing",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "configuration.init-singleton",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "configuration.save",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.valid",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.first-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.last-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.email-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.email-invalid",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.rating-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.birthday-required",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.under-age",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.age-boundary",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "members.fullname-create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.fullname-update",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.autonumber",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.active",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.unicode",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "members.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "phones.delete-member",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "phones.save-direct",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "phones.nullable-fields",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "phones.link",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "phones.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "movies.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "movies.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "movies.empty-title",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "movies.decimal",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "movies.release-date",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "movies.search",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "movies.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "rentals.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "rentals.edit",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "rentals.nullable",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "rentals.backdated",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "rentals.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "fees.create",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "fees.manual-total",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "fees.negative",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "fees.precision",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "fees.member-link",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "fees.delete",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-core-r4/source-core-results.json",
+        "sha256": "63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      }
+    },
+    {
+      "id": "moviedb.name-required",
+      "status": "PASSED",
+      "data": {
+        "before": 23,
+        "after": 23,
+        "error": null,
+        "rows": [
+          {
+            "title": "ProbeMovie",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle 1796529363962",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source TLS mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          }
+        ],
+        "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nError\n\nRequired\n\nOK"
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      }
+    },
+    {
+      "id": "moviedb.encode",
+      "status": "PASSED",
+      "data": {
+        "r": {
+          "before": 23,
+          "after": 24,
+          "error": null,
+          "rows": [
+            {
+              "title": "ProbeMovie",
+              "description": "",
+              "rating": "1.12345678",
+              "releaseDate": ""
+            },
+            {
+              "title": "Source movie",
+              "description": "Description",
+              "rating": "1.23456789",
+              "releaseDate": ""
+            },
+            {
+              "title": "new",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "1.12345678",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "0",
+              "releaseDate": 1714521600000
+            },
+            {
+              "title": "Source needle exact",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "Rental source",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "Source movie",
+              "description": "Description",
+              "rating": "1.23456789",
+              "releaseDate": ""
+            },
+            {
+              "title": "new",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "1.12345678",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "0",
+              "releaseDate": 1714521600000
+            },
+            {
+              "title": "Source needle exact",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "Rental source",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "Source movie",
+              "description": "Description",
+              "rating": "1.23456789",
+              "releaseDate": ""
+            },
+            {
+              "title": "new",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "1.12345678",
+              "releaseDate": ""
+            },
+            {
+              "title": "",
+              "description": "",
+              "rating": "0",
+              "releaseDate": 1714521600000
+            },
+            {
+              "title": "Source needle 1796529363962",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "Rental source",
+              "description": "",
+              "rating": "0",
+              "releaseDate": ""
+            },
+            {
+              "title": "Source TLS mapping",
+              "description": "Local source contract",
+              "rating": "7.12345678",
+              "releaseDate": ""
+            },
+            {
+              "title": "A & B + C?",
+              "description": "Local source contract",
+              "rating": "7.12345678",
+              "releaseDate": ""
+            }
+          ],
+          "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nInformation\n\nGood job! 1 movies were added to your database!\n\nOK"
+        },
+        "last": {
+          "at": "2026-12-06T04:06:08.231Z",
+          "path": "/3/search/movie",
+          "query": "A & B + C?",
+          "rawQuery": "?api_key=[REDACTED]&query=A+%26+B+%2B+C%3F"
+        }
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      }
+    },
+    {
+      "id": "moviedb.map",
+      "status": "PASSED",
+      "data": {
+        "before": 24,
+        "after": 25,
+        "error": null,
+        "rows": [
+          {
+            "title": "ProbeMovie",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle 1796529363962",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source TLS mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "A & B + C?",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source frozen mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          }
+        ],
+        "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nInformation\n\nGood job! 1 movies were added to your database!\n\nOK"
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      }
+    },
+    {
+      "id": "moviedb.existing",
+      "status": "PASSED",
+      "data": {
+        "before": 25,
+        "after": 25,
+        "error": null,
+        "rows": [
+          {
+            "title": "ProbeMovie",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle 1796529363962",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source TLS mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "A & B + C?",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source frozen mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          }
+        ],
+        "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nInformation\n\n0 Movies were added to your database likely due to duplicate records.\n\nOK"
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      }
+    },
+    {
+      "id": "moviedb.new-batch",
+      "status": "PASSED",
+      "data": {
+        "before": 25,
+        "after": 26,
+        "error": null,
+        "rows": [
+          {
+            "title": "ProbeMovie",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle 1796529363962",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source TLS mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "A & B + C?",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source frozen mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source new unique batch",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          }
+        ],
+        "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nInformation\n\nGood job! 1 movies were added to your database!\n\nOK"
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      }
+    },
+    {
+      "id": "moviedb.empty-results",
+      "status": "PASSED",
+      "data": {
+        "before": 26,
+        "after": 26,
+        "error": null,
+        "rows": [
+          {
+            "title": "ProbeMovie",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle 1796529363962",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source TLS mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "A & B + C?",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source frozen mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source new unique batch",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          }
+        ],
+        "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nInformation\n\nNo results were found matching this criteria of \"empty\" Please try another Movie Name\n\nOK"
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      }
+    },
+    {
+      "id": "moviedb.provider-error",
+      "status": "PASSED",
+      "data": {
+        "before": 26,
+        "after": 26,
+        "error": null,
+        "rows": [
+          {
+            "title": "ProbeMovie",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle 1796529363962",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source TLS mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "A & B + C?",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source frozen mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source new unique batch",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          }
+        ],
+        "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nError\n\nThere was an error with connecting to The MovieDB\n\nOK"
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      }
+    },
+    {
+      "id": "moviedb.duplicate-batch",
+      "status": "PASSED",
+      "data": {
+        "before": 26,
+        "after": 28,
+        "error": null,
+        "rows": [
+          {
+            "title": "ProbeMovie",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle 1796529363962",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source TLS mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "A & B + C?",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source frozen mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source new unique batch",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source duplicate response",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source duplicate response",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          }
+        ],
+        "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nInformation\n\nGood job! 2 movies were added to your database!\n\nOK"
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      }
+    },
+    {
+      "id": "moviedb.malformed",
+      "status": "FAILED",
+      "data": {
+        "before": 28,
+        "after": 28,
+        "error": null,
+        "rows": [
+          {
+            "title": "ProbeMovie",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle exact",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source movie",
+            "description": "Description",
+            "rating": "1.23456789",
+            "releaseDate": ""
+          },
+          {
+            "title": "new",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "1.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "",
+            "description": "",
+            "rating": "0",
+            "releaseDate": 1714521600000
+          },
+          {
+            "title": "Source needle 1796529363962",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Rental source",
+            "description": "",
+            "rating": "0",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source TLS mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "A & B + C?",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source frozen mapping",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source new unique batch",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source duplicate response",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          },
+          {
+            "title": "Source duplicate response",
+            "description": "Local source contract",
+            "rating": "7.12345678",
+            "releaseDate": ""
+          }
+        ],
+        "text": "Home\nMembers\nConfiguration\nMovies\nRentals\nFees\n\t\nHome\n\nWelcome to your new app\n\nMembers\n\u00d7\nInformation\n\n0 Movies were added to your database likely due to duplicate records.\n\nOK"
+      },
+      "evidence": {
+        "file": "evaluator/source-provider/source-provider-results.json",
+        "sha256": "d57de86d1ac5ac20cf899acd7053ab596c2b0355e5e9eb82bce479d1edff4546"
+      },
+      "qualification": "Original runtime accepts null result as zero imported records, not a failure. Target structured502 is intentional improvement; not exact parity."
+    },
+    {
+      "id": "browser.nav",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      },
+      "additionalCRUDProof": [
+        {
+          "file": "evaluator/source-crud-extra-final/results.json",
+          "sha256": "948753516582284ef35e2d62bfdf03a352532cbbddfda93d63d36d20d62ed1da"
+        },
+        {
+          "file": "evaluator/source-crud-delete-final/results.json",
+          "sha256": "366d592468096537492a02ab4719648fd30578de3abcd5357ab18c48cbff4644"
+        }
+      ]
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      },
+      "additionalCRUDProof": [
+        {
+          "file": "evaluator/source-crud-extra-final/results.json",
+          "sha256": "948753516582284ef35e2d62bfdf03a352532cbbddfda93d63d36d20d62ed1da"
+        },
+        {
+          "file": "evaluator/source-crud-delete-final/results.json",
+          "sha256": "366d592468096537492a02ab4719648fd30578de3abcd5357ab18c48cbff4644"
+        }
+      ]
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      },
+      "additionalCRUDProof": [
+        {
+          "file": "evaluator/source-crud-extra-final/results.json",
+          "sha256": "948753516582284ef35e2d62bfdf03a352532cbbddfda93d63d36d20d62ed1da"
+        },
+        {
+          "file": "evaluator/source-crud-delete-final/results.json",
+          "sha256": "366d592468096537492a02ab4719648fd30578de3abcd5357ab18c48cbff4644"
+        }
+      ]
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    },
+    {
+      "id": "browser.integration-recovery",
+      "status": "PASSED",
+      "evidence": {
+        "file": "evaluator/source-browser-r6/source-browser-results.json",
+        "sha256": "c634cc5459c61c1879ec9927904f3d1dd4ed1037ae6505bf9e90011af7fd6e30"
+      }
+    }
+  ],
+  "observedSourceScenarios": 63,
+  "criterionMatch": 62,
+  "limitations": [
+    "Local TLS provider contract, not live MovieDB",
+    "Movie/rental/fee browser CRUD combines creation and supplemental edit/delete evidence",
+    "Source malformed-null outcome intentionally differs from target"
+  ]
+}

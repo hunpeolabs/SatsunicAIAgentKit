@@ -1,0 +1,226 @@
+{
+  "digest": "7cb3c547b3472b2d3cbaed7c17d5ec9fde6087d8ee230edcf33a920b7f132b52",
+  "sourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "rows": [
+    {
+      "id": "capability.members",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "capability.members"
+      ],
+      "obligations": [
+        {
+          "id": "capability.members",
+          "summary": "Validated member create/edit/delete and before-commit full name",
+          "features": [
+            "members"
+          ],
+          "cases": [
+            "member-required-feedback",
+            "member-age-boundary",
+            "member-edit-and-names",
+            "member-validation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capability.phones",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "capability.phones"
+      ],
+      "obligations": [
+        {
+          "id": "capability.phones",
+          "summary": "Associated member phone creation/edit and actual direct page save",
+          "features": [
+            "phones"
+          ],
+          "cases": [
+            "phone-source-direct-save-and-edit",
+            "new-member-draft-phone-validation-retry",
+            "new-member-draft-phone-database-atomicity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capability.configuration",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "capability.configuration"
+      ],
+      "obligations": [
+        {
+          "id": "capability.configuration",
+          "summary": "Startup and editable minimum-age configuration",
+          "features": [
+            "configuration"
+          ],
+          "cases": [
+            "configuration-default-and-save"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capability.movies",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "capability.movies"
+      ],
+      "obligations": [
+        {
+          "id": "capability.movies",
+          "summary": "Manual movie inventory CRUD, search and bulk selection",
+          "features": [
+            "movies"
+          ],
+          "cases": [
+            "movie-crud-defaults-search",
+            "source-attribute-search-controls",
+            "source-contains-literal-wildcards-and-case"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capability.rentals",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "capability.rentals"
+      ],
+      "obligations": [
+        {
+          "id": "capability.rentals",
+          "summary": "Rental dates and movie/member associations",
+          "features": [
+            "rentals"
+          ],
+          "cases": [
+            "rentals-fees-associations-delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capability.fees",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "capability.fees"
+      ],
+      "obligations": [
+        {
+          "id": "capability.fees",
+          "summary": "Manual fee values and associations",
+          "features": [
+            "fees"
+          ],
+          "cases": [
+            "rentals-fees-associations-delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capability.movie-import",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "capability.movie-import"
+      ],
+      "obligations": [
+        {
+          "id": "capability.movie-import",
+          "summary": "MovieDB query, mapping, duplicate handling and errors",
+          "features": [
+            "movie-import"
+          ],
+          "cases": [
+            "moviedb-import-mapping-dedup",
+            "moviedb-duplicate-batch",
+            "moviedb-empty-errors-atomicity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capability.navigation",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "capability.navigation"
+      ],
+      "obligations": [
+        {
+          "id": "capability.navigation",
+          "summary": "Full actual home and responsive business navigation",
+          "features": [
+            "navigation"
+          ],
+          "cases": [
+            "page identity",
+            "home renders",
+            "mobile title retains readable column width",
+            "horizontal scroll reaches Edit",
+            "horizontal scroll reaches Delete"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Configuration.ASU_CreateConfiguration",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "Configuration.ASU_CreateConfiguration"
+      ],
+      "obligations": [
+        {
+          "id": "component.Configuration.ASU_CreateConfiguration",
+          "summary": "Application AfterStartup setting",
+          "features": [
+            "configuration"
+          ],
+          "cases": [
+            "configuration-default-and-save"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VideoRentals.BCo_Member_SetFullName",
+      "classification": "REQUIRED",
+      "disposition": "KEEP",
+      "trace": [
+        "VideoRentals.BCo_Member_SetFullName"
+      ],
+      "obligations": [
+        {
+          "id": "component.VideoRentals.BCo_Member_SetFullName",
+          "summary": "Member before-commit event",
+          "features": [
+            "members"
+          ],
+          "cases": [
+            "member-edit-and-names"
+          ]
+        }
+      ]
+    }
+  ],
+  "total": 28,
+  "nextOffset": 10,
+  "limitations": [
+    "Graph and coverage declarations are agent-authored from cited reads; hashes detect changes, not completeness or truth",
+    "Static reachability does not prove runtime equivalence; exclusion candidates require reviewed rationale",
+    "READY_FOR_DESIGN is not migration completion or independent review"
+  ]
+}

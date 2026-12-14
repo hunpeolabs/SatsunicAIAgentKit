@@ -1,0 +1,26 @@
+/private/tmp/aak-mendix-no-kit-control-20261206/tests/check_api.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/tmp/aak-mendix-no-kit-control-evidence-20261206/selftest-fixture.log' mode='a' encoding='UTF-8'>
+  log=open(EVIDENCE/f'selftest-{name}.log','a');processes.append(subprocess.Popen(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.4_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/suite.py:166: ResourceWarning: unclosed file <_io.TextIOWrapper name='/private/tmp/aak-mendix-no-kit-control-evidence-20261206/selftest-api.log' mode='a' encoding='UTF-8'>
+  setUpClass()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_01_member_validation_and_commit_hook (__main__.Journeys.test_01_member_validation_and_commit_hook) ... FAIL
+test_02_configuration_is_retained (__main__.Journeys.test_02_configuration_is_retained) ... ok
+test_03_graph_crud_and_delete_retains_dependents (__main__.Journeys.test_03_graph_crud_and_delete_retains_dependents) ... ok
+test_04_nullable_plain_saves_and_unreachable_validation (__main__.Journeys.test_04_nullable_plain_saves_and_unreachable_validation) ... ok
+test_05_movie_import_http_mapping_duplicate_noresults_failure (__main__.Journeys.test_05_movie_import_http_mapping_duplicate_noresults_failure) ... ok
+test_06_search_pagination_sort_bulk (__main__.Journeys.test_06_search_pagination_sort_bulk) ... ok
+
+======================================================================
+FAIL: test_01_member_validation_and_commit_hook (__main__.Journeys.test_01_member_validation_and_commit_hook)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/aak-mendix-no-kit-control-20261206/tests/check_api.py", line 45, in test_01_member_validation_and_commit_hook
+    with psycopg.connect(DSN) as c:self.assertEqual(c.execute('SELECT full_name FROM control_selftest.members WHERE id=1').fetchone()[0],'Grace Hopper')
+                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'Grace Hopper' != 'Grace Hopper'
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.770s
+
+FAILED (failures=1)

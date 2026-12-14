@@ -60,6 +60,41 @@ Platform smoke performs its own prepack build; a redundant preceding build and
 repeated full-suite recovery tests were removed. The regression catalog still
 requires every test file to be mapped.
 
+The complete test suite can outlive one ordinary check's ten-minute limit.
+This repository's pinned policy therefore runs Node's four complementary file
+partitions in sequence: `npm run test -- --test-concurrency=2 --test-shard=N/4`
+for each `N` from 1 through 4. Each remains an
+unconditional required fast check with its own current-candidate receipt and the
+original 600-second limit.
+All four must pass. Node performs its normal test discovery; no filename list, name
+filter, retry or omitted partition changes coverage. The baseline `npm test` and
+`npm run check` scripts remain unchanged, including full platform test runs.
+Each partition admits at most two test files concurrently instead of deriving
+that setting from the runner's available CPU count. This bounds scheduling
+without changing discovery or assertion requirements. CI logs Node/libuv
+versions, available parallelism, logical CPU count and the exact pinned test
+commands so later timing failures can be assessed against the actual runner.
+The complete canonical handoff has a bounded 40-minute execution budget. The
+Linux validation job and the harness handoff wrapper each allow 45 minutes,
+leaving five minutes around execution for setup and reporting. Reference wrappers
+retain their separate 30-minute limit. The aggregate budget is logged with the
+runner capacity and guarded against an outer timeout that would truncate it.
+This measured headroom addresses a real run where three passing partitions
+consumed 1,301 seconds and the former 25-minute deadline cut the fourth short.
+Individual 600-second caps, the two-worker limit and every required check remain
+unchanged. Forty minutes is still less than the sum of all individual maxima:
+an exhausted run remains blocked with incomplete checks, without retries or an
+automatic extension. These limits belong to the kit's CI/harness scripts; the
+generic verification engine and model runner policy are unchanged.
+
+The same repository policy governs local handoff checks. Its partition exception
+is confined to this kit's canonical CI assertion; automatic pipeline detection
+for other projects retains their original commands. Matrix rows keep the logical
+`test` obligation and report all four required receipt hashes. Missing, duplicate,
+failed or stale partition evidence cannot make that obligation pass. Existing
+pinned stores still require the normal reviewed policy migration; CI pins the
+policy in a fresh checkout.
+
 Packed smoke gives individual commands a three-minute limit and its nested
 seven-scenario npm-update suite a separate fifteen-minute limit. The suite's
 individual commands retain their own four-minute limits. This avoids terminating
@@ -67,7 +102,38 @@ healthy Windows runs at the aggregate three-minute mark. Failures report exit
 status, signal, timeout/error code, elapsed time, stdout and stderr. Budgets remain
 bounded by the surrounding canonical check or Actions job; no test is skipped or
 retried into success. Platform jobs allow 25 minutes for development smoke and
-60 minutes for release coverage, which also includes the full Windows suite.
+90 minutes for release coverage, which also includes the full Windows suite.
+The release limit contains both stages: a real 60-minute job expired after
+11.2–13.4 minutes of packed smoke and 45–49 minutes of unfinished source tests.
+Matched test timings were about 1.6 times an earlier Windows run. Applying that
+ratio to its completed 40-minute source suite suggests roughly 65 minutes for
+the suite and about 77–78 minutes including smoke and setup. This is an
+extrapolation, not an observed completion time. Ninety minutes supplies bounded
+headroom; expiry still fails incomplete coverage. Platform jobs log Node/libuv,
+OS, architecture, available parallelism and logical CPU count before smoke.
+The full `npm test` command, its default scheduling, all six platform smokes and
+the archive gates remain unchanged. The shared CI constants and job-specific
+contract reject missing, shorter or longer full limits and altered focused
+limits; they do not change generic verification or model execution policy.
+
+Full native platform jobs also run a five-minute lifecycle preflight after
+dependency installation and capacity telemetry, before packed smoke:
+
+```sh
+node --test --test-name-pattern='fixture process cleanup|bridge filesystem aliases admit|coordination CLI compatibility' test/workflow-integration-review.test.mjs
+```
+
+Two Windows runs exposed fixture process cleanup failures only after roughly
+62 and 74 minutes of setup, smoke and source tests. The preflight gives these
+three lifecycle families early native feedback. It remains inside the existing
+90-minute full-job budget and does not run in the 25-minute focused job. Packed
+smoke and the subsequent unfiltered `npm test` still run unchanged; the complete
+suite retains these lifecycle tests as well. The workflow contract requires the
+exact selection, file, full-only condition, five-minute step limit and ordering
+within the platform job. Source-backed tests also require a real test name in
+each family, so renaming away a family cannot turn the preflight into an empty
+successful selection. No retry or forced process exit converts a failure into a
+pass.
 
 The reusable gate requires every expected job result, including explicitly
 planned skips, and rejects missing, failed, cancelled or unexpectedly skipped

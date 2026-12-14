@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "url": "http://127.0.0.1:3370",
+  "viewport": {
+    "width": 1365,
+    "height": 900
+  },
+  "browserPlugin": "ABSENT",
+  "fallbackReason": "Browser plugin not available",
+  "results": [
+    {
+      "id": "browser.nav",
+      "status": "PASSED",
+      "durationMs": 365.20912499999986
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED",
+      "durationMs": 209.67408299999988
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED",
+      "durationMs": 267.9494579999998
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED",
+      "durationMs": 106.26583300000038
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED",
+      "durationMs": 190.48658400000022
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED",
+      "durationMs": 200.19774999999981
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED",
+      "durationMs": 176.80591700000014
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED",
+      "durationMs": 148.57874999999967
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED",
+      "durationMs": 159.17720800000006
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED",
+      "durationMs": 174.19633299999987
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED",
+      "durationMs": 82.339833
+    },
+    {
+      "id": "browser.integration-recovery",
+      "status": "PASSED",
+      "durationMs": 258.1034159999999
+    },
+    {
+      "id": "authorization.xss",
+      "status": "PASSED",
+      "durationMs": 150.04974999999968
+    },
+    {
+      "id": "authorization.provider-secret",
+      "status": "PASSED",
+      "durationMs": 62.61999999999989
+    }
+  ],
+  "logs": [
+    {
+      "kind": "error",
+      "message": "Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"
+    },
+    {
+      "kind": "error",
+      "message": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    }
+  ]
+}

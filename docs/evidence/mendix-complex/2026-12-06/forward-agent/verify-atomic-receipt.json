@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "source": {
+    "root": "/private/tmp/aak-complex-video-source-reader-20261206",
+    "project": "Lackluster_Video_Ch12.mpr",
+    "version": "8.18.1.13528",
+    "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786"
+  },
+  "currentSourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "target": "/private/tmp/aak-complex-video-target-20261206",
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "Python",
+    "database": "PostgreSQL"
+  },
+  "features": [
+    {
+      "id": "members",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "phones",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "configuration",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "movies",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "rentals",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "fees",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "movie-import",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "navigation",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    }
+  ],
+  "blockers": [],
+  "verification": {
+    "status": "PASSED",
+    "source": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+    "candidate": "5d23a04fbd8bafa67266810642f2566b7a911395b81c19481129bad44fba54ac",
+    "contract": "8f23ef4b5a94abe957b0f3dcb9c1da1f6adcc490d51ad16926a1eb597845ee69",
+    "attempt": "5373cdec-238f-4f97-83e5-3de1cee67426",
+    "checks": [
+      {
+        "id": "atomic-build",
+        "category": "build",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 3,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "production-build",
+              "status": "PASSED",
+              "assertions": 3
+            }
+          ],
+          "recordedAt": "2026-12-06T04:06:25.004355+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/5373cdec-238f-4f97-83e5-3de1cee67426/atomic-build.json"
+      },
+      {
+        "id": "atomic-behavior",
+        "category": "behavior",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 78,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "configuration-default-and-save",
+              "status": "PASSED",
+              "assertions": 13
+            },
+            {
+              "name": "member-required-feedback",
+              "status": "PASSED",
+              "assertions": 2
+            },
+            {
+              "name": "member-age-boundary",
+              "status": "PASSED",
+              "assertions": 3
+            },
+            {
+              "name": "member-edit-and-names",
+              "status": "PASSED",
+              "assertions": 4
+            },
+            {
+              "name": "member-validation",
+              "status": "PASSED",
+              "assertions": 6
+            },
+            {
+              "name": "phone-source-direct-save-and-edit",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "movie-crud-defaults-search",
+              "status": "PASSED",
+              "assertions": 4
+            },
+            {
+              "name": "rentals-fees-associations-delete",
+              "status": "PASSED",
+              "assertions": 13
+            },
+            {
+              "name": "moviedb-import-mapping-dedup",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "moviedb-duplicate-batch",
+              "status": "PASSED",
+              "assertions": 2
+            },
+            {
+              "name": "moviedb-empty-errors-atomicity",
+              "status": "PASSED",
+              "assertions": 7
+            },
+            {
+              "name": "other-crud-edges",
+              "status": "PASSED",
+              "assertions": 6
+            },
+            {
+              "name": "source-attribute-search-controls",
+              "status": "PASSED",
+              "assertions": 8
+            }
+          ],
+          "recordedAt": "2026-12-06T04:06:27.551360+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/5373cdec-238f-4f97-83e5-3de1cee67426/atomic-behavior.json"
+      },
+      {
+        "id": "atomic-draft-phones",
+        "category": "behavior",
+        "features": [
+          "members",
+          "phones"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 10,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "new-member-draft-phone-validation-retry",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "new-member-draft-phone-database-atomicity",
+              "status": "PASSED",
+              "assertions": 5
+            }
+          ],
+          "recordedAt": "2026-12-06T04:06:28.643247+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/5373cdec-238f-4f97-83e5-3de1cee67426/atomic-draft-phones.json"
+      },
+      {
+        "id": "atomic-authorization",
+        "category": "authorization",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 5,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "effective-source-security-off",
+              "status": "PASSED",
+              "assertions": 1
+            },
+            {
+              "name": "caller-identity-does-not-invent-security",
+              "status": "PASSED",
+              "assertions": 1
+            },
+            {
+              "name": "integrity-boundaries",
+              "status": "PASSED",
+              "assertions": 3
+            }
+          ],
+          "recordedAt": "2026-12-06T04:06:29.247346+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/5373cdec-238f-4f97-83e5-3de1cee67426/atomic-authorization.json"
+      },
+      {
+        "id": "atomic-browser",
+        "category": "browser",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 24,
+          "failures": 0,
+          "skipped": 0,
+          "checks": [
+            "home renders",
+            "configuration reachable",
+            "configuration save",
+            "new member phone draft staged",
+            "draft phone creates no early orphan",
+            "member validation feedback",
+            "phone draft survives parent validation failure",
+            "all five required fields shown",
+            "member created with event fullname",
+            "active default",
+            "parent commit links staged phone",
+            "associated phone save",
+            "parent cancel discards phone drafts without orphan",
+            "movie create",
+            "integration failure shown",
+            "failed import preserves query",
+            "integration retry imports",
+            "import count confirmation",
+            "rental associations saved",
+            "fee stores independent entered total",
+            "member search empty state",
+            "member search recovery",
+            "mobile page contains content",
+            "no browser runtime errors"
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/5373cdec-238f-4f97-83e5-3de1cee67426/atomic-browser.json"
+      },
+      {
+        "id": "atomic-database",
+        "category": "database",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 7,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "postgres-restart-persistence",
+              "status": "PASSED",
+              "assertions": 3
+            },
+            {
+              "name": "transaction-failure-recovery",
+              "status": "PASSED",
+              "assertions": 4
+            }
+          ],
+          "recordedAt": "2026-12-06T04:06:34.980866+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/5373cdec-238f-4f97-83e5-3de1cee67426/atomic-database.json"
+      },
+      {
+        "id": "atomic-independence",
+        "category": "independence",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 7,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "source-independent-business-flows",
+              "status": "PASSED",
+              "assertions": 7
+            }
+          ],
+          "recordedAt": "2026-12-06T04:06:35.896626+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/5373cdec-238f-4f97-83e5-3de1cee67426/atomic-independence.json"
+      }
+    ],
+    "sourceStable": true,
+    "targetStable": true,
+    "checkedAt": "2026-12-06T04:06:36.002Z",
+    "claim": "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility."
+  },
+  "next": "Run six-category packed-helper verification, retain failure evidence, and obtain parent independent assessment; source host task remains unavailable.",
+  "permissions": "UNCHANGED",
+  "evidenceClass": "LOCAL_EXECUTION"
+}

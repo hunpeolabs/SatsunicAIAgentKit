@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "operations.independence",
+  "status": "PASSED",
+  "recordedAt": "2026-12-06T04:50:56.030173+00:00",
+  "assertions": 9,
+  "checks": [
+    "source container absent",
+    "source HTTP unavailable",
+    "actual target PostgreSQL health",
+    "member validation/event semantics",
+    "associated phone persisted",
+    "movie precise storage",
+    "rental links",
+    "independent fee values",
+    "fresh readback"
+  ],
+  "scope": "Actual Mendix process stopped and HTTP unavailable; target core API journeys with real PostgreSQL; no live provider qualification"
+}

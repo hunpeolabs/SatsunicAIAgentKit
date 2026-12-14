@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "manifestSha256": "bc242eb296e84236ab6d40d9a4596a22c922cb29d1d9d5a9d290cb12ec950acc",
+  "scope": "Four finite actualChrome UIcases, no sourceauthenticationorproductionparity claim",
+  "results": [
+    {
+      "id": "browser.navigation",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.member",
+      "status": "FAILED",
+      "error": "locator.selectOption: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel(/^Rating(?:\\s|$)/i).last()\u001b[22m\n"
+    },
+    {
+      "id": "browser.fee",
+      "status": "PASSED"
+    }
+  ],
+  "logs": []
+}

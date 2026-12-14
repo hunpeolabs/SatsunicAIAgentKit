@@ -1,3 +1,4 @@
+import { checkDirectory } from "./application-checks.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -41,10 +42,11 @@ export function managedCommit(options) {
     const checks = policy.checks.filter((check) => check.commit).map((check) => {
       const relocate = (value) => path.isAbsolute(value) && value.startsWith(`${root}${path.sep}`) ? path.join(isolated, path.relative(root, value)) : value;
       const command = relocate(check.command);
-      const tool = executableIdentity(command, isolated);
-      const result = spawnCommandSync(command, check.args.map(relocate), { cwd: isolated, env: { ...process.env, AAK_CANDIDATE_HASH: tree }, encoding: "utf8", timeout: check.timeout_ms, maxBuffer: 4 * 1024 * 1024, shell: false });
+      const cwd = checkDirectory(isolated, check);
+      const tool = executableIdentity(command, cwd);
+      const result = spawnCommandSync(command, check.args.map(relocate), { cwd, env: { ...process.env, AAK_CANDIDATE_HASH: tree }, encoding: "utf8", timeout: check.timeout_ms, maxBuffer: 4 * 1024 * 1024, shell: false });
       const parsed = parseVerificationResult(isolated, check, result, tree);
-      if (parsed.status === "PASSED" && (!tool || deliveryDigest(tool) !== deliveryDigest(executableIdentity(command, isolated)))) {
+      if (parsed.status === "PASSED" && (!tool || deliveryDigest(tool) !== deliveryDigest(executableIdentity(command, cwd)))) {
         parsed.status = "TOOL_ERROR"; parsed.reason = "Executable identity changed during staged verification.";
       }
       return { id: check.id, required: check.required, command_hash: deliveryDigest({ command: check.command, args: check.args }), tool_version: check.tool_version, tool_identity: tool, timeout_ms: check.timeout_ms, ...parsed };

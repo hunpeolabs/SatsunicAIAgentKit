@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "planDigest": "b007d27dec14c0931329060e6682f69c09f9dcebdabb5cd2c691b775a32a4549",
+  "baselineDigest": "9e6d5f8d0bc5b6a307ad3b42fb550a024d96ef37acf61ab150064b554d7f920d",
+  "status": "NOT_READY",
+  "counts": {
+    "PASSED": 16,
+    "FAILED": 0,
+    "NOT_RUN": 0
+  },
+  "total": 16,
+  "missing": [],
+  "cases": [
+    {
+      "id": "semantic:movie-rating:precision",
+      "domain": "decimal_model",
+      "owner": "Inventory.Movie.Rating",
+      "features": [
+        "movie-rating"
+      ],
+      "category": "behavior",
+      "origin": "SOURCE_RUNTIME",
+      "comparison": "DECIMAL",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:movie-rating:persistence",
+      "domain": "decimal_model",
+      "owner": "Inventory.Movie.Rating",
+      "features": [
+        "movie-rating"
+      ],
+      "category": "database",
+      "origin": "MODEL_DERIVED",
+      "comparison": "DECIMAL",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:fee-input:edited-input",
+      "domain": "decimal_widget",
+      "owner": "Payment.Fee_NewEdit",
+      "features": [
+        "fee-input"
+      ],
+      "category": "browser",
+      "origin": "SOURCE_RUNTIME",
+      "comparison": "DECIMAL",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:fee-input:untouched-input",
+      "domain": "decimal_widget",
+      "owner": "Payment.Fee_NewEdit",
+      "features": [
+        "fee-input"
+      ],
+      "category": "browser",
+      "origin": "MODEL_DERIVED",
+      "comparison": "DECIMAL",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:fee-input:adjacent-input",
+      "domain": "decimal_widget",
+      "owner": "Payment.Fee_NewEdit",
+      "features": [
+        "fee-input"
+      ],
+      "category": "browser",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:movie-date:round-trip",
+      "domain": "date_time",
+      "owner": "Inventory.Movie.ReleaseDate",
+      "features": [
+        "movie-date"
+      ],
+      "category": "behavior",
+      "origin": "MODEL_DERIVED",
+      "comparison": "INSTANT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:movie-date:timezone-boundary",
+      "domain": "date_time",
+      "owner": "Inventory.Movie.ReleaseDate",
+      "features": [
+        "movie-date"
+      ],
+      "category": "behavior",
+      "origin": "MODEL_DERIVED",
+      "comparison": "INSTANT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:movie-date:calendar-edit",
+      "domain": "date_time",
+      "owner": "Inventory.Movie.ReleaseDate",
+      "features": [
+        "movie-date"
+      ],
+      "category": "browser",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:minimum-age:unset-versus-zero",
+      "domain": "defaults",
+      "owner": "Configuration.Configuration.MemberMinimumAge",
+      "features": [
+        "minimum-age"
+      ],
+      "category": "behavior",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:minimum-age:startup-restart",
+      "domain": "defaults",
+      "owner": "Configuration.Configuration.MemberMinimumAge",
+      "features": [
+        "minimum-age"
+      ],
+      "category": "database",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:movie-search:literal-markers",
+      "domain": "literal_search",
+      "owner": "Inventory.Movie_Overview",
+      "features": [
+        "movie-search"
+      ],
+      "category": "behavior",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:movie-search:operators",
+      "domain": "literal_search",
+      "owner": "Inventory.Movie_Overview",
+      "features": [
+        "movie-search"
+      ],
+      "category": "behavior",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:movie-search:controls",
+      "domain": "literal_search",
+      "owner": "Inventory.Movie_Overview",
+      "features": [
+        "movie-search"
+      ],
+      "category": "browser",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:member-save:hook-effects",
+      "domain": "transactions_hooks",
+      "owner": "VideoRentals.Act_Member_Save",
+      "features": [
+        "member-save"
+      ],
+      "category": "behavior",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:member-save:rollback-retry",
+      "domain": "transactions_hooks",
+      "owner": "VideoRentals.Act_Member_Save",
+      "features": [
+        "member-save"
+      ],
+      "category": "database",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    },
+    {
+      "id": "semantic:member-save:draft-lifecycle",
+      "domain": "transactions_hooks",
+      "owner": "VideoRentals.Act_Member_Save",
+      "features": [
+        "member-save"
+      ],
+      "category": "browser",
+      "origin": "MODEL_DERIVED",
+      "comparison": "EXACT",
+      "status": "PASSED"
+    }
+  ],
+  "omittedCases": [],
+  "counterexamples": [],
+  "counterexamplesTruncated": false,
+  "sourceRuntimeParity": {
+    "numerator": 2,
+    "denominator": 2,
+    "percent": 100,
+    "status": "PASSED",
+    "unobservedCases": 14
+  },
+  "limitations": [
+    "Origins and citations are locally declared evidence, not authenticated execution or completeness",
+    "MODEL_DERIVED and INTENTIONAL_CHANGE outcomes do not establish observed source-runtime equivalence"
+  ]
+}

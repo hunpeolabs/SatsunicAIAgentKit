@@ -1,0 +1,10 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 eval:system-design
+> node bin/ai-agent-kit.mjs architecture eval --fixture assets/enterprise-ai-agent-os/.ai/evals/e2e/system-design-pass.json
+
+{
+  "schema_version": 1,
+  "fixture_id": "system-design-pass",
+  "status": "PASSED",
+  "failures": []
+}

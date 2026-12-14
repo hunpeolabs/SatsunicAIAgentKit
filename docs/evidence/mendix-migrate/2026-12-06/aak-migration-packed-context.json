@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "assertions": 4,
+  "scope": "Installed packed routing and required migration-instruction inclusion only",
+  "contextStatus": "DEGRADED",
+  "intelligence": {
+    "mode": "DEGRADED",
+    "reason": "repository intelligence state is missing"
+  },
+  "selectedMigrationPaths": [
+    ".ai/rules/mendix-migrate.md",
+    ".ai/skills-src/mendix-migrate/SKILL.md"
+  ],
+  "nativeHostDispatch": "NOT_RUN",
+  "note": "Context pack stays DEGRADED because disposable source intelligence is missing/stale. Initial probe used compileContext.items instead of compileContext.pack.items; retained compiled output verified directly."
+}

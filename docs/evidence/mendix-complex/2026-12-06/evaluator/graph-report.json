@@ -1,0 +1,1750 @@
+{
+  "project": "/private/tmp/aak-complex-migration-20261206/baseline-original/Lackluster_Video_Ch12.mpr",
+  "sections": [
+    {
+      "title": "God nodes — most depended-upon / highest fan-out",
+      "rows": [
+        {
+          "Asset": "TheMovieDB.ImM_Movie",
+          "Degree": 28,
+          "InDegree": 1,
+          "ObjectType": "IMPORT_MAPPING",
+          "OutDegree": 27
+        },
+        {
+          "Asset": "System.User",
+          "Degree": 26,
+          "InDegree": 26,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "Administration.Account_New",
+          "Degree": 24,
+          "InDegree": 2,
+          "ObjectType": "PAGE",
+          "OutDegree": 22
+        },
+        {
+          "Asset": "Administration.Account_Edit",
+          "Degree": 20,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 19
+        },
+        {
+          "Asset": "Administration.Account",
+          "Degree": 18,
+          "InDegree": 17,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "Administration.Account_Overview",
+          "Degree": 18,
+          "InDegree": 0,
+          "ObjectType": "PAGE",
+          "OutDegree": 18
+        },
+        {
+          "Asset": "TheMovieDB.ACT_TheMovieDB_GetMoviesByName",
+          "Degree": 17,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 16
+        },
+        {
+          "Asset": "VideoRentals.Member_NewEdit",
+          "Degree": 17,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 16
+        },
+        {
+          "Asset": "VideoRentals.Member",
+          "Degree": 16,
+          "InDegree": 14,
+          "ObjectType": "ENTITY",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Administration.AccountPasswordData",
+          "Degree": 14,
+          "InDegree": 14,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "Administration.AccountPasswordData_Account",
+          "Degree": 13,
+          "InDegree": 11,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Atlas_UI_Resources.PopupLayout",
+          "Degree": 13,
+          "InDegree": 13,
+          "ObjectType": "LAYOUT",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "VideoRentals.Val_Member",
+          "Degree": 13,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 12
+        },
+        {
+          "Asset": "Administration.ChangeMyPassword",
+          "Degree": 12,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 11
+        },
+        {
+          "Asset": "CommunityCommons.UpdateUserHelper",
+          "Degree": 12,
+          "InDegree": 2,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 10
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord",
+          "Degree": 12,
+          "InDegree": 9,
+          "ObjectType": "ENTITY",
+          "OutDegree": 3
+        },
+        {
+          "Asset": "Inventory.Rental_NewEdit",
+          "Degree": 11,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 10
+        },
+        {
+          "Asset": "Administration.ChangePassword",
+          "Degree": 10,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 9
+        },
+        {
+          "Asset": "Administration.SaveNewAccount",
+          "Degree": 10,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 9
+        },
+        {
+          "Asset": "Payment.Fee_NewEdit",
+          "Degree": 10,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 9
+        },
+        {
+          "Asset": "VideoRentals.Member_Overview",
+          "Degree": 10,
+          "InDegree": 2,
+          "ObjectType": "PAGE",
+          "OutDegree": 8
+        },
+        {
+          "Asset": "Administration.MyAccount",
+          "Degree": 9,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 8
+        },
+        {
+          "Asset": "Inventory.Movie_Overview",
+          "Degree": 9,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 8
+        },
+        {
+          "Asset": "System.UserRole",
+          "Degree": 9,
+          "InDegree": 9,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.WorkflowUserTask",
+          "Degree": 9,
+          "InDegree": 7,
+          "ObjectType": "ENTITY",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Administration.UserRole_Select",
+          "Degree": 8,
+          "InDegree": 2,
+          "ObjectType": "PAGE",
+          "OutDegree": 6
+        },
+        {
+          "Asset": "Payment.Fee_Overview",
+          "Degree": 8,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 7
+        },
+        {
+          "Asset": "System.UserRoles",
+          "Degree": 8,
+          "InDegree": 6,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.Workflow",
+          "Degree": 8,
+          "InDegree": 7,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTask",
+          "Degree": 8,
+          "InDegree": 6,
+          "ObjectType": "ENTITY",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "VideoRentals.PhoneNumber",
+          "Degree": 8,
+          "InDegree": 7,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "VideoRentals.PhoneNumber_NewEdit",
+          "Degree": 8,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 7
+        },
+        {
+          "Asset": "Administration.ChangeMyPasswordForm",
+          "Degree": 7,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 6
+        },
+        {
+          "Asset": "Administration.NewWebServiceAccount",
+          "Degree": 7,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 6
+        },
+        {
+          "Asset": "Administration.ScheduledEvents",
+          "Degree": 7,
+          "InDegree": 0,
+          "ObjectType": "PAGE",
+          "OutDegree": 7
+        },
+        {
+          "Asset": "Atlas_UI_Resources.Atlas_Default",
+          "Degree": 7,
+          "InDegree": 6,
+          "ObjectType": "LAYOUT",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "Inventory.Movie",
+          "Degree": 7,
+          "InDegree": 7,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "Inventory.Movie_NewEdit",
+          "Degree": 7,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 6
+        },
+        {
+          "Asset": "Navigation.Responsive",
+          "Degree": 7,
+          "InDegree": 0,
+          "ObjectType": null,
+          "OutDegree": 7
+        },
+        {
+          "Asset": "Administration.ActiveSessions",
+          "Degree": 6,
+          "InDegree": 0,
+          "ObjectType": "PAGE",
+          "OutDegree": 6
+        },
+        {
+          "Asset": "Administration.ChangePasswordForm",
+          "Degree": 6,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 5
+        },
+        {
+          "Asset": "Administration.RetrieveTimeZones",
+          "Degree": 6,
+          "InDegree": 2,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 4
+        },
+        {
+          "Asset": "Administration.RuntimeInstances",
+          "Degree": 6,
+          "InDegree": 0,
+          "ObjectType": "PAGE",
+          "OutDegree": 6
+        },
+        {
+          "Asset": "Configuration.Configuration",
+          "Degree": 6,
+          "InDegree": 6,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "Configuration.SUB_Configuration_GetCreate",
+          "Degree": 6,
+          "InDegree": 2,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 4
+        },
+        {
+          "Asset": "Inventory.Rental_Overview",
+          "Degree": 6,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 5
+        },
+        {
+          "Asset": "VideoRentals.BCo_Member_SetFullName",
+          "Degree": 6,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 5
+        },
+        {
+          "Asset": "Administration.NewAccount",
+          "Degree": 5,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 4
+        },
+        {
+          "Asset": "Administration.ShowMyPasswordForm",
+          "Degree": 5,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 4
+        },
+        {
+          "Asset": "Administration.ShowPasswordForm",
+          "Degree": 5,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 4
+        },
+        {
+          "Asset": "CommunityCommons.CreateUserIfNotExists",
+          "Degree": 5,
+          "InDegree": 0,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 5
+        },
+        {
+          "Asset": "Inventory.Rental",
+          "Degree": 5,
+          "InDegree": 5,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.TimeZone",
+          "Degree": 5,
+          "InDegree": 5,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.User_Language",
+          "Degree": 5,
+          "InDegree": 3,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowCurrentActivity",
+          "Degree": 5,
+          "InDegree": 4,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.WorkflowRecord",
+          "Degree": 5,
+          "InDegree": 4,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "TheMovieDB.JsonObject_Results",
+          "Degree": 5,
+          "InDegree": 3,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "TheMovieDB.Request_NewEdit",
+          "Degree": 5,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 4
+        },
+        {
+          "Asset": "TheMovieDB.Results_Root",
+          "Degree": 5,
+          "InDegree": 3,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "VideoRentals.Act_Member_Save",
+          "Degree": 5,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 4
+        },
+        {
+          "Asset": "VideoRentals.Act_PhoneNumber_Create",
+          "Degree": 5,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 4
+        },
+        {
+          "Asset": "VideoRentals.PhoneNumber_Member",
+          "Degree": 5,
+          "InDegree": 3,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Atlas_UI_Resources.Atlas_TopBar",
+          "Degree": 4,
+          "InDegree": 3,
+          "ObjectType": "LAYOUT",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "Configuration.Configuration_View",
+          "Degree": 4,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 3
+        },
+        {
+          "Asset": "MyFirstModule.Home_Web",
+          "Degree": 4,
+          "InDegree": 2,
+          "ObjectType": "PAGE",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Payment.Fee",
+          "Degree": 4,
+          "InDegree": 4,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.Language",
+          "Degree": 4,
+          "InDegree": 4,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.User_TimeZone",
+          "Degree": 4,
+          "InDegree": 2,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityDetails",
+          "Degree": 4,
+          "InDegree": 3,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.WorkflowGroup",
+          "Degree": 4,
+          "InDegree": 4,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.WorkflowUserTaskDefinition",
+          "Degree": 4,
+          "InDegree": 4,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.grantableRoles",
+          "Degree": 4,
+          "InDegree": 2,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "VideoRentals.VAL_String_IsNotEmpty",
+          "Degree": 4,
+          "InDegree": 4,
+          "ObjectType": "RULE",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "VideoRentals.Val_PhoneNumber",
+          "Degree": 4,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 3
+        },
+        {
+          "Asset": "Administration.ManageMyAccount",
+          "Degree": 3,
+          "InDegree": 0,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 3
+        },
+        {
+          "Asset": "Configuration.ACT_Configuration_View",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Configuration.ASU_CreateConfiguration",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Inventory.Rental_Member",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Inventory.Rental_Movie",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "Payment.Fee_Member",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.HttpMessage",
+          "Degree": 3,
+          "InDegree": 3,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.ScheduledEventInformation",
+          "Degree": 3,
+          "InDegree": 2,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.Session_User",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowDefinition",
+          "Degree": 3,
+          "InDegree": 3,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.WorkflowUserTaskCompletionType",
+          "Degree": 3,
+          "InDegree": 3,
+          "ObjectType": "ENUMERATION",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "TheMovieDB.ACT_Request_New",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "TheMovieDB.Genre_ids",
+          "Degree": 3,
+          "InDegree": 3,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "TheMovieDB.Genre_ids_JsonObject",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "TheMovieDB.JsonObject",
+          "Degree": 3,
+          "InDegree": 3,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "TheMovieDB.Request",
+          "Degree": 3,
+          "InDegree": 3,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "TheMovieDB.Results",
+          "Degree": 3,
+          "InDegree": 3,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "TheMovieDB.Root",
+          "Degree": 3,
+          "InDegree": 3,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "TheMovieDB.Wrapper_Genre_ids",
+          "Degree": 3,
+          "InDegree": 1,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "VideoRentals.Act_PhoneNumber_Save",
+          "Degree": 3,
+          "InDegree": 0,
+          "ObjectType": "MICROFLOW",
+          "OutDegree": 3
+        },
+        {
+          "Asset": "Atlas_UI_Resources.FeedbackWidget",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "SNIPPET",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "Atlas_UI_Resources.HybridPhone_Default",
+          "Degree": 2,
+          "InDegree": 1,
+          "ObjectType": "LAYOUT",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "Atlas_UI_Resources.HybridPhone_Home_Placeholder",
+          "Degree": 2,
+          "InDegree": 1,
+          "ObjectType": "PAGE",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "Atlas_UI_Resources.MobileFeatures",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "SNIPPET",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "CommunityCommons.ThrowException",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "JAVA_ACTION",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "Payment.Fee_Rental",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.ConsumedODataConfiguration",
+          "Degree": 2,
+          "InDegree": 1,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.ContextType",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENUMERATION",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.FileDocument",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.HttpHeader",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.HttpHeader_ConsumedODataConfiguration",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.HttpHeaders",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.HttpResponse",
+          "Degree": 2,
+          "InDegree": 1,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.ProcessedQueueTask",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ENTITY",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.QueueTaskStatus",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENUMERATION",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.QueuedTask",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ENTITY",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.ScheduledEventInformation_XASInstance",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.Session",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.SynchronizationErrorFile",
+          "Degree": 2,
+          "InDegree": 1,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.SynchronizationErrorFile_SynchronizationError",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.TokenInformation_User",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.UserReportInfo",
+          "Degree": 2,
+          "InDegree": 1,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.UserReportInfo_User",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord_Actor",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord_PreviousActivity",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord_SubWorkflow",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord_TaskAssignedUsers",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord_TaskTargetedGroups",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord_TaskTargetedUsers",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord_UserTask",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityRecord_WorkflowUserTaskDefinition",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowActivityType",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENUMERATION",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.WorkflowCurrentActivity_ActivityDetails",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowCurrentActivity_ApplicableTargets",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowCurrentActivity_JumpToTarget",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTaskOutcome",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTaskOutcome_User",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTaskOutcome_WorkflowEndedUserTask",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTask_Assignees",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTask_TargetGroups",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTask_TargetUsers",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTask_Workflow",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowEndedUserTask_WorkflowUserTaskDefinition",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowEvent",
+          "Degree": 2,
+          "InDegree": 1,
+          "ObjectType": "ENTITY",
+          "OutDegree": 1
+        },
+        {
+          "Asset": "System.WorkflowEvent_Initiator",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowGroup_User",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowJumpToDetails",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.WorkflowJumpToDetails_CurrentActivities",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowJumpToDetails_Workflow",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowRecord_Owner",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowRecord_Workflow",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowRecord_WorkflowDefinition",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowState",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENUMERATION",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.WorkflowUserTaskDefinition_WorkflowDefinition",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        },
+        {
+          "Asset": "System.WorkflowUserTaskOutcome",
+          "Degree": 2,
+          "InDegree": 2,
+          "ObjectType": "ENTITY",
+          "OutDegree": 0
+        },
+        {
+          "Asset": "System.WorkflowUserTaskOutcome_User",
+          "Degree": 2,
+          "InDegree": 0,
+          "ObjectType": "ASSOCIATION",
+          "OutDegree": 2
+        }
+      ]
+    },
+    {
+      "title": "Module coupling — cross-module edges (surprise edges)",
+      "rows": [
+        {
+          "Edges": 70,
+          "RefKinds": "return,retrieve,call,split,generalize,datasource,member,xpath",
+          "SourceModule": "Administration",
+          "TargetModule": "System"
+        },
+        {
+          "Edges": 12,
+          "RefKinds": "parameter,retrieve,change,commit,create,member,xpath",
+          "SourceModule": "CommunityCommons",
+          "TargetModule": "System"
+        },
+        {
+          "Edges": 10,
+          "RefKinds": "layout",
+          "SourceModule": "Administration",
+          "TargetModule": "Atlas_UI_Resources"
+        },
+        {
+          "Edges": 6,
+          "RefKinds": "create,retrieve,member,type",
+          "SourceModule": "TheMovieDB",
+          "TargetModule": "Inventory"
+        },
+        {
+          "Edges": 4,
+          "RefKinds": "layout",
+          "SourceModule": "Inventory",
+          "TargetModule": "Atlas_UI_Resources"
+        },
+        {
+          "Edges": 3,
+          "RefKinds": "associate,member",
+          "SourceModule": "Inventory",
+          "TargetModule": "VideoRentals"
+        },
+        {
+          "Edges": 3,
+          "RefKinds": "associate,member",
+          "SourceModule": "Payment",
+          "TargetModule": "VideoRentals"
+        },
+        {
+          "Edges": 3,
+          "RefKinds": "layout",
+          "SourceModule": "VideoRentals",
+          "TargetModule": "Atlas_UI_Resources"
+        },
+        {
+          "Edges": 2,
+          "RefKinds": "menu_item",
+          "SourceModule": "Navigation",
+          "TargetModule": "Inventory"
+        },
+        {
+          "Edges": 2,
+          "RefKinds": "home_page,menu_item",
+          "SourceModule": "Navigation",
+          "TargetModule": "MyFirstModule"
+        },
+        {
+          "Edges": 2,
+          "RefKinds": "layout",
+          "SourceModule": "Payment",
+          "TargetModule": "Atlas_UI_Resources"
+        },
+        {
+          "Edges": 2,
+          "RefKinds": "retrieve,member",
+          "SourceModule": "VideoRentals",
+          "TargetModule": "Configuration"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "layout",
+          "SourceModule": "Configuration",
+          "TargetModule": "Atlas_UI_Resources"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "action",
+          "SourceModule": "Inventory",
+          "TargetModule": "TheMovieDB"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "layout",
+          "SourceModule": "MyFirstModule",
+          "TargetModule": "Atlas_UI_Resources"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "show_page",
+          "SourceModule": "MyFirstModule",
+          "TargetModule": "VideoRentals"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "home_page",
+          "SourceModule": "Navigation",
+          "TargetModule": "Atlas_UI_Resources"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "menu_item",
+          "SourceModule": "Navigation",
+          "TargetModule": "Configuration"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "menu_item",
+          "SourceModule": "Navigation",
+          "TargetModule": "Payment"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "menu_item",
+          "SourceModule": "Navigation",
+          "TargetModule": "VideoRentals"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "associate",
+          "SourceModule": "Payment",
+          "TargetModule": "Inventory"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "layout",
+          "SourceModule": "TheMovieDB",
+          "TargetModule": "Atlas_UI_Resources"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "type",
+          "SourceModule": "TheMovieDB",
+          "TargetModule": "System"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "call",
+          "SourceModule": "TheMovieDB",
+          "TargetModule": "VideoRentals"
+        },
+        {
+          "Edges": 1,
+          "RefKinds": "call",
+          "SourceModule": "VideoRentals",
+          "TargetModule": "CommunityCommons"
+        }
+      ]
+    },
+    {
+      "title": "Module cohesion — lowest first (most entangled)",
+      "rows": [
+        {
+          "CohesionPct": 0,
+          "InterEdges": 2,
+          "IntraEdges": 0,
+          "ModuleName": "MyFirstModule"
+        },
+        {
+          "CohesionPct": 0,
+          "InterEdges": 8,
+          "IntraEdges": 0,
+          "ModuleName": "Navigation"
+        },
+        {
+          "CohesionPct": 29.4,
+          "InterEdges": 12,
+          "IntraEdges": 5,
+          "ModuleName": "CommunityCommons"
+        },
+        {
+          "CohesionPct": 50,
+          "InterEdges": 80,
+          "IntraEdges": 80,
+          "ModuleName": "Administration"
+        },
+        {
+          "CohesionPct": 70,
+          "InterEdges": 6,
+          "IntraEdges": 14,
+          "ModuleName": "Payment"
+        },
+        {
+          "CohesionPct": 75.8,
+          "InterEdges": 8,
+          "IntraEdges": 25,
+          "ModuleName": "Inventory"
+        },
+        {
+          "CohesionPct": 84.2,
+          "InterEdges": 9,
+          "IntraEdges": 48,
+          "ModuleName": "TheMovieDB"
+        },
+        {
+          "CohesionPct": 90.9,
+          "InterEdges": 1,
+          "IntraEdges": 10,
+          "ModuleName": "Configuration"
+        },
+        {
+          "CohesionPct": 91,
+          "InterEdges": 6,
+          "IntraEdges": 61,
+          "ModuleName": "VideoRentals"
+        },
+        {
+          "CohesionPct": 100,
+          "InterEdges": 0,
+          "IntraEdges": 5,
+          "ModuleName": "Atlas_UI_Resources"
+        },
+        {
+          "CohesionPct": 100,
+          "InterEdges": 0,
+          "IntraEdges": 116,
+          "ModuleName": "System"
+        }
+      ]
+    },
+    {
+      "title": "Dead documents — referenceable but no inbound edge",
+      "rows": [
+        {
+          "ModuleName": "CommunityCommons",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "CommunityCommons.ImageDimensions"
+        },
+        {
+          "ModuleName": "CommunityCommons",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "CommunityCommons.SplitItem"
+        },
+        {
+          "ModuleName": "System",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "System.HttpRequest"
+        },
+        {
+          "ModuleName": "System",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "System.Image"
+        },
+        {
+          "ModuleName": "System",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "System.ODataResponse"
+        },
+        {
+          "ModuleName": "System",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "System.Paging"
+        },
+        {
+          "ModuleName": "System",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "System.ProcessedQueueTask"
+        },
+        {
+          "ModuleName": "System",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "System.QueuedTask"
+        },
+        {
+          "ModuleName": "System",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "System.SoapFault"
+        },
+        {
+          "ModuleName": "System",
+          "ObjectType": "ENTITY",
+          "QualifiedName": "System.TaskQueueToken"
+        },
+        {
+          "ModuleName": "Administration",
+          "ObjectType": "MICROFLOW",
+          "QualifiedName": "Administration.ManageMyAccount"
+        },
+        {
+          "ModuleName": "CommunityCommons",
+          "ObjectType": "MICROFLOW",
+          "QualifiedName": "CommunityCommons.AssertTrue"
+        },
+        {
+          "ModuleName": "CommunityCommons",
+          "ObjectType": "MICROFLOW",
+          "QualifiedName": "CommunityCommons.AssertTrue_2"
+        },
+        {
+          "ModuleName": "CommunityCommons",
+          "ObjectType": "MICROFLOW",
+          "QualifiedName": "CommunityCommons.CreateUserIfNotExists"
+        },
+        {
+          "ModuleName": "VideoRentals",
+          "ObjectType": "MICROFLOW",
+          "QualifiedName": "VideoRentals.Act_PhoneNumber_Save"
+        },
+        {
+          "ModuleName": "Administration",
+          "ObjectType": "PAGE",
+          "QualifiedName": "Administration.Account_Overview"
+        },
+        {
+          "ModuleName": "Administration",
+          "ObjectType": "PAGE",
+          "QualifiedName": "Administration.ActiveSessions"
+        },
+        {
+          "ModuleName": "Administration",
+          "ObjectType": "PAGE",
+          "QualifiedName": "Administration.RuntimeInstances"
+        },
+        {
+          "ModuleName": "Administration",
+          "ObjectType": "PAGE",
+          "QualifiedName": "Administration.ScheduledEvents"
+        }
+      ]
+    },
+    {
+      "title": "Reference kinds — edge vocabulary",
+      "rows": [
+        {
+          "Count": 112,
+          "Pct": 22.5,
+          "RefKind": "associate",
+          "SourceType": "ASSOCIATION",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 88,
+          "Pct": 17.7,
+          "RefKind": "member",
+          "SourceType": "PAGE",
+          "TargetType": "ATTRIBUTE"
+        },
+        {
+          "Count": 33,
+          "Pct": 6.6,
+          "RefKind": "member",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ATTRIBUTE"
+        },
+        {
+          "Count": 23,
+          "Pct": 4.6,
+          "RefKind": "layout",
+          "SourceType": "PAGE",
+          "TargetType": "LAYOUT"
+        },
+        {
+          "Count": 21,
+          "Pct": 4.2,
+          "RefKind": "datasource",
+          "SourceType": "PAGE",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 21,
+          "Pct": 4.2,
+          "RefKind": "type",
+          "SourceType": "ENTITY",
+          "TargetType": "ENUMERATION"
+        },
+        {
+          "Count": 17,
+          "Pct": 3.4,
+          "RefKind": "member",
+          "SourceType": "IMPORT_MAPPING",
+          "TargetType": "ATTRIBUTE"
+        },
+        {
+          "Count": 15,
+          "Pct": 3,
+          "RefKind": "member",
+          "SourceType": "PAGE",
+          "TargetType": "ASSOCIATION"
+        },
+        {
+          "Count": 15,
+          "Pct": 3,
+          "RefKind": "member",
+          "SourceType": "PAGE",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 13,
+          "Pct": 2.6,
+          "RefKind": "action",
+          "SourceType": "PAGE",
+          "TargetType": "MICROFLOW"
+        },
+        {
+          "Count": 13,
+          "Pct": 2.6,
+          "RefKind": "parameter",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 11,
+          "Pct": 2.2,
+          "RefKind": "create",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 11,
+          "Pct": 2.2,
+          "RefKind": "member",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ASSOCIATION"
+        },
+        {
+          "Count": 8,
+          "Pct": 1.6,
+          "RefKind": "show_page",
+          "SourceType": "MICROFLOW",
+          "TargetType": "PAGE"
+        },
+        {
+          "Count": 8,
+          "Pct": 1.6,
+          "RefKind": "show_page",
+          "SourceType": "PAGE",
+          "TargetType": "PAGE"
+        },
+        {
+          "Count": 7,
+          "Pct": 1.4,
+          "RefKind": "commit",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 6,
+          "Pct": 1.2,
+          "RefKind": "call",
+          "SourceType": "MICROFLOW",
+          "TargetType": "MICROFLOW"
+        },
+        {
+          "Count": 6,
+          "Pct": 1.2,
+          "RefKind": "change",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 6,
+          "Pct": 1.2,
+          "RefKind": "generalize",
+          "SourceType": "ENTITY",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 6,
+          "Pct": 1.2,
+          "RefKind": "retrieve",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 5,
+          "Pct": 1,
+          "RefKind": "mapping",
+          "SourceType": "IMPORT_MAPPING",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 5,
+          "Pct": 1,
+          "RefKind": "menu_item",
+          "SourceType": "NAVIGATION",
+          "TargetType": "PAGE"
+        },
+        {
+          "Count": 5,
+          "Pct": 1,
+          "RefKind": "retrieve",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ASSOCIATION"
+        },
+        {
+          "Count": 4,
+          "Pct": 0.8,
+          "RefKind": "call",
+          "SourceType": "MICROFLOW",
+          "TargetType": "JAVA_ACTION"
+        },
+        {
+          "Count": 4,
+          "Pct": 0.8,
+          "RefKind": "call",
+          "SourceType": "MICROFLOW",
+          "TargetType": "RULE"
+        },
+        {
+          "Count": 4,
+          "Pct": 0.8,
+          "RefKind": "member",
+          "SourceType": "IMPORT_MAPPING",
+          "TargetType": "ASSOCIATION"
+        },
+        {
+          "Count": 4,
+          "Pct": 0.8,
+          "RefKind": "snippet_call",
+          "SourceType": "LAYOUT",
+          "TargetType": "SNIPPET"
+        },
+        {
+          "Count": 4,
+          "Pct": 0.8,
+          "RefKind": "xpath",
+          "SourceType": "PAGE",
+          "TargetType": "ASSOCIATION"
+        },
+        {
+          "Count": 3,
+          "Pct": 0.6,
+          "RefKind": "delete",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 3,
+          "Pct": 0.6,
+          "RefKind": "type",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 2,
+          "Pct": 0.4,
+          "RefKind": "home_page",
+          "SourceType": "NAVIGATION",
+          "TargetType": "PAGE"
+        },
+        {
+          "Count": 2,
+          "Pct": 0.4,
+          "RefKind": "return",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 2,
+          "Pct": 0.4,
+          "RefKind": "split",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENTITY"
+        },
+        {
+          "Count": 2,
+          "Pct": 0.4,
+          "RefKind": "xpath",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ATTRIBUTE"
+        },
+        {
+          "Count": 1,
+          "Pct": 0.2,
+          "RefKind": "event",
+          "SourceType": "ENTITY",
+          "TargetType": "MICROFLOW"
+        },
+        {
+          "Count": 1,
+          "Pct": 0.2,
+          "RefKind": "mapping_call",
+          "SourceType": "MICROFLOW",
+          "TargetType": "IMPORT_MAPPING"
+        },
+        {
+          "Count": 1,
+          "Pct": 0.2,
+          "RefKind": "menu_item",
+          "SourceType": "NAVIGATION",
+          "TargetType": "MICROFLOW"
+        },
+        {
+          "Count": 1,
+          "Pct": 0.2,
+          "RefKind": "settings",
+          "SourceType": "PROJECT_SETTINGS",
+          "TargetType": "MICROFLOW"
+        },
+        {
+          "Count": 1,
+          "Pct": 0.2,
+          "RefKind": "structure",
+          "SourceType": "IMPORT_MAPPING",
+          "TargetType": "JSON_STRUCTURE"
+        },
+        {
+          "Count": 1,
+          "Pct": 0.2,
+          "RefKind": "value",
+          "SourceType": "MICROFLOW",
+          "TargetType": "ENUMERATION_VALUE"
+        },
+        {
+          "Count": 1,
+          "Pct": 0.2,
+          "RefKind": "xpath",
+          "SourceType": "PAGE",
+          "TargetType": "ATTRIBUTE"
+        },
+        {
+          "Count": 1,
+          "Pct": 0.2,
+          "RefKind": "xpath",
+          "SourceType": "PAGE",
+          "TargetType": "ENTITY"
+        }
+      ]
+    },
+    {
+      "title": "Entity hotspots — used by the most flows",
+      "rows": [
+        {
+          "AcrossModules": "Administration",
+          "Entity": "Administration.Account",
+          "UsedByFlows": 8
+        },
+        {
+          "AcrossModules": "Administration",
+          "Entity": "Administration.AccountPasswordData",
+          "UsedByFlows": 7
+        },
+        {
+          "AcrossModules": "VideoRentals",
+          "Entity": "VideoRentals.Member",
+          "UsedByFlows": 4
+        },
+        {
+          "AcrossModules": "Administration,CommunityCommons",
+          "Entity": "System.User",
+          "UsedByFlows": 3
+        },
+        {
+          "AcrossModules": "VideoRentals",
+          "Entity": "VideoRentals.PhoneNumber",
+          "UsedByFlows": 3
+        },
+        {
+          "AcrossModules": "Configuration,VideoRentals",
+          "Entity": "Configuration.Configuration",
+          "UsedByFlows": 2
+        },
+        {
+          "AcrossModules": "TheMovieDB",
+          "Entity": "TheMovieDB.Request",
+          "UsedByFlows": 2
+        },
+        {
+          "AcrossModules": "TheMovieDB",
+          "Entity": "Inventory.Movie",
+          "UsedByFlows": 1
+        },
+        {
+          "AcrossModules": "TheMovieDB",
+          "Entity": "System.HttpResponse",
+          "UsedByFlows": 1
+        },
+        {
+          "AcrossModules": "Administration",
+          "Entity": "System.TimeZone",
+          "UsedByFlows": 1
+        },
+        {
+          "AcrossModules": "CommunityCommons",
+          "Entity": "System.UserRole",
+          "UsedByFlows": 1
+        },
+        {
+          "AcrossModules": "TheMovieDB",
+          "Entity": "TheMovieDB.Root",
+          "UsedByFlows": 1
+        }
+      ]
+    }
+  ]
+}

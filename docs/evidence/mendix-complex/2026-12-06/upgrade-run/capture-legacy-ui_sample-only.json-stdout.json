@@ -1,0 +1,8 @@
+{
+  "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "path": "legacy-ui/sample-only.json",
+  "sha256": "553b9832c31e03320bedc4e003b4554177c6d164eb2e3fdd886560bcffaecafd",
+  "content": "{\"sample\":\"not runtime data\",\"members\":[{\"name\":\"Example\"}]}\n",
+  "truncated": false,
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/2abb609b46b92d1157ac1db803ab0424eb8f93e1b5df6dcc2d3bf6a724a82982.json"
+}

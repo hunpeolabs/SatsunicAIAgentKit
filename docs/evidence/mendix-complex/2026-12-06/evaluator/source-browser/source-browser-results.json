@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "browser.nav",
+      "status": "FAILED",
+      "error": "TimeoutError: locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[title=\"Rentals\"]:visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#\" role=\"menuitem\" title=\"Rentals\" data-item-id=\"159b6aef-dbc3-5b23-a735-cf99f8341771-4\" class=\"mx-name-159b6aef-dbc3-5b23-a735-cf99f8341771-4 dropdown\">…</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "FAILED",
+      "error": "TimeoutError: locator.waitFor: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').last().getByText('*Required', { exact: true }).first() to be visible\u001b[22m\n"
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.cancel",
+      "status": "FAILED",
+      "error": "TimeoutError: locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[title=\"Members\"]:visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#\" role=\"menuitem\" title=\"Members\" data-item-id=\"159b6aef-dbc3-5b23-a735-cf99f8341771-1\" class=\"mx-name-159b6aef-dbc3-5b23-a735-cf99f8341771-1 dropdown active\">…</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"mx-underlay\" id=\"mxui_widget_Underlay_0\" widgetid=\"mxui_widget_Underlay_0\"></div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"mx-underlay\" id=\"mxui_widget_Underlay_0\" widgetid=\"mxui_widget_Underlay_0\"></div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"mx-underlay\" id=\"mxui_widget_Underlay_0\" widgetid=\"mxui_widget_Underlay_0\"></div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "FAILED",
+      "error": "TimeoutError: locator.click: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[title=\"Rentals\"]:visible').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#\" role=\"menuitem\" title=\"Rentals\" data-item-id=\"159b6aef-dbc3-5b23-a735-cf99f8341771-4\" class=\"mx-name-159b6aef-dbc3-5b23-a735-cf99f8341771-4 dropdown\">…</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    13 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n"
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "FAILED",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(r.some(x=>x.attrs.TotalAmountDue==='99'&&x.attrs.RentalFee==='1.12345678'))\n"
+    },
+    {
+      "id": "browser.config-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED"
+    }
+  ],
+  "logs": [],
+  "scope": "Actual Mendix8.18.1 UI in Chromium UTC; original flows/pages. Integration retry is measured separately via local TLS contract."
+}

@@ -1,0 +1,64 @@
+/**
+ * @test Exact order total
+ * @expect $result = 37.5
+ */
+$result = CALL MICROFLOW Orders.CalculateTotal(Quantity = 3, Price = 12.5);
+/
+/**
+ * @test Zero quantity
+ * @expect $result = 0
+ */
+$result = CALL MICROFLOW Orders.CalculateTotal(Quantity = 0, Price = 12.5);
+/
+/**
+ * @test Owner can access
+ * @expect $result = true
+ */
+$result = CALL MICROFLOW Orders.CanAccess(OwnerName = 'alice', Tenant = 'A', Actor = 'alice', ActorTenant = 'A', Role = 'employee');
+/
+/**
+ * @test Coworker cannot access
+ * @expect $result = false
+ */
+$result = CALL MICROFLOW Orders.CanAccess(OwnerName = 'alice', Tenant = 'A', Actor = 'bob', ActorTenant = 'A', Role = 'employee');
+/
+/**
+ * @test Manager access within tenant
+ * @expect $result = true
+ */
+$result = CALL MICROFLOW Orders.CanAccess(OwnerName = 'alice', Tenant = 'A', Actor = 'manager', ActorTenant = 'A', Role = 'manager');
+/
+/**
+ * @test Manager cannot cross tenant
+ * @expect $result = false
+ */
+$result = CALL MICROFLOW Orders.CanAccess(OwnerName = 'alice', Tenant = 'A', Actor = 'manager', ActorTenant = 'B', Role = 'manager');
+/
+/**
+ * @test Owner submits valid draft
+ * @expect $result = true
+ */
+$Order = CREATE Orders.Order (Number = 'source-submit', OwnerName = 'alice', Tenant = 'A', Quantity = 3, Price = 12.5);
+$result = CALL MICROFLOW Orders.Submit(Order = $Order, Actor = 'alice', Tenant = 'A');
+/
+/**
+ * @test Coworker cannot submit
+ * @expect $result = false
+ */
+$Order = CREATE Orders.Order (Number = 'source-denied', OwnerName = 'alice', Tenant = 'A', Quantity = 3, Price = 12.5);
+$result = CALL MICROFLOW Orders.Submit(Order = $Order, Actor = 'bob', Tenant = 'A');
+/
+/**
+ * @test Manager approves submitted order
+ * @expect $result = true
+ */
+$Order = CREATE Orders.Order (Number = 'source-approved', OwnerName = 'alice', Tenant = 'A', Quantity = 3, Price = 12.5, Status = 'Submitted');
+$result = CALL MICROFLOW Orders.Review(Order = $Order, Tenant = 'A', Role = 'manager', Approve = true);
+/
+/**
+ * @test Employee cannot review
+ * @expect $result = false
+ */
+$Order = CREATE Orders.Order (Number = 'source-review-denied', OwnerName = 'alice', Tenant = 'A', Quantity = 3, Price = 12.5, Status = 'Submitted');
+$result = CALL MICROFLOW Orders.Review(Order = $Order, Tenant = 'A', Role = 'employee', Approve = true);
+/

@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-06T04:31:26.312331+00:00",
+  "schema": "video_preview_final",
+  "reason": "Parent evaluator first V4 browser launch omitted runtime API_ORIGIN, hitting owned preview8858. Parent explicitly requested reset only this owned preview; evaluator schemas untouched.",
+  "beforeCounts": {
+    "configuration": 1,
+    "members": 1,
+    "phones": 1,
+    "movies": 2,
+    "rentals": 1,
+    "fees": 1
+  },
+  "afterCounts": {
+    "configuration": 1,
+    "members": 0,
+    "phones": 0,
+    "movies": 0,
+    "rentals": 0,
+    "fees": 0
+  },
+  "configuration": {
+    "id": 1,
+    "member_minimum_age": 10
+  }
+}

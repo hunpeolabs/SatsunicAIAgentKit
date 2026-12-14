@@ -1,10 +1,38 @@
 # Efficiency and quality: what is measured
 
-The README shows the workflow first, then the completion-event line chart.
+The README shows the workflow first, then the measured check-execution chart.
 The workflow explains capability; the chart measures one specific source of
 avoidable work. Neither is a claim that the kit is universally faster or cheaper.
 
 ## Repeated completion events
+
+### Current candidate measurement · December 6, 2026
+
+The README's compact line chart uses a fresh run of the same executable
+protocol on candidate 2.3.0, Node 24.1.0, macOS ARM64. Each of the Codex and
+Claude adapter fixtures records six completion events: direct verification
+executes six real regression commands; evidence reuse executes two. Both paths
+rerun after the candidate changes at event four. The four duplicate executions
+avoided are per host comparison, not a sum across both hosts.
+
+[Raw event records and source hashes](assets/benchmarks/chat-efficiency-2.3.0-2026-12-06.json)
+retain all 24 observations across four arms. The protocol makes zero model calls,
+does not exercise native host dispatch, and measures neither time nor token or
+cost savings. Review is disabled only in the disposable fixtures. This remains
+a local mechanism measurement, not a real-model productivity experiment.
+
+The [renderer](../scripts/docs/render-check-reuse.py) reads the recorded counts,
+checks host agreement and changed-code revalidation, and includes zero on the
+vertical scale. The reuse series is stepped; only observed events have markers.
+It does not generate or replace measurements. Reproduce:
+
+```sh
+node scripts/benchmarks/chat-efficiency.mjs > docs/assets/benchmarks/chat-efficiency-2.3.0-2026-12-06.json
+python scripts/docs/render-check-reuse.py
+python /path/to/diagram-design/scripts/export_svg.py docs/assets/benchmarks/check-reuse-2026-12-06.html docs/assets/benchmarks/check-reuse-2026-12-06.svg --system-fonts
+```
+
+### Retained 2.1.0 measurement
 
 ![Measured completion checks](assets/benchmarks/chat-efficiency-v210.png)
 

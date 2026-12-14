@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "target": "/private/tmp/aak-mendix-no-kit-control-20261206",
+  "scenarioResults": [],
+  "stubRequests": [],
+  "scope": "Independent API/PG execution; local MovieDB contract stub, not live provider acceptance"
+}

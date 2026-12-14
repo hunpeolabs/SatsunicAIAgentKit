@@ -1,0 +1,3 @@
+[1/7] Checking Node and the target working copy...
+[1/7] FAILED — Working copy unavailable. Open an existing project folder, then rerun the same install command. No installation files were written.
+No Git or SVN working copy found. Run setup inside an existing Git or SVN project, or select it with --target. No files were changed.

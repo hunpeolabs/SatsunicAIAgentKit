@@ -1,0 +1,159 @@
+{
+  "graph": {
+    "schema": 1,
+    "sourceRevision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02",
+    "coverage": {
+      "inventory": {
+        "status": "COMPLETE",
+        "reason": "Synthetic fully known fixture inventory",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ]
+      },
+      "entrypoints": {
+        "status": "COMPLETE",
+        "reason": "Synthetic fully known fixture entrypoints",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ]
+      },
+      "references": {
+        "status": "COMPLETE",
+        "reason": "Synthetic fully known fixture references",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ]
+      },
+      "dynamic": {
+        "status": "COMPLETE",
+        "reason": "Synthetic fully known fixture dynamic",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ]
+      }
+    },
+    "nodes": [
+      {
+        "id": "Main",
+        "kind": "page",
+        "entrypoint": true,
+        "disposition": "KEEP",
+        "reason": "Fixture entrypoint",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ],
+        "obligations": [
+          {
+            "id": "member-save",
+            "summary": "Valid and invalid member outcomes",
+            "features": [
+              "members"
+            ],
+            "cases": [
+              "valid",
+              "invalid"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Save",
+        "kind": "microflow",
+        "entrypoint": false,
+        "disposition": "KEEP",
+        "reason": "Fixture called action",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ],
+        "obligations": [
+          {
+            "id": "transaction",
+            "summary": "Atomic failure",
+            "features": [
+              "members"
+            ],
+            "cases": [
+              "rollback"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Dead",
+        "kind": "java",
+        "entrypoint": false,
+        "disposition": "DROP",
+        "reason": "Fixture has no configured/dynamic path",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ],
+        "obligations": []
+      }
+    ],
+    "edges": [
+      {
+        "from": "Main",
+        "to": "Save",
+        "kind": "CALL",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ]
+      }
+    ],
+    "unknowns": [
+      {
+        "id": "dispatch",
+        "description": "Resolver unobserved",
+        "affects": [
+          "Save"
+        ],
+        "status": "RESOLVED",
+        "sources": [
+          ".ai-agent-kit/mendix-migrate/reads/78388d933e48b04a4138e089c92c182e6ca6206c392ef15f67fbfd9bea5b0229.json"
+        ],
+        "nextEvidence": "Observe actual dispatch trace"
+      }
+    ]
+  },
+  "status": {
+    "schema": 1,
+    "status": "NOT_READY",
+    "source": {
+      "root": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round2/source",
+      "project": "Fixture.mpr",
+      "version": "synthetic",
+      "revision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02"
+    },
+    "currentSourceRevision": "7aa365534986ec10955eb2e7edb6a837ac37a26fa0b34be51d98cdb13f2e0d02",
+    "target": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/round2/fixtures/5-unknown-resolution",
+    "stack": {
+      "frontend": "synthetic",
+      "backend": "Node fixture",
+      "database": "none"
+    },
+    "features": [],
+    "blockers": [
+      "OBLIGATIONS_UNMAPPED",
+      "SPECIFICATION_REQUIRED",
+      "DESIGN_REQUIRED",
+      "FEATURES_REQUIRED",
+      "VERIFICATION_REQUIRED"
+    ],
+    "analysis": {
+      "digest": "65d4b60d0f4085039c8737a1d737bb83967da72a33e7c85831d187a6eccbdfad",
+      "status": "READY_FOR_DESIGN",
+      "counts": {
+        "nodes": 3,
+        "edges": 1,
+        "entrypoints": 1,
+        "reachable": 2,
+        "obligations": 2
+      },
+      "openUnknowns": []
+    },
+    "verification": null,
+    "next": "Resolve analysis blockers, map retained obligations to features, then renew target design and checks.",
+    "permissions": "UNCHANGED",
+    "evidenceClass": "LOCAL_EXECUTION"
+  }
+}

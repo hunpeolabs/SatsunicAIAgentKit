@@ -1,0 +1,18 @@
+[
+  {
+    "width": 960,
+    "title": "4 duplicate checks avoided",
+    "description": "In each measured host fixture, 6 completion events execute 6 checks directly and 2 with evidence reuse, including a fresh check after code changes at event 4. No model calls.",
+    "pageOverflow": false,
+    "localScroll": false,
+    "externalImages": 0
+  },
+  {
+    "width": 375,
+    "title": "4 duplicate checks avoided",
+    "description": "In each measured host fixture, 6 completion events execute 6 checks directly and 2 with evidence reuse, including a fresh check after code changes at event 4. No model calls.",
+    "pageOverflow": false,
+    "localScroll": true,
+    "externalImages": 0
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "manifestSha256": "bc242eb296e84236ab6d40d9a4596a22c922cb29d1d9d5a9d290cb12ec950acc",
+  "adapterSha256": "a08ea922c019344c256c7630d280c069bc0a7b9ad57e2b318024506a6157f96d",
+  "results": [
+    {
+      "id": "source.stable",
+      "status": "PASSED",
+      "httpRows": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "api.sqlite",
+      "status": "PASSED",
+      "httpRows": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "configuration.startup",
+      "status": "PASSED",
+      "httpRows": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "members.fullname",
+      "status": "PASSED",
+      "httpRows": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "members.required",
+      "status": "PASSED",
+      "httpRows": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": "members.email",
+      "status": "PASSED",
+      "httpRows": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "members.age",
+      "status": "PASSED",
+      "httpRows": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "members.boundary",
+      "status": "PASSED",
+      "httpRows": [
+        9,
+        10
+      ]
+    },
+    {
+      "id": "phones.nullable",
+      "status": "PASSED",
+      "httpRows": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "movies.precision",
+      "status": "PASSED",
+      "httpRows": [
+        14,
+        15
+      ]
+    },
+    {
+      "id": "movies.date",
+      "status": "PASSED",
+      "httpRows": [
+        15,
+        17
+      ]
+    },
+    {
+      "id": "rentals.optional",
+      "status": "PASSED",
+      "httpRows": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "fees.manual",
+      "status": "PASSED",
+      "httpRows": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "search.literal",
+      "status": "PASSED",
+      "httpRows": [
+        20,
+        26
+      ]
+    },
+    {
+      "id": "runtime.independence",
+      "status": "PASSED",
+      "httpRows": [
+        26,
+        28
+      ]
+    }
+  ],
+  "scope": "Finite pilot HTTP/API/actual SQLite checks; not74historicalscenarios"
+}

@@ -1,0 +1,5 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 security:supply-chain
+> node scripts/supply-chain-check.mjs
+
+supply-chain checks passed

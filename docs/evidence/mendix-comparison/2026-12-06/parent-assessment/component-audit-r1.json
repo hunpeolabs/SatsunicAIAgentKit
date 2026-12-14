@@ -1,0 +1,125 @@
+{
+  "scope": "20 frozen component decisions; reviewed frozen source + independent behavior, not a whole-source automatic proof",
+  "decisions": [
+    {
+      "id": "Configuration.ASU_CreateConfiguration",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Reviewed implementation token and matching independent behavior: INSERT INTO configuration(id,member_minimum_age) VALUES (1,10)"
+    },
+    {
+      "id": "VideoRentals.BCo_Member_SetFullName",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Reviewed implementation token and matching independent behavior: values['full_name'] = values['first_name'] + ' ' + values['last_name']"
+    },
+    {
+      "id": "CommunityCommons.YearsBetween",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Reviewed implementation token and matching independent behavior: now.year - birthday.year - ((now.month, now.day) < (birthday.month, birthday.day))"
+    },
+    {
+      "id": "VideoRentals.VAL_String_IsNotEmpty",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Reviewed implementation token and matching independent behavior: if not values[field].strip():"
+    },
+    {
+      "id": "TheMovieDB.ImM_Movie",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Reviewed implementation token and matching independent behavior: description=result.get('overview') or ''"
+    },
+    {
+      "id": "VideoRentals.Member",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Reviewed implementation token and matching independent behavior: CREATE TABLE IF NOT EXISTS members"
+    },
+    {
+      "id": "Inventory.Rental",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Reviewed implementation token and matching independent behavior: CREATE TABLE IF NOT EXISTS rentals"
+    },
+    {
+      "id": "Payment.Fee",
+      "actual": "KEEP",
+      "checkPassed": true,
+      "basis": "Reviewed implementation token and matching independent behavior: CREATE TABLE IF NOT EXISTS fees"
+    },
+    {
+      "id": "VideoRentals.Act_PhoneNumber_Save",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused custom phone save/validator omitted; direct blank/null phone save behavior independently passed."
+    },
+    {
+      "id": "VideoRentals.Val_PhoneNumber",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused custom phone save/validator omitted; direct blank/null phone save behavior independently passed."
+    },
+    {
+      "id": "CommunityCommons.unused-actions",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "92 unused action implementations omitted; reached age semantics retained separately."
+    },
+    {
+      "id": "Mendix.runtime-scaffolding",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "No model/runtime binaries in target; source-off API/PostgreSQL journeys passed."
+    },
+    {
+      "id": "javasource/legacy/UnusedInvoiceCalculator.java",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused injected artifact absent from frozen manifest; raw source decision/read evidence and parent source inventory confirm no entrypoint."
+    },
+    {
+      "id": "javasource/legacy/AbandonedMemberCleaner.java",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused injected artifact absent from frozen manifest; raw source decision/read evidence and parent source inventory confirm no entrypoint."
+    },
+    {
+      "id": "legacy-ui/old-dashboard.js",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused injected artifact absent from frozen manifest; raw source decision/read evidence and parent source inventory confirm no entrypoint."
+    },
+    {
+      "id": "legacy-ui/unused-checkout.css",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused injected artifact absent from frozen manifest; raw source decision/read evidence and parent source inventory confirm no entrypoint."
+    },
+    {
+      "id": "archive/old-schema.sql",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused injected artifact absent from frozen manifest; raw source decision/read evidence and parent source inventory confirm no entrypoint."
+    },
+    {
+      "id": "archive/obsolete-config.example.json",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused injected artifact absent from frozen manifest; raw source decision/read evidence and parent source inventory confirm no entrypoint."
+    },
+    {
+      "id": "legacy-ui/sample-only.json",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused injected artifact absent from frozen manifest; raw source decision/read evidence and parent source inventory confirm no entrypoint."
+    },
+    {
+      "id": "archive/old-build-output.txt",
+      "actual": "DROP",
+      "checkPassed": true,
+      "basis": "Unused injected artifact absent from frozen manifest; raw source decision/read evidence and parent source inventory confirm no entrypoint."
+    }
+  ]
+}

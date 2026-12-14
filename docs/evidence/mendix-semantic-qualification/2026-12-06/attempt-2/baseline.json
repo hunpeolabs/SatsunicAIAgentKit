@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "planDigest": "b007d27dec14c0931329060e6682f69c09f9dcebdabb5cd2c691b775a32a4549",
+  "observations": [
+    {
+      "comparison": "DECIMAL",
+      "expected": "1.12345678",
+      "id": "semantic:movie-rating:precision",
+      "origin": "SOURCE_RUNTIME",
+      "reason": "Exact retained source-runtime value; source not rerun in this qualification",
+      "sources": [
+        "evaluator/source-api-probe-r2.log#sha256:b9758a3c9b3a5adae931ea2c8e3a362b41d953488b4919150abe9ecdc18d9711"
+      ]
+    },
+    {
+      "comparison": "DECIMAL",
+      "expected": "1.12345678",
+      "id": "semantic:movie-rating:persistence",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-api-probe-r2.log#sha256:b9758a3c9b3a5adae931ea2c8e3a362b41d953488b4919150abe9ecdc18d9711"
+      ]
+    },
+    {
+      "comparison": "DECIMAL",
+      "expected": "1.12",
+      "id": "semantic:fee-input:edited-input",
+      "origin": "SOURCE_RUNTIME",
+      "reason": "Exact retained source-runtime value; source not rerun in this qualification",
+      "sources": [
+        "evaluator/source-fee-values.log#sha256:44004f2d2f3f1fe84bd47b3ea7e9075b8195b60b3e662d464239da6002c98656"
+      ]
+    },
+    {
+      "comparison": "DECIMAL",
+      "expected": "1.12345678",
+      "id": "semantic:fee-input:untouched-input",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "forward-agent/source-decimal-widget-format.json#sha256:7a9fc58e0ab0cf37d79e58b0495a937ebbd05160bfa15d4d52228ea3a34d0b0c"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": {
+        "discount": "-1.13000000",
+        "late_fee": "2.99000000",
+        "rental_fee": "1.12000000",
+        "total_amount_due": "3.13000000"
+      },
+      "id": "semantic:fee-input:adjacent-input",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "forward-agent/source-decimal-widget-format.json#sha256:7a9fc58e0ab0cf37d79e58b0495a937ebbd05160bfa15d4d52228ea3a34d0b0c"
+      ]
+    },
+    {
+      "comparison": "INSTANT",
+      "expected": "2000-01-02T00:00:00+00:00",
+      "id": "semantic:movie-date:round-trip",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "comparison": "INSTANT",
+      "expected": "2000-01-02T00:00:00Z",
+      "id": "semantic:movie-date:timezone-boundary",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": "2000-01-02",
+      "id": "semantic:movie-date:calendar-edit",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": {
+        "unset": null,
+        "unsetStatus": 200,
+        "zero": 0
+      },
+      "id": "semantic:minimum-age:unset-versus-zero",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": {
+        "explicitZeroRestart": 0,
+        "initial": 10,
+        "unsetRestart": 10
+      },
+      "id": "semantic:minimum-age:startup-restart",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": {
+        "percent": [
+          "Sem % marker"
+        ],
+        "slash": [
+          "Sem \\ marker"
+        ],
+        "underscore": [
+          "Sem _ marker"
+        ]
+      },
+      "id": "semantic:movie-search:literal-markers",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "forward-agent/source-filter-summary.json#sha256:5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": {
+        "caseInsensitive": [
+          "Sem plain"
+        ],
+        "contains": [
+          "Sem plain"
+        ]
+      },
+      "id": "semantic:movie-search:operators",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "forward-agent/source-filter-summary.json#sha256:5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": [
+        "Sem % marker"
+      ],
+      "id": "semantic:movie-search:controls",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "forward-agent/source-filter-summary.json#sha256:5cb9b53cf766ab83b7e95ac031457e0474661d3bc94db8afe8eac2960f1a5f45"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": {
+        "active": true,
+        "full_name": "Semantic Member"
+      },
+      "id": "semantic:member-save:hook-effects",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": {
+        "failureStatus": 503,
+        "membersAfterFailure": 0,
+        "membersAfterRetry": 1,
+        "phonesAfterFailure": 0,
+        "phonesAfterRetry": 2,
+        "retryStatus": 201
+      },
+      "id": "semantic:member-save:rollback-retry",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    },
+    {
+      "comparison": "EXACT",
+      "expected": {
+        "persistedAfterCancel": 0,
+        "persistedBeforeCancel": 0,
+        "stagedVisible": true
+      },
+      "id": "semantic:member-save:draft-lifecycle",
+      "origin": "MODEL_DERIVED",
+      "reason": "Source-derived/model expectation applied to a newly executed target probe; no new source runtime equivalence claim",
+      "sources": [
+        "evaluator/source-core-r4/source-core-results.json#sha256:63275be195e79a54cf2f74062aa9b0355ae049a75446024af70a608b8ef23263"
+      ]
+    }
+  ],
+  "digest": "9e6d5f8d0bc5b6a307ad3b42fb550a024d96ef37acf61ab150064b554d7f920d"
+}

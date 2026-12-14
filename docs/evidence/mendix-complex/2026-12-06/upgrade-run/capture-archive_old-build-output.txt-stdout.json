@@ -1,0 +1,8 @@
+{
+  "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "path": "archive/old-build-output.txt",
+  "sha256": "255ca7eeb73a00f4ccc8d377b6942ae059093c82f3dc14ebd26410c09944e75b",
+  "content": "Historical generated output from an abandoned deployment.\n",
+  "truncated": false,
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/740fd303b2a24bf87ae40afc218c296545b4d956b4118dabfc59d67c466f00d5.json"
+}

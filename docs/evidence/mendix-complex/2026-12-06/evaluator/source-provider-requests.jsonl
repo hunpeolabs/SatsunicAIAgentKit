@@ -1,0 +1,13 @@
+{"at":"2026-12-06T04:04:52.497Z","path":"/3/search/movie","query":"Source TLS mapping","rawQuery":"?api_key=[REDACTED]&query=Source+TLS+mapping"}
+{"at":"2026-12-06T04:06:08.231Z","path":"/3/search/movie","query":"A & B + C?","rawQuery":"?api_key=[REDACTED]&query=A+%26+B+%2B+C%3F"}
+{"at":"2026-12-06T04:06:09.739Z","path":"/3/search/movie","query":"Source frozen mapping","rawQuery":"?api_key=[REDACTED]&query=Source+frozen+mapping"}
+{"at":"2026-12-06T04:06:10.533Z","path":"/3/search/movie","query":"Source frozen mapping","rawQuery":"?api_key=[REDACTED]&query=Source+frozen+mapping"}
+{"at":"2026-12-06T04:06:11.834Z","path":"/3/search/movie","query":"Source new unique batch","rawQuery":"?api_key=[REDACTED]&query=Source+new+unique+batch"}
+{"at":"2026-12-06T04:06:12.672Z","path":"/3/search/movie","query":"empty","rawQuery":"?api_key=[REDACTED]&query=empty"}
+{"at":"2026-12-06T04:06:13.490Z","path":"/3/search/movie","query":"provider-error","rawQuery":"?api_key=[REDACTED]&query=provider-error"}
+{"at":"2026-12-06T04:06:14.614Z","path":"/3/search/movie","query":"duplicate-batch","rawQuery":"?api_key=[REDACTED]&query=duplicate-batch"}
+{"at":"2026-12-06T04:06:15.798Z","path":"/3/search/movie","query":"malformed","rawQuery":"?api_key=[REDACTED]&query=malformed"}
+{"at":"2026-12-06T04:21:22.881Z","path":"/3/search/movie","query":"provider-error","rawQuery":"?api_key=[REDACTED]&query=provider-error"}
+{"at":"2026-12-06T04:21:23.261Z","path":"/3/search/movie","query":"Source UI recovery","rawQuery":"?api_key=[REDACTED]&query=Source+UI+recovery"}
+{"at":"2026-12-06T04:22:32.528Z","path":"/3/search/movie","query":"provider-error","rawQuery":"?api_key=[REDACTED]&query=provider-error"}
+{"at":"2026-12-06T04:22:32.879Z","path":"/3/search/movie","query":"Source UI recovery","rawQuery":"?api_key=[REDACTED]&query=Source+UI+recovery"}

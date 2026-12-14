@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "qualifiedAt": "2026-12-06T15:01:18.333475+00:00",
+  "status": "PASSED",
+  "qualification": "SYNTHETIC_HOST_GUARD_COMPONENT_ONLY_NOT_ACTUAL_MENDIX_MIGRATION",
+  "artifact": {
+    "version": "2.3.0",
+    "sha256": "6eb0a3f5ced3cfa98bc01cd2794f07f2c6637cd8e3433f18d2f81cde0afc2e62",
+    "sha512Integrity": "sha512-IttUV194i0U1vc5veX5VtczMdjlBJJjWmunkOlJmHPPZS5W2JoX8alLKA3nffIsfOxHiXwx6TQdT1UUl1UlQ7w==",
+    "matchesNpmInstalledLock": true,
+    "qualifiedArchivePath": "/private/tmp/aak-semantic-pack-review-v2-20261206/qualified-candidate.tgz",
+    "publishedToRegistry": false
+  },
+  "environment": {
+    "node": "v24.1.0",
+    "platform": "Darwin",
+    "arch": "arm64",
+    "macOS": "26.6.2"
+  },
+  "installation": {
+    "freshGitConsumer": true,
+    "normalOfflineInstall": true,
+    "dependencyInstallScriptsExecuted": true,
+    "nativeSQLiteSetupProbe": "PASSED",
+    "packagePostinstall": "PASSED",
+    "explicitLanguages": "typescript,go",
+    "command": "PATH=/opt/homebrew/Cellar/node/24.1.0/bin:$PATH AI_AGENT_KIT_LANGUAGES=typescript,go npm_config_cache=/private/tmp/aak-migration-upgrade-npm-cache-20261206 npm install --offline --no-audit --no-fund --foreground-scripts /private/tmp/aak-semantic-pack-review-v2-20261206/qualified-candidate.tgz"
+  },
+  "installedGuards": {
+    "assertions": 21,
+    "cliCalls": 21,
+    "status": "PASSED",
+    "sourceStable": true,
+    "sourceRuntimeParity": "UNVERIFIED",
+    "result": "guard-summary.json"
+  },
+  "unsafeIntegerModule": {
+    "assertions": 13,
+    "failures": 0,
+    "status": "PASSED",
+    "result": "unsafe-integer-result.json"
+  },
+  "priorFocusedSourceSuite": {
+    "tests": 72,
+    "passed": 72,
+    "failed": 0,
+    "log": "focused-72-tests.log",
+    "repeatedAfterV2Pack": false
+  },
+  "runtimeMatchesCurrentSource": true,
+  "modules": [
+    {
+      "path": "dist/src/mendix-migrate/semantics.mjs",
+      "sha256": "4f16903eddb6feab60499c00385df08f1cac7af91f43f00cfbf4205076b4d3ad",
+      "matchesCurrentSource": true
+    },
+    {
+      "path": "dist/src/mendix-migrate/state.mjs",
+      "sha256": "c63efba7e51c3d9fbc1d41e2e3c08f680a200d8a9d7a1652cf91c3f606850044",
+      "matchesCurrentSource": true
+    },
+    {
+      "path": "dist/src/mendix-migrate/workflow.mjs",
+      "sha256": "b47fda893fa2db0f2f375dc0212ef54fa5e99e30306c60e195ffde7a40135034",
+      "matchesCurrentSource": true
+    },
+    {
+      "path": "dist/src/mendix-migrate/cli.mjs",
+      "sha256": "5e2de69dace3b0f7d8eea1d3c721af68e2b9f6f23c1908ffc7ebbfe8d220213e",
+      "matchesCurrentSource": true
+    },
+    {
+      "path": "dist/src/mendix-migrate/setup.mjs",
+      "sha256": "399c7e70cd70610dd0538bbed3f992172538028f656c1c914fd94c9eb2ccaa4d",
+      "matchesCurrentSource": true
+    },
+    {
+      "path": "assets/mendix-migrate/mendix-migrate/references/semantics.md",
+      "sha256": "d2f506e13a40b3c78272139870c508893b53c74d93917698c66131d51cc1beb3",
+      "matchesCurrentSource": true
+    },
+    {
+      "path": "assets/mendix-migrate/mendix-migrate/SKILL.md",
+      "sha256": "ff727e450c17c6a5243c4e59e1f50d376fb5674e6d19d264090d9eb8a7c9856d",
+      "matchesCurrentSource": true
+    }
+  ],
+  "prerequisiteFailuresPreserved": [
+    {
+      "attempt": "fresh empty Git consumer",
+      "status": "EXPECTED_PREREQUISITE_FAILURE",
+      "reason": "No project language could be detected in unattended installation",
+      "log": "npm-install-prerequisite.log",
+      "repair": "A fresh consumer supplied documented AI_AGENT_KIT_LANGUAGES=typescript,go; no product code changed"
+    }
+  ],
+  "limits": [
+    "The source MPR is an explicitly invalid synthetic fixture and reader/provisioner replies are injected; this is not an actual Mendix application migration.",
+    "The installed CLI runs real subprocess fixture assertions, but category names in these fixture reports do not establish real browser, database, authorization or application equivalence.",
+    "Native SQLite runtime availability, asset installation, snapshot integrity, actual-outcome comparison, source stability and bounded durable writes are exercised.",
+    "No new model generation, token/cost/speed measurement, first-pass migration-success improvement or live provider acceptance is claimed.",
+    "One macOS arm64 Node24 consumer is qualified here; this is not cross-platform release certification.",
+    "Adding durable documentation can change later archive bytes; the hash qualifies only this frozen local archive. Runtime hashes permit explicit comparison to later candidates."
+  ],
+  "localEvidenceRoot": "/private/tmp/aak-semantic-pack-review-v2-20261206"
+}

@@ -1,0 +1,12 @@
+browser.nav FAILED Error: No in-viewport navigation link Movies
+browser.feedback PASSED 
+members.aggregate-errors PASSED 
+browser.member-form PASSED 
+members.cancel PASSED 
+browser.phone-form PASSED 
+phones.cancel PASSED 
+browser.movie-form PASSED 
+browser.rental-form PASSED 
+browser.fee-form PASSED 
+browser.config-form FAILED Error: No in-viewport navigation link Configuration
+configuration.cancel PASSED 

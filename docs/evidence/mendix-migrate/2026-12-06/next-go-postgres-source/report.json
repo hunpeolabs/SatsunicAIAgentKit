@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "evidenceClass": "LOCAL_EXECUTION",
+  "generation": "Agent-built source-derived target; runner only qualifies existing files",
+  "source": {
+    "root": "/private/tmp/aak-mendix-migrate-proof-20261206/source",
+    "project": "KitQualification.mpr",
+    "version": "11.13.0",
+    "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209"
+  },
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "Go",
+    "database": "PostgreSQL"
+  },
+  "node": "v24.1.0",
+  "platform": "darwin",
+  "steps": [
+    {
+      "name": "baseline-stopped",
+      "exit": 0
+    },
+    {
+      "name": "checkpoint-create",
+      "exit": 0
+    },
+    {
+      "name": "checkpoint-total",
+      "exit": 0
+    },
+    {
+      "name": "checkpoint-access",
+      "exit": 0
+    },
+    {
+      "name": "checkpoint-submit",
+      "exit": 0
+    },
+    {
+      "name": "checkpoint-review",
+      "exit": 0
+    },
+    {
+      "name": "mutant-wrong-total",
+      "exit": 1
+    },
+    {
+      "name": "mutant-cross-tenant",
+      "exit": 1
+    },
+    {
+      "name": "verification",
+      "exit": 0
+    },
+    {
+      "name": "completion-gate",
+      "exit": 0
+    },
+    {
+      "name": "stale-blocked",
+      "exit": 1
+    },
+    {
+      "name": "restored-gate",
+      "exit": 0
+    }
+  ],
+  "limitations": [
+    "Source Security Off and incomplete UI: no observed original UI/security parity",
+    "One Orders fixture does not qualify arbitrary Mendix constructs or stack combinations",
+    "No production data export/cutover or production identity qualification",
+    "Local execution is not independent signed release review"
+  ],
+  "baseline": {
+    "sha256": "683b7645a55c9f3ed9c652545d70f4a6a4bd48f1e5cd458e52fc1fe5adf26f65",
+    "tests": 10,
+    "status": "PASSED",
+    "scope": "Mendix11.13 runtime source copy"
+  },
+  "verification": {
+    "status": "PASSED",
+    "source": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+    "candidate": "8aa8d2a820c202c80d7904c8c33c4a07f6e86b3072520eb35ebf0607066921c4",
+    "contract": "e2e66a790506355005615bc0ae27e1df52b73bb387474128ae123b4eb08c94d7",
+    "attempt": "b68214b2-e042-43c6-8f57-267e05361386",
+    "checks": [
+      {
+        "id": "build",
+        "category": "build",
+        "features": [
+          "create",
+          "total",
+          "access",
+          "submit",
+          "review"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 2,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b68214b2-e042-43c6-8f57-267e05361386/build.json"
+      },
+      {
+        "id": "behavior",
+        "category": "behavior",
+        "features": [
+          "create",
+          "total",
+          "access",
+          "submit",
+          "review"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 47,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b68214b2-e042-43c6-8f57-267e05361386/behavior.json"
+      },
+      {
+        "id": "authorization",
+        "category": "authorization",
+        "features": [
+          "create",
+          "total",
+          "access",
+          "submit",
+          "review"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 17,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b68214b2-e042-43c6-8f57-267e05361386/authorization.json"
+      },
+      {
+        "id": "browser",
+        "category": "browser",
+        "features": [
+          "create",
+          "total",
+          "access",
+          "submit",
+          "review"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 6,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b68214b2-e042-43c6-8f57-267e05361386/browser.json"
+      },
+      {
+        "id": "database",
+        "category": "database",
+        "features": [
+          "create",
+          "total",
+          "access",
+          "submit",
+          "review"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 7,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b68214b2-e042-43c6-8f57-267e05361386/database.json"
+      },
+      {
+        "id": "independence",
+        "category": "independence",
+        "features": [
+          "create",
+          "total",
+          "access",
+          "submit",
+          "review"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 4,
+          "failures": 0,
+          "skipped": 0
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/b68214b2-e042-43c6-8f57-267e05361386/independence.json"
+      }
+    ],
+    "sourceStable": true,
+    "targetStable": true,
+    "checkedAt": "2026-12-06T02:44:06.360Z",
+    "claim": "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility."
+  },
+  "targetRevision": "8aa8d2a820c202c80d7904c8c33c4a07f6e86b3072520eb35ebf0607066921c4",
+  "sourceUnchanged": true
+}

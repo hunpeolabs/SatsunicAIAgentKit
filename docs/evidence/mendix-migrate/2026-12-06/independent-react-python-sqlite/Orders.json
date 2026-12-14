@@ -1,0 +1,26 @@
+{
+  "mdl": "mdl 1;\ncreate or modify module Orders;\ncreate or modify module role Orders.Employee;\ncreate or modify module role Orders.Manager;\n",
+  "resultRef": "871417d9921e91bace876484ec6811905b86573ac0bd9711cb25072ed02261df",
+  "offset": 0,
+  "totalChars": 130,
+  "hasMore": false,
+  "nextOffset": null,
+  "offsetUnit": "utf16",
+  "warnings": "",
+  "coverage": {
+    "status": "PARTIAL",
+    "source": "mxcli catalog and describe",
+    "absenceProvesUnused": false,
+    "limitations": [
+      "Dynamic references and unsupported model constructs may be absent.",
+      "An MDL description is not a lossless representation of every stored model property."
+    ]
+  },
+  "revision": "4ba2c1ef0a623560df1829c6f5578491314c35f655d44db5fa4753eed712d209",
+  "metrics": {
+    "cacheHits": 0,
+    "subprocesses": 2
+  },
+  "source": "saved-model",
+  "evidenceRef": ".ai-agent-kit/mendix-migrate/reads/27d939dae7a64f3fc99fa25de9244209681417b7b6e5246915c25da5d703d0a1.json"
+}

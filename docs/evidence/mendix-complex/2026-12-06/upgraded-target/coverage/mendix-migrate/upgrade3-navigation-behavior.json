@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "assertions": 45,
+  "failures": 0,
+  "skipped": 0,
+  "checks": [
+    "local app icon loads",
+    "page identity",
+    "home renders",
+    "configuration reachable",
+    "configuration save",
+    "new member phone draft staged",
+    "draft phone creates no early orphan",
+    "member validation feedback",
+    "phone draft survives parent validation failure",
+    "all five required fields shown",
+    "member created with event fullname",
+    "active default",
+    "parent commit links staged phone",
+    "associated phone save",
+    "parent cancel discards phone drafts without orphan",
+    "movie input source precision2 on blur",
+    "movie create",
+    "desktop movie table fits its container",
+    "movie UI rounds input while API retains scale8",
+    "integration failure shown",
+    "failed import preserves query",
+    "integration retry imports",
+    "import count confirmation",
+    "rental associations saved",
+    "fee stores independent entered total",
+    "source precision2 Rental fee",
+    "source precision2 Late fee",
+    "source precision2 Total amount due",
+    "source precision2 Discount",
+    "all four UI-rounded values stored independently at scale8",
+    "direct API decimal precision8 preserved",
+    "precise API value formatted2 in editor",
+    "untouched precise model value survives UI save",
+    "member search empty state",
+    "member search recovery",
+    "mobile page contains content",
+    "mobile title retains readable column width",
+    "mobile table scrolls within its container",
+    "mobile movies do not overflow the page",
+    "keyboard can scroll mobile table",
+    "horizontal scroll reaches Edit",
+    "horizontal scroll reaches Delete",
+    "mobile scrolled Edit opens correct movie",
+    "no browser runtime errors",
+    "console contains only expected negative-case network errors"
+  ],
+  "obligations": [
+    {
+      "id": "capability.navigation",
+      "case": "page identity",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.navigation",
+      "case": "home renders",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.navigation",
+      "case": "mobile title retains readable column width",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.navigation",
+      "case": "horizontal scroll reaches Edit",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.navigation",
+      "case": "horizontal scroll reaches Delete",
+      "status": "PASSED"
+    }
+  ]
+}

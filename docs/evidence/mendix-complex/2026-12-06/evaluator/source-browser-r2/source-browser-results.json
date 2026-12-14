@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "browser.nav",
+      "status": "FAILED",
+      "error": "Error: No in-viewport navigation link Movies"
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.config-form",
+      "status": "FAILED",
+      "error": "Error: No in-viewport navigation link Configuration"
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "PASSED"
+    }
+  ],
+  "logs": [],
+  "scope": "Actual Mendix8.18.1 UI in Chromium UTC; original flows/pages. Integration retry is measured separately via local TLS contract."
+}

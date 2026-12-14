@@ -1,0 +1,31 @@
+
+> @hunpeolabs/ai-agent-kit@2.2.0 eval:pulse
+> node scripts/pulse-benchmark.mjs
+
+{
+  "schema_version": 1,
+  "status": "PASSED",
+  "corpus": {
+    "expected_edges": 7,
+    "actual_edges": 7,
+    "languages": 7
+  },
+  "accuracy": {
+    "precision": 1,
+    "recall": 1,
+    "true_positive": 7,
+    "false_positive": 0,
+    "false_negative": 0
+  },
+  "gates": {
+    "deterministic_digest": true,
+    "seeded_blocking_violation_detected": true,
+    "unsupported_scope_never_complete": true,
+    "composite_index_used_as_gate": false
+  },
+  "performance": {
+    "elapsed_ms": 1303.055,
+    "heap_used_bytes": 6871848,
+    "note": "Observed values are recorded for calibration; release thresholds require a representative multi-repository corpus."
+  }
+}

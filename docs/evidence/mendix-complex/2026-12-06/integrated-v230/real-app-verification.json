@@ -1,0 +1,701 @@
+{
+  "schema": 1,
+  "status": "PASSED",
+  "source": {
+    "root": "/private/tmp/aak-complex-upgraded-source-20261206",
+    "project": "Lackluster_Video_Ch12.mpr",
+    "version": "8.18.1.13528",
+    "revision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786"
+  },
+  "currentSourceRevision": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+  "target": "/private/tmp/aak-complex-upgraded-target-20261206",
+  "stack": {
+    "frontend": "Next.js",
+    "backend": "Python/FastAPI",
+    "database": "PostgreSQL"
+  },
+  "features": [
+    {
+      "id": "members",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "phones",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "configuration",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "movies",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "rentals",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "fees",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "movie-import",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs"
+      ]
+    },
+    {
+      "id": "navigation",
+      "status": "IMPLEMENTED",
+      "files": [
+        "backend/app.py",
+        "app/page.js",
+        "tests/probe.py",
+        "tests/browser.mjs",
+        "app/style.css",
+        "app/icon.svg"
+      ]
+    }
+  ],
+  "blockers": [],
+  "analysis": {
+    "digest": "7cb3c547b3472b2d3cbaed7c17d5ec9fde6087d8ee230edcf33a920b7f132b52",
+    "status": "READY_FOR_DESIGN",
+    "counts": {
+      "nodes": 28,
+      "edges": 8,
+      "entrypoints": 10,
+      "reachable": 16,
+      "obligations": 16
+    },
+    "openUnknowns": []
+  },
+  "verification": {
+    "status": "PASSED",
+    "source": "15447d6d04b68b49aa3703126ca978396be85cf3212eec481dd3e929fbc58786",
+    "candidate": "b4ec9b1033ad64a51fd2d82cd94d6c654abca67da149722daba79face68ec78d",
+    "contract": "6b4b7c4ef15cac86203ee1858d88c4c0442ba9e74d43179bf24cb9aceac2801b",
+    "attempt": "f58a1719-0725-4674-a76d-158af74b0365",
+    "checks": [
+      {
+        "id": "v230-upgrade3-mobile-final-build",
+        "category": "build",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 3,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "production-build",
+              "status": "PASSED",
+              "assertions": 3
+            }
+          ],
+          "recordedAt": "2026-12-06T05:15:21.278478+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-mobile-final-build.json"
+      },
+      {
+        "id": "v230-upgrade3-mobile-final-behavior",
+        "category": "behavior",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 78,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "configuration-default-and-save",
+              "status": "PASSED",
+              "assertions": 13
+            },
+            {
+              "name": "member-required-feedback",
+              "status": "PASSED",
+              "assertions": 2
+            },
+            {
+              "name": "member-age-boundary",
+              "status": "PASSED",
+              "assertions": 3
+            },
+            {
+              "name": "member-edit-and-names",
+              "status": "PASSED",
+              "assertions": 4
+            },
+            {
+              "name": "member-validation",
+              "status": "PASSED",
+              "assertions": 6
+            },
+            {
+              "name": "phone-source-direct-save-and-edit",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "movie-crud-defaults-search",
+              "status": "PASSED",
+              "assertions": 4
+            },
+            {
+              "name": "rentals-fees-associations-delete",
+              "status": "PASSED",
+              "assertions": 13
+            },
+            {
+              "name": "moviedb-import-mapping-dedup",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "moviedb-duplicate-batch",
+              "status": "PASSED",
+              "assertions": 2
+            },
+            {
+              "name": "moviedb-empty-errors-atomicity",
+              "status": "PASSED",
+              "assertions": 7
+            },
+            {
+              "name": "other-crud-edges",
+              "status": "PASSED",
+              "assertions": 6
+            },
+            {
+              "name": "source-attribute-search-controls",
+              "status": "PASSED",
+              "assertions": 8
+            }
+          ],
+          "recordedAt": "2026-12-06T05:15:23.902422+00:00",
+          "obligations": [
+            {
+              "id": "capability.configuration",
+              "case": "configuration-default-and-save",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.Configuration.ASU_CreateConfiguration",
+              "case": "configuration-default-and-save",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.members",
+              "case": "member-required-feedback",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.VideoRentals.VAL_String_IsNotEmpty",
+              "case": "member-required-feedback",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.VideoRentals.Member",
+              "case": "member-required-feedback",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.members",
+              "case": "member-age-boundary",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.CommunityCommons.YearsBetween",
+              "case": "member-age-boundary",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.members",
+              "case": "member-edit-and-names",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.VideoRentals.BCo_Member_SetFullName",
+              "case": "member-edit-and-names",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.members",
+              "case": "member-validation",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.phones",
+              "case": "phone-source-direct-save-and-edit",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movies",
+              "case": "movie-crud-defaults-search",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.rentals",
+              "case": "rentals-fees-associations-delete",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.fees",
+              "case": "rentals-fees-associations-delete",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.Inventory.Rental",
+              "case": "rentals-fees-associations-delete",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.Payment.Fee",
+              "case": "rentals-fees-associations-delete",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movie-import",
+              "case": "moviedb-import-mapping-dedup",
+              "status": "PASSED"
+            },
+            {
+              "id": "component.TheMovieDB.ImM_Movie",
+              "case": "moviedb-import-mapping-dedup",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movie-import",
+              "case": "moviedb-duplicate-batch",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movie-import",
+              "case": "moviedb-empty-errors-atomicity",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.movies",
+              "case": "source-attribute-search-controls",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-mobile-final-behavior.json"
+      },
+      {
+        "id": "v230-upgrade3-mobile-final-draft-phones",
+        "category": "behavior",
+        "features": [
+          "members",
+          "phones"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 10,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "new-member-draft-phone-validation-retry",
+              "status": "PASSED",
+              "assertions": 5
+            },
+            {
+              "name": "new-member-draft-phone-database-atomicity",
+              "status": "PASSED",
+              "assertions": 5
+            }
+          ],
+          "recordedAt": "2026-12-06T05:15:25.013797+00:00",
+          "obligations": [
+            {
+              "id": "capability.phones",
+              "case": "new-member-draft-phone-validation-retry",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.phones",
+              "case": "new-member-draft-phone-database-atomicity",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-mobile-final-draft-phones.json"
+      },
+      {
+        "id": "v230-upgrade3-mobile-final-source-search",
+        "category": "behavior",
+        "features": [
+          "members",
+          "movies",
+          "phones"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 39,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "source-contains-literal-wildcards-and-case",
+              "status": "PASSED",
+              "assertions": 39
+            }
+          ],
+          "recordedAt": "2026-12-06T05:15:26.142703+00:00",
+          "obligations": [
+            {
+              "id": "capability.movies",
+              "case": "source-contains-literal-wildcards-and-case",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-mobile-final-source-search.json"
+      },
+      {
+        "id": "v230-upgrade3-mobile-final-authorization",
+        "category": "authorization",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 5,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "effective-source-security-off",
+              "status": "PASSED",
+              "assertions": 1
+            },
+            {
+              "name": "caller-identity-does-not-invent-security",
+              "status": "PASSED",
+              "assertions": 1
+            },
+            {
+              "name": "integrity-boundaries",
+              "status": "PASSED",
+              "assertions": 3
+            }
+          ],
+          "recordedAt": "2026-12-06T05:15:27.222250+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-mobile-final-authorization.json"
+      },
+      {
+        "id": "v230-upgrade3-mobile-final-browser",
+        "category": "browser",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 45,
+          "failures": 0,
+          "skipped": 0,
+          "checks": [
+            "local app icon loads",
+            "page identity",
+            "home renders",
+            "configuration reachable",
+            "configuration save",
+            "new member phone draft staged",
+            "draft phone creates no early orphan",
+            "member validation feedback",
+            "phone draft survives parent validation failure",
+            "all five required fields shown",
+            "member created with event fullname",
+            "active default",
+            "parent commit links staged phone",
+            "associated phone save",
+            "parent cancel discards phone drafts without orphan",
+            "movie input source precision2 on blur",
+            "movie create",
+            "desktop movie table fits its container",
+            "movie UI rounds input while API retains scale8",
+            "integration failure shown",
+            "failed import preserves query",
+            "integration retry imports",
+            "import count confirmation",
+            "rental associations saved",
+            "fee stores independent entered total",
+            "source precision2 Rental fee",
+            "source precision2 Late fee",
+            "source precision2 Total amount due",
+            "source precision2 Discount",
+            "all four UI-rounded values stored independently at scale8",
+            "direct API decimal precision8 preserved",
+            "precise API value formatted2 in editor",
+            "untouched precise model value survives UI save",
+            "member search empty state",
+            "member search recovery",
+            "mobile page contains content",
+            "mobile title retains readable column width",
+            "mobile table scrolls within its container",
+            "mobile movies do not overflow the page",
+            "keyboard can scroll mobile table",
+            "horizontal scroll reaches Edit",
+            "horizontal scroll reaches Delete",
+            "mobile scrolled Edit opens correct movie",
+            "no browser runtime errors",
+            "console contains only expected negative-case network errors"
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-mobile-final-browser.json"
+      },
+      {
+        "id": "v230-upgrade3-mobile-final-database",
+        "category": "database",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 7,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "postgres-restart-persistence",
+              "status": "PASSED",
+              "assertions": 3
+            },
+            {
+              "name": "transaction-failure-recovery",
+              "status": "PASSED",
+              "assertions": 4
+            }
+          ],
+          "recordedAt": "2026-12-06T05:15:35.705141+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-mobile-final-database.json"
+      },
+      {
+        "id": "v230-upgrade3-mobile-final-independence",
+        "category": "independence",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 7,
+          "failures": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "source-independent-business-flows",
+              "status": "PASSED",
+              "assertions": 7
+            }
+          ],
+          "recordedAt": "2026-12-06T05:15:36.680369+00:00"
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-mobile-final-independence.json"
+      },
+      {
+        "id": "v230-upgrade3-navigation-behavior",
+        "category": "behavior",
+        "features": [
+          "members",
+          "phones",
+          "configuration",
+          "movies",
+          "rentals",
+          "fees",
+          "movie-import",
+          "navigation"
+        ],
+        "status": "PASSED",
+        "assertions": {
+          "schema": 1,
+          "assertions": 45,
+          "failures": 0,
+          "skipped": 0,
+          "checks": [
+            "local app icon loads",
+            "page identity",
+            "home renders",
+            "configuration reachable",
+            "configuration save",
+            "new member phone draft staged",
+            "draft phone creates no early orphan",
+            "member validation feedback",
+            "phone draft survives parent validation failure",
+            "all five required fields shown",
+            "member created with event fullname",
+            "active default",
+            "parent commit links staged phone",
+            "associated phone save",
+            "parent cancel discards phone drafts without orphan",
+            "movie input source precision2 on blur",
+            "movie create",
+            "desktop movie table fits its container",
+            "movie UI rounds input while API retains scale8",
+            "integration failure shown",
+            "failed import preserves query",
+            "integration retry imports",
+            "import count confirmation",
+            "rental associations saved",
+            "fee stores independent entered total",
+            "source precision2 Rental fee",
+            "source precision2 Late fee",
+            "source precision2 Total amount due",
+            "source precision2 Discount",
+            "all four UI-rounded values stored independently at scale8",
+            "direct API decimal precision8 preserved",
+            "precise API value formatted2 in editor",
+            "untouched precise model value survives UI save",
+            "member search empty state",
+            "member search recovery",
+            "mobile page contains content",
+            "mobile title retains readable column width",
+            "mobile table scrolls within its container",
+            "mobile movies do not overflow the page",
+            "keyboard can scroll mobile table",
+            "horizontal scroll reaches Edit",
+            "horizontal scroll reaches Delete",
+            "mobile scrolled Edit opens correct movie",
+            "no browser runtime errors",
+            "console contains only expected negative-case network errors"
+          ],
+          "obligations": [
+            {
+              "id": "capability.navigation",
+              "case": "page identity",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.navigation",
+              "case": "home renders",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.navigation",
+              "case": "mobile title retains readable column width",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.navigation",
+              "case": "horizontal scroll reaches Edit",
+              "status": "PASSED"
+            },
+            {
+              "id": "capability.navigation",
+              "case": "horizontal scroll reaches Delete",
+              "status": "PASSED"
+            }
+          ]
+        },
+        "evidence": ".ai-agent-kit/mendix-migrate/attempts/f58a1719-0725-4674-a76d-158af74b0365/v230-upgrade3-navigation-behavior.json"
+      }
+    ],
+    "missingObligations": [],
+    "sourceStable": true,
+    "targetStable": true,
+    "checkedAt": "2026-12-06T05:15:42.364Z",
+    "claim": "Executed local checks; not an independent review or proof of arbitrary Mendix compatibility."
+  },
+  "next": "Run actual case-bound checks from the new installed package",
+  "permissions": "UNCHANGED",
+  "evidenceClass": "LOCAL_EXECUTION"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "video-live-pilot-finite-v1",
+  "createdAt": "2026-12-06T14:50:52.684551+00:00",
+  "scope": "One fresh actual-agent source-only pilot;20 independently graded cases, not74historicalcases or a paired treatmentcomparison",
+  "sourcePublicCommit": "f4a8d70ed8b06e6360ecf81baf88a01faafdaf72",
+  "sourceMprSha256": "e6abbc004a0d7649af4bb4967a9f7821f0d0b609a6e61583fe0cd4d3af172bea",
+  "candidateArchiveSha256": "3140d65feeea942d243195e40f9bdf0e1b6f81470f947784a8c29fca7d165e3d",
+  "criteria": [
+    {
+      "id": "source.stable",
+      "criterion": "Original source remains unchanged"
+    },
+    {
+      "id": "build.frontend",
+      "criterion": "Next.js production build succeeds"
+    },
+    {
+      "id": "api.sqlite",
+      "criterion": "API runs against actual SQLite persistence"
+    },
+    {
+      "id": "configuration.startup",
+      "criterion": "Startup minimum age10 and preserve explicit zero acrossrestart"
+    },
+    {
+      "id": "members.fullname",
+      "criterion": "Full name computed from raw first andlast names and updated"
+    },
+    {
+      "id": "members.required",
+      "criterion": "Blank first/last rejected with aggregated fieldfeedback"
+    },
+    {
+      "id": "members.email",
+      "criterion": "Malformed email rejected"
+    },
+    {
+      "id": "members.age",
+      "criterion": "Below configured minimum rejected"
+    },
+    {
+      "id": "members.boundary",
+      "criterion": "Exactly configured age accepted"
+    },
+    {
+      "id": "phones.nullable",
+      "criterion": "Direct phone save permits nullable fields and associations"
+    },
+    {
+      "id": "movies.precision",
+      "criterion": "Eight fractional digits preserved"
+    },
+    {
+      "id": "movies.date",
+      "criterion": "Movie calendar date survives roundtrip"
+    },
+    {
+      "id": "rentals.optional",
+      "criterion": "Optional references/dates and backdated due date accepted"
+    },
+    {
+      "id": "fees.manual",
+      "criterion": "Four independent fee fields retain precision and manualtotal"
+    },
+    {
+      "id": "search.literal",
+      "criterion": "Literal percent/underscore search does not match otherdata"
+    },
+    {
+      "id": "runtime.independence",
+      "criterion": "Core read/write works without any Mendix process"
+    },
+    {
+      "id": "browser.navigation",
+      "criterion": "Six original navigation entries usable"
+    },
+    {
+      "id": "browser.feedback",
+      "criterion": "Invalid member feedback preserves userinput"
+    },
+    {
+      "id": "browser.member",
+      "criterion": "Create and edit member through actualbrowser"
+    },
+    {
+      "id": "browser.fee",
+      "criterion": "Fee form rounds edited decimal input to two places while API retains eight"
+    }
+  ],
+  "transportAdaptation": "Writer public API/UI may be adapted afterfreeze without changing frozen businesscriteria; setup failures stayBLOCKED/NOT_RUN",
+  "targetStack": {
+    "frontend": "Next.js",
+    "backend": "FastAPI/Python",
+    "database": "SQLite"
+  },
+  "notQualified": [
+    "SourceauthenticatedUIparity",
+    "liveMovieDB",
+    "productiondataETL",
+    "populationadvantage",
+    "baselinevscandidatecausaleffect"
+  ]
+}

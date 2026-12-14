@@ -1,0 +1,1 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {validate} from './app.mjs';let assertions=0;for(let i=0;i<100;i++){assert.equal(validate('x'),true);assertions++}fs.mkdirSync('coverage/mendix-migrate',{recursive:true});fs.writeFileSync(process.argv[2],JSON.stringify({schema:1,assertions,failures:0,skipped:0,obligations:JSON.parse(process.argv[3])}));

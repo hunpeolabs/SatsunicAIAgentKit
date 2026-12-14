@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "assertions": 10,
+  "failures": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "new-member-draft-phone-validation-retry",
+      "status": "PASSED",
+      "assertions": 5
+    },
+    {
+      "name": "new-member-draft-phone-database-atomicity",
+      "status": "PASSED",
+      "assertions": 5
+    }
+  ],
+  "recordedAt": "2026-12-06T04:46:11.791133+00:00",
+  "obligations": [
+    {
+      "id": "capability.phones",
+      "case": "new-member-draft-phone-validation-retry",
+      "status": "PASSED"
+    },
+    {
+      "id": "capability.phones",
+      "case": "new-member-draft-phone-database-atomicity",
+      "status": "PASSED"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "recordedAt": "2026-12-06T05:25:58.442462+00:00",
+  "packageVersion": "2.3.0",
+  "tarball": "/private/tmp/aak-migration-v230-review/hunpeolabs-ai-agent-kit-2.3.0.tgz",
+  "tarballSha256": "d66fa3c78cef991ac6288c1ad73612a08af81e5c3528e9c417937284fb0746f6",
+  "installedRoot": "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit",
+  "inspectedFileHashes": {
+    "dist/src/mendix-migrate/state.mjs": "8a741376c06373579d4a6a6962da51f238f72a2f01b785537d5b84c33faabe9d",
+    "dist/src/mendix-migrate/setup.mjs": "dd886ded360906416785ff071ca0fd4f80602fc003cd16ed483f67a6a2dd0080",
+    "dist/src/mendix-migrate/analysis.mjs": "e678ebabda81b7a25b4580dd4430d5c726d422b732888ac5718c538dd862bff1",
+    "dist/src/mendix-migrate/workflow.mjs": "48233288467411b1e7588372eecd8405006c52d1afcf61083e3b8914badc7a4c",
+    "dist/src/mendix-migrate/cli.mjs": "2992dc54b567ef86c2c23b647bb3b9ded1bc5623d34be7711c6bf9e9ac6f143f",
+    "assets/mendix-migrate/mendix-migrate.md": "7a420156e42d461b4a822215cd1a69cfadcfe2c43cd91a9c995b030c388c1635",
+    "assets/mendix-migrate/mendix-migrate/SKILL.md": "6639ad96c3d7fdc76185ba083e4fd573418cd056c0a5243e56662869a7f333b3",
+    "assets/mendix-migrate/mendix-migrate/references/rebuild.md": "954788691d35970919c2fb89ec2415239a0446129b7164d32d59636d68b9ba33",
+    "assets/mendix-migrate/mendix-migrate/references/analysis.md": "71bca76872e737c245e1f57c9a15ffc3ea7972e573de6694324ec6bc791328b6",
+    "assets/mendix-migrate/mendix-migrate/references/verification.md": "112f7f6b592fcc4cd89050dc277dd7b2b4e4a351997881db60d316f9f9a6ecef",
+    "dist/bin/ai-agent-kit.mjs": "bd91915d02efe3961eb320cd2ff16f1895b7a8ea6782bf3d33ea3c3329c8bf72",
+    "dist/bin/postinstall.mjs": "d6bc0683cc156b3faf42a2a16171f080a91aefdb8e8929a55aa45b6295fa04ea",
+    "dist/src/postinstall.mjs": "d0c38289f453016eb84725def6949c4535c26845737a8e89b837220025f802d9"
+  },
+  "archiveInstalledMismatches": [],
+  "auditorAssertions": 75,
+  "failures": 0,
+  "cases": 11,
+  "migrationCliCalls": 48,
+  "versionCliCalls": 1,
+  "totalCliCallsInFinalRun": 49,
+  "finalFixtureElapsedMs": 10416,
+  "result": "NO_NEW_CONCRETE_DEFECT_FOUND_IN_BOUNDED_FOLLOWUP",
+  "priorAudit": "/private/tmp/aak-migration-upgrade-independent-audit-20261206/REPORT.md",
+  "limits": [
+    "Synthetic migration source/task fixture and category stand-ins; no real Mendix parser/bootstrap-reader or UI/database migration parity rerun",
+    "Actual tarball Git-consumer bootstrap and native SQLite dependency exercised",
+    "Self-reported case/assertion relevance, source graph completeness and authored local evidence remain non-authenticated limits",
+    "No parent control/evaluator or repository tests read; no repo/existing app/source edits",
+    "Node24/macOS arm64 only; no publication/registry/live-provider qualification"
+  ]
+}

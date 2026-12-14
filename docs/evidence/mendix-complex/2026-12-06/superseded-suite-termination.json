@@ -1,0 +1,25 @@
+{
+  "reason": "Older suite began before obligation closure upgrade; final suite running separately on latest code",
+  "processes": [
+    {
+      "pid": 16750,
+      "parent": 1145,
+      "command": "npm test"
+    },
+    {
+      "pid": 16771,
+      "parent": 16750,
+      "command": "node --test"
+    },
+    {
+      "pid": 67144,
+      "parent": 16771,
+      "command": "/opt/homebrew/Cellar/node/24.1.0/bin/node test/product-flow.test.mjs"
+    },
+    {
+      "pid": 78015,
+      "parent": 67144,
+      "command": "(git)"
+    }
+  ]
+}

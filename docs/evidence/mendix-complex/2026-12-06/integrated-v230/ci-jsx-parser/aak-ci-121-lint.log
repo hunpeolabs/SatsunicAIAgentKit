@@ -1,0 +1,5 @@
+
+> @hunpeolabs/ai-agent-kit@2.3.0 lint
+> node scripts/lint.mjs
+
+lint passed (278 files)

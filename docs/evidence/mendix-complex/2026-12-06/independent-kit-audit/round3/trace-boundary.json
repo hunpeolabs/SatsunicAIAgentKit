@@ -1,0 +1,8 @@
+{
+  "requestedLimit": 1,
+  "nodesReturned": 1001,
+  "serializedBytes": 10547,
+  "elapsedMs": 18,
+  "status": "READY_FOR_DESIGN",
+  "qualification": "Trace is not a nodes page; documented pagination wording ambiguous. Bounded synthetic chain only; no max-limit resource stress."
+}

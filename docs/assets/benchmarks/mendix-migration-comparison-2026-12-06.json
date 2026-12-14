@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "metric": "fully verified feature groups",
+  "manifestSha256": "f973d1fdad540d1d5e8bbabe604f6fceb8a492c4c87c7d090e81e8a3970434bc",
+  "series": [
+    {
+      "workflow": "mendix-migrate",
+      "points": [
+        {
+          "stage": "first-runnable",
+          "passed": 68,
+          "failed": 5,
+          "notRun": 1,
+          "verifiedFeatures": 6,
+          "featureTotal": 10,
+          "total": 74,
+          "metricSha256": "235b501aced360189b981a3156a63c8a64d5470a32da51dfa7e18b0eb67b193d"
+        },
+        {
+          "stage": "after-repair",
+          "passed": 74,
+          "failed": 0,
+          "notRun": 0,
+          "verifiedFeatures": 10,
+          "featureTotal": 10,
+          "total": 74,
+          "metricSha256": "854d34284d6deea1e4b4a07b1b88e95781ef8278e9e0cbe536b225565b655cce"
+        }
+      ]
+    },
+    {
+      "workflow": "without-kit",
+      "points": [
+        {
+          "stage": "first-runnable",
+          "passed": 72,
+          "failed": 2,
+          "notRun": 0,
+          "verifiedFeatures": 8,
+          "featureTotal": 10,
+          "total": 74,
+          "metricSha256": "2a45165a00441a53d08170e1faa5eee8c06bd58de90cad42da66aa0c6b19f09f"
+        },
+        {
+          "stage": "after-repair",
+          "passed": 74,
+          "failed": 0,
+          "notRun": 0,
+          "verifiedFeatures": 10,
+          "featureTotal": 10,
+          "total": 74,
+          "metricSha256": "6d95e9466297820095dae7b2b37f83e63f0628f4042ebd545bbbf455e7c8f973"
+        }
+      ]
+    }
+  ],
+  "scope": "One sequential nonrandomized educational-app comparison; two measured checkpoints, not elapsed time; different repair histories; no speed/cost/causal superiority claim. Initial kit independence NOT_RUN; initial control independence observed. Additional probes stay outside74."
+}

@@ -1,0 +1,754 @@
+[
+  {
+    "action": "gate",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "gate",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/001-gate.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/001-gate.stderr"
+  },
+  {
+    "action": "inspect",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "inspect",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/2-inspect.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/003-inspect.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/003-inspect.stderr"
+  },
+  {
+    "action": "analyze",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "analyze",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/4-analyze.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/005-analyze.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/005-analyze.stderr"
+  },
+  {
+    "action": "gate",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "gate",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/006-gate.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/006-gate.stderr"
+  },
+  {
+    "action": "analyze",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "analyze",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/7-analyze.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/008-analyze.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/008-analyze.stderr"
+  },
+  {
+    "action": "specification",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "specification",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/9-specification.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/010-specification.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/010-specification.stderr"
+  },
+  {
+    "action": "design",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "design",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/11-design.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/012-design.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/012-design.stderr"
+  },
+  {
+    "action": "checkpoint",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "checkpoint",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/13-checkpoint.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/014-checkpoint.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/014-checkpoint.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/15-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/016-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/016-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/17-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/018-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/018-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/19-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/020-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/020-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/21-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/022-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/022-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/23-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/024-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/024-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/25-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/026-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/026-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/27-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/028-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/028-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/29-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/030-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/030-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/31-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/032-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/032-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/33-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/034-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/034-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/35-verify.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/036-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/036-verify.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/37-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/038-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/038-verify.stderr"
+  },
+  {
+    "action": "gate",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "gate",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/039-gate.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/039-gate.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/40-verify.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/041-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/041-verify.stderr"
+  },
+  {
+    "action": "checkpoint",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "checkpoint",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/42-checkpoint.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/043-checkpoint.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/043-checkpoint.stderr"
+  },
+  {
+    "action": "gate",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "gate",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/044-gate.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/044-gate.stderr"
+  },
+  {
+    "action": "gate",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "gate",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/045-gate.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/045-gate.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/46-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/047-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/047-verify.stderr"
+  },
+  {
+    "action": "analyze",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "analyze",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/48-analyze.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/049-analyze.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/049-analyze.stderr"
+  },
+  {
+    "action": "specification",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "specification",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/50-specification.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/051-specification.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/051-specification.stderr"
+  },
+  {
+    "action": "design",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "design",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/52-design.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/053-design.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/053-design.stderr"
+  },
+  {
+    "action": "checkpoint",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "checkpoint",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/54-checkpoint.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/055-checkpoint.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/055-checkpoint.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/56-verify.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/057-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/057-verify.stderr"
+  },
+  {
+    "action": "analyze",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "analyze",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/58-analyze.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/059-analyze.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/059-analyze.stderr"
+  },
+  {
+    "action": "specification",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "specification",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/60-specification.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/061-specification.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/061-specification.stderr"
+  },
+  {
+    "action": "design",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "design",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/62-design.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/063-design.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/063-design.stderr"
+  },
+  {
+    "action": "checkpoint",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "checkpoint",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/64-checkpoint.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/065-checkpoint.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/065-checkpoint.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/66-verify.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/067-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/067-verify.stderr"
+  },
+  {
+    "action": "gate",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "gate",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/068-gate.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/068-gate.stderr"
+  },
+  {
+    "action": "gate",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "gate",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/069-gate.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/069-gate.stderr"
+  },
+  {
+    "action": "analyze",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "analyze",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/70-analyze.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/071-analyze.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/071-analyze.stderr"
+  },
+  {
+    "action": "gate",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "gate",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/072-gate.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/072-gate.stderr"
+  },
+  {
+    "action": "view",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "view",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/73-view.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/074-view.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/074-view.stderr"
+  },
+  {
+    "action": "view",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "view",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/75-view.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/076-view.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/076-view.stderr"
+  },
+  {
+    "action": "view",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "view",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/77-view.json"
+    ],
+    "status": 1,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/078-view.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/078-view.stderr"
+  },
+  {
+    "action": "analyze",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "analyze",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/79-analyze.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/080-analyze.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/080-analyze.stderr"
+  },
+  {
+    "action": "specification",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "specification",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/81-specification.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/082-specification.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/082-specification.stderr"
+  },
+  {
+    "action": "design",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "design",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/83-design.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/084-design.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/084-design.stderr"
+  },
+  {
+    "action": "checkpoint",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "checkpoint",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/85-checkpoint.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/086-checkpoint.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/086-checkpoint.stderr"
+  },
+  {
+    "action": "verify",
+    "args": [
+      "/private/tmp/aak-migration-v230-independent-audit/consumer-project/node_modules/@hunpeolabs/ai-agent-kit/dist/bin/ai-agent-kit.mjs",
+      "migrate",
+      "verify",
+      "--target",
+      "/private/tmp/aak-migration-v230-independent-audit/fixture-target",
+      "--file",
+      "/private/tmp/aak-migration-v230-independent-audit/inputs/87-verify.json"
+    ],
+    "status": 0,
+    "signal": null,
+    "stdout": "/private/tmp/aak-migration-v230-independent-audit/outputs/088-verify.stdout",
+    "stderr": "/private/tmp/aak-migration-v230-independent-audit/outputs/088-verify.stderr"
+  }
+]

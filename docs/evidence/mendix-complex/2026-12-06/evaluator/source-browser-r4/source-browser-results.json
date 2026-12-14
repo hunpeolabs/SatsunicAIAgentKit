@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "browser.nav",
+      "status": "FAILED",
+      "error": "Error: locator.isVisible: Error: strict mode violation: getByTitle('Toggle Menu', { exact: true }) resolved to 2 elements:\n    1) <button tabindex=\"0\" type=\"button\" title=\"Toggle Menu\" id=\"mxui_widget_SidebarToggleButton_0\" widgetid=\"mxui_widget_SidebarToggleButton_0\" data-mendix-id=\"26.Atlas_UI_Resources.Atlas_Default.sidebarToggle1\" class=\"btn mx-button mx-name-sidebarToggle1 hidden-xs toggle-btn btn-inverse\">…</button> aka locator('#mxui_widget_SidebarToggleButton_0')\n    2) <span tabindex=\"-1\" title=\"Toggle Menu\" id=\"mxui_widget_SidebarToggleButton_1\" widgetid=\"mxui_widget_SidebarToggleButton_1\" class=\"mx-link mx-name-sidebarToggle2 toggle-btn\" data-mendix-id=\"26.Atlas_UI_Resources.Atlas_Default.sidebarToggle2\">…</span> aka locator('#mxui_widget_SidebarToggleButton_1')\n\nCall log:\n\u001b[2m    - checking visibility of getByTitle('Toggle Menu', { exact: true })\u001b[22m\n"
+    },
+    {
+      "id": "browser.feedback",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.aggregate-errors",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.member-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "members.cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.phone-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "phones.cancel",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.movie-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.rental-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.fee-form",
+      "status": "PASSED"
+    },
+    {
+      "id": "browser.config-form",
+      "status": "FAILED",
+      "error": "Error: locator.isVisible: Error: strict mode violation: getByTitle('Toggle Menu', { exact: true }) resolved to 2 elements:\n    1) <button tabindex=\"0\" type=\"button\" title=\"Toggle Menu\" id=\"mxui_widget_SidebarToggleButton_0\" widgetid=\"mxui_widget_SidebarToggleButton_0\" data-mendix-id=\"26.Atlas_UI_Resources.Atlas_Default.sidebarToggle1\" class=\"btn mx-button mx-name-sidebarToggle1 hidden-xs toggle-btn btn-inverse\">…</button> aka locator('#mxui_widget_SidebarToggleButton_0')\n    2) <span tabindex=\"-1\" title=\"Toggle Menu\" id=\"mxui_widget_SidebarToggleButton_1\" widgetid=\"mxui_widget_SidebarToggleButton_1\" class=\"mx-link mx-name-sidebarToggle2 toggle-btn\" data-mendix-id=\"26.Atlas_UI_Resources.Atlas_Default.sidebarToggle2\">…</span> aka locator('#mxui_widget_SidebarToggleButton_1')\n\nCall log:\n\u001b[2m    - checking visibility of getByTitle('Toggle Menu', { exact: true })\u001b[22m\n"
+    },
+    {
+      "id": "configuration.cancel",
+      "status": "FAILED",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'91' !== '22'\n"
+    }
+  ],
+  "logs": [],
+  "scope": "Actual Mendix8.18.1 UI in Chromium UTC; original flows/pages. Integration retry is measured separately via local TLS contract."
+}

@@ -1,0 +1,5 @@
+[
+  { id: 'browser.movie-form', status: 'PASSED' },
+  { id: 'browser.rental-form', status: 'PASSED' },
+  { id: 'browser.fee-form', status: 'PASSED' }
+]

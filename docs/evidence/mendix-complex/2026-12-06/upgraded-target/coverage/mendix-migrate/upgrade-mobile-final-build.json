@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "assertions": 1,
+  "failures": 1,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "production-build",
+      "status": "FAILED",
+      "assertions": 1,
+      "error": "Next production build",
+      "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/aak-complex-upgraded-target-20261206/tests/probe.py\", line 13, in case\n    try:action();RESULTS.append({'name':name,'status':'PASSED','assertions':COUNT-before})\n        ^^^^^^^^\n  File \"/private/tmp/aak-complex-upgraded-target-20261206/tests/probe.py\", line 218, in run\n    r=subprocess.run(['npm','run','build'],cwd=ROOT,capture_output=True,text=True);(ROOT/'coverage/build.log').write_text(r.stdout+r.stderr);expect(r.returncode==0,'Next production build');expect((ROOT/'.next/BUILD_ID').exists(),'Next build identity');compile((ROOT/'backend/app.py').read_text(),'backend/app.py','exec');expect(True,'Python compile')\n                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/aak-complex-upgraded-target-20261206/tests/probe.py\", line 10, in expect\n    if not value:raise AssertionError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Next production build\n"
+    }
+  ],
+  "recordedAt": "2026-12-06T04:41:45.476469+00:00"
+}

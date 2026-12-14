@@ -1,0 +1,84 @@
+{
+  "features": [
+    {
+      "id": "order-intake",
+      "summary": "Create and edit validated own draft orders with persistent data",
+      "acceptance": [
+        "Quantity must be a positive integer; price must be nonnegative finite decimal",
+        "Number, owner and tenant strings retain 80-character limits; default Draft and Total zero",
+        "Before-commit validation applies to all order writes"
+      ],
+      "sources": [
+        ".ai-agent-kit/mendix-migrate/reads/fac07edb4c5166606fcef4cadffbef20638a26b8cf90095994a6fdd489cf652d.json",
+        ".ai-agent-kit/mendix-migrate/reads/e6af5977f2244f86c419a690165d742012c1bb13671cf7761d300854e3ea486e.json"
+      ]
+    },
+    {
+      "id": "total-submit",
+      "summary": "Employee submits own same-tenant Draft and calculates exact total",
+      "acceptance": [
+        "Only employee role can invoke submission and only on own same-tenant Draft",
+        "Total equals quantity times price using source decimal scale 8 and HalfUp rounding",
+        "Repeat or concurrent submit changes state at most once and rejects non-Draft"
+      ],
+      "sources": [
+        ".ai-agent-kit/mendix-migrate/reads/3dd853ef5c4337bd65ffdccf51b283b499fa3120bc3ddce76627fd206649219d.json",
+        ".ai-agent-kit/mendix-migrate/reads/652deb452d5054c893b264b3f6fbfb3caaa19c6c1d106f3c154b5c8af2dbe5e9.json"
+      ]
+    },
+    {
+      "id": "tenant-access",
+      "summary": "Authenticated tenant-scoped owner or manager access",
+      "acceptance": [
+        "Same-tenant owner can read order; manager can read all own-tenant orders",
+        "Other owner, other tenant and anonymous direct API reads fail",
+        "Actor, tenant and role derive only from authenticated server session"
+      ],
+      "sources": [
+        ".ai-agent-kit/mendix-migrate/reads/45c71a410ae4b69fce363d2d134ae317e5269ab2782870ad8b3e58d76daeb4c6.json",
+        ".ai-agent-kit/mendix-migrate/reads/27d939dae7a64f3fc99fa25de9244209681417b7b6e5246915c25da5d703d0a1.json"
+      ]
+    },
+    {
+      "id": "manager-review",
+      "summary": "Same-tenant manager approves or rejects a submitted order",
+      "acceptance": [
+        "Manager only; tenant matches; source status Submitted",
+        "Approve yields Approved; reject yields Rejected; total is unchanged",
+        "Invalid transitions and concurrent conflicting decisions never overwrite terminal status"
+      ],
+      "sources": [
+        ".ai-agent-kit/mendix-migrate/reads/fe0f6fe5ba7a3cc1df8642206aea5c4f0d34a49acbdef37a16c75e1cb9c062a0.json"
+      ]
+    },
+    {
+      "id": "orders-ui",
+      "summary": "Orders overview plus usable intake, submit and review journeys",
+      "acceptance": [
+        "Overview displays Number, Status and Total",
+        "Employee creation and submission and manager approval/rejection work through real API",
+        "Validation and network errors preserve entered form values and offer retry"
+      ],
+      "sources": [
+        ".ai-agent-kit/mendix-migrate/reads/4221cc7d75316f7b6d5776d376bc4882bd06011ad8ee23c8238e93e0fda329ea.json",
+        ".ai-agent-kit/mendix-migrate/reads/3dd853ef5c4337bd65ffdccf51b283b499fa3120bc3ddce76627fd206649219d.json",
+        ".ai-agent-kit/mendix-migrate/reads/fe0f6fe5ba7a3cc1df8642206aea5c4f0d34a49acbdef37a16c75e1cb9c062a0.json"
+      ]
+    }
+  ],
+  "gaps": [],
+  "excluded": [
+    {
+      "name": "Other marketplace and MyFirstModule functionality",
+      "reason": "Parent scope explicitly Orders only; Orders dependency references are entity, five microflows and overview. Other modules retain no Orders business custom-code references. Generic identity boundary is reimplemented locally; no Mendix runtime or theme copying."
+    },
+    {
+      "name": "Deployment, public account provisioning and production cutover",
+      "reason": "Local disposable forward-test only; no authorization for publication or production."
+    },
+    {
+      "name": "Observed source Orders UI parity and source runtime security enforcement",
+      "reason": "This independent proof is explicitly scoped to raw-source-derived Orders business behavior. Original UI is not exercised here; source security is Off, entity lacks access rules, and Orders is absent from navigation. Target enforces explicit CanAccess predicate and execute grants at a stricter authenticated boundary. No visual or runtime-enforcement parity is claimed."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+node_modules/
+.next/
+.ai-agent-kit/
+coverage/
+build/
+.env

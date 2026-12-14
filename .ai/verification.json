@@ -61,7 +61,7 @@
       "tool_version": "npm; package-lock.json pins dependencies"
     },
     {
-      "id": "test",
+      "id": "test-shard-1",
       "tier": "fast",
       "kind": "test",
       "required": true,
@@ -70,7 +70,64 @@
       "command": "npm",
       "args": [
         "run",
-        "test"
+        "test",
+        "--",
+        "--test-concurrency=2",
+        "--test-shard=1/4"
+      ],
+      "timeout_ms": 600000,
+      "tool_version": "npm; package-lock.json pins dependencies"
+    },
+    {
+      "id": "test-shard-2",
+      "tier": "fast",
+      "kind": "test",
+      "required": true,
+      "commit": true,
+      "parser": "exit",
+      "command": "npm",
+      "args": [
+        "run",
+        "test",
+        "--",
+        "--test-concurrency=2",
+        "--test-shard=2/4"
+      ],
+      "timeout_ms": 600000,
+      "tool_version": "npm; package-lock.json pins dependencies"
+    },
+    {
+      "id": "test-shard-3",
+      "tier": "fast",
+      "kind": "test",
+      "required": true,
+      "commit": true,
+      "parser": "exit",
+      "command": "npm",
+      "args": [
+        "run",
+        "test",
+        "--",
+        "--test-concurrency=2",
+        "--test-shard=3/4"
+      ],
+      "timeout_ms": 600000,
+      "tool_version": "npm; package-lock.json pins dependencies"
+    },
+    {
+      "id": "test-shard-4",
+      "tier": "fast",
+      "kind": "test",
+      "required": true,
+      "commit": true,
+      "parser": "exit",
+      "command": "npm",
+      "args": [
+        "run",
+        "test",
+        "--",
+        "--test-concurrency=2",
+        "--test-shard=4/4"
       ],
       "timeout_ms": 600000,
       "tool_version": "npm; package-lock.json pins dependencies"

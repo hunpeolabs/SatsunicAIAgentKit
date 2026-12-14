@@ -8,7 +8,9 @@ import Database from "better-sqlite3";
 import { resolveRepositoryIdentity } from "./memory-contract.mjs";
 import { PRINCIPAL_ROLES, TEAM_CAPABILITIES, safeTeamId, teamControlDigest, teamTimestamp } from "./team-control-contract.mjs";
 
-export const TEAM_CONTROL_STORE_SCHEMA_VERSION = 1;
+// Schema 2 uses the same tables with an event retention checkpoint reader.
+// Fresh stores remain schema 1 until their first checkpoint is committed.
+export const TEAM_CONTROL_STORE_SCHEMA_VERSION = 2;
 const MAX_ROWS = Object.freeze({
   tasks: 2_000,
   claims: 10_000,
@@ -22,6 +24,70 @@ const MAX_ROWS = Object.freeze({
   action_nonces: 50_000,
   trusted_keys: 2_000
 });
+const RETENTION_CHECKPOINT = "CONTROL_RETENTION_CHECKPOINT";
+const snapshotHistory = new WeakMap();
+const DISCARDABLE_EVENTS = new Set(["chat.stop", "chat.coordination", "chat.coordination.notice"]);
+
+function retainedEventKey(event) {
+  const keys = {
+    "verification.policy": () => [],
+    "chat.workspace": () => [event.workspace?.origin_root, event.workspace?.task_id, event.workspace?.session_key],
+    "chat.binding": () => [event.root, event.task_id, event.session_key],
+    "chat.session": () => [event.root, event.session_key, event.task_id ?? null],
+    "chat.edit": () => [event.root, event.session_key, event.task_id],
+    "delivery.unit": () => [event.unit?.task_id, event.unit?.id],
+    "delivery.lease": () => [event.task_id, event.unit_id],
+    "delivery.integration": () => [event.task_id],
+    "runner.state": () => [event.task_id],
+    "recovery.issue": () => [event.issue?.issue_id],
+    "verification.started": () => [event.task_id, event.input_hash],
+    "verification.finished": () => [event.task_id, event.run_id],
+    "verification.run": () => [event.task_id, event.input_hash, event.policy_hash],
+    "verification.check": () => [event.task_id, event.run_id, event.check_id],
+    "chat.sync.preview": () => [event.fingerprint],
+    "chat.sync.ready": () => [event.fingerprint]
+  };
+  const values = keys[event.type]?.();
+  // Unknown types and incomplete keys retain every record. Receipt, decision,
+  // authorization, nonce and runner-turn history must never expire by accident.
+  return values && values.every(value => value !== undefined) ? JSON.stringify([event.type, ...values]) : event.event_hash;
+}
+function verifyRetainedEvent(event, through) {
+  if (!event || typeof event !== "object" || event.type === RETENTION_CHECKPOINT || !Number.isSafeInteger(event.sequence) || event.sequence < 1 || event.sequence > through) throw new Error("Invalid retained control event identity");
+  const copy = { ...event }; delete copy.event_hash;
+  if (!/^[a-f0-9]{64}$/.test(event.event_hash ?? "") || recordDigest(copy) !== event.event_hash) throw new Error("Retained control event hash mismatch");
+}
+function expandedEvents(history) {
+  const checkpoints = history.filter(event => event.type === RETENTION_CHECKPOINT);
+  if (!checkpoints.length) return history;
+  if (checkpoints.length !== 1) throw new Error("Ambiguous control event retention checkpoint");
+  const checkpoint = checkpoints[0];
+  if (checkpoint.checkpoint_version !== 1 || !Number.isSafeInteger(checkpoint.through_sequence) || checkpoint.through_sequence < 1 || checkpoint.through_sequence >= checkpoint.sequence || !Array.isArray(checkpoint.retained_events) || !/^[a-f0-9]{64}$/.test(checkpoint.through_hash ?? "")) throw new Error("Invalid control event retention checkpoint");
+  if (history[0].sequence !== checkpoint.through_sequence + 1 || history[0].previous_hash !== checkpoint.through_hash) throw new Error("Control event retention anchor mismatch");
+  const seen = new Set();
+  for (const event of checkpoint.retained_events) {
+    verifyRetainedEvent(event, checkpoint.through_sequence);
+    if (seen.has(event.sequence)) throw new Error("Duplicate retained control event sequence");
+    seen.add(event.sequence);
+  }
+  return [...checkpoint.retained_events, ...history].sort((left, right) => left.sequence - right.sequence);
+}
+function compactEventHistory(snapshot) {
+  const history = snapshotHistory.get(snapshot) ?? snapshot.events;
+  if (history.length <= MAX_ROWS.events) return;
+  const cutoff = history.length - (Math.floor(MAX_ROWS.events / 2) - 1);
+  const expired = history.slice(0, cutoff), recent = history.slice(cutoff);
+  const retained = new Map();
+  for (const event of expired) {
+    const originals = event.type === RETENTION_CHECKPOINT ? event.retained_events : [event];
+    for (const original of originals) if (!DISCARDABLE_EVENTS.has(original.type)) retained.set(retainedEventKey(original), original);
+  }
+  const last = history.at(-1), boundary = expired.at(-1);
+  const base = { schema_version: 1, sequence: last.sequence + 1, event_id: `evt-${crypto.randomUUID()}`, type: RETENTION_CHECKPOINT, timestamp: last.timestamp, previous_hash: last.event_hash, checkpoint_version: 1, through_sequence: boundary.sequence, through_hash: boundary.event_hash, retained_events: [...retained.values()].sort((left, right) => left.sequence - right.sequence) };
+  const next = [...recent, { ...base, event_hash: recordDigest(base) }];
+  snapshotHistory.set(snapshot, next);
+  snapshot.events = expandedEvents(next);
+}
 
 function git(root, args) {
   const result = spawnSync("git", args, { cwd: root, encoding: "utf8", timeout: 30_000 });
@@ -166,11 +232,11 @@ export class TeamControlStore {
   #migrateSchema() {
     const observed = this.database.pragma("user_version", { simple: true });
     if (observed > TEAM_CONTROL_STORE_SCHEMA_VERSION) throw new Error(`team control database schema ${observed} is newer than supported schema ${TEAM_CONTROL_STORE_SCHEMA_VERSION}`);
-    if (observed === TEAM_CONTROL_STORE_SCHEMA_VERSION) return;
+    if (observed >= 1) return;
     const migrate = this.database.transaction(() => {
       const current = this.database.pragma("user_version", { simple: true });
       if (current > TEAM_CONTROL_STORE_SCHEMA_VERSION) throw new Error(`team control database schema ${current} is newer than supported schema ${TEAM_CONTROL_STORE_SCHEMA_VERSION}`);
-      if (current === TEAM_CONTROL_STORE_SCHEMA_VERSION) return;
+      if (current >= 1) return;
       this.database.exec(`
       CREATE TABLE repository_meta (
         repository_id TEXT PRIMARY KEY,
@@ -390,7 +456,7 @@ export class TeamControlStore {
       return record;
     });
     for (let index = 1; index < events.length; index += 1) if (events[index].previous_hash !== events[index - 1].event_hash) throw new Error("stored team event chain is discontinuous");
-    return {
+    const snapshot = {
       schema_version: 2,
       ...meta,
       tasks,
@@ -400,18 +466,30 @@ export class TeamControlStore {
       reviews,
       decisions,
       completion_receipts: completionReceipts,
-      events
+      events: expandedEvents(events)
     };
+    snapshotHistory.set(snapshot, events);
+    return snapshot;
   }
 
   #bounded(snapshot) {
     for (const [name, limit] of Object.entries(MAX_ROWS)) {
-      if (Array.isArray(snapshot[name]) && snapshot[name].length > limit) throw new Error(`team control ${name} exceeds its ${limit}-row budget`);
+      const values = name === "events" ? snapshotHistory.get(snapshot) ?? snapshot.events : snapshot[name];
+      if (Array.isArray(values) && values.length > limit) throw new Error(`team control ${name} exceeds its ${limit}-row budget`);
     }
   }
 
   #replaceSnapshot(snapshot) {
+    const history = snapshotHistory.get(snapshot) ?? snapshot.events;
+    for (const event of history) {
+      const copy = { ...event }; delete copy.event_hash;
+      if (recordDigest(copy) !== event.event_hash) throw new Error("Immutable control event hash changed during mutation");
+    }
+    if (snapshot.events !== history && recordDigest(snapshot.events) !== recordDigest(expandedEvents(history))) throw new Error("Immutable retained control events changed during mutation");
     this.#bounded(snapshot);
+    // Fence older runtimes before committing records they cannot interpret.
+    // This pragma is transactional with the checkpoint and prefix retirement.
+    if (history.some(event => event.type === RETENTION_CHECKPOINT)) this.database.pragma("user_version = 2");
     const repositoryId = this.location.repository_id;
     if (snapshot.repository_id !== repositoryId || snapshot.schema_version !== 2) throw new Error("team control snapshot repository binding is invalid");
     this.database.prepare("UPDATE repository_meta SET revision = ?, fencing_counter = ?, updated_at = ? WHERE repository_id = ?")
@@ -441,14 +519,14 @@ export class TeamControlStore {
     for (const item of snapshot.decisions) decisionInsert.run(item.decision_id ?? `decision-${item.decision_hash}`, item.package_id, item.status, item.decided_by, item.decision_hash, JSON.stringify(item));
     const receiptInsert = this.database.prepare("INSERT INTO completion_receipts (receipt_id, claim_id, package_id, receipt_hash, record_json) VALUES (?, ?, ?, ?, ?)");
     for (const item of snapshot.completion_receipts) receiptInsert.run(item.receipt_id, item.claim_id, item.package_id ?? null, item.receipt_hash, JSON.stringify(item));
-    const minimumEventSequence = snapshot.events[0]?.sequence ?? null;
-    const maximumEventSequence = snapshot.events.at(-1)?.sequence ?? null;
+    const minimumEventSequence = history[0]?.sequence ?? null;
+    const maximumEventSequence = history.at(-1)?.sequence ?? null;
     if (minimumEventSequence == null) this.database.prepare("DELETE FROM events").run();
     else {
       this.database.prepare("DELETE FROM events WHERE sequence < ? OR sequence > ?").run(minimumEventSequence, maximumEventSequence);
       const existingEvents = new Map(this.database.prepare("SELECT sequence, event_hash FROM events").all().map((row) => [row.sequence, row.event_hash]));
       const eventInsert = this.database.prepare("INSERT INTO events (sequence, event_id, event_type, task_id, package_id, principal_id, previous_hash, event_hash, created_at, record_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-      for (const item of snapshot.events) {
+      for (const item of history) {
         const existingHash = existingEvents.get(item.sequence);
         if (existingHash && existingHash !== item.event_hash) throw new Error("immutable team event changed during mutation");
         if (!existingHash) eventInsert.run(item.sequence, item.event_id, item.type, item.task_id ?? null, item.package_id ?? null, item.principal_id ?? null, item.previous_hash ?? null, item.event_hash, item.timestamp, JSON.stringify(item));
@@ -463,6 +541,11 @@ export class TeamControlStore {
     const event = { ...base, event_hash: recordDigest(base) };
     this.database.prepare("INSERT INTO events (sequence, event_id, event_type, task_id, package_id, principal_id, previous_hash, event_hash, created_at, record_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
       .run(event.sequence, event.event_id, event.type, event.task_id ?? null, event.package_id ?? null, event.principal_id ?? null, event.previous_hash, event.event_hash, event.timestamp, JSON.stringify(event));
+    if (this.database.prepare("SELECT COUNT(*) AS count FROM events").get().count > MAX_ROWS.events) {
+      const snapshot = this.#snapshot();
+      compactEventHistory(snapshot);
+      this.#replaceSnapshot(snapshot);
+    }
     return event;
   }
 
@@ -492,11 +575,13 @@ export class TeamControlStore {
   }
 
   appendEvent(snapshot, type, data = {}, nowValue = new Date().toISOString()) {
+    if (type === RETENTION_CHECKPOINT || data.type === RETENTION_CHECKPOINT) throw new Error("Control retention checkpoints are store-owned");
     const now = teamTimestamp(nowValue);
-    const priorHash = snapshot.events.at(-1)?.event_hash ?? null;
+    const history = snapshotHistory.get(snapshot) ?? snapshot.events;
+    const priorHash = history.at(-1)?.event_hash ?? null;
     const base = {
       schema_version: 1,
-      sequence: (snapshot.events.at(-1)?.sequence ?? 0) + 1,
+      sequence: (history.at(-1)?.sequence ?? 0) + 1,
       event_id: data.event_id ?? `evt-${crypto.randomUUID()}`,
       type,
       timestamp: now,
@@ -505,8 +590,10 @@ export class TeamControlStore {
     };
     delete base.event_hash;
     const event = { ...base, event_hash: recordDigest(base) };
-    snapshot.events.push(event);
-    if (snapshot.events.length > MAX_ROWS.events) snapshot.events.splice(0, snapshot.events.length - MAX_ROWS.events);
+    history.push(event);
+    if (snapshot.events !== history) snapshot.events.push(event);
+    snapshotHistory.set(snapshot, history);
+    compactEventHistory(snapshot);
     return event;
   }
 

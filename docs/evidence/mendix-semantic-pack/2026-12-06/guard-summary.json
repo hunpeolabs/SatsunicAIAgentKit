@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "qualification": "SYNTHETIC_HOST_GUARD_COMPONENT_ONLY_NOT_ACTUAL_MENDIX_MIGRATION",
+  "packed": true,
+  "sourceRoot": "/private/tmp/aak-semantic-pack-review-v2-20261206/consumer-r2/node_modules/@hunpeolabs/ai-agent-kit/dist/src",
+  "node": "v24.1.0",
+  "assertions": 21,
+  "cliCalls": 21,
+  "events": [
+    {
+      "name": "packed-install",
+      "nativeSQLiteSetupProbe": "PASSED",
+      "newReferenceInstalled": true,
+      "runtimeBundle": "cad559b2fea56c70a223353f8ab0fedd50b62506443e91936bb717e0661f4be6"
+    },
+    {
+      "name": "positive-subprocess-guards",
+      "status": "PASSED",
+      "semanticCases": 2,
+      "sourceRuntimeParity": "UNVERIFIED"
+    },
+    {
+      "name": "wrong-outcome",
+      "status": "NOT_READY",
+      "behaviorCheck": "FAILED",
+      "failedCases": 1,
+      "counterexamples": 1
+    },
+    {
+      "name": "frozen-snapshot",
+      "deletion": "REJECTED",
+      "changedExpected": "REJECTED",
+      "restored": "PASSED"
+    },
+    {
+      "name": "explicit-rebaseline",
+      "snapshotPreserved": true,
+      "applicationPreserved": true
+    },
+    {
+      "name": "oversize-record",
+      "standaloneBaselineBytes": 4411889,
+      "priorTaskBytes": 4872725,
+      "rejected": true,
+      "oldTaskPreserved": true,
+      "error": "Migration JSON exceeds the readable 8 MiB limit; existing file was preserved: .ai-agent-kit/mendix-migrate/baselines/b27a0b9425ff42010a0b976fc867b1990f27ea5599874cd892f5cdb6c2bb06b5.json"
+    }
+  ],
+  "sourceStable": true,
+  "status": "PASSED"
+}

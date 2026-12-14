@@ -1,0 +1,467 @@
+[
+  {
+    "method": "GET",
+    "route": "/configuration",
+    "input": null,
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 10
+    }
+  },
+  {
+    "method": "PUT",
+    "route": "/configuration",
+    "input": {
+      "member_minimum_age": 0
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 0
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/configuration",
+    "input": null,
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 0
+    }
+  },
+  {
+    "method": "PUT",
+    "route": "/configuration",
+    "input": {
+      "member_minimum_age": 18
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "member_minimum_age": 18
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/members",
+    "input": {
+      "first_name": "  Jos\u00e9",
+      "last_name": "Nguy\u1ec5n  ",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "active": true,
+      "full_name": "forged"
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "first_name": "  Jos\u00e9",
+      "last_name": "Nguy\u1ec5n  ",
+      "full_name": "  Jos\u00e9 Nguy\u1ec5n  ",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "active": true,
+      "created_date": "2026-12-06T15:08:42.351024+00:00",
+      "changed_date": "2026-12-06T15:08:42.351024+00:00",
+      "member_id": 1
+    }
+  },
+  {
+    "method": "PUT",
+    "route": "/members/1",
+    "input": {
+      "first_name": "Grace",
+      "last_name": "Lovelace",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "active": true,
+      "full_name": "forged"
+    },
+    "status": 200,
+    "body": {
+      "id": 1,
+      "first_name": "Grace",
+      "last_name": "Lovelace",
+      "full_name": "Grace Lovelace",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "active": true,
+      "created_date": "2026-12-06T15:08:42.351024+00:00",
+      "changed_date": "2026-12-06T15:08:42.353086+00:00",
+      "member_id": 1
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/members",
+    "input": {
+      "first_name": "  ",
+      "last_name": "",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "active": true
+    },
+    "status": 422,
+    "body": {
+      "detail": {
+        "message": "Please correct the highlighted fields",
+        "fields": {
+          "first_name": "*Required",
+          "last_name": "*Required"
+        }
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/members",
+    "input": {
+      "first_name": "Ada",
+      "last_name": "Lovelace",
+      "email": "bad@",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "active": true
+    },
+    "status": 422,
+    "body": {
+      "detail": {
+        "message": "Please correct the highlighted fields",
+        "fields": {
+          "email": "*Valid Email Required"
+        }
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/members",
+    "input": {
+      "first_name": "Ada",
+      "last_name": "Lovelace",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "2010-01-01",
+      "active": true
+    },
+    "status": 422,
+    "body": {
+      "detail": {
+        "message": "Please correct the highlighted fields",
+        "fields": {
+          "birthday": "*Member does not meet minimum age requirement"
+        }
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/members",
+    "input": {
+      "first_name": "Ada",
+      "last_name": "Lovelace",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "2008-12-06",
+      "active": true
+    },
+    "status": 201,
+    "body": {
+      "id": 2,
+      "first_name": "Ada",
+      "last_name": "Lovelace",
+      "full_name": "Ada Lovelace",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "2008-12-06",
+      "active": true,
+      "created_date": "2026-12-06T15:08:42.357997+00:00",
+      "changed_date": "2026-12-06T15:08:42.357997+00:00",
+      "member_id": 2
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/phone-numbers",
+    "input": {},
+    "status": 201,
+    "body": {
+      "id": 1,
+      "phone_number": "",
+      "phone_number_type": null,
+      "member_id": null
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/members",
+    "input": {
+      "first_name": "Ada",
+      "last_name": "Lovelace",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "active": true
+    },
+    "status": 201,
+    "body": {
+      "id": 3,
+      "first_name": "Ada",
+      "last_name": "Lovelace",
+      "full_name": "Ada Lovelace",
+      "email": "ada@example.test",
+      "rating": "Gold",
+      "birthday": "1990-01-01",
+      "active": true,
+      "created_date": "2026-12-06T15:08:42.360965+00:00",
+      "changed_date": "2026-12-06T15:08:42.360965+00:00",
+      "member_id": 3
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/phone-numbers",
+    "input": {
+      "member_id": 3,
+      "phone_number": ""
+    },
+    "status": 201,
+    "body": {
+      "id": 2,
+      "phone_number": "",
+      "phone_number_type": null,
+      "member_id": 3
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/phone-numbers/2",
+    "input": null,
+    "status": 200,
+    "body": {
+      "id": 2,
+      "phone_number": "",
+      "phone_number_type": null,
+      "member_id": 3
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/movies",
+    "input": {
+      "title": "Precision pilot",
+      "rating": "1.12345678"
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "title": "Precision pilot",
+      "description": "",
+      "rating": "1.12345678",
+      "release_date": null
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/movies",
+    "input": {
+      "title": "Date pilot",
+      "release_date": "2024-05-01T00:00:00Z"
+    },
+    "status": 201,
+    "body": {
+      "id": 2,
+      "title": "Date pilot",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": "2024-05-01T00:00:00+00:00"
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/movies/2",
+    "input": null,
+    "status": 200,
+    "body": {
+      "id": 2,
+      "title": "Date pilot",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": "2024-05-01T00:00:00+00:00"
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/rentals",
+    "input": {},
+    "status": 201,
+    "body": {
+      "id": 1,
+      "rented_date": null,
+      "due_date": null,
+      "member_id": null,
+      "movie_id": null
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/rentals",
+    "input": {
+      "rented_date": "2026-12-06",
+      "due_date": "2020-01-01"
+    },
+    "status": 201,
+    "body": {
+      "id": 2,
+      "rented_date": "2026-12-06T00:00:00+00:00",
+      "due_date": "2020-01-01T00:00:00+00:00",
+      "member_id": null,
+      "movie_id": null
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/fees",
+    "input": {
+      "rental_fee": "1.00000001",
+      "late_fee": "2.00000002",
+      "total_amount_due": "99.00000003",
+      "discount": "4.00000004"
+    },
+    "status": 201,
+    "body": {
+      "id": 1,
+      "rental_fee": "1.00000001",
+      "late_fee": "2.00000002",
+      "total_amount_due": "99.00000003",
+      "discount": "4.00000004",
+      "member_id": null,
+      "rental_id": null
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/movies",
+    "input": {
+      "title": "Pilot literal % marker"
+    },
+    "status": 201,
+    "body": {
+      "id": 3,
+      "title": "Pilot literal % marker",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/movies",
+    "input": {
+      "title": "Pilot literal X marker"
+    },
+    "status": 201,
+    "body": {
+      "id": 4,
+      "title": "Pilot literal X marker",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/movies?q=pilot+literal+%25+marker",
+    "input": null,
+    "status": 200,
+    "body": [
+      {
+        "id": 3,
+        "title": "Pilot literal % marker",
+        "description": "",
+        "rating": "0.00000000",
+        "release_date": null
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/movies",
+    "input": {
+      "title": "Pilot literal _ marker"
+    },
+    "status": 201,
+    "body": {
+      "id": 5,
+      "title": "Pilot literal _ marker",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "method": "POST",
+    "route": "/movies",
+    "input": {
+      "title": "Pilot literal X marker"
+    },
+    "status": 201,
+    "body": {
+      "id": 6,
+      "title": "Pilot literal X marker",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/movies?q=pilot+literal+_+marker",
+    "input": null,
+    "status": 200,
+    "body": [
+      {
+        "id": 5,
+        "title": "Pilot literal _ marker",
+        "description": "",
+        "rating": "0.00000000",
+        "release_date": null
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/movies",
+    "input": {
+      "title": "Pilot source-off independence"
+    },
+    "status": 201,
+    "body": {
+      "id": 7,
+      "title": "Pilot source-off independence",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  },
+  {
+    "method": "GET",
+    "route": "/movies/7",
+    "input": null,
+    "status": 200,
+    "body": {
+      "id": 7,
+      "title": "Pilot source-off independence",
+      "description": "",
+      "rating": "0.00000000",
+      "release_date": null
+    }
+  }
+]

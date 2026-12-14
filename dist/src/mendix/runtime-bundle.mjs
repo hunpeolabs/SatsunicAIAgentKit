@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { inside, hash } from "./project.mjs";
+import { cleanupInstallStage, renameWithRetry } from "./install-io.mjs";
 
 const require = createRequire(import.meta.url);
 // Keep a local copy of the exact installing runtime and its runtime-only native
@@ -35,23 +36,36 @@ export function collectRuntimeBundle() {
   const text = JSON.stringify(manifest), id = hash(text);
   return { files, manifest, text, id };
 }
-export function persistRuntimeBundle(root, bundle = collectRuntimeBundle()) {
+export function persistRuntimeBundle(root, bundle = collectRuntimeBundle(), deps = {}) {
   const relativePath = `.ai-agent-kit/mendix/runtimes/${bundle.id}`, destination = inside(root, relativePath);
+  const metadata = { id: bundle.id, relativePath, nodeAbi: bundle.manifest.nodeAbi, platform: bundle.manifest.platform, arch: bundle.manifest.arch };
   if (fs.existsSync(destination)) {
-    for (const item of bundle.manifest.files) {
-      const file = inside(root, `${relativePath}/${item.file}`);
-      if (!fs.existsSync(file) || hash(fs.readFileSync(file)) !== item.sha256) throw new Error("Installed Mendix governance runtime changed; existing files were preserved.");
-    }
+    verifyRuntimeBundle(root, metadata);
   } else {
     const stage = inside(root, `.ai-agent-kit/mendix/runtimes/.stage-${crypto.randomUUID()}`);
     fs.mkdirSync(stage, { recursive: true });
+    let failure;
     try {
       for (const [rel, data] of bundle.files) { const file = inside(stage, rel); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, data); }
       fs.writeFileSync(path.join(stage, "bundle.json"), bundle.text);
-      fs.renameSync(stage, destination);
-    } finally { fs.rmSync(stage, { recursive: true, force: true }); }
+      renameWithRetry(stage, destination, { ...deps, rename(from, to) {
+        // Recheck on every attempt. A concurrent matching publication can be
+        // reused, but a changed runtime or symlink must never be overwritten.
+        if (fs.existsSync(inside(root, relativePath))) { verifyRuntimeBundle(root, metadata); return; }
+        try { (deps.rename ?? fs.renameSync)(from, to); }
+        catch (error) {
+          if (fs.existsSync(inside(root, relativePath))) { verifyRuntimeBundle(root, metadata); return; }
+          throw error;
+        }
+      } });
+    } catch (cause) {
+      failure = Object.assign(new Error(`Mendix runtime activation failed (${cause.code ?? cause.name}) after ${cause.attempts ?? 1} attempt(s): ${cause.message}. Existing runtime files were preserved.`, { cause }), {
+        code: "MENDIX_RUNTIME_ACTIVATION_FAILED", details: { operation: "runtime-activation", attempts: cause.attempts ?? 1, path: stage, dest: destination }
+      });
+      throw failure;
+    } finally { cleanupInstallStage(stage, failure); }
   }
-  return { id: bundle.id, relativePath, nodeAbi: bundle.manifest.nodeAbi, platform: bundle.manifest.platform, arch: bundle.manifest.arch };
+  return metadata;
 }
 
 export function verifyRuntimeBundle(root, metadata) {

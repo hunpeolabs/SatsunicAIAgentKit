@@ -1,0 +1,15 @@
+browser.movie-form { id: 'browser.movie-form', status: 'PASSED' }
+browser.rental-form {
+  id: 'browser.rental-form',
+  status: 'FAILED',
+  error: 'TimeoutError: locator.click: Timeout 7000ms exceeded.\n' +
+    'Call log:\n' +
+    "\x1B[2m  - waiting for getByRole('button', { name: 'Select all', exact: true })\x1B[22m\n"
+}
+browser.fee-form {
+  id: 'browser.fee-form',
+  status: 'FAILED',
+  error: 'TimeoutError: locator.click: Timeout 7000ms exceeded.\n' +
+    'Call log:\n' +
+    "\x1B[2m  - waiting for getByRole('button', { name: 'Select all', exact: true })\x1B[22m\n"
+}

@@ -12,3 +12,5 @@
 - Add abstractions only when they remove real complexity or match established local patterns.
 - Report evidence, trade-offs, and unverified assumptions plainly.
 - Keep implementation, documentation, specifications, diagrams, MR/PR evidence, and work-item updates synchronized when relevant.
+- When writing or reviewing runtime code, apply `.ai/rules/logging-and-error-handling.md`; use its skill for relevant failure boundaries and recovery checks.
+- Before creating, moving or renaming code and related tests/resources, apply `.ai/rules/project-structure.md` and its placement skill; verify ownership and build/test inclusion.

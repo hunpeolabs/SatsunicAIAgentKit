@@ -1,0 +1,9 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "desktop": "1280x900",
+    "mobile": "390x844"
+  },
+  "errors": [],
+  "evidenceClass": "source-derived target behavior; source UI parity unobserved"
+}

@@ -36,6 +36,9 @@ project and rejects commands disguised as model names or searches.
 
 ## What is ready
 
+For focused context, paginated reads, environment diagnostics, optional change
+contracts and their verification limits, see [the workflow guide](mendix-workflow.md).
+
 | Capability | Current implementation and evidence |
 | --- | --- |
 | Detect app and exact version | Real MPRv1 9.24.30.51827 and MPRv2 11.13.0 reads; filename-derived app name is labeled. |
@@ -65,6 +68,28 @@ and conflict paths also have component tests. The local governance runtime and
 native dependency survive npm-cache removal and checkout relocation. A changed
 Node ABI or platform requires an explicit `--mendix` refresh. Interrupted setup
 is recovered on retry, while concurrent edits are retained for review.
+
+Installer recovery changes in the next release (not present in npm 2.2.1):
+
+- mxcli downloads show progress and automatically retry transient network errors,
+  timeouts and HTTP 408/500/502/503/504 responses, up to three attempts within one
+  15-minute total budget. A connection with no progress for 60 seconds is aborted.
+  Each attempt starts a fresh temporary file. Only the pinned size and SHA-256
+  can activate a downloaded binary; checksum, certificate and permission failures
+  do not trigger network retries.
+- Windows file activation retries temporary `EPERM`, `EACCES` and `EBUSY` errors
+  up to ten times with four seconds of total delay. An existing runtime is reused
+  only after manifest, platform, Node ABI and file hashes pass verification.
+  A conflicting runtime or redirected path is preserved and rejected.
+- Exhausted retries retain the operation, attempt count and underlying error in
+  the installation report. Download failures include the URL and byte count;
+  runtime activation failures include the affected paths. Cleanup errors do not
+  replace the original failure. Conflict-resolution instructions appear only
+  when actual merge-conflict evidence was saved.
+
+These retries handle transient interference; persistent filesystem restrictions
+still fail with a report. Native Windows qualification is separate from injected
+Windows-error tests on other platforms.
 
 A model consistency check is not a behavior test. A completed fix must also have
 a regression for the requested behavior, a semantic diff, and the project's

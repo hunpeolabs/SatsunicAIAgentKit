@@ -1,0 +1,17 @@
+Security Level: Off
+Check Security: true
+Strict Mode: false
+Demo Users Enabled: true
+Guest Access: false
+Admin User: MxAdmin
+Admin User Role: Administrator
+Admin Password: set
+User Roles: 2
+Demo Users: 2
+
+Password Policy:
+  Minimum Length: 6
+  Require Digit: true
+  Require Mixed Case: true
+  Require Symbol: false
+WARNING: This is a vibe-coded PoC, alpha quality, use with caution.
